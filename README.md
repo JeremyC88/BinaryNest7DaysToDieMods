@@ -28,6 +28,7 @@ BinaryNest7DaysToDieMods/
 │   ├── ideas/         # Design notes, one file per mod idea
 │   └── roadmap/       # Versioned specs: what goes in each release
 ├── Mods/              # One folder per modlet
+├── tools/             # Helper scripts (deploying mods to a game install)
 └── unity/
     └── BinaryNestModAssets/  # Unity 2022.3.62f2 project for building asset bundles (models)
 ```
@@ -55,6 +56,28 @@ Prefixing every folder with `BinaryNest_` keeps the mods grouped together and ma
 4. Start the game. For multiplayer, the server needs the mod too. Mods that ship custom assets (`Resources/`) also have to be installed on every client.
 
 Mods that only change XML usually run with Easy Anti-Cheat (EAC) on. Mods with custom C# code (DLLs) need EAC turned off.
+
+## Deploying mods for testing
+
+[tools/deploy-mods.ps1](tools/deploy-mods.ps1) copies the Farming and Cooking mods (`BinaryNest_Farming`, `BinaryNest_Farming_Cooking`) into a game install's `Mods` folder. Run it from the repo root.
+
+The first time, point it at the game folder (the one with `7DaysToDie.exe`). It saves the folder to `tools/deploy-mods.local.txt`, which git ignores, so each computer keeps its own:
+
+```powershell
+powershell -NoProfile -File tools/deploy-mods.ps1 -GameDir "C:\Path\To\7DaysToDie"
+```
+
+After that, run it with no arguments:
+
+```powershell
+powershell -NoProfile -File tools/deploy-mods.ps1
+```
+
+Add `-WhatIf` to see what would change without copying anything. You can also set the `BINARYNEST_7D2D_DIR` environment variable instead of saving a folder.
+
+- Close the game first: it keeps asset bundles open, so the script refuses to run while that install is running.
+- Each mod folder in the game is made an exact copy of the repo's, so files deleted from the repo are deleted from the game too.
+- Only the folders listed in the script are touched. Other mods in the game's `Mods` folder are left alone.
 
 ## Development notes
 
