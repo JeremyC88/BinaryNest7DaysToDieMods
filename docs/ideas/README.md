@@ -7,6 +7,8 @@ Design notes for planned mods. Each idea has its own page with goals, the game s
 | [Adapting Farming](farming.md) | Idea |
 | [Expanded Cooking](cooking.md) (requires Adapting Farming) | Idea |
 | [Named Weapons](named-weapons.md) | Idea |
+| [Return of the Throwing Spears](throwing-spears.md) | Idea |
+| [Typed Storage Boxes](typed-storage.md) | Idea |
 | [New Zombie Types](new-zombies.md) | Idea |
 | [New Boss POIs](boss-pois.md) | Idea |
 | [Overhaul Mod](overhaul.md) | Idea |

@@ -5,7 +5,8 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | In progress |
-| [v0.2+](#later-versions-tentative) | More crops, trees, mechanics | Tentative |
+| [v0.2](#v02-tomatoes) | Tomatoes | Planned |
+| [v0.3+](#later-versions-tentative) | Fruit trees, more crops, mechanics | Tentative |
 
 ---
 
@@ -122,12 +123,26 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 
 ---
 
+## v0.2 Tomatoes
+
+Add a growable Tomato crop so players can supply the tomato-and-cheese pizza in [Expanded Cooking v0.2](expanded-cooking.md).
+
+- Add an edible Tomato and a plantable Tomato Seed, with names, descriptions, and inventory icons.
+- Follow the existing crop pattern for seedling, growing, and mature stages. Add tomato plant models to the farming asset bundle and use the vanilla potato as the starting point for harvest yield and Living Off the Land bonuses.
+- Make seeds available in seed loot and Trader Rekt's rotating stock. Use 5 Tomatoes for 1 Tomato Seed as the starting recipe and settle its progression unlock during playtesting.
+
+### Tomato acceptance checklist
+
+- [ ] Find or buy Tomato Seeds, plant them in a farm plot, and verify that the plant shows all three growth stages.
+- [ ] Harvest Tomatoes, verify the Living Off the Land bonus, and craft more seeds after reaching the unlock.
+- [ ] Use a harvested Tomato to make tomato-and-cheese pizza with Expanded Cooking installed. Check the game log for XML errors.
+
 ## Later versions (tentative)
 
 Rough ideas based on the [plan in the idea page](../ideas/farming.md#plan). They'll be firmed up once v0.1 is done.
 
-- **v0.2:** more farm plot crops (tomato, onion, cabbage, sugar cane...).
 - **v0.3:** fruit trees: apple, coconut and cocoa, from sapling to a tree that can be harvested over and over.
+- **More farm plot crops (version TBD):** onion, cabbage, sugar cane.
 - **v0.4:** balance and polish, and the hooks [Expanded Cooking](../ideas/cooking.md) needs.
 - **Farming skill books (version TBD):** move seed and crop unlocks from the vanilla perk to a set of farming skill books.
 - **v1.0:** first public release.

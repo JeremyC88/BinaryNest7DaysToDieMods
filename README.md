@@ -11,6 +11,8 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | Adapting Farming | New crops (carrots, wheat) and fruit trees (apple, coconut, cocoa), plus possible changes to how farming works | [farming.md](docs/ideas/farming.md), [roadmap](docs/roadmap/adapting-farming.md) |
 | Expanded Cooking | Add-on to Adapting Farming: new recipes and cooking stations such as ovens, mills and smokers. Requires Adapting Farming | [cooking.md](docs/ideas/cooking.md) |
 | Named Weapons | Rare, uniquely named weapons with special abilities, found in zombie loot or POI rewards | [named-weapons.md](docs/ideas/named-weapons.md) |
+| Return of the Throwing Spears | New stone, iron and steel throwing spears: melee on the primary attack, a throw on the power attack, and they can be picked back up like arrows | [throwing-spears.md](docs/ideas/throwing-spears.md) |
+| Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [typed-storage.md](docs/ideas/typed-storage.md) |
 | New Zombie Types | Stronger variants of existing zombies first, then entirely new enemy types | [new-zombies.md](docs/ideas/new-zombies.md) |
 | New Boss POIs | Endgame POIs bigger and harder than Tier 5 | [boss-pois.md](docs/ideas/boss-pois.md) |
 | Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [overhaul.md](docs/ideas/overhaul.md) |

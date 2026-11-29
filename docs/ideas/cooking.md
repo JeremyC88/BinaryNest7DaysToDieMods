@@ -76,6 +76,8 @@ Ideas for meal tiers:
 
 ## Plan
 
+The [v0.2 meal plan](../roadmap/expanded-cooking.md) specifies the three starter meals, their ingredients, and the coconut cheesemaking follow-up.
+
 1. **Phase 1, recipes only:** new recipes at the vanilla campfire using farming crops. This proves the dependency and load order work.
 2. **Phase 2, first station:** the grain mill and oven, so wheat → flour → bread works end to end.
 3. **Phase 3, more stations:** smoker, brewing barrel and press.
