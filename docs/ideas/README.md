@@ -11,6 +11,7 @@ Design notes for planned mods. Each idea has its own page with goals, the game s
 | [Typed Storage Boxes](typed-storage.md) | Idea |
 | [New Zombie Types](new-zombies.md) | Idea |
 | [New Boss POIs](boss-pois.md) | Idea |
+| [Vehicle Weapons](vehicle-weapons.md) | Idea |
 | [Overhaul Mod](overhaul.md) | Idea |
 
 **Status values:** Idea → Designing → In progress → Testing → Released

@@ -15,6 +15,7 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [typed-storage.md](docs/ideas/typed-storage.md) |
 | New Zombie Types | Stronger variants of existing zombies first, then entirely new enemy types | [new-zombies.md](docs/ideas/new-zombies.md) |
 | New Boss POIs | Endgame POIs bigger and harder than Tier 5 | [boss-pois.md](docs/ideas/boss-pois.md) |
+| Vehicle Weapons | Drive-bys (passengers firing handheld guns) and vehicles with mounted guns. Needs C# | [vehicle-weapons.md](docs/ideas/vehicle-weapons.md) |
 | Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [overhaul.md](docs/ideas/overhaul.md) |
 
 ## Repository layout
