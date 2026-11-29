@@ -25,5 +25,66 @@
 			<!-- Icon: UIAtlases/ItemIconAtlas/resourceCropWheat.png -->
 		</item>
 
+		<!-- ============================== v0.2 ============================== -->
+
+		<!-- Tomato: edible, same food values as the vanilla potato. -->
+		<item name="foodCropTomato">
+			<property name="Extends" value="foodCropPotato"/>
+			<property name="DescriptionKey" value="foodCropTomatoDesc"/>
+			<effect_group tiered="false" name="Food Tier 0">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="2"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
+				<display_value name="dSmellUse" value="0"/>
+			</effect_group>
+		</item>
+
+		<!-- Apple: edible, same food values as vanilla blueberries. -->
+		<item name="foodCropApple">
+			<property name="Extends" value="foodCropBlueberries"/>
+			<property name="DescriptionKey" value="foodCropAppleDesc"/>
+			<effect_group tiered="false" name="Food Tier 0">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="2"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
+				<display_value name="dSmellUse" value="0"/>
+			</effect_group>
+		</item>
+
+		<!-- Coconut: edible but gives little food. Its real use is in Expanded Cooking. -->
+		<item name="foodCropCoconut">
+			<property name="Extends" value="foodCropPotato"/>
+			<property name="DescriptionKey" value="foodCropCoconutDesc"/>
+			<effect_group tiered="false" name="Food Tier 0">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="1"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
+				<display_value name="dSmellUse" value="0"/>
+			</effect_group>
+		</item>
+
+		<!-- Forest forage seeds: resources only, not edible raw. Used for Trail Mix in Expanded Cooking. -->
+		<item name="resourceSunflowerSeeds">
+			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
+			<property name="DescriptionKey" value="resourceSunflowerSeedsDesc"/>
+			<property name="Group" value="Resources,Food/Cooking"/>
+		</item>
+
+		<item name="resourceFlaxSeeds">
+			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
+			<property name="DescriptionKey" value="resourceFlaxSeedsDesc"/>
+			<property name="Group" value="Resources,Food/Cooking"/>
+		</item>
+
+		<item name="resourceSesameSeeds">
+			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
+			<property name="DescriptionKey" value="resourceSesameSeedsDesc"/>
+			<property name="Group" value="Resources,Food/Cooking"/>
+		</item>
+
+		<!-- Cocoa Beans: a crafting resource from the cocoa tree. -->
+		<item name="resourceCocoaBeans">
+			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
+			<property name="DescriptionKey" value="resourceCocoaBeansDesc"/>
+			<property name="Group" value="Resources,Food/Cooking"/>
+		</item>
+
 	</append>
 </configs>

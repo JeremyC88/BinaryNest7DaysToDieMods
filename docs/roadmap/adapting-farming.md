@@ -5,7 +5,7 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | Complete (released as v0.1.0) |
-| [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Planned |
+| [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | In progress (XML and inventory icons in place) |
 | [v0.3+](#later-versions-tentative) | More crops, skill books, mechanics | Tentative |
 
 ---
@@ -134,11 +134,12 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 | Farm plot crop | Tomato | Tomato (edible) | Tomato Seed | Farm plots and soil, like v0.1 crops |
 | Fruit tree | Apple Tree | Apple (edible) | Apple Sapling | Soil only, not farm plots |
 | Fruit tree | Coconut Tree | Coconut (edible) | Coconut Sapling | Soil only, not farm plots |
+| Fruit tree | Cocoa Tree | Cocoa Beans (not edible raw) | Cocoa Sapling | Soil only, not farm plots |
 | Wild forage | Sunflower | Sunflower Seeds | Can't be planted | Forest biome only |
 | Wild forage | Flax | Flax Seeds | Can't be planted | Forest biome only |
 | Wild forage | Sesame | Sesame Seeds | Can't be planted | Forest biome only |
 
-Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `foodCropCoconut`, `resourceSunflowerSeeds`, `resourceFlaxSeeds`, `resourceSesameSeeds`, and `plantedTomato1`, `plantedAppleTree1`, `plantedCoconutTree1` for the seed and sapling items.
+Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `foodCropCoconut`, `resourceCocoaBeans`, `resourceSunflowerSeeds`, `resourceFlaxSeeds`, `resourceSesameSeeds`, and `plantedTomato1`, `plantedAppleTree1`, `plantedCoconutTree1`, `plantedCocoaTree1` for the seed and sapling items.
 
 ### 2. Tomato
 
@@ -149,17 +150,24 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 
 ### 3. Fruit trees
 
-- Saplings grow through three stages (sapling, young tree, fruiting tree), each with a new render. They take about three times as long as a potato to reach fruiting.
-- **Harvesting doesn't remove the tree.** Harvesting a fruiting tree drops fruit and turns it back into the young-tree stage, which grows back to fruiting. Try the vanilla downgrade-on-harvest pattern first. If plant blocks can't do that in XML, fall back to a tree that's replanted from a dropped sapling, and note it here.
-- Destroying the tree (axe or damage) drops wood and a chance of a sapling.
-- Saplings are planted in soil only, not in farm plots, since trees don't fit the 1×1 plot.
+- Saplings grow through three stages (sapling, young tree, fruiting tree), each with a custom model. They take about three times as long as a potato to reach fruiting.
+- **Harvesting doesn't remove the tree.** Harvesting a fruiting tree drops fruit and turns it back into the young-tree stage, which grows back to fruiting.
+- **How it works (prototyped, XML only):** the fruiting tree is a vanilla tree block (class `ModelTree`) with `FallOver` set to false and `DowngradeBlock` set to the young tree. I checked the game code (`Block.OnBlockDamaged`, `BlockModelTree.OnBlockDestroyedBy`, `GameUtils.HarvestOnAttack`):
+  - When a block's health runs out and it reports "downgrade", the engine swaps it for its `DowngradeBlock` instead of removing it. A tree reports "downgrade" when `FallOver` is false.
+  - Harvest drops go to the player from the hits themselves, so the fruit still drops.
+  - Leftover damage only carries over to the new block when `EnablePassThroughDamage` is set (off by default), so one big hit won't also destroy the young tree.
+  - Vanilla even has this idea commented out on its potato (`DowngradeBlock` back to the seed).
+- The fruiting tree has low health (60), so a few hits pick the fruit. The young tree is a normal tree: chop it for wood and a 50% chance of the sapling back.
+- Saplings use the vanilla tree-sapling rules for where they can be planted (grass, dirt and other fertile ground).
 
 | Tree | Fruit per harvest | Sapling recipe | Wild version |
 | --- | --- | --- | --- |
 | Apple | 3–5 Apples | 5 Apples → 1 Apple Sapling | Forest |
 | Coconut | 2–3 Coconuts | 3 Coconuts → 1 Coconut Sapling | Desert |
+| Cocoa | 3–5 Cocoa Beans | 5 Cocoa Beans → 1 Cocoa Sapling | Desert (rarer than coconut) |
 
 - Apple `Extends` vanilla blueberries for food and water. Coconut is edible but gives little food. Its real value is coconut water, oil and milk in Expanded Cooking.
+- Cocoa Beans are a resource, not edible raw. **No cooking recipes use them in v0.2.** Chocolate and the rest come in a later Expanded Cooking version. Until then, their only use is crafting more saplings.
 - Saplings show up in seed loot and Trader Rekt's random stock. The sapling recipes unlock with the same seed level as Tomato.
 - Wild trees use the fruiting render, drop fruit once and don't regrow, like wild crops.
 
@@ -183,33 +191,39 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 | `Config/loot.xml`, `Config/traders.xml` | Tomato Seeds and saplings |
 | `Config/Localization.csv` | All new names and descriptions |
 | `UIAtlases/ItemIconAtlas/` | Icons for all new items |
-| `Resources/` | Tomato (3), apple tree (3), coconut tree (3) and forage plant (3) models |
+| `Resources/` | Tomato (3), apple (3), coconut (3), cocoa (3) and forage (3) models in `binarynestfarmingv02.unity3d` |
 
 ### 6. Acceptance checklist
 
 - [ ] Find or buy Tomato Seeds, plant them in a farm plot and in soil, and see all three growth stages.
 - [ ] Harvest Tomatoes with the Living Off the Land bonus, and craft seeds after the unlock.
-- [ ] Plant an Apple Sapling and a Coconut Sapling, and watch each reach the fruiting stage.
+- [ ] Plant an Apple, Coconut and Cocoa Sapling, and watch each reach the fruiting stage.
 - [ ] Harvest a fruiting tree, get fruit, and see it go back to the young stage and fruit again.
-- [ ] Saplings can't be placed in a farm plot.
-- [ ] Wild apple trees and forage plants spawn in the forest, and wild coconut trees in the desert.
+- [ ] Chopping a young tree gives wood and sometimes the sapling back.
+- [ ] A wild fruiting tree gives fruit once, then becomes a plain vanilla tree.
+- [ ] Check whether saplings can be placed in a farm plot (see open questions).
+- [ ] Wild apple trees and forage plants spawn in the forest, and wild coconut and cocoa trees in the desert.
 - [ ] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.
 - [ ] No XML errors with and without Expanded Cooking installed.
 
 ### Decisions for v0.2
 
-- **Wild coconut trees spawn in the desert.** 7 Days to Die has no tropical biome, and checking for coastline would be fiddly, so the desert is the closest fit.
+- **Wild coconut and cocoa trees spawn in the desert.** 7 Days to Die has no tropical biome, and checking for coastline would be fiddly, so the desert is the closest fit.
 - **Forage plants can't be farmed.** Sunflower, flax and sesame stay wild-only, so trail mix is a reason to explore the forest.
+
+- **Fruit trees regrow with `DowngradeBlock`, in XML only.** No C# needed (see [Fruit trees](#3-fruit-trees)).
+- **Placeholder models.** Tomato uses the blueberry bush, the apple tree uses the small oak, the coconut tree uses the juniper, and the forage plants use vanilla flower billboards. The v0.2 inventory icons are in the mod atlas.
 
 ### Open questions for v0.2
 
-- Can a plant block go back a stage on harvest in XML alone, or does a tree need C#? **This needs a prototype, and it's the first job in v0.2**, since it decides how the trees work.
+- **Saplings in farm plots.** The spec wanted soil only, but vanilla tree saplings follow the fertile-ground rule, and farm plots count as fertile. Is it fine to allow it, or do we need to block it? Blocking it may need C#. Check in game first.
+- **Harvest feel.** Does a fruiting tree with 60 health feel right to harvest, and does the fruit drop all at once or a bit per hit? Tune in playtesting.
 
 ## Later versions (tentative)
 
 Rough ideas based on the [plan in the idea page](../ideas/farming.md#plan). They'll be firmed up once v0.2 is done.
 
-- **v0.3:** Cocoa Tree, using the same sapling → young tree → fruiting pattern as the v0.2 apple and coconut trees. It drops Cocoa Beans and has a sapling recipe, but no cooking recipes yet: chocolate and the rest come in a later Expanded Cooking version. Also the remaining farm plot crops (onion, cabbage, sugar cane or sugar beet as a crafted sweetener).
+- **v0.3:** the remaining farm plot crops (onion, cabbage, sugar cane or sugar beet as a crafted sweetener).
 - **v0.4:** balance and polish, and the hooks [Expanded Cooking](../ideas/cooking.md) needs.
 - **Farming skill books (version TBD):** move seed and crop unlocks from the vanilla perk to a set of farming skill books.
 - **v1.0:** first public release.

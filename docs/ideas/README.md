@@ -4,8 +4,8 @@ Design notes for planned mods. Each idea has its own page with goals, the game s
 
 | Idea | Status |
 | --- | --- |
-| [Adapting Farming](farming.md) | Idea |
-| [Expanded Cooking](cooking.md) (requires Adapting Farming) | Idea |
+| [Adapting Farming](farming.md) | v0.1 released, v0.2 in progress |
+| [Expanded Cooking](cooking.md) (requires Adapting Farming) | v0.2 in progress |
 | [Named Weapons](named-weapons.md) | Idea |
 | [Return of the Throwing Spears](throwing-spears.md) | Idea |
 | [Typed Storage Boxes](typed-storage.md) | Idea |

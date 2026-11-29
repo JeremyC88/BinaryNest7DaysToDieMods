@@ -6,10 +6,19 @@
 	<append xpath="/lootcontainers/lootgroup[@name='seeds']">
 		<item name="plantedCarrot1"/>
 		<item name="plantedWheat1"/>
+		<item name="plantedTomato1"/>
+		<item name="plantedAppleTree1"/>
+		<item name="plantedCoconutTree1"/>
+		<item name="plantedCocoaTree1"/>
 	</append>
 
 	<append xpath="/lootcontainers/lootgroup[@name='seedsNoFlowers']">
 		<item name="plantedCarrot1" count="3,5"/>
 		<item name="plantedWheat1" count="3,5"/>
+		<item name="plantedTomato1" count="3,5"/>
+		<!-- Saplings come one or two at a time, since one tree keeps producing. -->
+		<item name="plantedAppleTree1" count="1,2"/>
+		<item name="plantedCoconutTree1" count="1,2"/>
+		<item name="plantedCocoaTree1" count="1,2"/>
 	</append>
 </configs>

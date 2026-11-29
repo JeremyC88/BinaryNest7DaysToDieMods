@@ -13,3 +13,46 @@ plantedWheat2,blocks,Farming,,,Wheat (Growing)
 plantedWheat3Harvest,blocks,Farming,,,Wheat Plant
 plantedWheat3HarvestPlayer,blocks,Farming,,,Wheat Plant
 plantedWheat3HarvestDesc,blocks,Farming,,,Wheat
+foodCropTomato,items,Food,,,Tomato
+foodCropTomatoDesc,items,Food,,,"A ripe tomato. Eat it raw, or craft 5 into Tomato Seeds to grow more."
+foodCropApple,items,Food,,,Apple
+foodCropAppleDesc,items,Food,,,"A crisp apple. Eat it raw, or craft 5 into an Apple Sapling to grow a tree."
+foodCropCoconut,items,Food,,,Coconut
+foodCropCoconutDesc,items,Food,,,"A hard-shelled coconut. Not much of a meal on its own. Craft 3 into a Coconut Sapling to grow a tree."
+resourceSunflowerSeeds,items,Resources,,,Sunflower Seeds
+resourceSunflowerSeedsDesc,items,Resources,,,"Seeds from a wild sunflower. Sunflowers only grow wild in the forest."
+resourceFlaxSeeds,items,Resources,,,Flax Seeds
+resourceFlaxSeedsDesc,items,Resources,,,"Seeds from wild flax. Flax only grows wild in the forest."
+resourceSesameSeeds,items,Resources,,,Sesame Seeds
+resourceSesameSeedsDesc,items,Resources,,,"Seeds from wild sesame. Sesame only grows wild in the forest."
+plantedTomato1,blocks,Farming,,,Tomato Seeds
+plantedTomato2,blocks,Farming,,,Tomato (Growing)
+plantedTomato3Harvest,blocks,Farming,,,Tomato Plant
+plantedTomato3HarvestPlayer,blocks,Farming,,,Tomato Plant
+plantedTomato3HarvestDesc,blocks,Farming,,,Tomato
+plantedAppleTree1,blocks,Farming,,,Apple Sapling
+plantedAppleTree1Desc,blocks,Farming,,,"Plant in soil to grow an apple tree. Once it fruits, hit it to pick the apples. It grows them back over time."
+plantedAppleTree2,blocks,Farming,,,Apple Tree (Growing)
+plantedAppleTree3Harvest,blocks,Farming,,,Wild Apple Tree
+plantedAppleTree3HarvestPlayer,blocks,Farming,,,Apple Tree
+plantedAppleTree3HarvestDesc,blocks,Farming,,,"An apple tree heavy with fruit. Hit it to pick the apples."
+plantedCoconutTree1,blocks,Farming,,,Coconut Sapling
+plantedCoconutTree1Desc,blocks,Farming,,,"Plant in soil to grow a coconut tree. Once it fruits, hit it to knock down the coconuts. It grows them back over time."
+plantedCoconutTree2,blocks,Farming,,,Coconut Tree (Growing)
+plantedCoconutTree3Harvest,blocks,Farming,,,Wild Coconut Tree
+plantedCoconutTree3HarvestPlayer,blocks,Farming,,,Coconut Tree
+plantedCoconutTree3HarvestDesc,blocks,Farming,,,"A coconut tree ready to harvest. Hit it to knock down the coconuts."
+plantedSunflower3Harvest,blocks,Farming,,,Wild Sunflower
+plantedSunflower3HarvestDesc,blocks,Farming,,,Sunflower
+plantedFlax3Harvest,blocks,Farming,,,Wild Flax
+plantedFlax3HarvestDesc,blocks,Farming,,,Flax
+plantedSesame3Harvest,blocks,Farming,,,Wild Sesame
+plantedSesame3HarvestDesc,blocks,Farming,,,Sesame
+resourceCocoaBeans,items,Resources,,,Cocoa Beans
+resourceCocoaBeansDesc,items,Resources,,,"Bitter beans from a cocoa tree. Not edible raw. Craft 5 into a Cocoa Sapling to grow a tree."
+plantedCocoaTree1,blocks,Farming,,,Cocoa Sapling
+plantedCocoaTree1Desc,blocks,Farming,,,"Plant in soil to grow a cocoa tree. Once it's fruiting, hit it to pick the pods. It grows them back over time."
+plantedCocoaTree2,blocks,Farming,,,Cocoa Tree (Growing)
+plantedCocoaTree3Harvest,blocks,Farming,,,Wild Cocoa Tree
+plantedCocoaTree3HarvestPlayer,blocks,Farming,,,Cocoa Tree
+plantedCocoaTree3HarvestDesc,blocks,Farming,,,"A cocoa tree hung with ripe pods. Hit it to pick the beans."

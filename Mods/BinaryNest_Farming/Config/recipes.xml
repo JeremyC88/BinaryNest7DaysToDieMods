@@ -8,5 +8,22 @@
 		<recipe name="plantedWheat1" count="1" craft_time="1" tags="learnable,packMuleCrafting">
 			<ingredient name="resourceCropWheat" count="5"/>
 		</recipe>
+
+		<!-- v0.2 -->
+		<recipe name="plantedTomato1" count="1" craft_time="1" tags="learnable,packMuleCrafting">
+			<ingredient name="foodCropTomato" count="5"/>
+		</recipe>
+
+		<recipe name="plantedAppleTree1" count="1" craft_time="1" tags="learnable,packMuleCrafting">
+			<ingredient name="foodCropApple" count="5"/>
+		</recipe>
+
+		<recipe name="plantedCoconutTree1" count="1" craft_time="1" tags="learnable,packMuleCrafting">
+			<ingredient name="foodCropCoconut" count="3"/>
+		</recipe>
+
+		<recipe name="plantedCocoaTree1" count="1" craft_time="1" tags="learnable,packMuleCrafting">
+			<ingredient name="resourceCocoaBeans" count="5"/>
+		</recipe>
 	</append>
 </configs>

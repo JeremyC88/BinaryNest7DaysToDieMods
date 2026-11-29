@@ -1,0 +1,14 @@
+Adapting Farming v0.3 cocoa inventory drafts
+
+Generated with built-in ChatGPT Image Generation. Both are 160 × 160 RGBA PNGs with transparent backgrounds. Filenames are proposed IDs for the future cocoa item and planting block.
+
+resourceCocoaBeans.png
+Photorealistic square survival game inventory icon, in the realistic 7 Days to Die farming-item style. Isolated crop cutout, fills most of the square with a small clean margin, recognizable at 56 pixel inventory slot size. Tactile natural materials, soft even upper-left studio light and restrained colors. Actual transparent PNG alpha background. No ground or surrounding objects, background shadow, text, frame or watermark. One compact roughly triangular heap of realistic cacao beans, plump flat ovals with rough ridged matte dark cocoa-brown skins. At the bottom right, in front of and overlapping the heap, show a small unmistakably ribbed rusty orange-red ripe cacao pod section with a few cream-colored pulp-covered beans visible inside. The brown cacao beans dominate the frame, and the warm colored ridged pod is a smaller accent centered in the lower-right quadrant. No coffee beans, chocolate bars, powders or bowls.
+
+plantedCocoaTree1.png
+Photorealistic square survival game inventory icon, in the realistic 7 Days to Die farming-item style. Isolated crop cutout, fills most of the square with a small clean margin, recognizable at 56 pixel inventory slot size. Tactile natural materials, soft even upper-left studio light and restrained colors. Actual transparent PNG alpha background. No ground or surrounding objects, background shadow, text, frame or watermark. One young cacao tree seedling with a thin upright reddish-brown stem and a small dark soil root ball, with several broad, simple elliptic pointed cacao leaves. Mature leaves are deep olive green and new leaves have a muted bronze tint and droop naturally. Make the large leaves, simple exposed stem, and root ball read at slot size. No flower, cacao pod or pot.
+
+Sapling fruit accent revisions
+
+plantedCocoaTree1.png
+Edit the first image's isolated cocoa sapling while preserving its exact upright reddish stem, dark root ball, green lower leaves, soft bronze leaves at the top, and clean transparency around it. Keep the spirit of image 1 as a tall narrow sapling. Add one modest rusty orange-red ribbed cut cacao fruit pod, like the orange fruit at the lower right in image 2, next to the sapling's root ball in the lower right of the composition around x=77%, y=83%. No heap of cocoa beans. Use true transparency everywhere except the plant, rootball and pod themselves, including all open gaps between the leaves and immediately behind the top leaves. There must not be any pale or gray patch, colored matte, backdrop, pedestal, floor, cast shadow, halo, text or border. Realistic, clean square inventory icon. The cacao pod is smaller than the overall sapling and both silhouettes fit fully in frame.

@@ -144,5 +144,340 @@
 			<property name="SortOrder2" value="0103" />
 		</block>
 
+		<!-- ============================== TOMATO ============================== -->
+		<block name="plantedTomato1">
+			<property name="Extends" value="cropsGrowingMaster" param1="CustomIcon" />
+			<property name="CreativeMode" value="Player" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedTomato2" />
+			</property>
+			<property name="UnlockedBy" value="craftingSeeds" />
+			<property name="Shape" value="ModelEntity" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?TomatoSeedling" />
+			<property name="PlaceAsRandomRotation" value="true" />
+			<drop event="Destroy" name="plantedTomato1" count="1" />
+			<property name="SortOrder1" value="B961" />
+			<property name="SortOrder2" value="0100" />
+			<property name="Tags" value="seedSkill,seedMulti" />
+			<property name="SoundPickup" value="seeds_generic2_grab" />
+			<property name="SoundPlace" value="seeds_generic2_place" />
+		</block>
+
+		<block name="plantedTomato2">
+			<property name="Extends" value="cropsGrowingMaster" />
+			<property name="CreativeMode" value="None" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedTomato3HarvestPlayer" />
+			</property>
+			<property name="CustomIcon" value="plantedTomato1" />
+			<property name="Shape" value="ModelEntity" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?TomatoGrowth" />
+			<drop event="Destroy" name="plantedTomato1" count="1" />
+			<property name="SortOrder1" value="B961" />
+			<property name="SortOrder2" value="0101" />
+		</block>
+
+		<!-- Wild / POI version. Not spawned in the world in v0.2, but kept for
+		     POIs and to match the other crops. -->
+		<block name="plantedTomato3Harvest">
+			<property name="Extends" value="cropsHarvestableMaster" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedTomato1" />
+			<property name="DescriptionKey" value="plantedTomato3HarvestDesc" />
+			<property name="Shape" value="ModelEntity" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?TomatoHarvest" />
+			<drop event="Harvest" name="foodCropTomato" count="1" tag="wildCropsHarvest" />
+			<drop event="Harvest" name="foodCropTomato" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="foodCropTomato" count="1" tag="farmerBonusHarvest" />
+			<property name="SortOrder1" value="B961" />
+			<property name="SortOrder2" value="0102" />
+		</block>
+
+		<block name="plantedTomato3HarvestPlayer">
+			<property name="Extends" value="plantedTomato3Harvest" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedTomato1" />
+			<property name="DescriptionKey" value="plantedTomato3HarvestDesc" />
+			<drop event="Harvest" name="foodCropTomato" count="2" tag="cropHarvest" />
+			<drop event="Harvest" name="foodCropTomato" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="foodCropTomato" count="1" tag="farmerBonusHarvest" />
+			<drop event="Harvest" name="plantedTomato1" count="1" tag="farmerBonusSeed" />
+			<drop event="Destroy" name="plantedTomato1" count="1" prob="0.5" />
+			<property name="SortOrder2" value="0103" />
+		</block>
+
+		<!-- ============================ FRUIT TREES =========================== -->
+		<!--
+			Each tree has four blocks:
+			  planted<Tree>1               sapling (the inventory item). Grows into stage 2.
+			  planted<Tree>2               young tree. Grows into stage 3. Chop it for wood.
+			  planted<Tree>3HarvestPlayer  fruiting tree. Hitting it gives fruit, and when its
+			                               health runs out it DOWNGRADES back to stage 2 instead
+			                               of being removed, so it fruits again.
+			  planted<Tree>3Harvest        wild fruiting tree. Gives fruit once, then downgrades
+			                               to a plain vanilla tree that never fruits again.
+
+			How the regrowth works (checked against the game code, 2026-11-29): when a block's
+			health runs out, Block.OnBlockDamaged swaps it for its DowngradeBlock if the block
+			says "downgrade". Trees (class ModelTree) say "downgrade" when FallOver is false.
+			Harvest drops are given to the player by the hits themselves, so they still drop.
+			Leftover damage only carries over to the new block if EnablePassThroughDamage is
+			set, so one big hit won't also destroy the young tree.
+
+			The custom models sit at the bottom of their blocks. ModelOffset overrides
+			the inherited oak and juniper offsets so the roots sit at ground level.
+		-->
+
+		<!-- ============================== APPLE =============================== -->
+		<block name="plantedAppleTree1">
+			<property name="Extends" value="treePlantedOak1m" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?AppleSapling" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="Player" />
+			<property name="DescriptionKey" value="plantedAppleTree1Desc" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedAppleTree2" />
+				<property name="GrowthRate" value="126" />
+			</property>
+			<property name="UnlockedBy" value="craftingSeeds" />
+			<dropextendsoff />
+			<drop event="Destroy" name="plantedAppleTree1" count="1" />
+			<property name="SortOrder1" value="B962" />
+			<property name="SortOrder2" value="0100" />
+		</block>
+
+		<block name="plantedAppleTree2">
+			<property name="Extends" value="treeOakSml01" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?AppleYoung" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedAppleTree1" />
+			<property name="DescriptionKey" value="plantedAppleTree1Desc" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedAppleTree3HarvestPlayer" />
+				<property name="GrowthRate" value="63" />
+				<property name="IsRandom" value="false" />
+				<property name="FertileLevel" value="1" />
+			</property>
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceWood" count="30" tag="oreWoodHarvest,lumberjackHarvest" />
+			<drop event="Destroy" name="plantedAppleTree1" count="1" prob="0.5" />
+			<property name="SortOrder1" value="B962" />
+			<property name="SortOrder2" value="0101" />
+		</block>
+
+		<block name="plantedAppleTree3HarvestPlayer">
+			<property name="Extends" value="treeOakSml01" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?AppleFruiting" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedAppleTree1" />
+			<property name="DescriptionKey" value="plantedAppleTree3HarvestDesc" />
+			<property name="FallOver" value="false" />
+			<property name="DowngradeBlock" value="plantedAppleTree2" />
+			<!-- Low health so a few hits pick the fruit. -->
+			<property name="MaxDamage" value="60" />
+			<dropextendsoff />
+			<drop event="Harvest" name="foodCropApple" count="3" tag="cropHarvest" />
+			<drop event="Harvest" name="foodCropApple" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="foodCropApple" count="1" tag="farmerBonusHarvest" />
+			<property name="SortOrder1" value="B962" />
+			<property name="SortOrder2" value="0102" />
+		</block>
+
+		<!-- Wild apple tree (forest). Gives fruit once, then becomes a plain small oak. -->
+		<block name="plantedAppleTree3Harvest">
+			<property name="Extends" value="plantedAppleTree3HarvestPlayer" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedAppleTree1" />
+			<property name="DowngradeBlock" value="treeOakSml01" />
+			<dropextendsoff />
+			<drop event="Harvest" name="foodCropApple" count="2" tag="wildCropsHarvest" />
+			<drop event="Harvest" name="foodCropApple" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="foodCropApple" count="1" tag="farmerBonusHarvest" />
+			<drop event="Harvest" name="plantedAppleTree1" prob="0.25" count="1" tag="farmerBonusSeed" />
+			<property name="SortOrder2" value="0103" />
+		</block>
+
+		<!-- ============================= COCONUT ============================== -->
+		<block name="plantedCoconutTree1">
+			<property name="Extends" value="treePlantedOak1m" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CoconutSapling" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="Player" />
+			<property name="DescriptionKey" value="plantedCoconutTree1Desc" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedCoconutTree2" />
+				<property name="GrowthRate" value="126" />
+			</property>
+			<property name="UnlockedBy" value="craftingSeeds" />
+			<dropextendsoff />
+			<drop event="Destroy" name="plantedCoconutTree1" count="1" />
+			<property name="SortOrder1" value="B963" />
+			<property name="SortOrder2" value="0100" />
+		</block>
+
+		<block name="plantedCoconutTree2">
+			<property name="Extends" value="treeJuniper4m" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CoconutYoung" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedCoconutTree1" />
+			<property name="DescriptionKey" value="plantedCoconutTree1Desc" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedCoconutTree3HarvestPlayer" />
+				<property name="GrowthRate" value="63" />
+				<property name="IsRandom" value="false" />
+				<property name="FertileLevel" value="1" />
+			</property>
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceWood" count="30" tag="oreWoodHarvest,lumberjackHarvest" />
+			<drop event="Destroy" name="plantedCoconutTree1" count="1" prob="0.5" />
+			<property name="SortOrder1" value="B963" />
+			<property name="SortOrder2" value="0101" />
+		</block>
+
+		<block name="plantedCoconutTree3HarvestPlayer">
+			<property name="Extends" value="treeJuniper4m" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CoconutFruiting" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedCoconutTree1" />
+			<property name="DescriptionKey" value="plantedCoconutTree3HarvestDesc" />
+			<property name="FallOver" value="false" />
+			<property name="DowngradeBlock" value="plantedCoconutTree2" />
+			<property name="MaxDamage" value="60" />
+			<dropextendsoff />
+			<drop event="Harvest" name="foodCropCoconut" count="2" tag="cropHarvest" />
+			<drop event="Harvest" name="foodCropCoconut" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="foodCropCoconut" count="1" tag="farmerBonusHarvest" />
+			<property name="SortOrder1" value="B963" />
+			<property name="SortOrder2" value="0102" />
+		</block>
+
+		<!-- Wild coconut tree (desert). Gives fruit once, then becomes a plain juniper. -->
+		<block name="plantedCoconutTree3Harvest">
+			<property name="Extends" value="plantedCoconutTree3HarvestPlayer" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedCoconutTree1" />
+			<property name="DowngradeBlock" value="treeJuniper4m" />
+			<dropextendsoff />
+			<drop event="Harvest" name="foodCropCoconut" count="1" tag="wildCropsHarvest" />
+			<drop event="Harvest" name="foodCropCoconut" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="foodCropCoconut" count="1" tag="farmerBonusHarvest" />
+			<drop event="Harvest" name="plantedCoconutTree1" prob="0.25" count="1" tag="farmerBonusSeed" />
+			<property name="SortOrder2" value="0103" />
+		</block>
+
+		<!-- ============================== COCOA =============================== -->
+		<block name="plantedCocoaTree1">
+			<property name="Extends" value="treePlantedOak1m" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CocoaSapling" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="Player" />
+			<property name="DescriptionKey" value="plantedCocoaTree1Desc" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedCocoaTree2" />
+				<property name="GrowthRate" value="126" />
+			</property>
+			<property name="UnlockedBy" value="craftingSeeds" />
+			<dropextendsoff />
+			<drop event="Destroy" name="plantedCocoaTree1" count="1" />
+			<property name="SortOrder1" value="B965" />
+			<property name="SortOrder2" value="0100" />
+		</block>
+
+		<block name="plantedCocoaTree2">
+			<property name="Extends" value="treeOakSml01" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CocoaYoung" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedCocoaTree1" />
+			<property name="DescriptionKey" value="plantedCocoaTree1Desc" />
+			<property class="PlantGrowing">
+				<property name="Next" value="plantedCocoaTree3HarvestPlayer" />
+				<property name="GrowthRate" value="63" />
+				<property name="IsRandom" value="false" />
+				<property name="FertileLevel" value="1" />
+			</property>
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceWood" count="30" tag="oreWoodHarvest,lumberjackHarvest" />
+			<drop event="Destroy" name="plantedCocoaTree1" count="1" prob="0.5" />
+			<property name="SortOrder1" value="B965" />
+			<property name="SortOrder2" value="0101" />
+		</block>
+
+		<block name="plantedCocoaTree3HarvestPlayer">
+			<property name="Extends" value="treeOakSml01" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CocoaFruiting" />
+			<property name="ModelOffset" value="0,0,0" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedCocoaTree1" />
+			<property name="DescriptionKey" value="plantedCocoaTree3HarvestDesc" />
+			<property name="FallOver" value="false" />
+			<property name="DowngradeBlock" value="plantedCocoaTree2" />
+			<property name="MaxDamage" value="60" />
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceCocoaBeans" count="3" tag="cropHarvest" />
+			<drop event="Harvest" name="resourceCocoaBeans" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="resourceCocoaBeans" count="1" tag="farmerBonusHarvest" />
+			<property name="SortOrder1" value="B965" />
+			<property name="SortOrder2" value="0102" />
+		</block>
+
+		<!-- Wild cocoa tree (desert, the game's stand-in for the tropics). Gives beans
+		     once, then becomes a plain small oak. -->
+		<block name="plantedCocoaTree3Harvest">
+			<property name="Extends" value="plantedCocoaTree3HarvestPlayer" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="plantedCocoaTree1" />
+			<property name="DowngradeBlock" value="treeOakSml01" />
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceCocoaBeans" count="2" tag="wildCropsHarvest" />
+			<drop event="Harvest" name="resourceCocoaBeans" prob="0.5" count="1" tag="bonusCropHarvest" />
+			<drop event="Harvest" name="resourceCocoaBeans" count="1" tag="farmerBonusHarvest" />
+			<drop event="Harvest" name="plantedCocoaTree1" prob="0.25" count="1" tag="farmerBonusSeed" />
+			<property name="SortOrder2" value="0103" />
+		</block>
+
+		<!-- ========================== FOREST FORAGE =========================== -->
+		<!-- Wild only: no seed item and no farm plot version. Spawned in the forest
+		     by biomes.xml. -->
+		<block name="plantedSunflower3Harvest">
+			<property name="Extends" value="cropsHarvestableMaster" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="resourceSunflowerSeeds" />
+			<property name="DescriptionKey" value="plantedSunflower3HarvestDesc" />
+			<property name="Shape" value="ModelEntity" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?SunflowerWild" />
+			<drop event="Harvest" name="resourceSunflowerSeeds" count="2,4" tag="wildCropsHarvest" />
+			<property name="SortOrder1" value="B964" />
+			<property name="SortOrder2" value="0100" />
+		</block>
+
+		<block name="plantedFlax3Harvest">
+			<property name="Extends" value="cropsHarvestableMaster" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="resourceFlaxSeeds" />
+			<property name="DescriptionKey" value="plantedFlax3HarvestDesc" />
+			<property name="Shape" value="ModelEntity" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?FlaxWild" />
+			<drop event="Harvest" name="resourceFlaxSeeds" count="2,4" tag="wildCropsHarvest" />
+			<property name="SortOrder1" value="B964" />
+			<property name="SortOrder2" value="0101" />
+		</block>
+
+		<block name="plantedSesame3Harvest">
+			<property name="Extends" value="cropsHarvestableMaster" />
+			<property name="CreativeMode" value="None" />
+			<property name="CustomIcon" value="resourceSesameSeeds" />
+			<property name="DescriptionKey" value="plantedSesame3HarvestDesc" />
+			<property name="Shape" value="ModelEntity" />
+			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?SesameWild" />
+			<drop event="Harvest" name="resourceSesameSeeds" count="2,4" tag="wildCropsHarvest" />
+			<property name="SortOrder1" value="B964" />
+			<property name="SortOrder2" value="0102" />
+		</block>
+
 	</append>
 </configs>

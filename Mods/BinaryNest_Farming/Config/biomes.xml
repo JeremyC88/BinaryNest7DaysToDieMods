@@ -18,4 +18,26 @@
 	<insertAfter xpath="/worldgeneration/biomes/biome[@name='desert']//decoration[@blockname='plantedYucca3Harvest'][@prob='.002']">
 		<decoration type="block" blockname="plantedWheat3Harvest" prob=".002" rotatemax="3"/>
 	</insertAfter>
+
+	<!-- ============================== v0.2 ============================== -->
+
+	<!-- Forest forage: pine forest, next to wild Goldenrod. A bit rarer than
+	     Goldenrod (.03) since there are three of them. -->
+	<insertAfter xpath="/worldgeneration/biomes/biome[@name='pine_forest']//decoration[@blockname='plantedGoldenrod3Harvest']">
+		<decoration type="block" blockname="plantedSunflower3Harvest" prob=".015" rotatemax="7"/>
+		<decoration type="block" blockname="plantedFlax3Harvest" prob=".015" rotatemax="7"/>
+		<decoration type="block" blockname="plantedSesame3Harvest" prob=".015" rotatemax="7"/>
+	</insertAfter>
+
+	<!-- Wild apple trees: pine forest, next to the vanilla small oak (.017). Rare,
+	     so finding one is a treat. -->
+	<insertAfter xpath="/worldgeneration/biomes/biome[@name='pine_forest']//decoration[@blockname='treeOakSml01']">
+		<decoration type="block" blockname="plantedAppleTree3Harvest" prob=".003" rotatemax="7"/>
+	</insertAfter>
+
+	<!-- Wild coconut and cocoa trees: desert (the stand-in for the tropics), next to the vanilla plains tree. -->
+	<insertAfter xpath="/worldgeneration/biomes/biome[@name='desert']//decoration[@blockname='treePlainsTree']">
+		<decoration type="block" blockname="plantedCoconutTree3Harvest" prob=".003" rotatemax="7"/>
+		<decoration type="block" blockname="plantedCocoaTree3Harvest" prob=".002" rotatemax="7"/>
+	</insertAfter>
 </configs>

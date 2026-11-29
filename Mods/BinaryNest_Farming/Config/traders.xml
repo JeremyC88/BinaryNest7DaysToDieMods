@@ -8,5 +8,9 @@
 	<append xpath="/traders/trader_item_groups/trader_item_group[@name='seeds']">
 		<item name="plantedCarrot1"/>
 		<item name="plantedWheat1"/>
+		<item name="plantedTomato1"/>
+		<item name="plantedAppleTree1"/>
+		<item name="plantedCoconutTree1"/>
+		<item name="plantedCocoaTree1"/>
 	</append>
 </configs>
