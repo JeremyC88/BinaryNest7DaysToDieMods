@@ -2,7 +2,7 @@
 
 Adds new crops to 7 Days to Die. See the [roadmap & spec](../../docs/roadmap/adapting-farming.md).
 
-**Version:** 0.1.0 (in progress)
+**Version:** 0.1.0 (released)
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-22)
 
 ## What's in v0.1

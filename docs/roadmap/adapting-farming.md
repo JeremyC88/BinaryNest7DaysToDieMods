@@ -4,7 +4,7 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 
 | Version | Theme | Status |
 | --- | --- | --- |
-| [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | In progress |
+| [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | Complete (released as v0.1.0) |
 | [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Planned |
 | [v0.3+](#later-versions-tentative) | More crops, skill books, mechanics | Tentative |
 
@@ -95,21 +95,21 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 
 ### Acceptance checklist
 
-- [ ] Game loads with no XML errors in the console or log.
-- [ ] All four items show their correct icon, name and description.
-- [ ] Carrot gives the same food and water as a Potato when eaten.
-- [ ] Wheat can't be eaten.
-- [ ] Both seeds can be planted in a farm plot and in normal soil.
-- [ ] Both crops go through all three growth stages, each showing the right render.
-- [ ] Harvesting a grown crop gives Carrots or Wheat, with the same yield as a potato (Living Off the Land bonus included).
-- [ ] 5 Carrots craft 1 Carrot Seed, and 5 Wheat craft 1 Wheat Seed.
-- [ ] Carrot Seed can't be crafted until the Yucca seed level is unlocked, then becomes available.
-- [ ] Wheat Seed can't be crafted until the Corn seed level is unlocked, then becomes available.
-- [ ] Wild carrots spawn in a new forest world, and wild wheat spawns in the desert.
-- [ ] Wild plants use the grown render and drop the crop when harvested.
-- [ ] Trader Rekt sometimes has the seeds in stock, but not every restock (check over several restocks).
-- [ ] Seeds turn up in kitchen cupboards and other seed loot.
-- [ ] Multiplayer: works on a dedicated server with the mod on both server and client.
+- [x] Game loads with no XML errors in the console or log.
+- [x] All four items show their correct icon, name and description.
+- [x] Carrot gives the same food and water as a Potato when eaten.
+- [x] Wheat can't be eaten.
+- [x] Both seeds can be planted in a farm plot and in normal soil.
+- [x] Both crops go through all three growth stages, each showing the right render.
+- [x] Harvesting a grown crop gives Carrots or Wheat, with the same yield as a potato (Living Off the Land bonus included).
+- [x] 5 Carrots craft 1 Carrot Seed, and 5 Wheat craft 1 Wheat Seed.
+- [x] Carrot Seed can't be crafted until the Yucca seed level is unlocked, then becomes available.
+- [x] Wheat Seed can't be crafted until the Corn seed level is unlocked, then becomes available.
+- [x] Wild carrots spawn in a new forest world, and wild wheat spawns in the desert.
+- [x] Wild plants use the grown render and drop the crop when harvested.
+- [x] Trader Rekt sometimes has the seeds in stock, but not every restock (check over several restocks).
+- [x] Seeds turn up in kitchen cupboards and other seed loot.
+- [x] Multiplayer: works on a dedicated server with the mod on both server and client.
 
 ### Decisions
 
@@ -196,10 +196,14 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 - [ ] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.
 - [ ] No XML errors with and without Expanded Cooking installed.
 
+### Decisions for v0.2
+
+- **Wild coconut trees spawn in the desert.** 7 Days to Die has no tropical biome, and checking for coastline would be fiddly, so the desert is the closest fit.
+- **Forage plants can't be farmed.** Sunflower, flax and sesame stay wild-only, so trail mix is a reason to explore the forest.
+
 ### Open questions for v0.2
 
-- Can a plant block go back a stage on harvest in XML alone, or does a tree need C#? (Prototype this first, since it decides the tree design.)
-- Should wild coconut trees spawn in the desert, or is a beach/coast check needed? 7 Days to Die has no tropical biome, so desert is the closest fit.
+- Can a plant block go back a stage on harvest in XML alone, or does a tree need C#? **This needs a prototype, and it's the first job in v0.2**, since it decides how the trees work.
 
 ## Later versions (tentative)
 
