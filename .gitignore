@@ -12,3 +12,6 @@ __pycache__/
 
 # Release zips
 dist/
+
+# Local deploy settings (game folder differs per computer)
+tools/deploy-mods.local.txt
