@@ -31,17 +31,15 @@ There's no strict "requires" setting in a modlet, so the dependency is handled t
 
 ## Cooking stations
 
-| Station | Used for | Unlock idea |
-| --- | --- | --- |
-| **Campfire** (vanilla) | Basic meals, boiling, grilling | Start of the game |
-| **Oven** | Bread, pies, pastries, roasts, baked meals | Mid game, with a cooking skill magazine or perk |
-| **Grain Mill / Quern** | Wheat into flour, corn into cornmeal | Early to mid game, needed before baking |
-| **Smoker** | Smoked meat and fish that keep longer, jerky | Mid game |
-| **Brewing Barrel / Still** | Beer, cider, spirits, juice | Mid to late game |
-| **Press / Juicer** | Fruit juice, oils, coconut milk | Mid game |
-| *Possible later* | Butter churn, pressure cooker, kitchen counter set | |
+**Decided in v0.2:** a few grouped stations, each upgraded with tool add-ons, rather than one block per job. Vanilla already does this with the cooking pot and grill in the campfire. The [v0.2 spec](../roadmap/expanded-cooking.md#stations) has the details.
 
-Some of these might be better as **tools** inside a station than as separate blocks. Vanilla already does this with the cooking pot and grill in the campfire. For example, a baking tray could go in the oven, or a mortar and pestle could go in the campfire.
+| Station | Used for | Tool add-ons |
+| --- | --- | --- |
+| **Campfire** (vanilla) | Boiling, frying, grilling | Vanilla Cooking Pot, Cooking Grill |
+| **Food Preparation Station** | Mixing, assembling, grinding, pressing, fermenting | Mortar and Pestle, Pasta Maker, Fruit Press, Fermenting Crock |
+| **Oven** | Bread, pies, cakes, pizza, bakes | Baking Tray, Pizza Stone |
+
+Later jobs become new add-ons where they fit, before anyone considers a new station: for example a smoking rack or brewing kit. A smoker or still only becomes its own block if it really needs a different fuel or input setup.
 
 ## Recipe ideas
 
@@ -76,12 +74,12 @@ Ideas for meal tiers:
 
 ## Plan
 
-The [v0.2 meal plan](../roadmap/expanded-cooking.md) specifies the three starter meals, their ingredients, and the coconut cheesemaking follow-up.
+The [v0.2 spec](../roadmap/expanded-cooking.md) covers the stations, every ingredient, meal and drink recipe, and the coconut milk recipe book.
 
-1. **Phase 1, recipes only:** new recipes at the vanilla campfire using farming crops. This proves the dependency and load order work.
-2. **Phase 2, first station:** the grain mill and oven, so wheat → flour → bread works end to end.
-3. **Phase 3, more stations:** smoker, brewing barrel and press.
-4. **Phase 4, meal tiers and buffs:** balance food values and buffs across the tiers.
+1. **Phase 1 (v0.2), stations and recipes:** the Food Preparation Station and Oven with their tool add-ons, all ingredients, and the full set of meals and drinks.
+2. **Phase 2, more add-ons:** smoking, brewing and other jobs as new tool add-ons for the existing stations.
+3. **Phase 3, buffs:** food buffs for the feast tier.
+4. **Phase 4, balance:** balance food values and buffs across the tiers.
 5. **Phase 5, polish:** custom models and icons, and unlocks through progression.
 
 ## Open questions

@@ -5,8 +5,8 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | In progress |
-| [v0.2](#v02-tomatoes) | Tomatoes | Planned |
-| [v0.3+](#later-versions-tentative) | Fruit trees, more crops, mechanics | Tentative |
+| [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Planned |
+| [v0.3+](#later-versions-tentative) | More crops, skill books, mechanics | Tentative |
 
 ---
 
@@ -123,26 +123,89 @@ Versions of [Adapting Farming](../ideas/farming.md) and what each one includes. 
 
 ---
 
-## v0.2 Tomatoes
+## v0.2: Tomatoes, fruit trees and forest forage
 
-Add a growable Tomato crop so players can supply the tomato-and-cheese pizza in [Expanded Cooking v0.2](expanded-cooking.md).
+**Goal:** grow every raw ingredient that [Expanded Cooking v0.2](expanded-cooking.md) needs. This version only adds produce, seeds and saplings. All processing (flour, oil, sauce and so on) and every meal lives in the cooking modlet.
 
-- Add an edible Tomato and a plantable Tomato Seed, with names, descriptions, and inventory icons.
-- Follow the existing crop pattern for seedling, growing, and mature stages. Add tomato plant models to the farming asset bundle and use the vanilla potato as the starting point for harvest yield and Living Off the Land bonuses.
-- Make seeds available in seed loot and Trader Rekt's rotating stock. Use 5 Tomatoes for 1 Tomato Seed as the starting recipe and settle its progression unlock during playtesting.
+### 1. What's new
 
-### Tomato acceptance checklist
+| Kind | Crop | Produce | Planted with | Where it grows |
+| --- | --- | --- | --- | --- |
+| Farm plot crop | Tomato | Tomato (edible) | Tomato Seed | Farm plots and soil, like v0.1 crops |
+| Fruit tree | Apple Tree | Apple (edible) | Apple Sapling | Soil only, not farm plots |
+| Fruit tree | Coconut Tree | Coconut (edible) | Coconut Sapling | Soil only, not farm plots |
+| Wild forage | Sunflower | Sunflower Seeds | Can't be planted | Forest biome only |
+| Wild forage | Flax | Flax Seeds | Can't be planted | Forest biome only |
+| Wild forage | Sesame | Sesame Seeds | Can't be planted | Forest biome only |
 
-- [ ] Find or buy Tomato Seeds, plant them in a farm plot, and verify that the plant shows all three growth stages.
-- [ ] Harvest Tomatoes, verify the Living Off the Land bonus, and craft more seeds after reaching the unlock.
-- [ ] Use a harvested Tomato to make tomato-and-cheese pizza with Expanded Cooking installed. Check the game log for XML errors.
+Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `foodCropCoconut`, `resourceSunflowerSeeds`, `resourceFlaxSeeds`, `resourceSesameSeeds`, and `plantedTomato1`, `plantedAppleTree1`, `plantedCoconutTree1` for the seed and sapling items.
+
+### 2. Tomato
+
+- Same pattern as carrots and wheat: seed → seedling → growing → harvestable, with three new renders and potato-level growth time, yield and Living Off the Land bonus.
+- Tomato `Extends` the vanilla potato item for food and water values.
+- Recipe: 5 Tomatoes → 1 Tomato Seed, unlocked at the same seed level as Blueberry seeds (settle in playtesting).
+- Seeds go in the vanilla seed loot groups and Trader Rekt's random stock.
+
+### 3. Fruit trees
+
+- Saplings grow through three stages (sapling, young tree, fruiting tree), each with a new render. They take about three times as long as a potato to reach fruiting.
+- **Harvesting doesn't remove the tree.** Harvesting a fruiting tree drops fruit and turns it back into the young-tree stage, which grows back to fruiting. Try the vanilla downgrade-on-harvest pattern first. If plant blocks can't do that in XML, fall back to a tree that's replanted from a dropped sapling, and note it here.
+- Destroying the tree (axe or damage) drops wood and a chance of a sapling.
+- Saplings are planted in soil only, not in farm plots, since trees don't fit the 1×1 plot.
+
+| Tree | Fruit per harvest | Sapling recipe | Wild version |
+| --- | --- | --- | --- |
+| Apple | 3–5 Apples | 5 Apples → 1 Apple Sapling | Forest |
+| Coconut | 2–3 Coconuts | 3 Coconuts → 1 Coconut Sapling | Desert |
+
+- Apple `Extends` vanilla blueberries for food and water. Coconut is edible but gives little food. Its real value is coconut water, oil and milk in Expanded Cooking.
+- Saplings show up in seed loot and Trader Rekt's random stock. The sapling recipes unlock with the same seed level as Tomato.
+- Wild trees use the fruiting render, drop fruit once and don't regrow, like wild crops.
+
+### 4. Forest forage (sunflower, flax, sesame)
+
+- Each plant is a wild-only block in the Forest biome, harvested like wild Goldenrod and spawning at about the same rate.
+- They have **no seed item and no farm plot version**. Players can't plant or grow them, so seed snacks and trail mix stay a reason to explore the forest.
+- Each one drops 2–4 of its seeds. The seeds are resources, not edible on their own, and are used for Trail Mix in Expanded Cooking.
+- Each plant uses one new render (only the wild, grown stage is needed).
+
+### 5. Files touched
+
+| File | Changes |
+| --- | --- |
+| `ModInfo.xml` | Version `0.2.0` |
+| `Config/items.xml` | Tomato, Apple, Coconut, three forage seed items |
+| `Config/blocks.xml` | Tomato stages, both tree stages and wild trees, three wild forage plants |
+| `Config/recipes.xml` | Tomato Seed, Apple Sapling, Coconut Sapling |
+| `Config/progression.xml` | Seed and sapling unlocks |
+| `Config/biomes.xml` | Wild apple trees and forage (forest), wild coconut trees (desert) |
+| `Config/loot.xml`, `Config/traders.xml` | Tomato Seeds and saplings |
+| `Config/Localization.csv` | All new names and descriptions |
+| `UIAtlases/ItemIconAtlas/` | Icons for all new items |
+| `Resources/` | Tomato (3), apple tree (3), coconut tree (3) and forage plant (3) models |
+
+### 6. Acceptance checklist
+
+- [ ] Find or buy Tomato Seeds, plant them in a farm plot and in soil, and see all three growth stages.
+- [ ] Harvest Tomatoes with the Living Off the Land bonus, and craft seeds after the unlock.
+- [ ] Plant an Apple Sapling and a Coconut Sapling, and watch each reach the fruiting stage.
+- [ ] Harvest a fruiting tree, get fruit, and see it go back to the young stage and fruit again.
+- [ ] Saplings can't be placed in a farm plot.
+- [ ] Wild apple trees and forage plants spawn in the forest, and wild coconut trees in the desert.
+- [ ] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.
+- [ ] No XML errors with and without Expanded Cooking installed.
+
+### Open questions for v0.2
+
+- Can a plant block go back a stage on harvest in XML alone, or does a tree need C#? (Prototype this first, since it decides the tree design.)
+- Should wild coconut trees spawn in the desert, or is a beach/coast check needed? 7 Days to Die has no tropical biome, so desert is the closest fit.
 
 ## Later versions (tentative)
 
-Rough ideas based on the [plan in the idea page](../ideas/farming.md#plan). They'll be firmed up once v0.1 is done.
+Rough ideas based on the [plan in the idea page](../ideas/farming.md#plan). They'll be firmed up once v0.2 is done.
 
-- **v0.3:** fruit trees: apple, coconut and cocoa, from sapling to a tree that can be harvested over and over.
-- **More farm plot crops (version TBD):** onion, cabbage, sugar cane.
+- **v0.3:** Cocoa Tree, using the same sapling → young tree → fruiting pattern as the v0.2 apple and coconut trees. It drops Cocoa Beans and has a sapling recipe, but no cooking recipes yet: chocolate and the rest come in a later Expanded Cooking version. Also the remaining farm plot crops (onion, cabbage, sugar cane or sugar beet as a crafted sweetener).
 - **v0.4:** balance and polish, and the hooks [Expanded Cooking](../ideas/cooking.md) needs.
 - **Farming skill books (version TBD):** move seed and crop unlocks from the vanilla perk to a set of farming skill books.
 - **v1.0:** first public release.

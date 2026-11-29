@@ -1,49 +1,189 @@
-# Expanded Cooking v0.2 Meal Plan
+# Expanded Cooking v0.2 Spec
 
-Expanded Cooking v0.2 adds grilled cheese, cheeseburgers, and tomato-and-cheese pizza. It uses wheat from [Adapting Farming](adapting-farming.md) v0.1 and needs tomatoes from Adapting Farming v0.2 to ship all three meals. Coconut cheesemaking follows once coconut trees are harvestable.
+Expanded Cooking v0.2 turns the [Adapting Farming](adapting-farming.md) crops into a full set of ingredients, meals and drinks. It adds **two new stations, each upgraded with tool add-ons**, rather than one station per job. It needs Adapting Farming v0.1 (carrot, wheat) and v0.2 (tomato, apple, coconut, forest forage).
 
-## Meal recipes
+All quantities are starting values for playtesting.
 
-Use the vanilla campfire for the first implementation. Quantities are starting values for playtesting.
+## Stations
 
-| Makes one | Ingredients | Campfire tool |
+**Principle:** keep the number of blocks small. Each station has a broad job, and tool add-ons in its tool slots unlock specific kinds of processing, the same way the vanilla campfire uses the Cooking Pot, Grill and Beaker. Players build one station and grow it over time, instead of filling the base with single-purpose blocks.
+
+| Station | Job | Fuel | Tool add-ons | Works without tools? |
+| --- | --- | --- | --- | --- |
+| **Campfire** (vanilla, unchanged) | Hot cooking on the hob: boiling, frying, grilling | Yes | Vanilla Cooking Pot, Cooking Grill | No, same as vanilla |
+| **Food Preparation Station** (new) | Cold prep and processing: mixing, assembling, grinding, pressing, fermenting | No | Mortar and Pestle, Pasta Maker, Fruit Press, Fermenting Crock | Yes: mixing and assembly |
+| **Oven** (new) | Baking | Yes (wood or coal, like the campfire) | Baking Tray, Pizza Stone | No |
+
+The campfire stays as it is, so this mod doesn't touch any vanilla window or recipe. Recipes that need a hob (sauces, stovetop pasta, burgers) reuse the vanilla Cooking Pot and Grill.
+
+### Food Preparation Station
+
+A kitchen counter workstation. It's cheap and early, so wheat → flour → dough is possible soon after the first wheat harvest.
+
+| Tool add-on | Unlocks | Suggested recipe (Workbench) |
 | --- | --- | --- |
-| Grilled Cheese | 1 Bread, 1 Cheese | Cooking Grill |
-| Cheeseburger | 1 Bread, 1 Raw Meat, 1 Cheese | Cooking Grill |
-| Tomato-and-Cheese Pizza | 1 Wheat Flour, 1 Boiled Water, 1 Tomato, 1 Cheese | Cooking Pot |
+| *(none)* | Dough, pastry, mayonnaise, milk, sandwiches, trail mix, coconut water and smoothie | |
+| Mortar and Pestle | Wheat Flour | 6 Small Stones, 2 Wood |
+| Pasta Maker | Pasta | 5 Forged Iron, 2 Mechanical Parts, 1 Spring |
+| Fruit Press | Coconut Oil, juices | 10 Wood, 4 Forged Iron, 2 Mechanical Parts |
+| Fermenting Crock | Vinegar, Cheese | 10 Clay Lumps, 2 Cloth |
 
-Bread serves as both sandwich bread and the burger bun. The pizza recipe handles dough and topping in one step. Bread and pizza can move to the oven when it is available.
+- Station recipe: 25 Wood, 4 Forged Iron, 10 Nails, crafted in the backpack, unlocked at Master Chef rank 1 (or the first Home Cooking Weekly issue, whichever the current game uses for early cooking).
+- Four tool slots. Vanilla tool windows have three, so this needs its own XUi window (`windowToolsFoodPrep`, a copy of `windowToolsCampfire` with `cols="4"` and a wider frame) and a `workstation_foodPrep` window group. Both are plain XML, no C#.
+- Model: a vanilla kitchen counter as a placeholder.
 
-## Ingredients and sources
+### Oven
 
-| Ingredient | Source or recipe |
+A wood- or coal-fired oven for everything baked.
+
+| Tool add-on | Unlocks | Suggested recipe |
+| --- | --- | --- |
+| Baking Tray | Bread, pies, cakes, pastry bakes, pasta bakes, tuna melt | 4 Forged Iron (Workbench) |
+| Pizza Stone | Pizzas and calzone | 8 Clay Lumps, 2 Crushed Sand (Forge) |
+
+- Station recipe: 20 Cobblestones, 10 Forged Iron, 4 Mechanical Parts, crafted at the Workbench, unlocked at Master Chef rank 3 (mid game).
+- Uses the vanilla fuel module, so it burns wood and coal like the campfire.
+- Model: a vanilla kitchen stove as a placeholder.
+- Both tools also turn up in kitchen loot and trader stock, like the vanilla Cooking Pot.
+
+## Ingredients
+
+Processed ingredients are crafted from crops, vanilla items, or other ingredients on this list. Water always means vanilla Boiled Water (`drinkJarBoiledWater`).
+
+| Makes | Ingredients | Station | Tool |
+| --- | --- | --- | --- |
+| 1 Wheat Flour | 2 Wheat | Food Prep | Mortar and Pestle |
+| 2 Dough | 2 Wheat Flour, 1 Boiled Water | Food Prep | |
+| 2 Pastry | 2 Wheat Flour, 1 Animal Fat, 1 Boiled Water | Food Prep | |
+| 1 Bread | 1 Dough | Oven | Baking Tray |
+| 2 Pasta | 2 Wheat Flour, 1 Boiled Water | Food Prep | Pasta Maker |
+| 2 Pasta (egg pasta) | 2 Wheat Flour, 1 Egg | Food Prep | Pasta Maker |
+| 1 Tomato Sauce | 3 Tomato, 1 Boiled Water | Campfire | Cooking Pot |
+| 1 Vinegar | 3 Apple, 1 Boiled Water | Food Prep | Fermenting Crock |
+| 2 Mayonnaise | 2 Egg, 1 Vinegar | Food Prep | |
+| 4 Chicken Meat | 1 Domesticated Chicken | Campfire | Cooking Grill |
+| 1 Coconut Oil | 2 Coconut | Food Prep | Fruit Press |
+| 2 Milk | 1 Coconut Oil, 2 Boiled Water | Food Prep | **Needs the recipe book (see [Coconut milk](#coconut-milk-recipe-book))** |
+| 1 Cheese | 2 Milk | Food Prep | Fermenting Crock |
+
+- Both pasta recipes make the same Pasta item. 7 Days to Die allows two recipes for one item.
+- Pastry uses vanilla Animal Fat (`resourceAnimalFat`) from hunting, like a lard shortcrust, so sausage rolls, pasties and apple pie don't depend on the milk supply.
+- Chicken Meat is cooked, so it can go straight into cold sandwiches. The Domesticated Chicken comes from the vanilla chicken coop.
+- Vinegar and Cheese have long craft times (about 3 and 2 in-game hours), since they ferment.
+
+### Bought and looted only
+
+| Item | Source |
 | --- | --- |
-| Wheat | Existing Adapting Farming crop (`resourceCropWheat`). |
-| Tomato | [Adapting Farming v0.2](adapting-farming.md#v02-tomatoes) adds Tomato Seeds through loot and Trader Rekt, plus a growable crop that supplies pizza. |
-| Boiled Water | Reuse vanilla `drinkJarBoiledWater`. |
-| Raw Meat | Reuse vanilla `foodRawMeat` from animal harvests. The cheeseburger recipe cooks it directly. |
-| Wheat Flour | Basic crafting yields 1 Flour from 2 Wheat. Move milling to the grain mill when it is available. |
-| Bread | Cooking Pot yields 2 Bread from 1 Wheat Flour and 1 Boiled Water. |
-| Carton of Milk | Available only from kitchen food loot and trader stock in v0.2. |
-| Cheese | Cooking Pot yields 1 Cheese from 1 Carton of Milk. The dairy recipe is available without a book. |
+| Baked Beans (tin) | Kitchen and food loot, trader stock. No recipe. `Extends` vanilla Can of Peas for food values. |
+| Milk | Kitchen and fridge loot and trader stock, so dairy recipes work before the recipe book is found. |
+| Tuna (tin) | Vanilla `foodCanTuna` |
 
-Milk supply affects all three meals. Tune kitchen loot and trader stock during playtesting so players have two practical ways to get it.
+### Coconut milk recipe book
 
-## Coconut cheesemaking follow-up
+The Coconut Oil → Milk recipe is locked behind a **recipe book**, "Plant-Based Dairy" (name TBD).
 
-Once coconut trees are harvestable, add **Coconut → Coconut Milk → Cheese**. Start with one coconut per unit of milk and one unit of milk per cheese. Use basic crafting for extraction until the press is available, and the Cooking Pot for cheesemaking.
+- Players can always press Coconut Oil, and can always loot or buy Milk. Reading the book adds a renewable, farmed source of Milk, which makes Cheese and the dairy meals sustainable.
+- The book is a single-unlock schematic, like vanilla recipe schematics. It's found in kitchen and book loot, and sold by traders at a mid-game trader stage.
+- Milk is the same item whether it's looted, bought or made from coconut, so it works in every recipe.
 
-Add a **Coconut Cheesemaking** recipe book to kitchen loot and trader stock. Reading it unlocks the Coconut Milk → Cheese recipe. Players can make Coconut Milk before finding the book. Both routes yield the same Cheese item, so it works in all three meals. Ship the book and both coconut recipes together once the farming dependency is available.
+### Sweetener
 
-## Implementation and acceptance
+There's no sugar in vanilla 7 Days to Die. Recipes that need sugar use vanilla **Honey** (`foodHoney`), which players already get from harvesting trees, beehives, loot and traders. It's a believable post-apocalyptic sweetener and adds no new item. A crafted sweetener (sugar beet or sugar cane) can come later with more farm plot crops.
 
-1. Add the items, recipes, localization, icons, milk loot, and trader stock to the Expanded Cooking modlet. Document the Adapting Farming dependency and load Cooking after Farming.
-2. Test both bread meals against the existing wheat crop while tomatoes are in development. Test pizza with harvested tomatoes before releasing the full meal set.
-3. Compare the meals with vanilla foods and adjust food values and ingredient quantities after playtesting.
+## Food
 
-- [ ] Loot and buy milk, then craft dairy cheese without reading a book.
-- [ ] Turn harvested wheat into flour and bread, then make grilled cheese.
-- [ ] Craft a cheeseburger at the Cooking Grill using Bread, vanilla Raw Meat, and Cheese.
-- [ ] Make pizza from harvested tomato, flour, boiled water, and cheese.
-- [ ] Eat all three meals, verify that they apply their listed food values, and check the game log for XML errors and missing item references.
-- [ ] In the coconut follow-up, craft Coconut Milk before finding the book, verify that reading it unlocks coconut cheesemaking, and use the resulting cheese in all three meals. Verify that dairy cheesemaking is still available.
+| Makes | Ingredients | Station | Tool |
+| --- | --- | --- | --- |
+| **Snacks** | | | |
+| 1 Trail Mix | 1 Pumpkin Seeds, 2 Sunflower Seeds, 2 Flax Seeds, 2 Sesame Seeds | Food Prep | |
+| **Burgers and sandwiches** | | | |
+| 1 Meat Burger | 1 Bread, 3 Raw Meat, 1 Tomato, 1 Cheese | Campfire | Cooking Grill |
+| 1 Veggie Burger | 1 Bread, 2 Mushrooms, 1 Tomato, 1 Cheese | Campfire | Cooking Grill |
+| 1 Meatball Sub | 1 Bread, 3 Raw Meat, 1 Tomato Sauce, 1 Cheese | Campfire | Cooking Pot |
+| 1 Egg Mayo Sandwich | 1 Bread, 2 Boiled Egg, 1 Mayonnaise | Food Prep | |
+| 1 Chicken Mayo Sandwich | 1 Bread, 1 Chicken Meat, 1 Mayonnaise | Food Prep | |
+| 1 Tuna Melt | 1 Bread, 1 Can of Tuna, 1 Cheese | Oven | Baking Tray |
+| 1 Beans on Toast | 1 Bread, 1 Baked Beans | Campfire | Cooking Grill |
+| **Pizza** | | | |
+| 1 Margherita Pizza | 1 Dough, 1 Cheese, 1 Tomato Sauce | Oven | Pizza Stone |
+| 1 Meat Feast Pizza | 1 Dough, 1 Cheese, 1 Tomato Sauce, 2 Raw Meat, 1 Chicken Meat | Oven | Pizza Stone |
+| 1 Veggie Pizza | 1 Dough, 1 Cheese, 1 Tomato Sauce, 2 Mushrooms, 1 Pumpkin | Oven | Pizza Stone |
+| 1 Calzone | 1 Dough, 1 Cheese, 1 Tomato Sauce, 3 Raw Meat | Oven | Pizza Stone |
+| **Pasta** | | | |
+| 1 Tuna Pasta Bake | 1 Pasta, 1 Can of Tuna, 1 Milk, 1 Wheat Flour | Oven | Baking Tray |
+| 1 Chicken and Mushroom Pasta | 1 Pasta, 1 Chicken Meat, 2 Mushrooms, 1 Milk | Campfire | Cooking Pot |
+| 1 Mac and Cheese | 1 Pasta, 1 Cheese, 1 Milk, 1 Wheat Flour | Campfire | Cooking Pot |
+| 1 Lasagne | 2 Pasta, 1 Tomato Sauce, 1 Tomato, 1 Milk, 1 Cheese, 3 Raw Meat | Oven | Baking Tray |
+| 1 Pumpkin Ravioli | 1 Pasta, 1 Pumpkin, 1 Cheese, 1 Milk | Campfire | Cooking Pot |
+| **Pastry** | | | |
+| 2 Sausage Rolls | 2 Raw Meat, 1 Pastry | Oven | Baking Tray |
+| 1 Pasty | 2 Raw Meat, 1 Carrot, 1 Potato, 1 Pastry | Oven | Baking Tray |
+| **Desserts** | | | |
+| 1 Apple Pie | 1 Pastry, 3 Apple | Oven | Baking Tray |
+| 1 Apple Crumble | 1 Wheat Flour, 1 Egg, 1 Milk, 3 Apple | Oven | Baking Tray |
+| 1 Carrot Cake | 1 Wheat Flour, 1 Egg, 1 Milk, 2 Carrot, 1 Honey | Oven | Baking Tray |
+| 3 Coconut Macaroons | 1 Coconut, 1 Wheat Flour, 1 Egg, 1 Milk, 1 Honey | Oven | Baking Tray |
+
+Notes on the choices:
+
+- **Pumpkin Seeds** in Trail Mix are the vanilla pumpkin seed item (`plantedPumpkin1`). Sunflower, flax and sesame seeds are forest forage from Adapting Farming v0.2.
+- **Egg Mayo** uses vanilla Boiled Egg (`foodEggBoiled`) rather than raw eggs, since it's a cold recipe.
+- **Tuna Melt** adds Cheese, which the original list didn't have, because a melt needs it. Drop it if the simpler recipe is preferred.
+- **Veggie Pizza** keeps Pumpkin as its second vegetable.
+- **Calzone** uses 3 Raw Meat against the Meat Feast's 2 Raw Meat and 1 Chicken, so the two pizzas need different inputs.
+- **Sugar** is replaced with Honey in Carrot Cake and Coconut Macaroons (see [Sweetener](#sweetener)).
+- Raw Meat is always cooked by the recipe it's in, which is why every Raw Meat recipe is at the campfire or the oven.
+
+## Drinks
+
+| Makes | Ingredients | Station | Tool |
+| --- | --- | --- | --- |
+| 1 Apple Juice | 2 Apple, 1 Boiled Water | Food Prep | Fruit Press |
+| 1 Carrot Juice | 2 Carrot, 1 Boiled Water | Food Prep | Fruit Press |
+| 1 Tomato Juice | 2 Tomato, 1 Boiled Water | Food Prep | Fruit Press |
+| 1 Coconut Water | 1 Coconut | Food Prep | |
+| 1 Coconut Smoothie | 1 Coconut, 1 Milk, 1 Snowball | Food Prep | |
+
+Coconut Water needs no jar, because it's drunk from the shell. Snowball is vanilla `resourceSnowBall`.
+
+## Meal tiers
+
+Food and water values are tuned in playtesting, but each meal starts in one of these tiers, measured against vanilla food:
+
+| Tier | Meals | Starting point |
+| --- | --- | --- |
+| Snack | Trail Mix, juices, Coconut Water, Beans on Toast | Like vanilla Corn on the Cob or Yucca Juice |
+| Meal | Sandwiches, burgers, Meatball Sub, pizzas, pasta dishes, pastries | Like vanilla Bacon and Eggs or Steak and Potato |
+| Feast | Lasagne, Meat Feast Pizza, desserts, Coconut Smoothie | Like vanilla Shepherd's Pie or Gumbo, plus a small buff in a later version |
+
+## Implementation
+
+1. **Stations first:** the Food Prep Station and Oven blocks, their tool items, XUi windows and window groups, with placeholder vanilla models. Test that each tool unlocks only its own recipes.
+2. **Ingredients:** flour, dough, bread, pasta, sauce, oil, milk, cheese, vinegar, mayo, chicken meat, plus Milk and Baked Beans in loot and trader stock, and the recipe book.
+3. **Meals and drinks**, in the order above.
+4. **Unlocks:** add every recipe to Master Chef / Home Cooking Weekly progression. Snacks and sandwiches unlock early, oven food mid game, feasts later.
+5. Localization and icons for every new item, block and tool.
+
+The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farming` (see [the idea page](../ideas/cooking.md#dependency-on-adapting-farming)).
+
+## Acceptance checklist
+
+- [ ] Build a Food Prep Station and make Dough, Mayonnaise and a sandwich with no tools in it.
+- [ ] Recipes that need a tool are hidden or locked until that tool is in the station: Mortar and Pestle → Flour, Pasta Maker → Pasta, Fruit Press → Oil and juices, Fermenting Crock → Vinegar and Cheese.
+- [ ] Build an Oven, fuel it, and bake Bread with the Baking Tray and a Margherita Pizza with the Pizza Stone.
+- [ ] Go from harvested wheat to Bread: Wheat → Flour → Dough → Bread.
+- [ ] Make Pasta both ways (with water and with egg).
+- [ ] Press Coconut Oil before finding the book, and check that Coconut Oil → Milk is locked.
+- [ ] Read the recipe book and check that Coconut Oil → Milk unlocks.
+- [ ] Looted Milk, bought Milk and coconut Milk all work in Cheese and the dairy meals.
+- [ ] Find Baked Beans in loot and at traders, and make Beans on Toast.
+- [ ] Make Chicken Meat from a coop chicken and use it in a sandwich and a pizza.
+- [ ] Make and eat every food and drink, and check the values are applied.
+- [ ] No XML errors or missing item references in the log, with Adapting Farming v0.2 installed.
+
+## Open questions
+
+- **Oven battery.** The original idea had a battery add-on for the oven. A workstation can't run off a battery without C#, and a recipe can only need one tool, so a battery tool can't sit alongside the Baking Tray. Options: (a) leave it out for v0.2 (recommended), (b) a later "electric oven" upgrade that uses power instead of fuel, which needs C#, or (c) make the battery a required part in the Oven's build recipe (vanilla `carBattery`), which is flavour only.
+- Should tool add-ons be found only in loot at first, with crafting unlocked later, to make station upgrades feel earned?
+- Is 2 Coconuts per Coconut Oil and 2 Milk per Cheese about right, given how often Cheese shows up?

@@ -61,7 +61,7 @@ Should trees be biome-locked (coconut in desert or tropical areas, apple in fore
 
 ## Related mods
 
-- **[Expanded Cooking](cooking.md):** a separate add-on that needs this mod. It adds recipes and cooking stations (oven, grain mill, smoker and more) that use the new crops. This mod should only add the produce plus a few basic recipes, and leave the bigger cooking content to that add-on.
+- **[Expanded Cooking](cooking.md):** a separate add-on that needs this mod. It adds recipes and cooking stations (a Food Preparation Station and an Oven, each with tool add-ons) that use the new crops. This mod should only add the produce plus a few basic recipes, and leave the bigger cooking content to that add-on.
 
 ## Open questions
 
