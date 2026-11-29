@@ -1,0 +1,36 @@
+<configs>
+	<!--
+		Where the new things turn up in loot:
+		  Tool add-ons   with the vanilla Cooking Pot and Grill (cooking tools group and
+		                 oven loot). The Pasta Maker and Fruit Press are a bit more
+		                 common, since loot is the only early way to get them.
+		  Baked Beans    with the other tins.
+		  Milk           with uncommon food, so dairy recipes work before the book.
+		  Recipe book    with the mid-tier general schematics.
+	-->
+	<append xpath="/lootcontainers/lootgroup[@name='groupCookingTools']">
+		<item name="toolMortarAndPestle"/>
+		<item name="toolBakingTray"/>
+		<item name="toolFermentingCrock"/>
+		<item name="toolPizzaStone"/>
+		<item name="toolPastaMaker" loot_prob_template="high"/>
+		<item name="toolFruitPress" loot_prob_template="high"/>
+	</append>
+
+	<append xpath="/lootcontainers/lootgroup[@name='groupOven01']">
+		<item name="toolBakingTray" loot_prob_template="low"/>
+		<item name="toolPizzaStone" loot_prob_template="veryLow"/>
+	</append>
+
+	<append xpath="/lootcontainers/lootgroup[@name='cannedfood']">
+		<item name="foodCanBakedBeans"/>
+	</append>
+
+	<append xpath="/lootcontainers/lootgroup[@name='groupFoodUncommon']">
+		<item name="foodMilk" count="1,2"/>
+	</append>
+
+	<append xpath="/lootcontainers/lootgroup[@name='schematicsModsAndGeneralT1']">
+		<item name="cookPlantBasedDairyBook"/>
+	</append>
+</configs>

@@ -1,0 +1,167 @@
+﻿# Generates Mods/BinaryNest_Farming_Cooking/Config/items.xml from the tables below.
+# Run from the repo root:  powershell -NoProfile -File tools/gen-cooking-items.ps1
+#
+# Each food or drink Extends a vanilla item for its model, sounds and stack size
+# (Extends copies properties but NOT effect groups), then gets its own effect group.
+# Inventory icons are PNGs named after each item in UIAtlases/ItemIconAtlas/.
+
+$ErrorActionPreference = 'Stop'
+$out = Join-Path $PSScriptRoot '..\Mods\BinaryNest_Farming_Cooking\Config\items.xml'
+
+# ---------------------------------------------------------------------------
+# Foods and drinks.
+#   Base   vanilla item to Extends (model, sounds, stack size, eat action)
+#   Food   $foodAmountAdd     Health  foodHealthAmount
+#   Water  $waterAmountAdd    Stam    .foodStaminaBonusAdd
+#   Unlock "craftingFood" for skill unlocks, a book name, or "" for always known
+# ---------------------------------------------------------------------------
+$foods = @(
+  # --- edible ingredients ---
+  @{ Name='foodBread';            Base='foodCornBread';          Food=10; Health=0;  Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodCheese';           Base='foodCornBread';          Food=8;  Health=0;  Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodChickenMeat';      Base='foodGrilledMeat';        Food=15; Health=5;  Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodMilk';             Base='drinkJarPureMineralWater'; Food=5; Health=0; Water=15; Stam=0; Unlock='cookPlantBasedDairyBook'; NoJar=$true }
+  # Baked Beans: a tin, looted or bought only. Slightly better than vanilla Can of Peas (10 food, 5 health, 5 water).
+  @{ Name='foodCanBakedBeans';    Base='foodCanPeas';            Food=12; Health=5;  Water=5;  Stam=0; Unlock='' }
+  # --- snacks ---
+  @{ Name='foodTrailMix';         Base='foodCornOnTheCob';       Food=12; Health=0;  Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodBeansOnToast';     Base='foodTunaFishGravyToast'; Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingFood' }
+  # --- burgers and sandwiches ---
+  @{ Name='foodMeatBurger';       Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodVeggieBurger';     Base='foodChiliDog';           Food=35; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodMeatballSub';      Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodEggMayoSandwich';  Base='foodShamSandwich';       Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodChickenMayoSandwich'; Base='foodShamSandwich';    Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodTunaMelt';         Base='foodTunaFishGravyToast'; Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingFood' }
+  # --- pizza ---
+  @{ Name='foodMargheritaPizza';  Base='foodPumpkinPie';         Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodMeatFeastPizza';   Base='foodPumpkinPie';         Food=55; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
+  @{ Name='foodVeggiePizza';      Base='foodPumpkinPie';         Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodCalzone';          Base='foodPumpkinPie';         Food=45; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  # --- pasta ---
+  @{ Name='foodTunaPastaBake';    Base='foodSpaghetti';          Food=45; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodChickenMushroomPasta'; Base='foodSpaghetti';      Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodMacAndCheese';     Base='foodSpaghetti';          Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodLasagne';          Base='foodShepardsPie';        Food=60; Health=25; Water=0;  Stam=15; Unlock='craftingFood' }
+  @{ Name='foodPumpkinRavioli';   Base='foodSpaghetti';          Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  # --- pastry ---
+  @{ Name='foodSausageRoll';      Base='foodCornBread';          Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodPasty';            Base='foodShepardsPie';        Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  # --- desserts ---
+  @{ Name='foodApplePie';         Base='foodBlueberryPie';       Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
+  @{ Name='foodAppleCrumble';     Base='foodBlueberryPie';       Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
+  @{ Name='foodCarrotCake';       Base='foodPumpkinCheesecake';  Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
+  @{ Name='foodCoconutMacaroons'; Base='foodCornBread';          Food=15; Health=5;  Water=0;  Stam=5; Unlock='craftingFood' }
+  # --- drinks (Base is a jar drink, so the empty jar is given back) ---
+  @{ Name='drinkJarAppleJuice';   Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingFood'; Drink=$true }
+  @{ Name='drinkJarCarrotJuice';  Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingFood'; Drink=$true }
+  @{ Name='drinkJarTomatoJuice';  Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingFood'; Drink=$true }
+  @{ Name='drinkCoconutWater';    Base='drinkJarPureMineralWater'; Food=0; Health=0; Water=35; Stam=0; Unlock='craftingFood'; Drink=$true; NoJar=$true }
+  @{ Name='drinkCoconutSmoothie'; Base='drinkYuccaJuiceSmoothie'; Food=15; Health=5; Water=40; Stam=10; Unlock='craftingFood'; Drink=$true }
+)
+
+# ---------------------------------------------------------------------------
+# Ingredients that can't be eaten. They Extends the vanilla cotton resource, like Wheat.
+# ---------------------------------------------------------------------------
+$resources = @(
+  'foodWheatFlour'
+  'foodDough'
+  'foodPastry'
+  'foodPasta'
+  'foodTomatoSauce'
+  'foodVinegar'
+  'foodMayonnaise'
+  'foodCoconutOil'
+)
+
+# ---------------------------------------------------------------------------
+# Station tool add-ons. They Extends the vanilla Cooking Pot (stack of 1, campfire
+# tool slot behaviour) without its quality, and each has its own tag.
+# ---------------------------------------------------------------------------
+$tools = @(
+  @{ Name='toolMortarAndPestle'; Value=60 }
+  @{ Name='toolPastaMaker'; Value=300 }
+  @{ Name='toolFruitPress'; Value=300 }
+  @{ Name='toolFermentingCrock'; Value=80 }
+  @{ Name='toolBakingTray'; Value=80 }
+  @{ Name='toolPizzaStone'; Value=120 }
+)
+
+$sb = New-Object System.Text.StringBuilder
+[void]$sb.Append(@"
+<configs>
+	<!-- GENERATED by tools/gen-cooking-items.ps1. Edit the tables there, not this file. -->
+	<append xpath="/items">
+
+"@)
+
+foreach ($f in $foods) {
+  [void]$sb.Append("`t`t<item name=`"$($f.Name)`">`n")
+  [void]$sb.Append("`t`t`t<property name=`"Extends`" value=`"$($f.Base)`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"CreativeMode`" value=`"Player`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"DescriptionKey`" value=`"$($f.Name)Desc`"/>`n")
+  if ($f.Unlock) { [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"$($f.Unlock)`"/>`n") }
+  else { [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"`"/>`n") }
+  if ($f.NoJar) {
+    # Drunk straight from the shell or carton: no empty jar back.
+    [void]$sb.Append("`t`t`t<property class=`"Action0`">`n`t`t`t`t<property name=`"Create_item`" value=`"`"/>`n`t`t`t`t<property name=`"Use_jar_refund`" value=`"false`"/>`n`t`t`t</property>`n")
+  }
+    [void]$sb.Append("`t`t`t<effect_group tiered=`"false`" name=`"Food Tier 1`">`n")
+    if ($f.Food)   { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`"`$foodAmountAdd`" operation=`"add`" value=`"$($f.Food)`"/>`n") }
+    if ($f.Water)  { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`"`$waterAmountAdd`" operation=`"add`" value=`"$($f.Water)`"/>`n") }
+    if ($f.Health) { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`"foodHealthAmount`" operation=`"add`" value=`"$($f.Health)`"/>`n") }
+    if ($f.Stam)   { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`".foodStaminaBonusAdd`" operation=`"add`" value=`"$($f.Stam)`"/>`n") }
+    [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"AddBuff`" buff=`"buffProcessConsumables`"/>`n")
+    [void]$sb.Append("`t`t`t</effect_group>`n")
+  [void]$sb.Append("`t`t</item>`n`n")
+}
+
+foreach ($resourceName in $resources) {
+  [void]$sb.Append("`t`t<item name=`"$($resourceName)`">`n")
+  [void]$sb.Append("`t`t`t<property name=`"Extends`" value=`"resourceCropCottonPlant`" param1=`"CustomIcon`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"CreativeMode`" value=`"Player`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"DescriptionKey`" value=`"$($resourceName)Desc`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"Group`" value=`"Resources,Food/Cooking`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"Stacknumber`" value=`"100`"/>`n")
+  [void]$sb.Append("`t`t</item>`n`n")
+}
+
+foreach ($t in $tools) {
+  [void]$sb.Append("`t`t<item name=`"$($t.Name)`">`n")
+  [void]$sb.Append("`t`t`t<property name=`"Extends`" value=`"toolCookingPot`"/>`n")
+  $mesh = "#@modfolder:Resources/binarynestcooking.unity3d?$($t.Name)"
+  [void]$sb.Append("`t`t`t<property name=`"Meshfile`" value=`"$mesh`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"DropMeshfile`" value=`"$mesh`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"CreativeMode`" value=`"Player`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"DescriptionKey`" value=`"$($t.Name)Desc`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"Tags`" value=`"$($t.Name)`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"DisplayType`" value=`"`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"ShowQuality`" value=`"false`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"EconomicValue`" value=`"$($t.Value)`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"craftingFood`"/>`n")
+  [void]$sb.Append("`t`t</item>`n`n")
+}
+
+# The coconut milk recipe book: a single-unlock schematic, like vanilla mod schematics.
+# Reading it sets the cvar named after the recipe, which unlocks that recipe.
+[void]$sb.Append(@"
+		<item name="cookPlantBasedDairyBook">
+			<property name="Extends" value="schematicNoQualityMaster" param1="CustomIcon"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="cookPlantBasedDairyBookDesc"/>
+			<property name="Unlocks" value="foodMilk"/>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodMilk" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="GiveExp" exp="50"/>
+			</effect_group>
+		</item>
+
+	</append>
+</configs>
+
+"@)
+
+$dir = Split-Path $out
+if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
+[System.IO.File]::WriteAllText((Resolve-Path $dir).Path + '\items.xml', ($sb.ToString() -replace "`r`n", "`n"), (New-Object System.Text.UTF8Encoding $false))
+"Wrote $out ($($foods.Count) foods/drinks, $($resources.Count) ingredients, $($tools.Count) tools, 1 book)"

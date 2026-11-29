@@ -1,0 +1,23 @@
+<configs>
+	<!--
+		Trader stock:
+		  Tool add-ons  with the vanilla cooking pots that traders sell.
+		  Baked Beans and Milk  with the canned food traders sell.
+		  Recipe book   alongside the tools (traders carry these at all stages here;
+		                tune with trader stage templates in playtesting if needed).
+	-->
+	<append xpath="/traders/trader_item_groups/trader_item_group[@name='cookingPotsQ1']">
+		<item name="toolMortarAndPestle"/>
+		<item name="toolBakingTray"/>
+		<item name="toolFermentingCrock"/>
+		<item name="toolPizzaStone"/>
+		<item name="toolPastaMaker"/>
+		<item name="toolFruitPress"/>
+		<item name="cookPlantBasedDairyBook"/>
+	</append>
+
+	<append xpath="/traders/trader_item_groups/trader_item_group[@name='cannedfood']">
+		<item name="foodCanBakedBeans"/>
+		<item name="foodMilk"/>
+	</append>
+</configs>

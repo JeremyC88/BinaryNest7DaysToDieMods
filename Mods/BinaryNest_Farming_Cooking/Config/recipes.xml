@@ -1,0 +1,320 @@
+<configs>
+	<!--
+		All recipes from the Expanded Cooking v0.2 spec (docs/roadmap/expanded-cooking.md).
+		Every recipe is "learnable" and is unlocked by a Food crafting skill level in
+		progression.xml, except Milk, which the Plant-Based Dairy book unlocks.
+
+		Tags:
+		  Campfire recipes copy the vanilla tags (perkMasterChef + cookingPotFood/grill),
+		  so the Master Chef perk and the vanilla pot and grill speed them up as usual.
+		  Food Prep Station and Oven recipes leave out perkMasterChef, because Master Chef
+		  rank 0 makes those recipes 4x slower and only the vanilla pot and grill make up
+		  for it. Their craft times are set directly instead.
+
+		Water is always vanilla Boiled Water (drinkJarBoiledWater).
+	-->
+	<append xpath="/recipes">
+
+		<!-- ============================ STATIONS ============================ -->
+		<recipe name="foodPrepStation" count="1" craft_time="20" tags="learnable">
+			<ingredient name="resourceWood" count="25"/>
+			<ingredient name="resourceForgedIron" count="4"/>
+			<ingredient name="resourceNail" count="10"/>
+		</recipe>
+
+		<recipe name="cookingOven" count="1" craft_area="workbench" craft_time="60" tags="learnable">
+			<ingredient name="resourceCobblestones" count="20"/>
+			<ingredient name="resourceForgedIron" count="10"/>
+			<ingredient name="resourceMechanicalParts" count="4"/>
+		</recipe>
+
+		<!-- ============================== TOOLS ============================= -->
+		<recipe name="toolMortarAndPestle" count="1" craft_area="workbench" craft_time="10" tags="learnable">
+			<ingredient name="resourceRockSmall" count="6"/>
+			<ingredient name="resourceWood" count="2"/>
+		</recipe>
+
+		<recipe name="toolBakingTray" count="1" craft_area="workbench" craft_time="15" tags="learnable">
+			<ingredient name="resourceForgedIron" count="4"/>
+		</recipe>
+
+		<recipe name="toolFermentingCrock" count="1" craft_area="workbench" craft_time="15" tags="learnable">
+			<ingredient name="resourceClayLump" count="10"/>
+			<ingredient name="resourceCloth" count="2"/>
+		</recipe>
+
+		<recipe name="toolPizzaStone" count="1" craft_area="forge" craft_time="30" tags="learnable">
+			<ingredient name="resourceClayLump" count="8"/>
+			<ingredient name="resourceCrushedSand" count="2"/>
+		</recipe>
+
+		<!-- Loot and traders only until Food skill level 40. -->
+		<recipe name="toolPastaMaker" count="1" craft_area="workbench" craft_time="30" tags="learnable">
+			<ingredient name="resourceForgedIron" count="5"/>
+			<ingredient name="resourceMechanicalParts" count="2"/>
+			<ingredient name="resourceSpring" count="1"/>
+		</recipe>
+
+		<recipe name="toolFruitPress" count="1" craft_area="workbench" craft_time="30" tags="learnable">
+			<ingredient name="resourceWood" count="10"/>
+			<ingredient name="resourceForgedIron" count="4"/>
+			<ingredient name="resourceMechanicalParts" count="2"/>
+		</recipe>
+
+		<!-- =========================== INGREDIENTS ========================== -->
+		<recipe name="foodWheatFlour" count="1" craft_area="foodPrepStation" craft_tool="toolMortarAndPestle" craft_time="5" tags="learnable">
+			<ingredient name="resourceCropWheat" count="2"/>
+		</recipe>
+
+		<recipe name="foodDough" count="2" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodWheatFlour" count="2"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="foodPastry" count="2" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodWheatFlour" count="2"/>
+			<ingredient name="resourceAnimalFat" count="1"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="foodBread" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodDough" count="1"/>
+		</recipe>
+
+		<!-- Two recipes for the same Pasta item: with water or with egg. -->
+		<recipe name="foodPasta" count="2" craft_area="foodPrepStation" craft_tool="toolPastaMaker" craft_time="10" tags="learnable">
+			<ingredient name="foodWheatFlour" count="2"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="foodPasta" count="2" craft_area="foodPrepStation" craft_tool="toolPastaMaker" craft_time="10" tags="learnable">
+			<ingredient name="foodWheatFlour" count="2"/>
+			<ingredient name="foodEgg" count="1"/>
+		</recipe>
+
+		<recipe name="foodTomatoSauce" count="1" craft_area="campfire" craft_tool="toolCookingPot" tags="perkMasterChef,learnable,cookingPotFood">
+			<ingredient name="foodCropTomato" count="3"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<!-- Fermented, so it takes about 3 in-game hours. -->
+		<recipe name="foodVinegar" count="1" craft_area="foodPrepStation" craft_tool="toolFermentingCrock" craft_time="450" tags="learnable">
+			<ingredient name="foodCropApple" count="3"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="foodMayonnaise" count="2" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodEgg" count="2"/>
+			<ingredient name="foodVinegar" count="1"/>
+		</recipe>
+
+		<recipe name="foodChickenMeat" count="4" craft_area="campfire" craft_tool="toolCookingGrill" tags="perkMasterChef,learnable,grill">
+			<ingredient name="domesticatedChicken" count="1"/>
+		</recipe>
+
+		<recipe name="foodCoconutOil" count="1" craft_area="foodPrepStation" craft_tool="toolFruitPress" craft_time="20" tags="learnable">
+			<ingredient name="foodCropCoconut" count="2"/>
+		</recipe>
+
+		<!-- Unlocked by reading the Plant-Based Dairy book, not by the Food skill. -->
+		<recipe name="foodMilk" count="2" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodCoconutOil" count="1"/>
+			<ingredient name="drinkJarBoiledWater" count="2"/>
+		</recipe>
+
+		<!-- Cultured, so it takes about 2 in-game hours. -->
+		<recipe name="foodCheese" count="1" craft_area="foodPrepStation" craft_tool="toolFermentingCrock" craft_time="300" tags="learnable">
+			<ingredient name="foodMilk" count="2"/>
+		</recipe>
+
+		<!-- ============================== SNACKS ============================ -->
+		<recipe name="foodTrailMix" count="1" craft_area="foodPrepStation" craft_time="5" tags="learnable">
+			<ingredient name="plantedPumpkin1" count="1"/>
+			<ingredient name="resourceSunflowerSeeds" count="2"/>
+			<ingredient name="resourceFlaxSeeds" count="2"/>
+			<ingredient name="resourceSesameSeeds" count="2"/>
+		</recipe>
+
+		<!-- ===================== BURGERS AND SANDWICHES ===================== -->
+		<recipe name="foodMeatBurger" count="1" craft_area="campfire" craft_tool="toolCookingGrill" tags="perkMasterChef,learnable,grill">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodRawMeat" count="3"/>
+			<ingredient name="foodCropTomato" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+		</recipe>
+
+		<recipe name="foodVeggieBurger" count="1" craft_area="campfire" craft_tool="toolCookingGrill" tags="perkMasterChef,learnable,grill">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodCropMushrooms" count="2"/>
+			<ingredient name="foodCropTomato" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+		</recipe>
+
+		<recipe name="foodMeatballSub" count="1" craft_area="campfire" craft_tool="toolCookingPot" tags="perkMasterChef,learnable,cookingPotFood">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodRawMeat" count="3"/>
+			<ingredient name="foodTomatoSauce" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+		</recipe>
+
+		<recipe name="foodEggMayoSandwich" count="1" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodEggBoiled" count="2"/>
+			<ingredient name="foodMayonnaise" count="1"/>
+		</recipe>
+
+		<recipe name="foodChickenMayoSandwich" count="1" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodChickenMeat" count="1"/>
+			<ingredient name="foodMayonnaise" count="1"/>
+		</recipe>
+
+		<recipe name="foodTunaMelt" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="20" tags="learnable">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodCanTuna" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+		</recipe>
+
+		<recipe name="foodBeansOnToast" count="1" craft_area="campfire" craft_tool="toolCookingGrill" tags="perkMasterChef,learnable,grill">
+			<ingredient name="foodBread" count="1"/>
+			<ingredient name="foodCanBakedBeans" count="1"/>
+		</recipe>
+
+		<!-- ============================== PIZZA ============================= -->
+		<recipe name="foodMargheritaPizza" count="1" craft_area="cookingOven" craft_tool="toolPizzaStone" craft_time="30" tags="learnable">
+			<ingredient name="foodDough" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodTomatoSauce" count="1"/>
+		</recipe>
+
+		<recipe name="foodMeatFeastPizza" count="1" craft_area="cookingOven" craft_tool="toolPizzaStone" craft_time="30" tags="learnable">
+			<ingredient name="foodDough" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodTomatoSauce" count="1"/>
+			<ingredient name="foodRawMeat" count="2"/>
+			<ingredient name="foodChickenMeat" count="1"/>
+		</recipe>
+
+		<recipe name="foodVeggiePizza" count="1" craft_area="cookingOven" craft_tool="toolPizzaStone" craft_time="30" tags="learnable">
+			<ingredient name="foodDough" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodTomatoSauce" count="1"/>
+			<ingredient name="foodCropMushrooms" count="2"/>
+			<ingredient name="foodCropPumpkin" count="1"/>
+		</recipe>
+
+		<recipe name="foodCalzone" count="1" craft_area="cookingOven" craft_tool="toolPizzaStone" craft_time="30" tags="learnable">
+			<ingredient name="foodDough" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodTomatoSauce" count="1"/>
+			<ingredient name="foodRawMeat" count="3"/>
+		</recipe>
+
+		<!-- ============================== PASTA ============================= -->
+		<recipe name="foodTunaPastaBake" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodPasta" count="1"/>
+			<ingredient name="foodCanTuna" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="foodWheatFlour" count="1"/>
+		</recipe>
+
+		<recipe name="foodChickenMushroomPasta" count="1" craft_area="campfire" craft_tool="toolCookingPot" tags="perkMasterChef,learnable,cookingPotFood">
+			<ingredient name="foodPasta" count="1"/>
+			<ingredient name="foodChickenMeat" count="1"/>
+			<ingredient name="foodCropMushrooms" count="2"/>
+			<ingredient name="foodMilk" count="1"/>
+		</recipe>
+
+		<recipe name="foodMacAndCheese" count="1" craft_area="campfire" craft_tool="toolCookingPot" tags="perkMasterChef,learnable,cookingPotFood">
+			<ingredient name="foodPasta" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="foodWheatFlour" count="1"/>
+		</recipe>
+
+		<recipe name="foodLasagne" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="45" tags="learnable">
+			<ingredient name="foodPasta" count="2"/>
+			<ingredient name="foodTomatoSauce" count="1"/>
+			<ingredient name="foodCropTomato" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodRawMeat" count="3"/>
+		</recipe>
+
+		<recipe name="foodPumpkinRavioli" count="1" craft_area="campfire" craft_tool="toolCookingPot" tags="perkMasterChef,learnable,cookingPotFood">
+			<ingredient name="foodPasta" count="1"/>
+			<ingredient name="foodCropPumpkin" count="1"/>
+			<ingredient name="foodCheese" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+		</recipe>
+
+		<!-- ============================== PASTRY ============================ -->
+		<recipe name="foodSausageRoll" count="2" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="20" tags="learnable">
+			<ingredient name="foodRawMeat" count="2"/>
+			<ingredient name="foodPastry" count="1"/>
+		</recipe>
+
+		<recipe name="foodPasty" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodRawMeat" count="2"/>
+			<ingredient name="foodCropCarrot" count="1"/>
+			<ingredient name="foodCropPotato" count="1"/>
+			<ingredient name="foodPastry" count="1"/>
+		</recipe>
+
+		<!-- ============================= DESSERTS =========================== -->
+		<recipe name="foodApplePie" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodPastry" count="1"/>
+			<ingredient name="foodCropApple" count="3"/>
+		</recipe>
+
+		<recipe name="foodAppleCrumble" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodWheatFlour" count="1"/>
+			<ingredient name="foodEgg" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="foodCropApple" count="3"/>
+		</recipe>
+
+		<recipe name="foodCarrotCake" count="1" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodWheatFlour" count="1"/>
+			<ingredient name="foodEgg" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="foodCropCarrot" count="2"/>
+			<ingredient name="foodHoney" count="1"/>
+		</recipe>
+
+		<recipe name="foodCoconutMacaroons" count="3" craft_area="cookingOven" craft_tool="toolBakingTray" craft_time="30" tags="learnable">
+			<ingredient name="foodCropCoconut" count="1"/>
+			<ingredient name="foodWheatFlour" count="1"/>
+			<ingredient name="foodEgg" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="foodHoney" count="1"/>
+		</recipe>
+
+		<!-- ============================== DRINKS ============================ -->
+		<recipe name="drinkJarAppleJuice" count="1" craft_area="foodPrepStation" craft_tool="toolFruitPress" craft_time="10" tags="learnable">
+			<ingredient name="foodCropApple" count="2"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="drinkJarCarrotJuice" count="1" craft_area="foodPrepStation" craft_tool="toolFruitPress" craft_time="10" tags="learnable">
+			<ingredient name="foodCropCarrot" count="2"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="drinkJarTomatoJuice" count="1" craft_area="foodPrepStation" craft_tool="toolFruitPress" craft_time="10" tags="learnable">
+			<ingredient name="foodCropTomato" count="2"/>
+			<ingredient name="drinkJarBoiledWater" count="1"/>
+		</recipe>
+
+		<recipe name="drinkCoconutWater" count="1" craft_area="foodPrepStation" craft_time="5" tags="learnable">
+			<ingredient name="foodCropCoconut" count="1"/>
+		</recipe>
+
+		<recipe name="drinkCoconutSmoothie" count="1" craft_area="foodPrepStation" craft_time="10" tags="learnable">
+			<ingredient name="foodCropCoconut" count="1"/>
+			<ingredient name="foodMilk" count="1"/>
+			<ingredient name="resourceSnowBall" count="1"/>
+		</recipe>
+
+	</append>
+</configs>

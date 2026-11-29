@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="BinaryNest_Farming_Cooking" />
+	<DisplayName value="Expanded Cooking" />
+	<Description value="Add-on to Adapting Farming: a Food Preparation Station and an Oven with tool add-ons, plus new ingredients, meals and drinks. REQUIRES Adapting Farming (BinaryNest_Farming) 0.2 or later." />
+	<Author value="BinaryNest" />
+	<Version value="0.2.0" />
+	<Website value="" />
+</xml>

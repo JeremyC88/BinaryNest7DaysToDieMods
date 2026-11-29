@@ -4,6 +4,8 @@ Expanded Cooking v0.2 turns the [Adapting Farming](adapting-farming.md) crops in
 
 All quantities are starting values for playtesting.
 
+**Status:** in progress. The XML, custom models and matching inventory icons are in [`Mods/BinaryNest_Farming_Cooking`](../../Mods/BinaryNest_Farming_Cooking/README.md). The asset bundle passed Unity validation and a local dedicated server boot. Client playtesting is pending.
+
 ## Stations
 
 **Principle:** keep the number of blocks small. Each station has a broad job, and tool add-ons in its tool slots unlock specific kinds of processing, the same way the vanilla campfire uses the Cooking Pot, Grill and Beaker. Players build one station and grow it over time, instead of filling the base with single-purpose blocks.
@@ -30,7 +32,7 @@ A kitchen counter workstation. It's cheap and early, so wheat → flour → doug
 
 - Station recipe: 25 Wood, 4 Forged Iron, 10 Nails, crafted in the backpack, unlocked at Food skill level 4 (see [Unlocks](#unlocks)).
 - Four tool slots. Vanilla tool windows have three, so this needs its own XUi window (`windowToolsFoodPrep`, a copy of `windowToolsCampfire` with `cols="4"` and a wider frame) and a `workstation_foodPrep` window group. Both are plain XML, no C#.
-- Model: a vanilla kitchen counter as a placeholder.
+- Model: a salvaged kitchen cabinet with a laminate worktop, mismatched drawers and open shelving.
 
 ### Oven
 
@@ -43,7 +45,7 @@ A wood- or coal-fired oven for everything baked.
 
 - Station recipe: 20 Cobblestones, 10 Forged Iron, 4 Mechanical Parts, crafted at the Workbench, unlocked at Food skill level 8. It comes early because every sandwich and burger needs Bread, and Bread is baked.
 - Uses the vanilla fuel module, so it burns wood and coal like the campfire.
-- Model: a vanilla kitchen stove as a placeholder.
+- Model: a retro stove converted to wood firing, with a reinforced door, ash drawer and salvaged flue.
 - No battery or electric version in v0.2. A workstation can't run off power without C#, and a recipe can only need one tool, so a battery add-on couldn't sit alongside the Baking Tray. An electric oven is a possible later C# feature.
 
 ### Getting the tool add-ons
@@ -203,6 +205,15 @@ The levels follow vanilla's pace. For reference, vanilla unlocks Corn on the Cob
 
 The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farming` (see [the idea page](../ideas/cooking.md#dependency-on-adapting-farming)).
 
+### Implementation notes
+
+- **Station windows:** the game opens the window group `workstation_<blockName>`, so the stations are `foodPrepStation` and `cookingOven`, with groups and tool windows in `Config/XUi_InGame/`. The prep station's tool window is a copy of the campfire's with 4 slots.
+- **Master Chef:** prep station and oven recipes leave out the `perkMasterChef` tag. At rank 0, Master Chef makes tagged recipes 4 times slower, and only the vanilla Cooking Pot and Grill make up for it. Campfire recipes keep the vanilla tags.
+- **Long crafts:** Vinegar takes 450 seconds (about 3 in-game hours) and Cheese takes 300 seconds (about 2).
+- **The recipe book** works like vanilla mod schematics: reading it sets a `foodMilk` cvar, which unlocks the Milk recipe.
+- **`items.xml` is generated** by `tools/gen-cooking-items.ps1` from tables of food values, icons and bases.
+- **Food values** are first guesses in the [meal tiers](#meal-tiers), for example 40 food and 15 health for a burger, and 60 food, 25 health and 15 stamina for Lasagne. They're in the generator tables.
+
 ## Acceptance checklist
 
 - [ ] Build a Food Prep Station and make Dough, Mayonnaise and a sandwich with no tools in it.
@@ -230,3 +241,5 @@ The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farmin
 
 - Is 2 Coconuts per Coconut Oil and 2 Milk per Cheese about right, given how often Cheese shows up? (Settle in playtesting.)
 - Final name for the "Plant-Based Dairy" recipe book.
+- **Skills window listing.** The unlocks work, but they don't show on the Food skill's page in the Skills window yet. Vanilla lists unlocks in `display_entry` rows of exactly five, so adding ours needs a decision on how to group them.
+- **Station windows need an in-game check.** A dedicated server doesn't load the UI, so the boot test couldn't prove the tool windows open correctly.

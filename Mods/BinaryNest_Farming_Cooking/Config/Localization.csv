@@ -1,0 +1,101 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english
+foodPrepStation,blocks,Workstation,,,Food Preparation Station
+foodPrepStationDesc,blocks,Workstation,,,"A kitchen counter for mixing, assembling and processing food. Needs no fuel. Add a Mortar and Pestle, Pasta Maker, Fruit Press or Fermenting Crock to unlock more recipes."
+cookingOven,blocks,Workstation,,,Oven
+cookingOvenDesc,blocks,Workstation,,,"A wood- or coal-fired oven for bread, pies, cakes and bakes. Add a Baking Tray or Pizza Stone to use it."
+toolMortarAndPestle,items,Tool,,,Mortar and Pestle
+toolMortarAndPestleDesc,items,Tool,,,"Food Preparation Station add-on. Grinds wheat into flour."
+toolPastaMaker,items,Tool,,,Pasta Maker
+toolPastaMakerDesc,items,Tool,,,"Food Preparation Station add-on. Rolls and cuts fresh pasta."
+toolFruitPress,items,Tool,,,Fruit Press
+toolFruitPressDesc,items,Tool,,,"Food Preparation Station add-on. Presses juice and coconut oil."
+toolFermentingCrock,items,Tool,,,Fermenting Crock
+toolFermentingCrockDesc,items,Tool,,,"Food Preparation Station add-on. Ferments vinegar and cultures cheese. Slow, but worth the wait."
+toolBakingTray,items,Tool,,,Baking Tray
+toolBakingTrayDesc,items,Tool,,,"Oven add-on. Bakes bread, pies, cakes, pastries and pasta bakes."
+toolPizzaStone,items,Tool,,,Pizza Stone
+toolPizzaStoneDesc,items,Tool,,,"Oven add-on. Bakes pizzas and calzones."
+cookPlantBasedDairyBook,items,Book,,,Plant-Based Dairy
+cookPlantBasedDairyBookDesc,items,Book,,,"A well-thumbed guide to dairy without the cow. Reading it teaches you to make Milk from Coconut Oil at the Food Preparation Station."
+foodWheatFlour,items,Food,,,Wheat Flour
+foodWheatFlourDesc,items,Food,,,"Ground wheat. The start of bread, dough, pastry and pasta."
+foodDough,items,Food,,,Dough
+foodDoughDesc,items,Food,,,"Flour and water, kneaded. Bake it into bread, or use it as a pizza base."
+foodPastry,items,Food,,,Pastry
+foodPastryDesc,items,Food,,,"Shortcrust pastry made with animal fat. Used for pies, pasties and sausage rolls."
+foodPasta,items,Food,,,Pasta
+foodPastaDesc,items,Food,,,"Fresh pasta, ready to cook."
+foodTomatoSauce,items,Food,,,Tomato Sauce
+foodTomatoSauceDesc,items,Food,,,"Tomatoes cooked down into a rich sauce. Used on pizzas, subs and lasagne."
+foodVinegar,items,Food,,,Apple Cider Vinegar
+foodVinegarDesc,items,Food,,,"Fermented apples. Sharp, sour and essential for mayonnaise."
+foodMayonnaise,items,Food,,,Mayonnaise
+foodMayonnaiseDesc,items,Food,,,"Eggs and vinegar whisked together. Makes any sandwich better."
+foodCoconutOil,items,Food,,,Coconut Oil
+foodCoconutOilDesc,items,Food,,,"Pressed from coconuts. With the right know-how, it can be turned into milk."
+foodBread,items,Food,,,Bread
+foodBreadDesc,items,Food,,,"A fresh loaf. Used for sandwiches, burgers and toast, or eat it plain."
+foodCheese,items,Food,,,Cheese
+foodCheeseDesc,items,Food,,,"A wedge of cheese, cultured from milk. Goes in burgers, pizzas and pasta."
+foodChickenMeat,items,Food,,,Chicken Meat
+foodChickenMeatDesc,items,Food,,,"Roast chicken from a coop chicken. Ready to eat or to use in sandwiches and pizzas."
+foodMilk,items,Food,,,Milk
+foodMilkDesc,items,Food,,,"A carton of milk. Found in kitchens and sold by traders, or made from Coconut Oil once you've read Plant-Based Dairy."
+foodCanBakedBeans,items,Food,,,Can of Baked Beans
+foodCanBakedBeansDesc,items,Food,,,"Beans in tomato sauce. Good cold, better on toast."
+foodTrailMix,items,Food,,,Trail Mix
+foodTrailMixDesc,items,Food,,,"A handful of mixed seeds. A light snack with a little stamina boost."
+foodBeansOnToast,items,Food,,,Beans on Toast
+foodBeansOnToastDesc,items,Food,,,"A classic. Warm beans on crisp toast."
+foodMeatBurger,items,Food,,,Meat Burger
+foodMeatBurgerDesc,items,Food,,,"A grilled patty with tomato and cheese in a bread bun."
+foodVeggieBurger,items,Food,,,Veggie Burger
+foodVeggieBurgerDesc,items,Food,,,"Grilled mushrooms with tomato and cheese in a bread bun."
+foodMeatballSub,items,Food,,,Meatball Sub
+foodMeatballSubDesc,items,Food,,,"Meatballs in tomato sauce with melted cheese."
+foodEggMayoSandwich,items,Food,,,Egg Mayo Sandwich
+foodEggMayoSandwichDesc,items,Food,,,"Boiled eggs and mayonnaise between two slices of bread."
+foodChickenMayoSandwich,items,Food,,,Chicken Mayo Sandwich
+foodChickenMayoSandwichDesc,items,Food,,,"Roast chicken and mayonnaise between two slices of bread."
+foodTunaMelt,items,Food,,,Tuna Melt
+foodTunaMeltDesc,items,Food,,,"Tuna and melted cheese on toasted bread."
+foodMargheritaPizza,items,Food,,,Margherita Pizza
+foodMargheritaPizzaDesc,items,Food,,,"Tomato sauce and cheese on a stone-baked base."
+foodMeatFeastPizza,items,Food,,,Meat Feast Pizza
+foodMeatFeastPizzaDesc,items,Food,,,"Loaded with meat and chicken. A proper feast."
+foodVeggiePizza,items,Food,,,Veggie Pizza
+foodVeggiePizzaDesc,items,Food,,,"Mushrooms and pumpkin on tomato and cheese."
+foodCalzone,items,Food,,,Calzone
+foodCalzoneDesc,items,Food,,,"A folded pizza stuffed with meat, sauce and cheese."
+foodTunaPastaBake,items,Food,,,Tuna Pasta Bake
+foodTunaPastaBakeDesc,items,Food,,,"Pasta and tuna baked in a creamy sauce."
+foodChickenMushroomPasta,items,Food,,,Chicken and Mushroom Pasta
+foodChickenMushroomPastaDesc,items,Food,,,"Pasta with chicken and mushrooms in a creamy sauce."
+foodMacAndCheese,items,Food,,,Mac and Cheese
+foodMacAndCheeseDesc,items,Food,,,"Pasta in a thick cheese sauce. Pure comfort."
+foodLasagne,items,Food,,,Lasagne
+foodLasagneDesc,items,Food,,,"Layers of pasta, meat, tomato and cheese sauce. Keeps you going for hours."
+foodPumpkinRavioli,items,Food,,,Pumpkin Ravioli
+foodPumpkinRavioliDesc,items,Food,,,"Pasta parcels filled with pumpkin and cheese."
+foodSausageRoll,items,Food,,,Sausage Roll
+foodSausageRollDesc,items,Food,,,"Seasoned meat wrapped in flaky pastry."
+foodPasty,items,Food,,,Pasty
+foodPastyDesc,items,Food,,,"Meat, carrot and potato in a crimped pastry case."
+foodApplePie,items,Food,,,Apple Pie
+foodApplePieDesc,items,Food,,,"Sweet baked apples in a pastry case."
+foodAppleCrumble,items,Food,,,Apple Crumble
+foodAppleCrumbleDesc,items,Food,,,"Baked apples under a golden crumble topping."
+foodCarrotCake,items,Food,,,Carrot Cake
+foodCarrotCakeDesc,items,Food,,,"A moist cake sweetened with honey."
+foodCoconutMacaroons,items,Food,,,Coconut Macaroons
+foodCoconutMacaroonsDesc,items,Food,,,"Chewy coconut biscuits sweetened with honey."
+drinkJarAppleJuice,items,Food,,,Apple Juice
+drinkJarAppleJuiceDesc,items,Food,,,"Freshly pressed apple juice."
+drinkJarCarrotJuice,items,Food,,,Carrot Juice
+drinkJarCarrotJuiceDesc,items,Food,,,"Freshly pressed carrot juice."
+drinkJarTomatoJuice,items,Food,,,Tomato Juice
+drinkJarTomatoJuiceDesc,items,Food,,,"Freshly pressed tomato juice."
+drinkCoconutWater,items,Food,,,Coconut Water
+drinkCoconutWaterDesc,items,Food,,,"Drunk straight from the shell. Very refreshing."
+drinkCoconutSmoothie,items,Food,,,Coconut Smoothie
+drinkCoconutSmoothieDesc,items,Food,,,"Coconut and milk blended with snow. Cold, creamy and filling."

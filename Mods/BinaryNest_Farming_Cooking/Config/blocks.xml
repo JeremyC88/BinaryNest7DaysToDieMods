@@ -1,0 +1,88 @@
+<configs>
+	<!--
+		Two new workstations, each upgraded with tool add-ons (like the campfire's
+		Cooking Pot and Grill):
+
+		  foodPrepStation  No fuel. Works with no tools for mixing and assembly.
+		                   Tool slots: Mortar and Pestle, Pasta Maker, Fruit Press,
+		                   Fermenting Crock. Window: workstation_foodPrepStation.
+		  cookingOven      Burns wood or coal. Tool slots: Baking Tray, Pizza Stone.
+		                   Window: workstation_cookingOven.
+
+		Recipes use craft_area="foodPrepStation" or craft_area="cookingOven" (a
+		workstation's recipe area defaults to its block name).
+
+		The game opens the window group named "workstation_" + the block name. Those
+		groups and the tool windows are in Config/XUi_InGame/.
+
+		The station prefabs have numbered children that match ToolNames and the
+		window's required_tools order. BlockWorkstation shows occupied slots.
+	-->
+	<append xpath="/blocks">
+
+		<!-- ======================= FOOD PREPARATION STATION ======================= -->
+		<block name="foodPrepStation">
+			<property name="Extends" value="workbench" />
+			<property name="Class" value="Workstation" />
+			<property name="Model" value="#@modfolder:Resources/binarynestcooking.unity3d?foodPrepStation" />
+			<property class="Workstation">
+				<property name="Modules" value="tools,output" />
+				<property name="CraftingAreaRecipes" value="foodPrepStation" />
+				<property name="ToolNames" value="1,2,3,4" />
+			</property>
+			<property name="UnlockedBy" value="craftingFood" />
+			<property name="CreativeMode" value="Player" />
+			<property name="DescriptionKey" value="foodPrepStationDesc" />
+			<property name="WorkstationIcon" value="ui_game_symbol_fork" />
+			<property name="CraftIcon" value="ui_game_symbol_fork" />
+			<property name="Tags" value="" />
+			<property name="EconomicValue" value="300" />
+			<property name="TakeDelay" value="5" />
+			<property class="RepairItems">
+				<property name="resourceWood" value="10" />
+				<property name="resourceForgedIron" value="2" />
+			</property>
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceWood" count="10" tag="allHarvest,salvageHarvest" />
+			<drop event="Harvest" name="resourceForgedIron" count="2" tag="salvageHarvest" />
+			<drop event="Destroy" count="0" />
+			<property name="Group" value="Food/Cooking,Building" />
+			<property name="SortOrder1" value="B281" />
+			<property name="SortOrder2" value="0010" />
+		</block>
+
+		<!-- ================================ OVEN ================================== -->
+		<block name="cookingOven">
+			<property name="Extends" value="campfire" />
+			<property name="Class" value="Campfire" />
+			<property class="Workstation">
+				<property name="Modules" value="tools,output,fuel" />
+				<property name="CraftingAreaRecipes" value="cookingOven" />
+				<property name="ToolNames" value="1,2" />
+			</property>
+			<property name="UnlockedBy" value="craftingFood" />
+			<property name="CreativeMode" value="Player" />
+			<property name="DescriptionKey" value="cookingOvenDesc" />
+			<property name="WorkstationIcon" value="ui_game_symbol_campfire" />
+			<property name="Material" value="Mmetal" />
+			<property name="Model" value="#@modfolder:Resources/binarynestcooking.unity3d?cookingOven" />
+			<property name="Place" value="TowardsPlacerInverted" />
+			<!-- The fire burns inside the oven, so no flames on top and no burning when walked on. -->
+			<property name="ParticleName" value="" />
+			<property name="BuffsWhenWalkedOn" value="" />
+			<property name="ActiveRadiusEffects" value="" />
+			<property name="MaxDamage" value="400" />
+			<property name="EconomicValue" value="600" />
+			<property class="RepairItems">
+				<property name="resourceForgedIron" value="5" />
+			</property>
+			<dropextendsoff />
+			<drop event="Harvest" name="resourceForgedIron" count="5" tag="salvageHarvest" />
+			<drop event="Harvest" name="resourceMechanicalParts" count="2" tag="salvageHarvest" />
+			<drop event="Destroy" count="0" />
+			<property name="SortOrder1" value="B281" />
+			<property name="SortOrder2" value="0011" />
+		</block>
+
+	</append>
+</configs>

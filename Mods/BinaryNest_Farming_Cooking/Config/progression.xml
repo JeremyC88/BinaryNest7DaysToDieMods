@@ -1,0 +1,23 @@
+<configs>
+	<!--
+		Recipe unlocks on the vanilla Food crafting skill (craftingFood, levels 0-100,
+		raised by reading Home Cooking Weekly). Levels come from the Unlocks table in
+		docs/roadmap/expanded-cooking.md.
+
+		Each passive_effect unlocks the recipes named in its tags from that level on.
+		Milk is not here: the Plant-Based Dairy book unlocks it.
+
+		Not done yet: display_entry rows, which list the unlocks on the skill's page
+		in the Skills window. The unlocks work without them.
+	-->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']/effect_group">
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,100" value="1" tags="foodPrepStation,toolMortarAndPestle,foodWheatFlour,foodDough,foodTrailMix,drinkCoconutWater"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="8,100" value="1" tags="cookingOven,toolBakingTray,foodBread,foodBeansOnToast,foodCoconutOil,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="toolFermentingCrock,foodVinegar,foodCheese,foodMayonnaise,foodTomatoSauce,foodChickenMeat,foodEggMayoSandwich,foodChickenMayoSandwich"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="18,100" value="1" tags="foodMeatBurger,foodVeggieBurger,foodMeatballSub,foodTunaMelt,foodPastry,foodSausageRoll,foodPasty"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="26,100" value="1" tags="toolPizzaStone,foodPasta,foodMargheritaPizza,foodVeggiePizza,foodMacAndCheese,foodChickenMushroomPasta,foodPumpkinRavioli"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="35,100" value="1" tags="foodMeatFeastPizza,foodCalzone,foodTunaPastaBake,foodApplePie,drinkCoconutSmoothie"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="40,100" value="1" tags="toolPastaMaker,toolFruitPress"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="51,100" value="1" tags="foodLasagne,foodAppleCrumble,foodCarrotCake,foodCoconutMacaroons"/>
+	</append>
+</configs>
