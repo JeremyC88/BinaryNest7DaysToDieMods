@@ -221,18 +221,25 @@
 			health runs out, Block.OnBlockDamaged swaps it for its DowngradeBlock if the block
 			says "downgrade". Trees (class ModelTree) say "downgrade" when FallOver is false.
 			Harvest drops are given to the player by the hits themselves, so they still drop.
+			Every fruiting tree needs a Destroy drop. Without one, the game gives the player
+			the block itself (a full-grown tree) each time it's harvested. dropextendsoff also
+			removes the vanilla trees' Destroy count=0, so fruiting trees have to repeat it.
 			Leftover damage only carries over to the new block if EnablePassThroughDamage is
 			set, so one big hit won't also destroy the young tree.
 
-			The custom models sit at the bottom of their blocks. ModelOffset overrides
-			the inherited oak and juniper offsets so the roots sit at ground level.
+			Our prefabs are built like the crops: the roots sit 0.5 below the prefab's
+			origin. Tree blocks are drawn by the game's DecoManager (Shape DistantDecoTree),
+			which puts the origin at the bottom of the block plus ModelOffset, so ModelOffset
+			must be 0,0.5,0 (the ModelEntity default) to put the roots at ground level.
+			With 0,0,0 the models were buried half a metre and the saplings vanished
+			completely. The vanilla oak and juniper offsets (-0.3) suit their own models only.
 		-->
 
 		<!-- ============================== APPLE =============================== -->
 		<block name="plantedAppleTree1">
 			<property name="Extends" value="treePlantedOak1m" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?AppleSapling" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="Player" />
 			<property name="DescriptionKey" value="plantedAppleTree1Desc" />
 			<property class="PlantGrowing">
@@ -249,7 +256,7 @@
 		<block name="plantedAppleTree2">
 			<property name="Extends" value="treeOakSml01" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?AppleYoung" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="None" />
 			<property name="CustomIcon" value="plantedAppleTree1" />
 			<property name="DescriptionKey" value="plantedAppleTree1Desc" />
@@ -269,7 +276,7 @@
 		<block name="plantedAppleTree3HarvestPlayer">
 			<property name="Extends" value="treeOakSml01" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?AppleFruiting" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="None" />
 			<property name="CustomIcon" value="plantedAppleTree1" />
 			<property name="DescriptionKey" value="plantedAppleTree3HarvestDesc" />
@@ -281,6 +288,7 @@
 			<drop event="Harvest" name="foodCropApple" count="3" tag="cropHarvest" />
 			<drop event="Harvest" name="foodCropApple" prob="0.5" count="1" tag="bonusCropHarvest" />
 			<drop event="Harvest" name="foodCropApple" count="1" tag="farmerBonusHarvest" />
+			<drop event="Destroy" count="0" />
 			<property name="SortOrder1" value="B962" />
 			<property name="SortOrder2" value="0102" />
 		</block>
@@ -296,6 +304,7 @@
 			<drop event="Harvest" name="foodCropApple" prob="0.5" count="1" tag="bonusCropHarvest" />
 			<drop event="Harvest" name="foodCropApple" count="1" tag="farmerBonusHarvest" />
 			<drop event="Harvest" name="plantedAppleTree1" prob="0.25" count="1" tag="farmerBonusSeed" />
+			<drop event="Destroy" count="0" />
 			<property name="SortOrder2" value="0103" />
 		</block>
 
@@ -303,7 +312,7 @@
 		<block name="plantedCoconutTree1">
 			<property name="Extends" value="treePlantedOak1m" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CoconutSapling" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="Player" />
 			<property name="DescriptionKey" value="plantedCoconutTree1Desc" />
 			<property class="PlantGrowing">
@@ -320,7 +329,7 @@
 		<block name="plantedCoconutTree2">
 			<property name="Extends" value="treeJuniper4m" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CoconutYoung" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="None" />
 			<property name="CustomIcon" value="plantedCoconutTree1" />
 			<property name="DescriptionKey" value="plantedCoconutTree1Desc" />
@@ -340,7 +349,7 @@
 		<block name="plantedCoconutTree3HarvestPlayer">
 			<property name="Extends" value="treeJuniper4m" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CoconutFruiting" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="None" />
 			<property name="CustomIcon" value="plantedCoconutTree1" />
 			<property name="DescriptionKey" value="plantedCoconutTree3HarvestDesc" />
@@ -351,6 +360,7 @@
 			<drop event="Harvest" name="foodCropCoconut" count="2" tag="cropHarvest" />
 			<drop event="Harvest" name="foodCropCoconut" prob="0.5" count="1" tag="bonusCropHarvest" />
 			<drop event="Harvest" name="foodCropCoconut" count="1" tag="farmerBonusHarvest" />
+			<drop event="Destroy" count="0" />
 			<property name="SortOrder1" value="B963" />
 			<property name="SortOrder2" value="0102" />
 		</block>
@@ -366,6 +376,7 @@
 			<drop event="Harvest" name="foodCropCoconut" prob="0.5" count="1" tag="bonusCropHarvest" />
 			<drop event="Harvest" name="foodCropCoconut" count="1" tag="farmerBonusHarvest" />
 			<drop event="Harvest" name="plantedCoconutTree1" prob="0.25" count="1" tag="farmerBonusSeed" />
+			<drop event="Destroy" count="0" />
 			<property name="SortOrder2" value="0103" />
 		</block>
 
@@ -373,7 +384,7 @@
 		<block name="plantedCocoaTree1">
 			<property name="Extends" value="treePlantedOak1m" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CocoaSapling" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="Player" />
 			<property name="DescriptionKey" value="plantedCocoaTree1Desc" />
 			<property class="PlantGrowing">
@@ -390,7 +401,7 @@
 		<block name="plantedCocoaTree2">
 			<property name="Extends" value="treeOakSml01" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CocoaYoung" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="None" />
 			<property name="CustomIcon" value="plantedCocoaTree1" />
 			<property name="DescriptionKey" value="plantedCocoaTree1Desc" />
@@ -410,7 +421,7 @@
 		<block name="plantedCocoaTree3HarvestPlayer">
 			<property name="Extends" value="treeOakSml01" />
 			<property name="Model" value="#@modfolder:Resources/binarynestfarmingv02.unity3d?CocoaFruiting" />
-			<property name="ModelOffset" value="0,0,0" />
+			<property name="ModelOffset" value="0,0.5,0" />
 			<property name="CreativeMode" value="None" />
 			<property name="CustomIcon" value="plantedCocoaTree1" />
 			<property name="DescriptionKey" value="plantedCocoaTree3HarvestDesc" />
@@ -421,6 +432,7 @@
 			<drop event="Harvest" name="resourceCocoaBeans" count="3" tag="cropHarvest" />
 			<drop event="Harvest" name="resourceCocoaBeans" prob="0.5" count="1" tag="bonusCropHarvest" />
 			<drop event="Harvest" name="resourceCocoaBeans" count="1" tag="farmerBonusHarvest" />
+			<drop event="Destroy" count="0" />
 			<property name="SortOrder1" value="B965" />
 			<property name="SortOrder2" value="0102" />
 		</block>
@@ -437,6 +449,7 @@
 			<drop event="Harvest" name="resourceCocoaBeans" prob="0.5" count="1" tag="bonusCropHarvest" />
 			<drop event="Harvest" name="resourceCocoaBeans" count="1" tag="farmerBonusHarvest" />
 			<drop event="Harvest" name="plantedCocoaTree1" prob="0.25" count="1" tag="farmerBonusSeed" />
+			<drop event="Destroy" count="0" />
 			<property name="SortOrder2" value="0103" />
 		</block>
 

@@ -19,7 +19,7 @@ Adds new crops to 7 Days to Die. See the [roadmap & spec](../../docs/roadmap/ada
 | Cocoa Sapling | `plantedCocoaTree1` | 5 Cocoa Beans, unlocks with Blueberry seeds |
 | Sunflower / Flax / Sesame Seeds | `resourceSunflowerSeeds`, `resourceFlaxSeeds`, `resourceSesameSeeds` | Resources, from wild forest plants only |
 
-**Fruit trees:** `planted<Tree>1` (sapling) → `planted<Tree>2` (young) → `planted<Tree>3HarvestPlayer` (fruiting). Hitting a fruiting tree gives fruit, and when its health runs out it turns back into the young tree (`DowngradeBlock`) and fruits again. Chop the young tree for wood. Wild trees (`planted<Tree>3Harvest`) fruit once, then become a plain vanilla tree.
+**Fruit trees:** `planted<Tree>1` (sapling) → `planted<Tree>2` (young) → `planted<Tree>3HarvestPlayer` (fruiting). Hitting a fruiting tree gives fruit, and when its health runs out it turns back into the young tree (`DowngradeBlock`) and fruits again. Harvesting it doesn't give a sapling. Chop the young tree for wood. Wild trees (`planted<Tree>3Harvest`) fruit once, then become a plain vanilla tree.
 
 **Forage:** `plantedSunflower3Harvest`, `plantedFlax3Harvest` and `plantedSesame3Harvest` spawn in the pine forest. They have no seeds and can't be planted.
 
@@ -77,6 +77,6 @@ Because the mod ships an asset bundle, multiplayer clients need the mod installe
 Growing a tree from a sapling takes a while, so to test regrowth directly:
 
 1. `giveself plantedAppleTree3HarvestPlayer` and place it on grass or dirt.
-2. Hit it until its health runs out. You should get apples, and it should turn into the young tree (`plantedAppleTree2`) instead of disappearing.
+2. Hit it until its health runs out. You should get only apples (no sapling or grown tree), and it should turn into the young tree (`plantedAppleTree2`) instead of disappearing.
 3. Wait for it to grow back into a fruiting tree (about one potato growth time), then harvest again.
 4. Repeat with `plantedCoconutTree3HarvestPlayer` and `plantedCocoaTree3HarvestPlayer`, and check a wild tree (`plantedAppleTree3Harvest`) turns into a plain small oak after one harvest.

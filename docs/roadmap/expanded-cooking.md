@@ -30,7 +30,7 @@ A kitchen counter workstation. It's cheap and early, so wheat → flour → doug
 | Fruit Press | Coconut Oil, juices | 10 Wood, 4 Forged Iron, 2 Mechanical Parts |
 | Fermenting Crock | Vinegar, Cheese | 10 Clay Lumps, 2 Cloth |
 
-- Station recipe: 25 Wood, 4 Forged Iron, 10 Nails, crafted in the backpack, unlocked at Food skill level 4 (see [Unlocks](#unlocks)).
+- Station recipe: 25 Wood, 4 Forged Iron, 10 Nails, crafted in the backpack, unlocked at Forge Ahead level 6 (see [Unlocks](#unlocks)).
 - Four tool slots. Vanilla tool windows have three, so this needs its own XUi window (`windowToolsFoodPrep`, a copy of `windowToolsCampfire` with `cols="4"` and a wider frame) and a `workstation_foodPrep` window group. Both are plain XML, no C#.
 - Model: a salvaged kitchen cabinet with a laminate worktop, mismatched drawers and open shelving.
 
@@ -43,7 +43,7 @@ A wood- or coal-fired oven for everything baked.
 | Baking Tray | Bread, pies, cakes, pastry bakes, pasta bakes, tuna melt | 4 Forged Iron (Workbench) |
 | Pizza Stone | Pizzas and calzone | 8 Clay Lumps, 2 Crushed Sand (Forge) |
 
-- Station recipe: 20 Cobblestones, 10 Forged Iron, 4 Mechanical Parts, crafted at the Workbench, unlocked at Food skill level 8. It comes early because every sandwich and burger needs Bread, and Bread is baked.
+- Station recipe: 20 Cobblestones, 10 Forged Iron, 4 Mechanical Parts, crafted at the Workbench, unlocked at Forge Ahead level 12. It comes early because every sandwich and burger needs Bread, and Bread is baked.
 - Uses the vanilla fuel module, so it burns wood and coal like the campfire.
 - Model: a retro stove converted to wood firing, with a reinforced door, ash drawer and salvaged flue.
 - No battery or electric version in v0.2. A workstation can't run off power without C#, and a recipe can only need one tool, so a battery add-on couldn't sit alongside the Baking Tray. An electric oven is a possible later C# feature.
@@ -54,12 +54,12 @@ Cheap, basic tools are craftable as soon as their recipes unlock. The two mechan
 
 | Tool | How players get it |
 | --- | --- |
-| Mortar and Pestle | Craftable from Food skill level 4. Also in kitchen loot. |
-| Baking Tray | Craftable from Food skill level 8. Also in kitchen loot. |
-| Fermenting Crock | Craftable from Food skill level 12. Also in kitchen loot. |
-| Pizza Stone | Craftable from Food skill level 26. Also in kitchen loot. |
-| Pasta Maker | Kitchen loot and trader stock only, until it becomes craftable at Food skill level 40. |
-| Fruit Press | Kitchen loot and trader stock only, until it becomes craftable at Food skill level 40. |
+| Mortar and Pestle | Craftable from Forge Ahead level 10. Also in kitchen loot. |
+| Baking Tray | Craftable from Forge Ahead level 12. Also in kitchen loot. |
+| Fermenting Crock | Craftable from Forge Ahead level 16. Also in kitchen loot. |
+| Pizza Stone | Craftable from Forge Ahead level 20. Also in kitchen loot. |
+| Pasta Maker | Kitchen loot and trader stock only, until it becomes craftable at Forge Ahead level 40. |
+| Fruit Press | Kitchen loot and trader stock only, until it becomes craftable at Forge Ahead level 40. |
 
 All six tools go in the same kitchen loot and trader groups as the vanilla Cooking Pot. The Pasta Maker and Fruit Press should be a bit more common there than the others, since loot is the only early way to get them.
 
@@ -98,7 +98,7 @@ Processed ingredients are crafted from crops, vanilla items, or other ingredient
 
 ### Coconut milk recipe book
 
-The Coconut Oil → Milk recipe is locked behind a **recipe book**, "Plant-Based Dairy" (working name). It isn't tied to the Food skill, so it can turn up at any point.
+The Coconut Oil → Milk recipe is locked behind a **recipe book**, "Plant-Based Dairy" (working name). It isn't tied to a skill, so it can turn up at any point.
 
 - Players can always press Coconut Oil, and can always loot or buy Milk. Reading the book adds a renewable, farmed source of Milk, which makes Cheese and the dairy meals sustainable.
 - The book is a single-unlock schematic, like vanilla recipe schematics. It's found in kitchen and book loot, and sold by traders at a mid-game trader stage.
@@ -176,31 +176,41 @@ Food and water values are tuned in playtesting, but each meal starts in one of t
 
 ## Unlocks
 
-Vanilla unlocks food recipes through the **Food crafting skill** (`craftingFood`, levels 0–100), which goes up as players read Home Cooking Weekly magazines. The Master Chef perk doesn't unlock recipes: it only speeds up crafting and improves loot. So every recipe here gets a Food skill level, added to the `craftingFood` entries in `progression.xml`.
+Vanilla unlocks food recipes through the **Food crafting skill** (`craftingFood`, levels 0–100), which goes up as players read Home Cooking Weekly magazines. The Master Chef perk doesn't unlock recipes: it only speeds up crafting and improves loot. Our foods have their own skill, **Expanded Cooking** (`craftingExpandedCooking`, levels 0â€“51), listed after Food. Each Home Cooking Weekly raises both skills, so there's no new magazine to find. Every food, drink and ingredient here (except Milk) gets an Expanded Cooking level in `progression.xml`. The skill starts at 0, even in existing saves.
 
 The levels follow vanilla's pace. For reference, vanilla unlocks Corn on the Cob at 2, Pumpkin Bread and Blueberry Pie at 11, Steak and Potato at 26, Shepherd's Pie at 70 and Spaghetti at 90.
 
-| Food skill level | Unlocks |
+| Expanded Cooking level | Unlocks |
 | --- | --- |
-| 4 | Food Preparation Station, Mortar and Pestle, Wheat Flour, Dough, Trail Mix, Coconut Water |
-| 8 | Oven, Baking Tray, Bread, Beans on Toast, Coconut Oil, Apple / Carrot / Tomato Juice |
-| 12 | Fermenting Crock, Vinegar, Cheese, Mayonnaise, Tomato Sauce, Chicken Meat, Egg Mayo Sandwich, Chicken Mayo Sandwich |
+| 4 | Wheat Flour, Dough, Trail Mix, Coconut Water |
+| 8 | Bread, Beans on Toast, Coconut Oil, Apple / Carrot / Tomato Juice |
+| 12 | Vinegar, Cheese, Mayonnaise, Tomato Sauce, Chicken Meat, Egg Mayo Sandwich, Chicken Mayo Sandwich |
 | 18 | Meat Burger, Veggie Burger, Meatball Sub, Tuna Melt, Pastry, Sausage Rolls, Pasty |
-| 26 | Pizza Stone, Pasta (both recipes), Margherita Pizza, Veggie Pizza, Mac and Cheese, Chicken and Mushroom Pasta, Pumpkin Ravioli |
+| 26 | Pasta (both recipes), Margherita Pizza, Veggie Pizza, Mac and Cheese, Chicken and Mushroom Pasta, Pumpkin Ravioli |
 | 35 | Meat Feast Pizza, Calzone, Tuna Pasta Bake, Apple Pie, Coconut Smoothie |
-| 40 | Pasta Maker and Fruit Press become craftable |
 | 51 | Lasagne, Apple Crumble, Carrot Cake, Coconut Macaroons |
 | Recipe book | Milk from Coconut Oil |
 
-- A recipe can be unlocked before its tool is in hand. For example, Coconut Oil and the juices unlock at level 8, but need a looted or bought Fruit Press until level 40.
-- Everything is unlocked by level 51, about halfway through the skill, so the full menu is reachable by mid game.
+The stations and their tool add-ons unlock through the **Workstations skill** (`craftingWorkstations`, Forge Ahead magazines), like the vanilla stations and their tools. They share levels with vanilla unlocks, because the skill's page has no room for another row.
+
+| Forge Ahead level | Unlocks |
+| --- | --- |
+| 6 | Food Preparation Station |
+| 10 | Mortar and Pestle |
+| 12 | Oven, Baking Tray |
+| 16 | Fermenting Crock |
+| 20 | Pizza Stone |
+| 40 | Pasta Maker and Fruit Press become craftable |
+
+- A recipe can be unlocked before its tool is in hand. For example, Coconut Oil and the juices unlock at Expanded Cooking level 8, but need a looted or bought Fruit Press until Forge Ahead level 40. A recipe can also unlock before its station.
+- Every food except Milk is unlocked by Expanded Cooking level 51, the end of the skill, so the full menu is reachable by mid game.
 
 ## Implementation
 
 1. **Stations first:** the Food Prep Station and Oven blocks, their tool items, XUi windows and window groups, with placeholder vanilla models. Test that each tool unlocks only its own recipes.
 2. **Ingredients:** flour, dough, bread, pasta, sauce, oil, milk, cheese, vinegar, mayo, chicken meat, plus Milk and Baked Beans in loot and trader stock, and the recipe book.
 3. **Meals and drinks**, in the order above.
-4. **Unlocks:** add every recipe to the Food crafting skill at the levels in [Unlocks](#unlocks), and set up the tool loot and trader entries in [Getting the tool add-ons](#getting-the-tool-add-ons).
+4. **Unlocks:** add the foods to the Expanded Cooking skill, and the stations and tools to the Workstations skill, at the levels in [Unlocks](#unlocks), and set up the tool loot and trader entries in [Getting the tool add-ons](#getting-the-tool-add-ons).
 5. Localization and icons for every new item, block and tool.
 
 The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farming` (see [the idea page](../ideas/cooking.md#dependency-on-adapting-farming)).
@@ -227,19 +237,18 @@ The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farmin
 - [ ] Find Baked Beans in loot and at traders, and make Beans on Toast.
 - [ ] Make Chicken Meat from a coop chicken and use it in a sandwich and a pizza.
 - [ ] Make and eat every food and drink, and check the values are applied.
-- [ ] Each recipe stays locked until its Food skill level, then unlocks (spot-check levels 4, 12, 26 and 51).
-- [ ] Before level 40, the Pasta Maker and Fruit Press can be found in kitchen loot and bought from traders, but not crafted.
+- [ ] Each Home Cooking Weekly raises both Food and Expanded Cooking. Each food stays locked until its Expanded Cooking level, and each station and tool until its Forge Ahead level (spot-check Expanded Cooking 4, 12, 26 and 51, and Forge Ahead 6, 12 and 40).
+- [ ] Before Forge Ahead level 40, the Pasta Maker and Fruit Press can be found in kitchen loot and bought from traders, but not crafted.
 - [ ] No XML errors or missing item references in the log, with Adapting Farming v0.2 installed.
 
 ## Decisions
 
 - **No oven battery in v0.2.** Powering a workstation needs C#. An electric oven could come later.
-- **Mechanical tools are found first.** The Pasta Maker and Fruit Press are loot and trader only until Food skill level 40. The other tools are craftable as soon as they unlock.
-- **Unlocks use the Food crafting skill**, the system vanilla uses, not the Master Chef perk.
+- **Mechanical tools are found first.** The Pasta Maker and Fruit Press are loot and trader only until Forge Ahead level 40. The other tools are craftable as soon as they unlock.
+- **Foods unlock with our own Expanded Cooking skill, and stations and tools with the Workstations skill (Forge Ahead).** Home Cooking Weekly raises Expanded Cooking as well as Food. The Food page only had room for one more row, and our own page has room for an icon for every food. The Master Chef perk isn't used.
 
 ## Open questions
 
 - Is 2 Coconuts per Coconut Oil and 2 Milk per Cheese about right, given how often Cheese shows up? (Settle in playtesting.)
 - Final name for the "Plant-Based Dairy" recipe book.
-- **Skills window listing.** The unlocks work, but they don't show on the Food skill's page in the Skills window yet. Vanilla lists unlocks in `display_entry` rows of exactly five, so adding ours needs a decision on how to group them.
 - **Station windows need an in-game check.** A dedicated server doesn't load the UI, so the boot test couldn't prove the tool windows open correctly.

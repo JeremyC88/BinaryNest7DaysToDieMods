@@ -17,7 +17,7 @@ Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its cro
 | Recipe book | `cookPlantBasedDairyBook`: unlocks Milk from Coconut Oil |
 | Meals and drinks | 28 foods and drinks, see the spec |
 
-Recipe unlocks use the vanilla **Food crafting skill** (levels 4 to 51). See `Config/progression.xml`.
+Foods and ingredients unlock with a new **Expanded Cooking** skill (levels 4 to 51). Each Home Cooking Weekly raises both it and the vanilla Food skill. It starts at 0, even in existing saves. The stations and their tools unlock with the vanilla **Workstations skill** (Forge Ahead, levels 6 to 40). See `Config/progression.xml`.
 
 ## Files
 
@@ -27,7 +27,7 @@ Recipe unlocks use the vanilla **Food crafting skill** (levels 4 to 51). See `Co
 | `Config/XUi_InGame/windows.xml`, `xui.xml` | Tool slot windows and the station window groups (`workstation_<blockName>`) |
 | `Config/items.xml` | **Generated** by `tools/gen-cooking-items.ps1`. Edit the tables in that script, then run it from the repo root: `powershell -NoProfile -File tools/gen-cooking-items.ps1` |
 | `Config/recipes.xml` | Every recipe |
-| `Config/progression.xml` | Food skill unlock levels |
+| `Config/progression.xml` | The Expanded Cooking skill, and the Workstations skill unlock levels |
 | `Config/loot.xml`, `Config/traders.xml` | Tools, Baked Beans, Milk and the book |
 | `Config/Localization.csv` | Names and descriptions |
 | `UIAtlases/ItemIconAtlas/` | Inventory PNGs named after each item or station ID |
@@ -45,5 +45,5 @@ To rebuild the bundle, open the [cooking Blender file](../../art/drafts/cooking-
 2. Start a game and check the `F1` console for errors.
 3. Quick setup from the console: `giveself foodPrepStation`, `giveself cookingOven`, then the tools and ingredients you need (for example `giveself resourceCropWheat 20`).
    Place both stations, then insert and remove each tool to check its in-world model and slot.
-4. Food skill unlocks: raise the skill with the creative menu or the `debugmenu` progression tools, or read Home Cooking Weekly magazines.
+4. Expanded Cooking and Workstations skill unlocks: raise the skills with the creative menu or the `debugmenu` progression tools, or read Home Cooking Weekly and Forge Ahead magazines.
 5. Work through the acceptance checklist in the [spec](../../docs/roadmap/expanded-cooking.md#acceptance-checklist).

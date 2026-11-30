@@ -411,8 +411,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6961607488486032314}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.04224789, y: 0.26289296, z: 0.034440786}
-  m_Size: 1.7315824
+  m_LocalReferencePoint: {x: 0.13381982, y: 1.8979676, z: 0.17842793}
+  m_Size: 5.708716
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -452,10 +452,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.19
-  m_Height: 1.169425
+  m_Radius: 0.14
+  m_Height: 2.6
   m_Direction: 1
-  m_Center: {x: 0, y: 0.084712505, z: 0}
+  m_Center: {x: 0, y: 0.79999995, z: 0}
 --- !u!1 &7066421745820465591
 GameObject:
   m_ObjectHideFlags: 0

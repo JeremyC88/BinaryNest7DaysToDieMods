@@ -30,7 +30,7 @@
 				<property name="CraftingAreaRecipes" value="foodPrepStation" />
 				<property name="ToolNames" value="1,2,3,4" />
 			</property>
-			<property name="UnlockedBy" value="craftingFood" />
+			<property name="UnlockedBy" value="craftingWorkstations" />
 			<property name="CreativeMode" value="Player" />
 			<property name="DescriptionKey" value="foodPrepStationDesc" />
 			<property name="WorkstationIcon" value="ui_game_symbol_fork" />
@@ -60,7 +60,7 @@
 				<property name="CraftingAreaRecipes" value="cookingOven" />
 				<property name="ToolNames" value="1,2" />
 			</property>
-			<property name="UnlockedBy" value="craftingFood" />
+			<property name="UnlockedBy" value="craftingWorkstations" />
 			<property name="CreativeMode" value="Player" />
 			<property name="DescriptionKey" value="cookingOvenDesc" />
 			<property name="WorkstationIcon" value="ui_game_symbol_campfire" />

@@ -97,7 +97,12 @@ def leaf_texture(name, base, shade, profile, serration=0, compound=False):
     dark, light = np.array(rgb(shade)[:3]), np.array(rgb(base)[:3])
     linear = dark + (light-dark)*value[:, :, None]
     # Blender's generated-image pixel buffer takes scene-linear values.
-    data = np.dstack((np.clip(linear*1.40,0,1), alpha)).astype(np.float32)
+    return cutout_material(name, base, np.dstack((np.clip(linear*1.40,0,1), alpha)))
+
+
+def cutout_material(name, base, rgba):
+    data = rgba.astype(np.float32)
+    size = data.shape[0]
     image = bpy.data.images.new(name+' foliage', width=size, height=size, alpha=True)
     image.pixels.foreach_set(data.ravel())
     image.pack()
@@ -117,10 +122,74 @@ def leaf_texture(name, base, shade, profile, serration=0, compound=False):
     return material
 
 
+def spray_texture(name, base, shade, seed, leaf_length, leaf_ratio, tip=None):
+    """Paint a whole leafy twig, so one card carries dozens of leaves."""
+    size = 512
+    rng = random.Random(seed)
+    x, v = np.meshgrid(np.linspace(0, 1, size), np.linspace(-1, 1, size))
+    y = v*.40   # Cards are 0.8 times as wide as they are long.
+    color, alpha = np.zeros((size, size, 3)), np.zeros((size, size))
+    color[:] = rgb(shade)[:3]
+    axes = [(.02,0,0,.88), (.20,0,.72,.36), (.30,0,-.70,.38), (.46,0,.66,.34), (.56,0,-.62,.32)]
+    leaves = []
+    for ax, ay, angle, length in axes:
+        dx, dy = x-ax, y-ay
+        forward = dx*math.cos(angle)+dy*math.sin(angle)
+        across = np.abs(-dx*math.sin(angle)+dy*math.cos(angle))
+        twig = (across < .006*(1-.5*forward/length)) & (forward > 0) & (forward < length)
+        color[twig] = rgb('4a3d2c')[:3]
+        alpha[twig] = 1
+        count = max(5, round(length/leaf_length*3.2))
+        for i in range(count):
+            t = length*(.20+.80*i/(count-1))
+            turn = 0 if i == count-1 else (-1)**i*rng.uniform(.55,1.15)
+            leaves.append((ax+t*math.cos(angle), ay+t*math.sin(angle), angle+turn))
+    rng.shuffle(leaves)
+    for lx, ly, angle in leaves:
+        length = leaf_length*rng.uniform(.78,1.12)
+        dx, dy = x-lx, y-ly
+        t = (dx*math.cos(angle)+dy*math.sin(angle))/length
+        across = (-dx*math.sin(angle)+dy*math.cos(angle))/(length*leaf_ratio*.5)
+        width = np.sin(math.pi*np.clip(t,0,1))**.68*(1.06-.28*np.clip(t,0,1))
+        inside = (np.abs(across) < width) & (t > 0) & (t < 1)
+        light = tip if tip and rng.random() < .28 else base
+        value = rng.uniform(.18,.80)+.22*np.exp(-np.abs(across)*14)
+        value = value+.10*np.cos((t-np.abs(across)*.15)*50)-.18*(across > 0)-.25*(np.abs(across) > width-.10)
+        value = np.clip(value,0,1)[:, :, None]
+        leaf = np.array(rgb(shade)[:3])*(1-value)+np.array(rgb(light)[:3])*value
+        color[inside] = leaf[inside]
+        alpha[inside] = 1
+    alpha[[0,-1], :] = 0
+    alpha[:, [0,-1]] = 0
+    return cutout_material(name, base, np.dstack((np.clip(color*1.25,0,1), alpha)))
+
+
+def frond_texture(name, base, shade, leaflets=30):
+    """Paint a whole palm frond: a central rib with narrow leaflets."""
+    size = 512
+    u, v = np.meshgrid(np.linspace(0, 1, size), np.linspace(-1, 1, size))
+    side = np.abs(v)
+    position = (u-.11*side)*leaflets+.5*(v > 0)
+    index = np.floor(position)
+    vary = np.sin(index*12.9+7*(v > 0))
+    reach = np.sin(math.pi*np.clip(.10+.86*u,0,1))**.55*(.90+.09*vary)
+    blade = np.abs(position-index-.5) < .40*np.clip(1-side/np.maximum(reach,.01),0,1)**.45
+    blade &= (side < reach) & (u > .09+.11*side) & (u < .985)
+    rib = (side < .030*(1-.7*u)) & (u < .96)
+    value = np.clip(.45+.22*vary+.20*side-.5*np.abs(position-index-.5),0,1)
+    value = np.where(rib,1,value)[:, :, None]
+    color = np.array(rgb(shade)[:3])*(1-value)+np.array(rgb(base)[:3])*value
+    return cutout_material(name, base, np.dstack((np.clip(color*1.3,0,1), (blade | rib).astype(float))))
+
+
 TOMATO_LEAF = leaf_texture('Tomato compound leaf', '889251', '344522', .7, compound=True)
 COTYLEDON = leaf_texture('Cotyledon', 'a4a967', '40582b', .58)
 APPLE_LEAF = leaf_texture('Apple leaf', '849357', '304624', .65, .085)
-APPLE_SHADE = leaf_texture('Apple shaded leaf', '717b48', '263d24', .65, .075)
+APPLE_SPRAY = spray_texture('Apple leaf spray', '93a45c', '3b5230', 41, .150, .62)
+APPLE_SPRAY_SHADE = spray_texture('Apple shaded leaf spray', '7d8e50', '31482a', 58, .145, .60)
+COCOA_SPRAY = spray_texture('Cocoa leaf spray', '76954f', '33502f', 73, .240, .42)
+COCOA_SPRAY_BRONZE = spray_texture('Cocoa bronze leaf spray', '6d8a4a', '304a2c', 91, .230, .42, '95694a')
+PALM_FROND = frond_texture('Coconut palm frond', '7c8b4e', '33472a')
 COCOA_LEAF = leaf_texture('Cocoa long glossy leaf', '65834a', '263c28', .77)
 BRONZE_LEAF = leaf_texture('Cocoa bronze flush', 'af7854', '51412a', .82)
 PALM_LEAF = leaf_texture('Coconut palm blade', '829154', '364a29', 1.1)
@@ -128,10 +197,9 @@ SUN_LEAF = leaf_texture('Sunflower rough leaf', '8b9a55', '384a28', .54, .095)
 FLAX_LEAF = leaf_texture('Flax narrow leaf', '77956f', '2b4b36', 1.0)
 SESAME_LEAF = leaf_texture('Sesame leaf', '87965b', '354b2a', .70, .04)
 GREEN_STEM = surface('Green stems', ('405133','657348','84915e'), 36, .68, (2,2,.55), .0009)
-BARK = surface('Fissured orchard bark', ('3c3229','695749','887463'), 19, .86, (4,4,.38), .007)
-COCOA_BARK = surface('Fine grey cacao bark', ('524a3c','7b7260','a29278'), 23, .77, (3,3,.6), .006)
-PALM_TRUNK = surface('Weathered palm trunk', ('605640','8a7c62','b0a080'), 27, .86, (2,2,2), .006)
-PALM_RING = surface('Palm leaf scar', ('5c5240','75674d','947f61'), 26, .87, relief=.002)
+BARK = surface('Fissured orchard bark', ('352c24','62533f','8a7862'), 19, .90, (4,4,.38), .007)
+COCOA_BARK = surface('Fine grey cacao bark', ('3b352c','665c4c','8f826d'), 23, .86, (3,3,.6), .006)
+PALM_TRUNK = surface('Weathered palm trunk', ('3a3328','62574a','8a7e69'), 27, .90, (2,2,2), .006)
 HUSK = surface('Fibrous brown coconut husk', ('674d31','936d44','b59365'), 36, .78, (3,3,.7), .004)
 GREEN_HUSK = surface('Green coconut husk', ('5d5c35','82864a','a29c62'), 29, .65, (3,3,.65), .002)
 TOMATO_RED = surface('Mottled ripe tomato', ('812e23','a93b29','cb5340'), 22, .44, relief=.0008)
@@ -180,16 +248,21 @@ class Plant:
         self.smooth.extend([smooth]*len(faces))
         self.uvs.extend([uvs[i] if uvs else (.5,.5) for face in faces for i in face])
 
-    def tube(self, points, radii, material, sides=7):
+    def tube(self, points, radii, material, sides=7, rough=0):
         points = [Vector(point) for point in points]
         sides = max(3, sides - self.lod*2)
         verts = []
+        right = None
         for j, (point, radius) in enumerate(zip(points, radii)):
-            tangent = points[min(j+1, len(points)-1)]-points[max(j-1, 0)]
-            _, right, back = frame(tangent)
+            tangent = (points[min(j+1, len(points)-1)]-points[max(j-1, 0)]).normalized()
+            # Carry each ring's direction up from the one below. Working it out
+            # separately per ring spins near-vertical tubes and pinches them.
+            right = frame(tangent)[1] if right is None else (right-tangent*right.dot(tangent)).normalized()
+            back = right.cross(tangent)
             for i in range(sides):
                 a = TAU*i/sides+.19
-                verts.append(point+radius*(math.cos(a)*right+math.sin(a)*back))
+                r = radius*(1+rough*(math.sin(a*3+j*.5)+.6*math.sin(a*5-j*.8)))
+                verts.append(point+r*(math.cos(a)*right+math.sin(a)*back))
         faces = []
         for row in range(len(points)-1):
             for i in range(sides):
@@ -221,6 +294,35 @@ class Plant:
                 a = row*n+col
                 faces.append((a,a+1,a+n+1,a+n))
         self.add(verts, faces, material, uvs, smooth=True)
+
+    def spray(self, at, heading, length, material, roll=0):
+        """Crossed cards of a leafy twig. Lower LODs use fewer, larger cards."""
+        cards, rows, scale = ((3,2,1), (2,1,1.12), (1,1,1.40))[self.lod]
+        direction, side, normal = frame(heading)
+        length *= scale
+        for card in range(cards):
+            a = roll+card*math.pi/cards
+            across = side*math.cos(a)+normal*math.sin(a)
+            verts, uvs = [], []
+            for row in range(rows+1):
+                t = row/rows
+                middle = Vector(at)+direction*length*t-UP*length*.16*t*t
+                for column in (-1,1):
+                    verts.append(middle+across*(length*.40*column))
+                    uvs.append((t,(column+1)/2))
+            self.add(verts,[(r*2,r*2+1,r*2+3,r*2+2) for r in range(rows)],material,uvs,smooth=True)
+
+    def frond(self, path, width, material):
+        """A palm frond along a curve, folded down either side of its rib."""
+        verts, uvs = [], []
+        for row, point in enumerate(path):
+            tangent = path[min(row+1,len(path)-1)]-path[max(row-1,0)]
+            _, side, normal = frame(tangent)
+            for column in (-1,0,1):
+                verts.append(point+side*(width*.5*column)-normal*(width*.22*abs(column)))
+                uvs.append((row/(len(path)-1),(column+1)/2))
+        faces = [(r*3+c,r*3+c+1,r*3+c+4,r*3+c+3) for r in range(len(path)-1) for c in (0,1)]
+        self.add(verts,faces,material,uvs,smooth=True)
 
     def fruit(self, center, axis, width, height, material, shape='round', lobes=0, rotation=0):
         direction, right, back = frame(axis)
@@ -351,151 +453,181 @@ def tomato(plant, stage):
                     plant.leaf(center+UP*(size*.33),radial(s*TAU/4,.99,-.06),.021,.009,COTYLEDON,key=s==0)
 
 
-def leaf_spray(plant, rng, at, heading, count, size, species, offset=0):
+def curve(points, steps):
+    """Smooth a short list of points into a Catmull-Rom curve."""
+    points = [Vector(p) for p in points]
+    padded = [points[0]*2-points[1], *points, points[-1]*2-points[-2]]
+    result = []
+    for a, b, c, d in zip(padded, padded[1:], padded[2:], padded[3:]):
+        for step in range(steps):
+            t = step/steps
+            result.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t))
+    return result+[points[-1]]
+
+
+def along(path, t):
+    position = min(max(t, 0), .9999)*(len(path)-1)
+    index = int(position)
+    return path[index].lerp(path[index+1], position-index)
+
+
+def at_height(path, z):
+    """The point where an upright path reaches height z."""
+    for low, high in zip(path, path[1:]):
+        if low.z <= z <= high.z:
+            return low.lerp(high, (z-low.z)/max(high.z-low.z, 1e-6))
+    return path[-1].copy()
+
+
+def orchard_sapling(plant, species):
+    apple = species == 'apple'
+    rng = random.Random(334 if apple else 987)
+    height = 1.02 if apple else .94
+    stem = curve([(0,0,-.06),(.012,.006,height*.3),(-.012,.018,height*.65),(.015,.012,height)], 3)
+    plant.tube(stem,[.018*(1-.8*i/(len(stem)-1)) for i in range(len(stem))],BARK if apple else COCOA_BARK,7)
+    count = 17 if apple else 13
     for i in range(count):
-        a = heading + ((-1)**i)*rng.uniform(.39,1.36) + offset
-        reach = (.035 + i*.014)*size/.19
-        origin = Vector(at)+radial(heading,reach,i*.014*size/.19)
-        if species == 'apple':
-            material = APPLE_LEAF if rng.random() < .58 else APPLE_SHADE
-            width = .62
-            droop = .028
-        else:
-            material = BRONZE_LEAF if i>=count-2 and rng.random()<.44 else COCOA_LEAF
-            width = .51
-            droop = .089
-        length = size*rng.uniform(.73,1.22)
-        plant.leaf(origin,radial(a,1,rng.uniform(-.21,.60)),length,length*width,
-                   material,length*.14,droop*length/.22,rng.uniform(-.55,.55),i==count-1)
+        t = .34+.64*i/(count-1)
+        a = i*2.4+rng.uniform(-.25,.25)
+        at = along(stem,t)
+        end = at+radial(a,rng.uniform(.05,.14)*(1.25-t),rng.uniform(.03,.07))
+        plant.tube([at,end],[.005,.002],GREEN_STEM,4)
+        length = (.15 if apple else .25)*rng.uniform(.8,1.15)
+        material = APPLE_LEAF if apple else (BRONZE_LEAF if t > .85 else COCOA_LEAF)
+        plant.leaf(end,radial(a,1,.25),length,length*(.6 if apple else .42),material,.02,
+                   .02 if apple else .10,rng.uniform(-.3,.3),key=True)
 
 
 def orchard(plant, stage, species):
     apple = species == 'apple'
-    rng = random.Random(334 if apple else 987)
-    wood = BARK if apple else COCOA_BARK
     if stage == 0:
-        height = .49 if apple else .54
-        crown = Vector((-.014,.031,height*.91))
-        plant.tube([(0,0,-.002),(.017,.005,height*.35),crown,(.024,.024,height)],
-                   [.012,.009,.005,.0024],wood,7)
-        for i in range(7 if apple else 6):
-            z = height*(.40+.08*i)
-            at = Vector((.01,.020,z))
-            a = i*2.41
-            end = at+radial(a,.045+(.024 if i%2 else 0),.017)
-            plant.tube([at,end],[.0028,.0013],GREEN_STEM,4)
-            length = (.112 if apple else .177) * rng.uniform(.77,1.12)
-            material = APPLE_LEAF if apple else (BRONZE_LEAF if i>3 else COCOA_LEAF)
-            plant.leaf(end,radial(a,1,.29),length,length*.57,material,.025,.015 if apple else .09,.20,key=True)
+        orchard_sapling(plant,species)
         return
+    rng = random.Random((334 if apple else 987)+stage*17)
+    grown = stage == 2
+    wood = BARK if apple else COCOA_BARK
+    # The crown tips reach about 5 m (young) and 6 m (fruiting) for both trees.
+    height = ((4.50,5.35) if apple else (4.30,5.10))[stage-1]
+    reach = ((1.75,2.20) if apple else (1.50,1.85))[stage-1]
+    radius = ((.145,.190) if apple else (.115,.150))[stage-1]
+    size = ((.90,.98) if apple else (.94,1.02))[stage-1]
+    sprays = (APPLE_SPRAY, APPLE_SPRAY_SHADE) if apple else (COCOA_SPRAY, COCOA_SPRAY_BRONZE)
 
-    height = ((1.46,1.77) if apple else (1.37,1.67))[stage-1]
-    reach = ((.52,.64) if apple else (.47,.61))[stage-1]
-    trunk = [Vector((0,0,-.003)),Vector((.019,-.021,height*.26)),Vector((-.035,.019,height*.55)),
-             Vector((.036,.032,height*.79)),Vector((-.058,.061,height*.94))]
-    radius = (.068 if apple else .052) * (1 if stage==2 else .86)
-    plant.tube(trunk,[radius,radius*.81,radius*.59,radius*.34,radius*.12],wood,10)
-    for angle in (.4,2.33,4.6):
-        plant.tube([(0,0,radius*.63),radial(angle,radius*1.1,radius*.17),radial(angle,radius*2.05,.002)],
-                   [radius*.43,radius*.25,.0024],wood,6)
-    locations = []
-    for i in range(7 if apple else 6):
-        a = i*2.38 + rng.uniform(-.28,.32)
-        level = (.45+i*.055 if apple else .54+(i%3)*.081)
-        base = Vector((.015,-.014,height*level))
-        spread = reach*rng.uniform(.73,1.08)*(1-i*.042 if apple else 1)
-        bend = base+radial(a,spread*.47,height*rng.uniform(.08,.20))
-        end = base+radial(a,spread,height*rng.uniform(.18,.26))
-        plant.tube([base,bend,end],[radius*.51,radius*.27,.0034],wood,7)
-        for j, split in enumerate((-.48,.43,.02)):
-            start = bend.lerp(end,.18+j*.28)
-            tip = start+radial(a+split,reach*rng.uniform(.32,.49),height*rng.uniform(.075,.167))
-            plant.tube([start, start.lerp(tip,.55)+UP*.033, tip], [radius*.18,.0052,.0019], wood,5)
-            leaf_spray(plant,rng,tip,a+split,8 if apple else 5,.163 if apple else .232,species)
-            leaf_spray(plant,rng,start.lerp(tip,.60),a+split+(j-1)*.37,6 if apple else 4,
-                       .138 if apple else .199,species,.20)
-            if apple:
-                leaf_spray(plant,rng,start.lerp(tip,.35),a+split+.97,4,.119,species)
-            locations.append((tip,a,j))
-    leaf_spray(plant,rng,trunk[-1],1.2,8,.146 if apple else .196,species)
-    leaf_spray(plant,rng,trunk[-2],-1.7,7,.129 if apple else .186,species)
-    if stage != 2:
+    lean = radius*.8
+    trunk = curve([(0,0,-.18),(0,0,.04),(lean,-lean*.6,height*.22),(-lean*.4,lean*.5,height*.45),
+                   (lean*.9,lean*.7,height*.68),(0,lean,height*.9)], 3)
+
+    def trunk_radius(z):
+        z = max(z, 0)
+        return radius*(1+.65*math.exp(-z/(radius*1.6)))*max(.12, 1-1.02*(z/height)**1.15)
+
+    plant.tube(trunk,[trunk_radius(p.z) for p in trunk],wood,12,rough=.09)
+    roots = 4 if grown else 3
+    for i in range(roots):
+        a = i*TAU/roots+rng.uniform(-.4,.4)
+        plant.tube([(0,0,radius*1.1),radial(a,radius*1.7,radius*.25),radial(a,radius*3.1,-radius*.7)],
+                   [radius*.62,radius*.42,radius*.12],wood,7)
+
+    tips = []
+    limbs = ((11,13) if apple else (10,12))[stage-1]
+    twigs = 5 if grown else 4
+    for i in range(limbs):
+        a = i*2.4+rng.uniform(-.25,.25)
+        level = (.30 if apple else .38)+(.50 if apple else .44)*i/(limbs-1)
+        base = at_height(trunk,level*height)
+        spread = reach*rng.uniform(.88,1.05)*(1.1-.80*(level-.3))
+        rise = height*rng.uniform(.15,.23)
+        limb = curve([base,base+radial(a,spread*.38,rise*.30),
+                      base+radial(a+rng.uniform(-.2,.2),spread*.75,rise*.75),
+                      base+radial(a+rng.uniform(-.25,.25),spread,rise)], 2)
+        thick = trunk_radius(base.z)*.62
+        plant.tube(limb,[thick*(1-.84*j/(len(limb)-1)) for j in range(len(limb))],wood,8)
+        for j in range(twigs):
+            start = along(limb,.34+.60*j/(twigs-1))
+            turn = a+(-1)**(i+j)*rng.uniform(.5,1.1)
+            twig = reach*rng.uniform(.22,.36)
+            tip = start+radial(turn,twig,twig*rng.uniform(.15,.75))
+            plant.tube([start,start.lerp(tip,.5)+UP*twig*.08,tip],[thick*.30,thick*.18,.004],wood,5)
+            plant.spray(start.lerp(tip,.35),radial(turn,1,rng.uniform(-.1,.5)),size*rng.uniform(.85,1.15),
+                        sprays[(i+j)%2],rng.uniform(-.6,.6))
+            plant.spray(tip-radial(turn,twig*.25),radial(turn+rng.uniform(-.7,.7),1,rng.uniform(-.35,.45)),
+                        size*rng.uniform(.8,1.1),sprays[j%2],rng.uniform(-.6,.6))
+            tips.append((tip,turn))
+        # Fill the inside of the crown so the branches don't end in separate clumps.
+        for j,t in enumerate((.36,.52,.68,.84)):
+            plant.spray(along(limb,t),radial(a+(-1)**j*.9,1,.35+.25*(j%2)),size*rng.uniform(.9,1.1),
+                        sprays[j%2],rng.uniform(-.5,.5))
+    for i in range(7 if grown else 5):
+        plant.spray(along(trunk,.88+.02*(i%5)),radial(i*2.4,1,.55+.3*(i%3)),size*rng.uniform(.8,1),
+                    sprays[i%2],rng.uniform(-.5,.5))
+    if not grown:
         return
     if apple:
-        for i,(tip,a,j) in enumerate(locations):
-            if (j==2 or i%4==3) and i not in (2,11):
+        for i,(tip,a) in enumerate(tips):
+            if i%2:
                 continue
-            center=tip+radial(a,.043,-.083-(i%3)*.022)
-            size=rng.uniform(.080,.106)
-            plant.tube([tip,center+UP*(size*.41)],[.0026,.0017],BARK,4)
-            plant.fruit(center,UP,size,size*.92,APPLE_BLUSH if i%6==0 else APPLE_RED,'apple',5,.31*i)
+            width = rng.uniform(.120,.145)
+            center = tip+radial(a+rng.uniform(-.4,.4),.32,-rng.uniform(.28,.48))
+            plant.tube([tip-radial(a,.03),center+UP*width*.41],[.007,.004],BARK,4)
+            plant.fruit(center,UP,width,width*.92,APPLE_BLUSH if i%6==0 else APPLE_RED,'apple',0,.31*i)
     else:
-        for i,(a,z,lean) in enumerate([(-1.48,.51,.39),(-.22,.67,.56),(-2.77,.75,.45),(2.39,.81,.52),(.76,1.04,.62),(-1.08,1.13,.68)]):
-            base = radial(a,.032,z)
-            axis = radial(a,lean,-.91).normalized()
-            length = rng.uniform(.205,.267)
-            width = rng.uniform(.095,.122)
-            center = base+axis*length*.56
-            plant.tube([base,center-axis*length*.44],[.010,.0055],COCOA_BARK,5)
-            plant.fruit(center,axis,width,length,POD_OCHRE if i%3==1 else POD_RED,'pod',5,.18*i)
+        # Cocoa pods grow straight from the trunk.
+        for i in range(11):
+            z = .60+i*.21
+            a = i*2.4+.3
+            base = at_height(trunk,z)+radial(a,trunk_radius(z)*.85)
+            direction = radial(a,.55,-.85).normalized()
+            length, width = rng.uniform(.21,.26), rng.uniform(.10,.125)
+            center = base+direction*(length*.5+.035)
+            plant.tube([base-direction*.02,center-direction*length*.44],[.012,.007],COCOA_BARK,5)
+            plant.fruit(center,direction,width,length,POD_OCHRE if i%3==1 else POD_RED,'pod',5,.18*i)
 
 
 def coconut(plant, stage):
-    rng = random.Random(190)
+    rng = random.Random(190+stage)
     if stage == 0:
-        first = len(plant.verts)
-        plant.fruit((0,0,.064),(.67,.27,.56),.174,.208,HUSK,'pod',3)
-        plant.tube([(.017,0,.112),(.033,.010,.242),(.028,.021,.287)],[.020,.014,.006],GREEN_STEM)
-        for a,tilt,length in [(-1.23,.95,.327),(2.63,.74,.268),(.23,1.62,.303),(4.22,.79,.242)]:
-            plant.leaf((.030,.012,.245),radial(a,1,tilt),length,length*.30,PALM_LEAF,.042,.020,.20,key=True)
-        for vertex in plant.verts[first:]:
-            vertex.z += .024
+        plant.fruit((0,0,.07),(.67,.27,.56),.20,.24,HUSK,'pod',3)
+        plant.tube([(.015,0,.10),(.03,.01,.22),(.03,.02,.36)],[.028,.022,.010],GREEN_STEM)
+        for a,tilt,length in [(-1.23,1.5,.80),(2.63,1.2,.72),(.63,2.4,.85),(4.22,1.0,.62),(1.7,1.0,.58)]:
+            plant.leaf((.03,.015,.30),radial(a,1,tilt),length,length*.24,PALM_LEAF,.05,.14,.2,key=True)
         return
 
-    top = 1.14 if stage==1 else 1.98
-    stem = [Vector((.017*math.sin(t*2)+.14*t*t,.025*t,top*t)) for t in np.linspace(0,1,10)]
-    trunk_radius = (.104 if stage==1 else .131)
-    plant.tube(stem,[trunk_radius*(1.15-.51*i/(len(stem)-1)) for i in range(len(stem))], PALM_TRUNK,10)
-    count = (13,21)[stage-1]
-    for i in range(1,count):
-        if plant.lod==2 and i%3:
-            continue
-        t=i/count
-        p = Vector((.017*math.sin(t*2)+.14*t*t,.025*t,top*t))
-        radius=trunk_radius*(1.153-.51*t)
-        plant.tube([p-UP*.006,p,p+UP*.006],[radius*.99,radius*1.025,radius*.99],PALM_RING,9)
+    grown = stage == 2
+    # The crown adds the rest, for about 7.5 m (young) and 9 m (fruiting) overall.
+    top = 7.75 if grown else 6.40
+    bend = .85 if grown else .60
+    radius = .165 if grown else .145
+    count = ((56,28,12) if grown else (46,24,10))[plant.lod]
+    stem, radii = [], []
+    for i in range(count+1):
+        t = i/count
+        z = -.18+(top+.18)*t
+        stem.append(Vector((bend*t*t,.12*bend*math.sin(t*3),z)))
+        ring = 1.05 if i%2 and plant.lod < 2 else 1
+        radii.append(radius*ring*(1-.38*t+.75*math.exp(-max(z,0)/.30)))
+    plant.tube(stem,radii,PALM_TRUNK,12,rough=.03)
     crown = stem[-1]
-    plant.tube([crown-UP*.097,crown,crown+UP*.099],[trunk_radius*.66,trunk_radius*.76,.045],GREEN_STEM,9)
-    for i in range(7 if stage==1 else 10):
-        a=i*2.395+rng.uniform(-.16,.18)
-        length = rng.uniform(.54,.81) if stage==1 else rng.uniform(.76,1.05)
-        lift = rng.uniform(.20,.41)
-        fall = rng.uniform(.14,.29) + .045*(i%3)
-
-        def frond(t):
-            return crown+radial(a,length*t,lift*math.sin(t*2.42)-fall*t*t)
-
-        if stage==1 and i in (0,2,5):
-            plant.leaf(crown,radial(a,1,.34),length,length*.23,PALM_LEAF,.14,.16,i*.09,key=True)
-            continue
-        path = [frond(j/6) for j in range(7)]
-        plant.tube(path,[(.013 if stage==1 else .017)*(1-j*.151) for j in range(7)],GREEN_STEM,5)
-        for j in range(11 if stage==2 else 8):
-            t=.20+j*(.064 if stage==2 else .086)
-            longest=length*(.28*math.sin(math.pi*t)**.74+.037)
-            for side in (-1,1):
-                at=frond(t+.009*side)
-                heading=radial(a+side*(.93-.25*t),1,-.60-.18*t)
-                blade=longest*rng.uniform(.84,1.10)
-                plant.leaf(at,heading,blade,blade*.19,PALM_LEAF,.020,blade*.31,side*.34,j in (1,6))
-        plant.leaf(frond(.86),radial(a,1,-.57),length*.21,length*.037,PALM_LEAF,.012,.01,key=True)
-    for i in range(3):
-        plant.leaf(crown,radial(i*2.42,.25,1),.394 if stage==2 else .30,.054,PALM_LEAF,.06,.028,key=True)
-    if stage==2:
-        for i,(a,z,reach) in enumerate([(-1.32,-.207,.171),(-2.62,-.253,.171),(-.28,-.225,.171),(.95,-.171,.156),(2.22,-.213,.14)]):
-            center=crown+radial(a,reach,z)
-            plant.tube([crown-UP*.016,center+UP*.08],[.012,.004],GREEN_STEM,6)
-            plant.fruit(center,radial(a,.43,-1),.152,.200,HUSK if i in (0,3) else GREEN_HUSK,'pod',3)
+    plant.tube([crown-UP*.30,crown,crown+UP*.28],[radius*.66,radius*.95,.05],GREEN_STEM,9)
+    fronds = 27 if grown else 21
+    segments = (8,6,4)[plant.lod]
+    for i in range(fronds):
+        a = i*2.4+rng.uniform(-.15,.15)
+        age = i/(fronds-1)
+        length = (rng.uniform(2.3,2.8) if grown else rng.uniform(2.0,2.4))*(.80+.20*math.sin(math.pi*age))
+        # Young fronds stand up in the middle, and old ones hang down around them.
+        angle = 1.12-1.30*age
+        path = [crown+UP*(.12-.22*age)]
+        for _ in range(segments):
+            path.append(path[-1]+radial(a,math.cos(angle),math.sin(angle))*(length/segments))
+            angle = max(angle-(1.15+.35*age)/segments,-1.45)
+        plant.frond(path,length*.38,PALM_FROND)
+        plant.tube(path[:-1],[(.028 if grown else .020)*(1-.8*j/(segments-1)) for j in range(segments)],GREEN_STEM,5)
+    if grown:
+        for i in range(9):
+            a = i*2.4
+            center = crown+radial(a,.27+.05*(i%2),-.26-.10*(i%3))
+            plant.tube([crown-UP*.05,center+UP*.11],[.018,.008],GREEN_STEM,5)
+            plant.fruit(center,radial(a,.35,-1),.20,.25,HUSK if i%3==0 else GREEN_HUSK,'pod',3)
 
 
 def sunflower(plant):
@@ -651,7 +783,8 @@ for species, (build, stages) in SPECIES.items():
                 span = max(max(b-a for a,b in zip(low,high)), .20)
                 review_bounds[name] = (low,high)
                 environment(scene,span*1.28,span,(0,0,max_z*.46),(span*.55,-span*2.6,span*1.65))
-            print(f'{obj.name}: {obj["Triangles"]} triangles',flush=True)
+            top = max(point.z for point in plant.verts)
+            print(f'{obj.name}: {obj["Triangles"]} triangles, {top:.2f} m tall',flush=True)
         models[name] = collection
 
 
@@ -659,6 +792,7 @@ SOIL = surface('Leaf-mixed forest soil',('292623','514638','695c48'),32,.93,(1,1
 DESERT = surface('Desert dust and grit',('514333','78624b','a18565'),27,.92,(1,1,.8),.020)
 FLOOR = surface('Neutral review background',('383c39','505751','676e61'),3,.91,relief=.001)
 DRY_GRASS = surface('Dry grass blades',('6e623d','948760','aca171'),32,.82,relief=.001)
+PLAYER = surface('Player height reference',('b5622f','c8743c','d88a52'),3,.9,relief=0)
 LITTER = surface('Leaf litter',('3c2e22','64503a','8b7657'),38,.92,relief=.002)
 
 
@@ -702,7 +836,33 @@ def plot(scene,x,span,material,seed,grass):
     ground.object('Ground and litter · review only',scene.collection)
 
 
-def lineup(title,names,spacing,span,view_height,desert=False):
+PLAYER_HEIGHT = 1.8
+
+
+def player_reference(scene, x, y):
+    """A plain, player-sized figure with a height label. Only in the review scenes."""
+    figure = Plant(0)
+    at = Vector((x,y,0))
+    for side in (-1,1):
+        figure.tube([at+Vector((side*.11,0,0)),at+Vector((side*.10,0,.48)),at+Vector((side*.09,0,.92))],
+                    [.055,.065,.085],PLAYER,10)
+        figure.tube([at+Vector((side*.20,0,1.44)),at+Vector((side*.27,0,1.12)),at+Vector((side*.28,-.04,.82))],
+                    [.052,.045,.035],PLAYER,10)
+    figure.tube([at+UP*z for z in (.86,1.00,1.25,1.45,1.52,1.60)],[.15,.16,.18,.20,.07,.06],PLAYER,12)
+    figure.fruit(at+UP*(PLAYER_HEIGHT-.13),UP,.20,.26,PLAYER)
+    figure.object('Player height · review only',scene.collection)
+    data = bpy.data.curves.new('Player height label','FONT')
+    data.body = f'Player {PLAYER_HEIGHT} m'
+    data.align_x = 'CENTER'
+    data.size = scene.camera.data.ortho_scale*.016
+    data.materials.append(PLAYER)
+    label = bpy.data.objects.new('Player height label',data)
+    label.location = at+UP*(PLAYER_HEIGHT+.12)
+    label.rotation_euler = scene.camera.rotation_euler
+    scene.collection.objects.link(label)
+
+
+def lineup(title,names,spacing,span,view_height,desert=False,player=False):
     scene = bpy.data.scenes.new(title)
     distance = spacing
     environment(scene,spacing*3.08,distance,(0,0,view_height),(0,-distance*5.5,view_height+distance*1.42))
@@ -725,15 +885,18 @@ def lineup(title,names,spacing,span,view_height,desert=False):
     vertical = (max(projected)-min(projected))*1.115
     aspect = scene.render.resolution_x/scene.render.resolution_y
     scene.camera.data.ortho_scale = max(scene.camera.data.ortho_scale, vertical*aspect)
+    if player:
+        for i in range(len(names)):
+            player_reference(scene,(i-1)*spacing-span*1.2,-span*.9)
     scene['Review spacing'] = spacing
     return scene
 
 
 reviews = {
     'tomato-stages': lineup('Review · Tomato', ['TomatoSeedling','TomatoGrowth','TomatoHarvest'], .98,.475,.29),
-    'apple-stages': lineup('Review · Apple', ['AppleSapling','AppleYoung','AppleFruiting'], 2.02,.95,.87),
-    'coconut-stages': lineup('Review · Coconut', ['CoconutSapling','CoconutYoung','CoconutFruiting'], 2.42,1.06,1.11,True),
-    'cocoa-stages': lineup('Review · Cocoa', ['CocoaSapling','CocoaYoung','CocoaFruiting'], 2.02,.95,.85,True),
+    'apple-stages': lineup('Review · Apple', ['AppleSapling','AppleYoung','AppleFruiting'], 7.0,2.2,3.0,player=True),
+    'coconut-stages': lineup('Review · Coconut', ['CoconutSapling','CoconutYoung','CoconutFruiting'], 5.6,1.9,4.5,True,player=True),
+    'cocoa-stages': lineup('Review · Cocoa', ['CocoaSapling','CocoaYoung','CocoaFruiting'], 7.0,2.2,3.0,True,player=True),
     'forest-forage': lineup('Review · Forest forage', ['SunflowerWild','FlaxWild','SesameWild'], 1.35,.58,.51),
 }
 

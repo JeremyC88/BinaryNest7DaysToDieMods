@@ -38,7 +38,7 @@ def make_foliage_atlas(directory):
     cutouts = sorted((mat for mat in bpy.data.materials if mat.name.endswith(' cutout')),
                      key=lambda mat: mat.name)
     assert 0 < len(cutouts) <= 16
-    tile, padding = 256, 8
+    tile, padding = 512, 8
     size = tile * 4
     pixels = np.zeros((size, size, 4), dtype=np.float32)
     regions = {}
@@ -57,6 +57,19 @@ def make_foliage_atlas(directory):
     atlas.pixels.foreach_set(pixels.ravel())
     save_png(atlas, directory)
     return regions
+
+
+def round_canopy_normals(mesh):
+    """Light the leaf cards as one rounded canopy, not as separate flat cards."""
+    points = np.array([vertex.co for vertex in mesh.vertices])
+    low, high = points.min(axis=0), points.max(axis=0)
+    center = (low + high) / 2
+    center[2] = low[2] + (high[2] - low[2]) * 0.3
+    normals = (points - center) / np.maximum((high - low) / 2, 0.01)
+    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-6)
+    normals[:, 2] += 0.4
+    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-6)
+    mesh.normals_split_custom_set_from_vertices(normals.tolist())
 
 
 def split_mesh(source, name, scene, regions, leaf_material=None):
@@ -95,17 +108,41 @@ def split_mesh(source, name, scene, regions, leaf_material=None):
         polygon.use_smooth = smooth
     result.uv_layers.new(name='UVMap').data.foreach_set('uv', np.array(uvs, dtype=np.float32).ravel())
     result.update()
+    if leaf_material and source.name.split('_')[0].endswith(('Young', 'Fruiting')):
+        round_canopy_normals(result)
     obj = bpy.data.objects.new(name, result)
     scene.collection.objects.link(obj)
     return obj
+
+
+def check_uv_coverage(obj):
+    uv = obj.data.uv_layers.active.data
+    area = 0
+    for polygon in obj.data.polygons:
+        points = [uv[i].uv for i in polygon.loop_indices]
+        area += abs(sum(a.x * b.y - b.x * a.y for a, b in zip(points, points[1:] + points[:1]))) / 2
+    print(f'  {obj.name}: UVs cover {area:.1%}', flush=True)
+    if area < 0.02:
+        raise RuntimeError(f'{obj.name}: UVs cover only {area:.2%} of its texture.')
+
+
+def check_painted(image):
+    pixels = np.empty(len(image.pixels), dtype=np.float32)
+    image.pixels.foreach_get(pixels)
+    painted = (pixels.reshape(-1, 4)[:, :3].max(axis=1) > 0.005).mean()
+    if painted < 0.02:
+        raise RuntimeError(f'{image.name}: only {painted:.2%} of the bake is painted.')
 
 
 def bake_albedo(obj, directory, name, size):
     select_only([obj])
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(island_margin=0.018, margin_method='FRACTION')
+    # Keep the gaps near 1.5 pixels. With a big fixed fraction, the hundreds of islands
+    # on a full-size tree leave no room and shrink to nothing, so the bake is black.
+    bpy.ops.uv.smart_project(island_margin=1.5 / size, margin_method='FRACTION')
     bpy.ops.object.mode_set(mode='OBJECT')
+    check_uv_coverage(obj)
 
     image = bpy.data.images.new(name, size, size, alpha=False)
     materials = list(obj.data.materials)
@@ -127,6 +164,7 @@ def bake_albedo(obj, directory, name, size):
         changes.append((tree, surface, original, emission, target))
     try:
         bpy.ops.object.bake(type='EMIT', margin=max(2, size // 128), margin_type='EXTEND')
+        check_painted(image)
         save_png(image, directory)
     finally:
         for tree, surface, original, emission, target in changes:
@@ -157,6 +195,8 @@ def main(directory):
             assert len(solid.data.polygons) + len(leaves.data.polygons) == len(original.data.polygons)
             largest = stage.endswith(('Harvest', 'Fruiting', 'Wild'))
             size = (512 if largest else 256, 256, 128)[lod]
+            if stage.endswith(('Young', 'Fruiting')):
+                size = (1024, 1024, 512)[lod]
             bake_albedo(solid, directory, f'{stage}Albedo{lod}', size)
             objects.extend((solid, leaves))
         select_only(objects)

@@ -22,6 +22,8 @@ Shader "BinaryNest/CropWind"
         _Cutoff ("Alpha cutoff (cut-out leaf cards)", Range(0, 1)) = 0.5
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull (Off for leaf cards)", Float) = 2
 
+        [Toggle] _FlipBack ("Flip normals on back faces (off for tree canopies)", Float) = 1
+
         [Header(Wind)]
         _SwayHeight ("Full sway at height (m)", Float) = 0.5
         _SwayStrength ("Sway distance (m)", Float) = 0.05
@@ -48,6 +50,7 @@ Shader "BinaryNest/CropWind"
         fixed4 _Color;
         half _Glossiness;
         half _Metallic;
+        float _FlipBack;
         float _SwayHeight;
         float _SwayStrength;
         float _SwayIdle;
@@ -100,7 +103,8 @@ Shader "BinaryNest/CropWind"
             o.Smoothness = _Glossiness;
             o.Alpha = c.a;
             // Back of a double-sided card: flip the normal so it's lit correctly.
-            o.Normal = float3(0, 0, IN.facing > 0 ? 1 : -1);
+            // Tree canopies have rounded normals that suit both sides, so they don't flip.
+            o.Normal = float3(0, 0, IN.facing > 0 || _FlipBack < 0.5 ? 1 : -1);
         }
         ENDCG
     }

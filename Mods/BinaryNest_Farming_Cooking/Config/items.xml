@@ -5,7 +5,7 @@
 			<property name="Extends" value="foodCornBread"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodBreadDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="10"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
@@ -16,7 +16,7 @@
 			<property name="Extends" value="foodCornBread"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodCheeseDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="8"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
@@ -27,7 +27,7 @@
 			<property name="Extends" value="foodGrilledMeat"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodChickenMeatDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="15"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="5"/>
@@ -68,7 +68,7 @@
 			<property name="Extends" value="foodCornOnTheCob"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodTrailMixDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="12"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".foodStaminaBonusAdd" operation="add" value="5"/>
@@ -80,7 +80,7 @@
 			<property name="Extends" value="foodTunaFishGravyToast"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodBeansOnToastDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="20"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="5"/>
@@ -92,7 +92,7 @@
 			<property name="Extends" value="foodChiliDog"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMeatBurgerDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -105,7 +105,7 @@
 			<property name="Extends" value="foodChiliDog"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodVeggieBurgerDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="35"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -118,7 +118,7 @@
 			<property name="Extends" value="foodChiliDog"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMeatballSubDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -131,7 +131,7 @@
 			<property name="Extends" value="foodShamSandwich"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodEggMayoSandwichDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="30"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="10"/>
@@ -143,7 +143,7 @@
 			<property name="Extends" value="foodShamSandwich"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodChickenMayoSandwichDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="30"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="10"/>
@@ -155,7 +155,7 @@
 			<property name="Extends" value="foodTunaFishGravyToast"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodTunaMeltDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="30"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="10"/>
@@ -167,7 +167,7 @@
 			<property name="Extends" value="foodPumpkinPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMargheritaPizzaDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -179,7 +179,7 @@
 			<property name="Extends" value="foodPumpkinPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMeatFeastPizzaDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="55"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="20"/>
@@ -192,7 +192,7 @@
 			<property name="Extends" value="foodPumpkinPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodVeggiePizzaDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -204,7 +204,7 @@
 			<property name="Extends" value="foodPumpkinPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodCalzoneDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="45"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -217,7 +217,7 @@
 			<property name="Extends" value="foodSpaghetti"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodTunaPastaBakeDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="45"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -230,7 +230,7 @@
 			<property name="Extends" value="foodSpaghetti"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodChickenMushroomPastaDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -243,7 +243,7 @@
 			<property name="Extends" value="foodSpaghetti"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMacAndCheeseDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -255,7 +255,7 @@
 			<property name="Extends" value="foodShepardsPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodLasagneDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="60"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="25"/>
@@ -268,7 +268,7 @@
 			<property name="Extends" value="foodSpaghetti"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodPumpkinRavioliDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -281,7 +281,7 @@
 			<property name="Extends" value="foodCornBread"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodSausageRollDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="20"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="5"/>
@@ -293,7 +293,7 @@
 			<property name="Extends" value="foodShepardsPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodPastyDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="40"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="15"/>
@@ -306,7 +306,7 @@
 			<property name="Extends" value="foodBlueberryPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodApplePieDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="50"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="20"/>
@@ -319,7 +319,7 @@
 			<property name="Extends" value="foodBlueberryPie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodAppleCrumbleDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="50"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="20"/>
@@ -332,7 +332,7 @@
 			<property name="Extends" value="foodPumpkinCheesecake"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodCarrotCakeDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="50"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="20"/>
@@ -345,7 +345,7 @@
 			<property name="Extends" value="foodCornBread"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodCoconutMacaroonsDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="15"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="5"/>
@@ -358,7 +358,7 @@
 			<property name="Extends" value="drinkJarYuccaJuice"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="drinkJarAppleJuiceDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="3"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="30"/>
@@ -370,7 +370,7 @@
 			<property name="Extends" value="drinkJarYuccaJuice"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="drinkJarCarrotJuiceDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="3"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="30"/>
@@ -382,7 +382,7 @@
 			<property name="Extends" value="drinkJarYuccaJuice"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="drinkJarTomatoJuiceDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="3"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="30"/>
@@ -394,7 +394,7 @@
 			<property name="Extends" value="drinkJarPureMineralWater"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="drinkCoconutWaterDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property class="Action0">
 				<property name="Create_item" value=""/>
 				<property name="Use_jar_refund" value="false"/>
@@ -409,7 +409,7 @@
 			<property name="Extends" value="drinkYuccaJuiceSmoothie"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="drinkCoconutSmoothieDesc"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="15"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="40"/>
@@ -423,6 +423,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodWheatFlourDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -431,6 +432,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodDoughDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -439,6 +441,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodPastryDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -447,6 +450,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodPastaDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -455,6 +459,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodTomatoSauceDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -463,6 +468,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodVinegarDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -471,6 +477,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMayonnaiseDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -479,6 +486,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodCoconutOilDesc"/>
+			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
 		</item>
@@ -493,7 +501,7 @@
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
 			<property name="EconomicValue" value="60"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
 		<item name="toolPastaMaker">
@@ -506,7 +514,7 @@
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
 			<property name="EconomicValue" value="300"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
 		<item name="toolFruitPress">
@@ -519,7 +527,7 @@
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
 			<property name="EconomicValue" value="300"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
 		<item name="toolFermentingCrock">
@@ -532,7 +540,7 @@
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
 			<property name="EconomicValue" value="80"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
 		<item name="toolBakingTray">
@@ -545,7 +553,7 @@
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
 			<property name="EconomicValue" value="80"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
 		<item name="toolPizzaStone">
@@ -558,7 +566,7 @@
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
 			<property name="EconomicValue" value="120"/>
-			<property name="UnlockedBy" value="craftingFood"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
 		<item name="cookPlantBasedDairyBook">
@@ -573,4 +581,14 @@
 		</item>
 
 	</append>
+
+	<!-- Home Cooking Weekly raises Expanded Cooking as well as Food. This matches both the normal
+	     level and the Nerd outfit's bonus level. insertAfter keeps the bonus inside its own check. -->
+	<insertAfter xpath="/items/item[@name='foodSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingFood']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingExpandedCooking" level="1"/>
+	</insertAfter>
+	<!-- The developer magazine that maxes every crafting skill. -->
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingFood']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingExpandedCooking" level="51" show_message="false"/>
+	</insertAfter>
 </configs>

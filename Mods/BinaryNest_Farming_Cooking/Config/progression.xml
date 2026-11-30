@@ -1,23 +1,77 @@
 <configs>
 	<!--
-		Recipe unlocks on the vanilla Food crafting skill (craftingFood, levels 0-100,
-		raised by reading Home Cooking Weekly). Levels come from the Unlocks table in
+		Two crafting skills unlock our recipes. Levels come from the Unlocks table in
 		docs/roadmap/expanded-cooking.md.
+		  craftingExpandedCooking (our skill, Home Cooking Weekly): foods, drinks and ingredients
+		  craftingWorkstations (vanilla, Forge Ahead): the two stations and their tool add-ons
 
 		Each passive_effect unlocks the recipes named in its tags from that level on.
+		The display_entry rows give the level shown on each recipe and the unlocks on the
+		skill's page, so keep both lists the same. Each item's UnlockedBy names its skill.
 		Milk is not here: the Plant-Based Dairy book unlocks it.
-
-		Not done yet: display_entry rows, which list the unlocks on the skill's page
-		in the Skills window. The unlocks work without them.
 	-->
-	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']/effect_group">
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,100" value="1" tags="foodPrepStation,toolMortarAndPestle,foodWheatFlour,foodDough,foodTrailMix,drinkCoconutWater"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="8,100" value="1" tags="cookingOven,toolBakingTray,foodBread,foodBeansOnToast,foodCoconutOil,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="toolFermentingCrock,foodVinegar,foodCheese,foodMayonnaise,foodTomatoSauce,foodChickenMeat,foodEggMayoSandwich,foodChickenMayoSandwich"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="18,100" value="1" tags="foodMeatBurger,foodVeggieBurger,foodMeatballSub,foodTunaMelt,foodPastry,foodSausageRoll,foodPasty"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="26,100" value="1" tags="toolPizzaStone,foodPasta,foodMargheritaPizza,foodVeggiePizza,foodMacAndCheese,foodChickenMushroomPasta,foodPumpkinRavioli"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="35,100" value="1" tags="foodMeatFeastPizza,foodCalzone,foodTunaPastaBake,foodApplePie,drinkCoconutSmoothie"/>
+
+	<!-- ========================= EXPANDED COOKING ========================= -->
+	<!--
+		Our own skill, listed after Food. Reading Home Cooking Weekly raises both skills
+		(items.xml patches the magazine). It stops at 51, where the last foods unlock.
+		The page shows five rows at most, and the first 14 icons in each row.
+	-->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']">
+		<crafting_skill name="craftingExpandedCooking" max_level="51" parent="attCrafting" name_key="craftingExpandedCookingName" desc_key="craftingExpandedCookingDesc" long_desc_key="craftingExpandedCookingLongDesc" icon="ui_game_symbol_cookware">
+			<display_entry icon="foodTrailMix,foodBread" name_key="expandedCookingT1-1,expandedCookingT1-2" has_quality="false" unlock_level="4,8">
+				<unlock_entry item="foodTrailMix,drinkCoconutWater,foodWheatFlour,foodDough" unlock_tier="1"/>
+				<unlock_entry item="foodBread,foodBeansOnToast,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice,foodCoconutOil" unlock_tier="2"/>
+			</display_entry>
+			<display_entry icon="foodChickenMayoSandwich,foodMeatBurger" name_key="expandedCookingT2-1,expandedCookingT2-2" has_quality="false" unlock_level="12,18">
+				<unlock_entry item="foodChickenMayoSandwich,foodEggMayoSandwich,foodCheese,foodChickenMeat,foodTomatoSauce,foodMayonnaise,foodVinegar" unlock_tier="1"/>
+				<unlock_entry item="foodMeatBurger,foodVeggieBurger,foodMeatballSub,foodTunaMelt,foodSausageRoll,foodPasty,foodPastry" unlock_tier="2"/>
+			</display_entry>
+			<display_entry icon="foodMargheritaPizza" name_key="expandedCookingT3-1" has_quality="false" unlock_level="26">
+				<unlock_entry item="foodMargheritaPizza,foodVeggiePizza,foodMacAndCheese,foodChickenMushroomPasta,foodPumpkinRavioli,foodPasta" unlock_tier="1"/>
+			</display_entry>
+			<display_entry icon="foodCalzone" name_key="expandedCookingT4-1" has_quality="false" unlock_level="35">
+				<unlock_entry item="foodCalzone,foodMeatFeastPizza,foodTunaPastaBake,foodApplePie,drinkCoconutSmoothie" unlock_tier="1"/>
+			</display_entry>
+			<display_entry icon="foodLasagne" name_key="expandedCookingT5-1" has_quality="false" unlock_level="51">
+				<unlock_entry item="foodLasagne,foodAppleCrumble,foodCarrotCake,foodCoconutMacaroons" unlock_tier="1"/>
+			</display_entry>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,100" value="1" tags="foodWheatFlour,foodDough,foodTrailMix,drinkCoconutWater"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="8,100" value="1" tags="foodBread,foodBeansOnToast,foodCoconutOil,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="foodVinegar,foodCheese,foodMayonnaise,foodTomatoSauce,foodChickenMeat,foodEggMayoSandwich,foodChickenMayoSandwich"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="18,100" value="1" tags="foodMeatBurger,foodVeggieBurger,foodMeatballSub,foodTunaMelt,foodPastry,foodSausageRoll,foodPasty"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="26,100" value="1" tags="foodPasta,foodMargheritaPizza,foodVeggiePizza,foodMacAndCheese,foodChickenMushroomPasta,foodPumpkinRavioli"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="35,100" value="1" tags="foodMeatFeastPizza,foodCalzone,foodTunaPastaBake,foodApplePie,drinkCoconutSmoothie"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="51,100" value="1" tags="foodLasagne,foodAppleCrumble,foodCarrotCake,foodCoconutMacaroons"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+
+	<!-- =========================== FORGE AHEAD =========================== -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/effect_group">
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6,100" value="1" tags="foodPrepStation"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="10,100" value="1" tags="toolMortarAndPestle"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="cookingOven,toolBakingTray"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="16,100" value="1" tags="toolFermentingCrock"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,100" value="1" tags="toolPizzaStone"/>
 		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="40,100" value="1" tags="toolPastaMaker,toolFruitPress"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="51,100" value="1" tags="foodLasagne,foodAppleCrumble,foodCarrotCake,foodCoconutMacaroons"/>
+	</append>
+
+	<!--
+		Vanilla already uses all five rows on this page, so a new row wouldn't show. Ours go in
+		the vanilla rows instead. unlock_tier is the position of our level in that row's unlock_level.
+	-->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='forge']">
+		<unlock_entry item="foodPrepStation" unlock_tier="2"/>
+		<unlock_entry item="toolMortarAndPestle" unlock_tier="4"/>
+		<unlock_entry item="cookingOven,toolBakingTray" unlock_tier="5"/>
+	</append>
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']">
+		<unlock_entry item="toolFermentingCrock" unlock_tier="1"/>
+		<unlock_entry item="toolPizzaStone" unlock_tier="3"/>
+	</append>
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='toolApiaryExtractor']">
+		<unlock_entry item="toolPastaMaker,toolFruitPress" unlock_tier="1"/>
 	</append>
 </configs>

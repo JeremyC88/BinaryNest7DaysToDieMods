@@ -20,6 +20,13 @@ namespace BinaryNest.Editor
         const int BlockLayer = 16;
         const float Ground = -0.5f;
         static readonly float[] LodTransitions = { 0.30f, 0.12f, 0.03f };
+        // Trunk hit areas (radius in metres) for the full-size trees.
+        static readonly Dictionary<string, float> TrunkRadius = new Dictionary<string, float>
+        {
+            { "AppleYoung", 0.17f }, { "AppleFruiting", 0.22f },
+            { "CocoaYoung", 0.14f }, { "CocoaFruiting", 0.18f },
+            { "CoconutYoung", 0.18f }, { "CoconutFruiting", 0.20f },
+        };
         static readonly string[] Stages =
         {
             "TomatoSeedling", "TomatoGrowth", "TomatoHarvest",
@@ -136,8 +143,9 @@ namespace BinaryNest.Editor
             material.SetFloat("_Cull", (float)(cutout ? CullMode.Off : CullMode.Back));
             material.SetFloat("_Cutoff", 0.5f);
             material.SetFloat("_Glossiness", cutout ? 0.17f : 0.13f);
-            material.SetFloat("_SwayHeight", small ? 0.35f : tree ? 1.6f : 0.65f);
-            material.SetFloat("_SwayStrength", small || tree ? 0.015f : 0.028f);
+            material.SetFloat("_FlipBack", cutout && TrunkRadius.ContainsKey(stage) ? 0f : 1f);
+            material.SetFloat("_SwayHeight", small ? (tree ? 1f : 0.35f) : tree ? 4f : 0.65f);
+            material.SetFloat("_SwayStrength", small ? 0.015f : 0.028f);
             material.SetFloat("_Flutter", cutout ? 0.0025f : 0f);
             material.renderQueue = (int)(cutout ? RenderQueue.AlphaTest : RenderQueue.Geometry);
             material.enableInstancing = true;
@@ -173,14 +181,17 @@ namespace BinaryNest.Editor
 
                 var bounds = lods[0].renderers[0].bounds;
                 bounds.Encapsulate(lods[0].renderers[1].bounds);
-                if (Mathf.Abs(bounds.min.y - Ground) > 0.08f || bounds.size.y < 0.12f || bounds.size.y > 2.5f)
+                // Tree trunks and roots carry on a little below ground, to cover slopes.
+                var buried = IsTree(stage) ? 0.25f : 0.08f;
+                var tallest = IsTree(stage) ? 10f : 2.5f;
+                if (Mathf.Abs(bounds.min.y - Ground) > buried || bounds.size.y < 0.12f || bounds.size.y > tallest)
                     throw new InvalidOperationException($"{stage} has unexpected bounds: {bounds}.");
                 if (IsTree(stage))
                 {
-                    var sapling = stage.EndsWith("Sapling", StringComparison.Ordinal);
                     var trunk = root.AddComponent<CapsuleCollider>();
-                    trunk.radius = sapling ? 0.13f : 0.19f;
-                    trunk.height = Mathf.Clamp(bounds.size.y * 0.76f, trunk.radius * 2f, 1.6f);
+                    trunk.radius = TrunkRadius.TryGetValue(stage, out var radius) ? radius : 0.13f;
+                    // Stop at 2.6 m: above that the palm leans away from its collider.
+                    trunk.height = Mathf.Clamp(bounds.size.y * 0.7f, trunk.radius * 2f, 2.6f);
                     trunk.center = Vector3.up * (Ground + trunk.height * 0.5f);
                 }
                 else

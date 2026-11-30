@@ -157,7 +157,7 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
   - Harvest drops go to the player from the hits themselves, so the fruit still drops.
   - Leftover damage only carries over to the new block when `EnablePassThroughDamage` is set (off by default), so one big hit won't also destroy the young tree.
   - Vanilla even has this idea commented out on its potato (`DowngradeBlock` back to the seed).
-- The fruiting tree has low health (60), so a few hits pick the fruit. The young tree is a normal tree: chop it for wood and a 50% chance of the sapling back.
+- The fruiting tree has low health (60), so a few hits pick the fruit. Harvesting it doesn't give a sapling. The young tree is a normal tree: chop it for wood and a 50% chance of the sapling back.
 - Saplings use the vanilla tree-sapling rules for where they can be planted (grass, dirt and other fertile ground).
 
 | Tree | Fruit per harvest | Sapling recipe | Wild version |

@@ -13,51 +13,51 @@ $out = Join-Path $PSScriptRoot '..\Mods\BinaryNest_Farming_Cooking\Config\items.
 #   Base   vanilla item to Extends (model, sounds, stack size, eat action)
 #   Food   $foodAmountAdd     Health  foodHealthAmount
 #   Water  $waterAmountAdd    Stam    .foodStaminaBonusAdd
-#   Unlock "craftingFood" for skill unlocks, a book name, or "" for always known
+#   Unlock "craftingExpandedCooking" for skill unlocks, a book name, or "" for always known
 # ---------------------------------------------------------------------------
 $foods = @(
   # --- edible ingredients ---
-  @{ Name='foodBread';            Base='foodCornBread';          Food=10; Health=0;  Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodCheese';           Base='foodCornBread';          Food=8;  Health=0;  Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodChickenMeat';      Base='foodGrilledMeat';        Food=15; Health=5;  Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodBread';            Base='foodCornBread';          Food=10; Health=0;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodCheese';           Base='foodCornBread';          Food=8;  Health=0;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodChickenMeat';      Base='foodGrilledMeat';        Food=15; Health=5;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
   @{ Name='foodMilk';             Base='drinkJarPureMineralWater'; Food=5; Health=0; Water=15; Stam=0; Unlock='cookPlantBasedDairyBook'; NoJar=$true }
   # Baked Beans: a tin, looted or bought only. Slightly better than vanilla Can of Peas (10 food, 5 health, 5 water).
   @{ Name='foodCanBakedBeans';    Base='foodCanPeas';            Food=12; Health=5;  Water=5;  Stam=0; Unlock='' }
   # --- snacks ---
-  @{ Name='foodTrailMix';         Base='foodCornOnTheCob';       Food=12; Health=0;  Water=0;  Stam=5; Unlock='craftingFood' }
-  @{ Name='foodBeansOnToast';     Base='foodTunaFishGravyToast'; Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodTrailMix';         Base='foodCornOnTheCob';       Food=12; Health=0;  Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodBeansOnToast';     Base='foodTunaFishGravyToast'; Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
   # --- burgers and sandwiches ---
-  @{ Name='foodMeatBurger';       Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
-  @{ Name='foodVeggieBurger';     Base='foodChiliDog';           Food=35; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
-  @{ Name='foodMeatballSub';      Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
-  @{ Name='foodEggMayoSandwich';  Base='foodShamSandwich';       Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodChickenMayoSandwich'; Base='foodShamSandwich';    Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodTunaMelt';         Base='foodTunaFishGravyToast'; Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingFood' }
+  @{ Name='foodMeatBurger';       Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodVeggieBurger';     Base='foodChiliDog';           Food=35; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodMeatballSub';      Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodEggMayoSandwich';  Base='foodShamSandwich';       Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodChickenMayoSandwich'; Base='foodShamSandwich';    Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodTunaMelt';         Base='foodTunaFishGravyToast'; Food=30; Health=10; Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
   # --- pizza ---
-  @{ Name='foodMargheritaPizza';  Base='foodPumpkinPie';         Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodMeatFeastPizza';   Base='foodPumpkinPie';         Food=55; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
-  @{ Name='foodVeggiePizza';      Base='foodPumpkinPie';         Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodCalzone';          Base='foodPumpkinPie';         Food=45; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodMargheritaPizza';  Base='foodPumpkinPie';         Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodMeatFeastPizza';   Base='foodPumpkinPie';         Food=55; Health=20; Water=0;  Stam=10; Unlock='craftingExpandedCooking' }
+  @{ Name='foodVeggiePizza';      Base='foodPumpkinPie';         Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodCalzone';          Base='foodPumpkinPie';         Food=45; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
   # --- pasta ---
-  @{ Name='foodTunaPastaBake';    Base='foodSpaghetti';          Food=45; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
-  @{ Name='foodChickenMushroomPasta'; Base='foodSpaghetti';      Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
-  @{ Name='foodMacAndCheese';     Base='foodSpaghetti';          Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodLasagne';          Base='foodShepardsPie';        Food=60; Health=25; Water=0;  Stam=15; Unlock='craftingFood' }
-  @{ Name='foodPumpkinRavioli';   Base='foodSpaghetti';          Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodTunaPastaBake';    Base='foodSpaghetti';          Food=45; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodChickenMushroomPasta'; Base='foodSpaghetti';      Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodMacAndCheese';     Base='foodSpaghetti';          Food=40; Health=15; Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodLasagne';          Base='foodShepardsPie';        Food=60; Health=25; Water=0;  Stam=15; Unlock='craftingExpandedCooking' }
+  @{ Name='foodPumpkinRavioli';   Base='foodSpaghetti';          Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
   # --- pastry ---
-  @{ Name='foodSausageRoll';      Base='foodCornBread';          Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingFood' }
-  @{ Name='foodPasty';            Base='foodShepardsPie';        Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodSausageRoll';      Base='foodCornBread';          Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodPasty';            Base='foodShepardsPie';        Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
   # --- desserts ---
-  @{ Name='foodApplePie';         Base='foodBlueberryPie';       Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
-  @{ Name='foodAppleCrumble';     Base='foodBlueberryPie';       Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
-  @{ Name='foodCarrotCake';       Base='foodPumpkinCheesecake';  Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingFood' }
-  @{ Name='foodCoconutMacaroons'; Base='foodCornBread';          Food=15; Health=5;  Water=0;  Stam=5; Unlock='craftingFood' }
+  @{ Name='foodApplePie';         Base='foodBlueberryPie';       Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingExpandedCooking' }
+  @{ Name='foodAppleCrumble';     Base='foodBlueberryPie';       Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingExpandedCooking' }
+  @{ Name='foodCarrotCake';       Base='foodPumpkinCheesecake';  Food=50; Health=20; Water=0;  Stam=10; Unlock='craftingExpandedCooking' }
+  @{ Name='foodCoconutMacaroons'; Base='foodCornBread';          Food=15; Health=5;  Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
   # --- drinks (Base is a jar drink, so the empty jar is given back) ---
-  @{ Name='drinkJarAppleJuice';   Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingFood'; Drink=$true }
-  @{ Name='drinkJarCarrotJuice';  Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingFood'; Drink=$true }
-  @{ Name='drinkJarTomatoJuice';  Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingFood'; Drink=$true }
-  @{ Name='drinkCoconutWater';    Base='drinkJarPureMineralWater'; Food=0; Health=0; Water=35; Stam=0; Unlock='craftingFood'; Drink=$true; NoJar=$true }
-  @{ Name='drinkCoconutSmoothie'; Base='drinkYuccaJuiceSmoothie'; Food=15; Health=5; Water=40; Stam=10; Unlock='craftingFood'; Drink=$true }
+  @{ Name='drinkJarAppleJuice';   Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingExpandedCooking'; Drink=$true }
+  @{ Name='drinkJarCarrotJuice';  Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingExpandedCooking'; Drink=$true }
+  @{ Name='drinkJarTomatoJuice';  Base='drinkJarYuccaJuice';     Food=3;  Health=0;  Water=30; Stam=0; Unlock='craftingExpandedCooking'; Drink=$true }
+  @{ Name='drinkCoconutWater';    Base='drinkJarPureMineralWater'; Food=0; Health=0; Water=35; Stam=0; Unlock='craftingExpandedCooking'; Drink=$true; NoJar=$true }
+  @{ Name='drinkCoconutSmoothie'; Base='drinkYuccaJuiceSmoothie'; Food=15; Health=5; Water=40; Stam=10; Unlock='craftingExpandedCooking'; Drink=$true }
 )
 
 # ---------------------------------------------------------------------------
@@ -121,6 +121,7 @@ foreach ($resourceName in $resources) {
   [void]$sb.Append("`t`t`t<property name=`"Extends`" value=`"resourceCropCottonPlant`" param1=`"CustomIcon`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"CreativeMode`" value=`"Player`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"DescriptionKey`" value=`"$($resourceName)Desc`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"craftingExpandedCooking`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"Group`" value=`"Resources,Food/Cooking`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"Stacknumber`" value=`"100`"/>`n")
   [void]$sb.Append("`t`t</item>`n`n")
@@ -138,7 +139,7 @@ foreach ($t in $tools) {
   [void]$sb.Append("`t`t`t<property name=`"DisplayType`" value=`"`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"ShowQuality`" value=`"false`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"EconomicValue`" value=`"$($t.Value)`"/>`n")
-  [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"craftingFood`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"craftingWorkstations`"/>`n")
   [void]$sb.Append("`t`t</item>`n`n")
 }
 
@@ -157,6 +158,16 @@ foreach ($t in $tools) {
 		</item>
 
 	</append>
+
+	<!-- Home Cooking Weekly raises Expanded Cooking as well as Food. This matches both the normal
+	     level and the Nerd outfit's bonus level. insertAfter keeps the bonus inside its own check. -->
+	<insertAfter xpath="/items/item[@name='foodSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingFood']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingExpandedCooking" level="1"/>
+	</insertAfter>
+	<!-- The developer magazine that maxes every crafting skill. -->
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingFood']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingExpandedCooking" level="51" show_message="false"/>
+	</insertAfter>
 </configs>
 
 "@)

@@ -1,7 +1,7 @@
 <configs>
 	<!--
 		All recipes from the Expanded Cooking v0.2 spec (docs/roadmap/expanded-cooking.md).
-		Every recipe is "learnable" and is unlocked by a Food crafting skill level in
+		Every recipe is "learnable" and is unlocked by an Expanded Cooking or Workstations skill level in
 		progression.xml, except Milk, which the Plant-Based Dairy book unlocks.
 
 		Tags:
@@ -48,7 +48,7 @@
 			<ingredient name="resourceCrushedSand" count="2"/>
 		</recipe>
 
-		<!-- Loot and traders only until Food skill level 40. -->
+		<!-- Loot and traders only until Forge Ahead level 40. -->
 		<recipe name="toolPastaMaker" count="1" craft_area="workbench" craft_time="30" tags="learnable">
 			<ingredient name="resourceForgedIron" count="5"/>
 			<ingredient name="resourceMechanicalParts" count="2"/>
@@ -116,7 +116,7 @@
 			<ingredient name="foodCropCoconut" count="2"/>
 		</recipe>
 
-		<!-- Unlocked by reading the Plant-Based Dairy book, not by the Food skill. -->
+		<!-- Unlocked by reading the Plant-Based Dairy book, not by a skill. -->
 		<recipe name="foodMilk" count="2" craft_area="foodPrepStation" craft_time="10" tags="learnable">
 			<ingredient name="foodCoconutOil" count="1"/>
 			<ingredient name="drinkJarBoiledWater" count="2"/>
