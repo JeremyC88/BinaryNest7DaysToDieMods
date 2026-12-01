@@ -6,7 +6,7 @@
 
 ## Summary
 
-The final weapon tier, above [High Tech](high-tech-weapons.md). There's one named weapon for each weapon type, each with its own special ability. Players collect relic fragments from tough wasteland POIs, and later from bosses, then craft the weapon at the Prototype Bench.
+The final weapon tier, above [High Tech](high-tech-weapons.md). There's one named weapon for each weapon type, except bows and crossbows, which share a type but get one each. Each has its own special ability. Players collect relic fragments from tough wasteland POIs, and later from bosses, then craft the weapon at the Prototype Bench.
 
 ## Goals
 
@@ -32,7 +32,7 @@ Finished named weapons don't drop as loot, and traders don't sell them, their fr
 
 ## Weapons
 
-Names are working names, except One Man Army and The Penetrator, which are from the original idea.
+Names are working names, except One Man Army and The Penetrator, which are from the original idea, and The Redeemer.
 
 | Type | Name | Ability |
 | --- | --- | --- |
@@ -43,16 +43,27 @@ Names are working names, except One Man Army and The Penetrator, which are from 
 | **Baton** | **Dead Circuit** | Killing a shocked enemy spreads the shock to others nearby |
 | **Blade** | **Grave Tithe** | Kills heal you, but your max stamina is lower while it's held |
 | **Bow/crossbow** | **Hush** (bow) | A kill while crouched makes your next shot do double damage; standing up loses the bonus |
+| | **The Redeemer** (crossbow) | Dropping below 25% health makes your next shot do massive damage, and you recover some health if it kills. Long cooldown, and normal shots are weaker than other High Tech crossbow shots |
 | **Pistol** | **Dead Man's Hand** | Five headshots in a row make the next shot devastating; a miss resets the count |
 | **Machine gun** | **Last Stand** | Firing while still builds damage resistance; moving removes it |
 | **Rifle** | **The Penetrator** | Shots go through several enemies and some blocks, with extra headshot damage |
 | **Shotgun** | **One Man Army** | Bigger magazine, faster reload, and a kill streak that builds a damage or speed buff |
+| **Launcher** | **Final Notice** ⚠ | Enemies killed by its rockets explode too, but you take more blast damage while holding it |
+
+⚠ = needs a prototype before we commit to it.
 
 Notes:
 
 - **Opening Statement:** "first hit" means your first hit on that enemy, even if it's already hurt. Use a marker buff on each enemy to track this instead of checking its health. Vanilla already checks for buffs on a target, but test it with weapon damage. Decide when the marker wears off, and whether it's separate for each player.
 - **Hush:** vanilla has triggers for crouching and standing. Test kills where the arrow lands after the player stands up.
+- **The Redeemer:** a last-chance weapon that gives the player one shot to turn a fight around, then has to recharge. This sets it apart from Glass Jaw, whose damage keeps rising as health drops, and Grave Tithe, which heals on every kill.
+  - **Design:** keep it original. It's a heavy, salvaged crossbow with glowing Trinitite parts. It must not copy the Unreal Tournament weapon with the same name: no launcher, guided missile, nuke-like blast, or copied or lookalike art, sounds or text. Don't mention Unreal in the item description or promotion. Before selling the mod or using the name in its branding, do a trademark search and get legal advice.
+  - **How it should work:** it fires one bolt at a time. Firing the powered-up shot uses the bonus and starts the cooldown, even if it misses. Switching weapons or reconnecting mustn't reset the cooldown. Only a kill from that bolt heals the player.
+  - **What to test:** vanilla has health checks, kill triggers and healing effects. Test whether the bonus stays with the bolt in flight, whether misses use it, and whether other kills can wrongly trigger the heal. Test it in multiplayer too.
 - **Dead Man's Hand:** decide whether body shots reset the count as well as misses.
+- **Final Notice:** the extra explosions can't set off more, so one kill can't clear a whole horde or cause lag. Like the other launchers, its rockets and extra explosions should do very little block damage. Two things need testing:
+  - **Extra explosions:** vanilla only uses the `Explode` action in a Twitch effect. Test where the blast happens, how the chain limit works, who gets XP and how it works in multiplayer.
+  - **Drawback:** vanilla only uses `ExplosionIncomingDamage` to reduce blast damage, so test whether it can increase it.
 - **Spear that returns when thrown:** this idea stays with [Return of the Throwing Spears](throwing-spears.md), because it depends on throwing working first.
 
 More ability ideas for later weapons or changes:
@@ -63,7 +74,7 @@ More ability ideas for later weapons or changes:
 - Ammo effects (penetration, ricochet, splash damage)
 - Cursed weapons with a bigger drawback
 
-Explosives and robotics are out of scope for now, the same as in High Tech Weapons.
+Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, mines and charges don't have named versions because they're used up.
 
 ## Inspiration
 
@@ -91,7 +102,7 @@ Start after the [first complete High Tech path](high-tech-weapons.md#plan) works
 1. **Phase 1:** make One Man Army as a test, with stats, one special buff, and a debug way to spawn it.
 2. **Phase 2:** add The Penetrator and work out a reusable pattern for abilities.
 3. **Phase 3:** add fragments, Complete Relics, recipes and loot for those two weapons. Test the full path and balance the drop rates.
-4. **Phase 4:** add the other nine named weapons as their weapon types are added to High Tech.
+4. **Phase 4:** add the other 11 named weapons as their weapon types are added to High Tech. Prototype Final Notice's extra explosions once the High Tech launchers work.
 5. **Phase 5:** give each weapon its own look (colour, effects, icon and possibly a model).
 6. **Phase 6:** add boss and Boss POI drops when those mods are ready.
 
@@ -103,4 +114,6 @@ Start after the [first complete High Tech path](high-tech-weapons.md#plan) works
 - Should fragment drops depend on loot stage, POI tier or both?
 - Which POIs drop fragments for each weapon, and can players trade duplicates with each other?
 - Should named weapon recipes always be visible, or unlock when the player finds a fragment?
+- Should Final Notice use Hailstorm Rockets, Tankbuster Rockets or its own ammo?
+- For The Redeemer, how much damage should its powered-up shot do, how much should it heal, and how long should the cooldown be? Does the bonus expire if it isn't used, or if the player heals above 25% first?
 - What drawbacks should Lights Out, Aftershock, Dead Circuit, The Penetrator and One Man Army have?
