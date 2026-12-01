@@ -24,7 +24,7 @@ Not fully defined yet. To start with, this is a combined pack of every BinaryNes
 ## How it could work
 
 - **Option A, mod list:** the overhaul is just a documented list of modlets, plus a script that copies them into the game's `Mods` folder.
-- **Option B, glue modlet:** a small `BinaryNest_NestPack` modlet that loads last (load order is alphabetical by folder name) and contains only the patches needed to link the mods together, such as zombie loot tables including named weapons or boss POIs using boss zombies.
+- **Option B, glue modlet:** a small `BinaryNest_NestPack` modlet that loads last (load order is alphabetical by folder name) and contains only the patches needed to link the mods together, such as boss zombies dropping named weapon relic fragments or boss POIs using boss zombies.
 - **Option C, merged mod:** combine everything into one mod for release.
 
 The likely path is to start with A and B and only consider C when releasing.

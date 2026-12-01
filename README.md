@@ -10,7 +10,8 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | --- | --- | --- |
 | Adapting Farming | New crops (carrots, wheat) and fruit trees (apple, coconut, cocoa), plus possible changes to how farming works | [farming.md](docs/ideas/farming.md), [roadmap](docs/roadmap/adapting-farming.md) |
 | Expanded Cooking | Add-on to Adapting Farming: new recipes, a Food Preparation Station and an Oven, each upgraded with tool add-ons. Requires Adapting Farming | [cooking.md](docs/ideas/cooking.md), [roadmap](docs/roadmap/expanded-cooking.md) |
-| Named Weapons | Rare, uniquely named weapons with special abilities, found in zombie loot or POI rewards | [named-weapons.md](docs/ideas/named-weapons.md) |
+| High Tech Weapons | A weapon tier above steel, made from wasteland materials at a new crafting station, with two weapons to choose from for each type | [high-tech-weapons.md](docs/ideas/high-tech-weapons.md) |
+| Named Weapons | Add-on to High Tech Weapons: one uniquely named weapon with a special ability for each type, crafted from relic fragments. Requires High Tech Weapons | [named-weapons.md](docs/ideas/named-weapons.md) |
 | Return of the Throwing Spears | New stone, iron and steel throwing spears: melee on the primary attack, a throw on the power attack, and they can be picked back up like arrows | [throwing-spears.md](docs/ideas/throwing-spears.md) |
 | Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [typed-storage.md](docs/ideas/typed-storage.md) |
 | New Zombie Types | Stronger variants of existing zombies first, then entirely new enemy types | [new-zombies.md](docs/ideas/new-zombies.md) |
@@ -52,7 +53,7 @@ Prefixing every folder with `BinaryNest_` keeps the mods grouped together and ma
 
 1. Find your game folder (Steam: right-click 7 Days to Die → Manage → Browse local files).
 2. Create a `Mods` folder there if it doesn't exist.
-3. Copy the modlet folder (for example `BinaryNest_NamedWeapons`) into `Mods`.
+3. Copy the modlet folder (for example `BinaryNest_Weapons`) into `Mods`.
 4. Start the game. For multiplayer, the server needs the mod too. Mods that ship custom assets (`Resources/`) also have to be installed on every client.
 
 Mods that only change XML usually run with Easy Anti-Cheat (EAC) on. Mods with custom C# code (DLLs) need EAC turned off.

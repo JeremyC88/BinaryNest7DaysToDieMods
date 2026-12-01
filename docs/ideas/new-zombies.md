@@ -10,7 +10,7 @@ Add stronger zombies. Start with stat-boosted variants of existing zombies, in t
 
 - Keep late game threatening once players have strong gear.
 - More variety in hordes and POIs.
-- Bosses and elites that are worth fighting, and can drop [Named Weapons](named-weapons.md).
+- Bosses and elites that are worth fighting, and can drop relic fragments for [Named Weapons](named-weapons.md).
 
 ## Inspiration
 
