@@ -23,7 +23,7 @@ New points of interest that go beyond vanilla Tier 5 in size and difficulty: end
 
 - **Prefab editor (in game):** build the POI. A prefab is a set of files: `.tts`, `.xml`, `.nim`, `.ins`, `.mesh`, and a preview image.
 - **Prefab XML:** difficulty tier, quest tags, zoning (which biomes and town types it can appear in), and size.
-- **Sleeper volumes:** use spawn groups from [New Zombie Types](new-zombies.md), including bosses.
+- **Sleeper volumes:** use spawn groups from [New Zombie Types](new-zombies.md), including [its bosses](new-zombies.md#bosses).
 - `rwgmixer.xml`: let random world generation place the POI.
 - `quests.xml`: Tier 6 quest definitions and rewards.
 - `traders.xml` / trader quest tiers: how players unlock Tier 6.

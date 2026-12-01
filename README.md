@@ -14,7 +14,7 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | Named Weapons | Add-on to High Tech Weapons: uniquely named weapons with special abilities, covering every High Tech weapon type and crafted from relic fragments. Requires High Tech Weapons | [named-weapons.md](docs/ideas/named-weapons.md) |
 | Return of the Throwing Spears | New stone, iron and steel throwing spears: melee on the primary attack, a throw on the power attack, and they can be picked back up like arrows | [throwing-spears.md](docs/ideas/throwing-spears.md) |
 | Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [typed-storage.md](docs/ideas/typed-storage.md) |
-| New Zombie Types | Stronger variants of existing zombies first, then entirely new enemy types | [new-zombies.md](docs/ideas/new-zombies.md) |
+| New Zombie Types | A new Fused tier above Infernal, special zombies that different weapons work better against, and bosses. Entirely new enemy types come later | [new-zombies.md](docs/ideas/new-zombies.md) |
 | New Boss POIs | Endgame POIs bigger and harder than Tier 5 | [boss-pois.md](docs/ideas/boss-pois.md) |
 | Vehicle Weapons | Drive-bys (passengers firing handheld guns) and vehicles with mounted guns. Needs C# | [vehicle-weapons.md](docs/ideas/vehicle-weapons.md) |
 | Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [overhaul.md](docs/ideas/overhaul.md) |

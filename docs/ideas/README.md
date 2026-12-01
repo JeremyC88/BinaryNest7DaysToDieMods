@@ -10,7 +10,7 @@ Design notes for planned mods. Each idea has its own page with goals, the game s
 | [Named Weapons](named-weapons.md) (requires High Tech Weapons) | Designing |
 | [Return of the Throwing Spears](throwing-spears.md) | Idea |
 | [Typed Storage Boxes](typed-storage.md) | Idea |
-| [New Zombie Types](new-zombies.md) | Idea |
+| [New Zombie Types](new-zombies.md) | Designing |
 | [New Boss POIs](boss-pois.md) | Idea |
 | [Vehicle Weapons](vehicle-weapons.md) | Idea |
 | [Overhaul Mod](overhaul.md) | Idea |

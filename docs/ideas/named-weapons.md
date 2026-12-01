@@ -91,7 +91,7 @@ Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, m
 - `item_modifiers.xml`: built-in mods that can't be removed, if an ability needs them.
 - `buffs.xml`: triggered effects (on kill, on hit, while held).
 - `loot.xml`: fragments and very rare Complete Relics in tough wasteland POIs. Use the same biome requirement as High Tech materials for these POI drops.
-- `entityclasses.xml`: later, bosses from [New Zombie Types](new-zombies.md) that drop fragments or relics.
+- **Boss drops:** later, bosses from [New Zombie Types](new-zombies.md#working-with-the-weapon-mods) can drop fragments. That mod loads after this one and adds the drops to its own loot only when this mod is installed, so this mod doesn't need to change its bosses.
 - `quests.xml`: possibly guaranteed fragments from [Boss POIs](boss-pois.md) later.
 - `Localization.csv`: names, descriptions and flavour text.
 - **Assets:** a unique tint, effect and icon, so each weapon can be recognised at a glance. Custom models can come later.
@@ -107,7 +107,7 @@ Start after the [first complete High Tech path](high-tech-weapons.md#plan) works
 3. **Phase 3:** add fragments, Complete Relics, the relic building unlock, recipes and loot for those two weapons. Update `adminSkillMagazine` to use the new maximum. Test the full path and balance the drop rates.
 4. **Phase 4:** add the other 11 named weapons as their weapon types are added to High Tech. Prototype Final Notice's extra explosions once the High Tech launchers work.
 5. **Phase 5:** give each weapon its own look (colour, effects, icon and possibly a model).
-6. **Phase 6:** add boss and Boss POI drops when those mods are ready.
+6. **Phase 6:** test the boss drops from New Zombie Types and add Boss POI drops when those mods are ready.
 
 ## Open questions
 

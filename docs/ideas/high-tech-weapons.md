@@ -22,7 +22,7 @@ Checked against the V3.4.0 (b10) game files.
 - **Tier name:** use T4 in item names (e.g. `gunRifleT4...`) and "High Tech" in game.
 - **Vanilla tiers are uneven:** most melee weapons have T0, T1 and T3, so High Tech is their fourth tier. Most guns have T0 to T3, so it's their fifth.
 - **Batons stop at T2:** `meleeWpnBatonT3PlasmaBaton` is only an empty, commented-out entry. Balance the High Tech batons against the steel melee weapons, not against the Stun Baton.
-- **Armour is uncommon:** only four base zombies set their own armour: Utility Worker and Biker (20), Soldier (50) and Demolisher (60). Variants can inherit it. Insect and bee swarms have their own high resistance. Ignoring armour can be a bonus, but not a weapon's main strength. Being poor against armour isn't enough of a drawback.
+- **Armour is uncommon:** only four base zombies set their own armour: Utility Worker and Biker (20), Soldier (50) and Demolisher (60). Variants can inherit it. Insect and bee swarms have their own high resistance. Ignoring armour can be a bonus, but not a weapon's main strength. Being poor against armour isn't enough of a drawback. This will still be true with [New Zombie Types](new-zombies.md), because Glassbacks will be uncommon.
 - **Explosives mostly focus on blast damage:** that's why most of ours do something different. These are base values, before perks and launcher quality.
 
 | Vanilla explosive | Enemy damage | Enemy blast radius | Block damage |
@@ -227,16 +227,16 @@ A loot entry could look like this. The group and skill names are placeholders:
 | --- | --- | --- | --- |
 | **Club** (Strength) | **Skullbreaker** | Very high headshot damage | Weak body hits |
 | | **Gyro Bat** | Long fights: hits in a row build attack speed and restore stamina | Low base damage; a miss resets the bonus |
-| **Sledgehammer** (Strength) | **Seismic Hammer** | Crowds: power attack sends out a knockdown shockwave | Low single-target damage, high stamina cost |
-| | **Rocket Hammer** | Tough enemies: huge power attack, with some armour piercing as a bonus | Slows you after each power attack; poor against groups |
+| **Sledgehammer** (Strength) | **Seismic Hammer** | Crowds: power attack sends out a knockdown shockwave and **Cracks** shells | Low single-target damage, high stamina cost |
+| | **Rocket Hammer** | Tough enemies: huge power attack that **Cracks** shells, with some armour piercing as a bonus | Slows you after each power attack; poor against groups |
 | **Spear** (Perception) | **Rail Lance** | Doorways and corridors: power attack pierces a line of enemies | Narrow attack, high stamina cost, weak when surrounded |
-| | **Stasis Pike** | Kiting: longer normal-attack reach, and hits slow the target | Low damage; only controls one enemy at a time |
+| | **Stasis Pike** | Kiting: longer normal-attack reach, and hits slow and **Anchor** the target | Low damage; only controls one enemy at a time |
 | **Knuckles** (Fortitude) | **Hydraulic Gauntlets** | One-on-one: power attack stuns, and normal hits do more damage to stunned enemies | Weak before the stun; other enemies can still attack you |
-| | **Reactive Gauntlets** | Being surrounded: hits you take build charge, and a power attack releases it as a shockwave | Weak without charge; you have to take damage to build it |
-| **Baton** (Intellect) | **Arc Baton** | Crowd control: charged hits shock nearby enemies | Low damage, needs charging |
+| | **Reactive Gauntlets** | Being surrounded: hits you take build charge, and a power attack releases it as a shockwave. **Grounded** against shocks | Weak without charge; you have to take damage to build it |
+| **Baton** (Intellect) | **Arc Baton** | Crowd control: charged hits shock and **Disrupt** nearby enemies | Low damage, needs charging |
 | | **Overload Rod** | Elites: five hits on one target trigger a burst of damage | Charge fades quickly; poor against groups |
 | **Blade** (Agility) | **Power Scythe** ⚠ | Groups: wide sweep hits several enemies | Slow, high stamina cost, weak against one target |
-| | **Laser Sword** | Radiated enemies: burns the target and stops it regenerating; some armour piercing as a bonus | Seals wounds, so it can't cause bleeding. Glows, which hurts stealth, and wears out fast |
+| | **Laser Sword** | Radiated enemies: burns and **Cauterises** the target, which stops it regenerating; some armour piercing as a bonus | Seals wounds, so it can't cause bleeding. Glows, which hurts stealth, and wears out fast |
 
 ### Ranged
 
@@ -250,7 +250,7 @@ A loot entry could look like this. The group and skill names are placeholders:
 | | **Burst Carbine** | POIs: accurate on the move, and the third shot of each burst hits harder | Small magazine, lower sustained damage |
 | **Rifle** (Perception) | **Judgement** | Tough targets at medium range: one massive shot | One round, about a 4-second reload, special ammo |
 | | **Farsight** ⚠ | Open ground and towers: damage rises with distance | Worse than T3 up close |
-| **Shotgun** (Strength) | **Scorcher** | Groups: sets enemies on fire | Low impact damage, so burning enemies can still reach you |
+| **Shotgun** (Strength) | **Scorcher** | Groups: sets enemies on fire and **Cauterises** them | Low impact damage, so burning enemies can still reach you |
 | | **Concussion Cannon** | Emergencies: two blasts that knock down enemies in front of you | Damage drops off after about 8 m; slow reload |
 | **Launcher** (Perception) | **Hailstorm** ⚠ | Groups: holds four small rockets | Weak single hits, uses lots of ammo, long reload |
 | | **Tankbuster** | Elites: one rocket with huge damage in a tiny area | A miss wastes the shot; poor against groups |
@@ -264,12 +264,12 @@ These are used up, so players can carry several kinds and choose the right one f
 | Type | Explosive | Best at | Trade-off |
 | --- | --- | --- | --- |
 | **Grenade** | **Siren Grenade** ⚠ | Ambushes: draws enemies in, then explodes | The delay makes it poor in an emergency |
-| | **Stasis Grenade** | Escapes: heavily slows everything nearby on impact | Almost no damage, and it can slow you too |
+| | **Stasis Grenade** | Escapes: heavily slows everything nearby on impact, and **Anchors** enemies | Almost no damage, and it can slow you too |
 | | **Nova Grenade** | Simple high damage: a large blast on impact | No extra effect, costs the most Trinitite of the three, and the large blast can hurt you |
-| **Mine** | **Arc Mine** ⚠ | Choke points: shocks a group so you can finish them off | Low damage; needs you or traps nearby |
+| **Mine** | **Arc Mine** ⚠ | Choke points: shocks and **Disrupts** a group so you can finish them off | Low damage; needs you or traps nearby |
 | | **Punch Mine** | Tough enemies: huge damage in a tiny area | A weak enemy can waste it; poor against groups |
 | **Charge** | **Breaching Charge** | Walls, doors and safes: very high block damage in a small area | Poor weapon, dangerous near your base |
-| | **Caustic Charge** ⚠ | Doorways: sticks in place, then leaves a damaging cloud | Slow damage; hurts you too, and enemies can run through it |
+| | **Caustic Charge** ⚠ | Doorways: sticks in place, then leaves a damaging cloud that **Cauterises** enemies | Slow damage; hurts you too, and enemies can run through it |
 
 ### Weapon notes
 
@@ -306,6 +306,23 @@ These are used up, so players can carry several kinds and choose the right one f
 
 **Breaching Charge:** it mustn't make PvP raids too easy or let players skip straight to POI loot. Limit its damage and test it against land claims. Leave it out if that isn't enough.
 
+### Effects on special zombies
+
+These effects help against the special zombies in [New Zombie Types](new-zombies.md), and give players in a group different roles. They work as extras, so every weapon must still be worth using without that mod.
+
+| Effect | Used by | What it does | Best against |
+| --- | --- | --- | --- |
+| **Crack** | Rocket Hammer and Seismic Hammer power attacks | Breaks a shell for about 10 seconds, so everyone can do full damage. Rocket Hammer's lasts longer, while Seismic Hammer's affects a group. | Glassback, the Monolith |
+| **Cauterise** | Laser Sword, Scorcher and Caustic Charge | Stops regeneration. Use one of the vanilla `buffRadiatedRegenBlock` buffs, so it also works on vanilla radiated zombies. | Knitter, radiated zombies |
+| **Disrupt** | Arc Baton's charged hits and the Arc Mine | Turns off auras and hit-back shocks for about 5 seconds. Uncharged Arc Baton hits still get shocked. | Shepherd, Livewire, the Warden |
+| **Anchor** ⚠ | Stasis Pike and Stasis Grenade | Stops leaps while the target is slowed | Lunger |
+| **Grounded** | Reactive Gauntlets | Reduces shock damage to the player and turns it into extra charge | Livewire, the Warden |
+
+- **Separate mods:** this mod adds the Crack, Disrupt and Anchor buffs, and New Zombie Types checks for them by name. Grounded reacts to New Zombie Types' shock buff. It must not cause errors if that mod isn't installed. Test High Tech Weapons with and without New Zombie Types.
+- **`blunt` tag:** all High Tech clubs, sledgehammers and knuckles need this tag, like the vanilla steel versions, so they work against shells.
+- **Knockdown:** the 23 vanilla entity classes with 75% knockdown resistance are all Infernals. Test the `Ragdoll` action on the Seismic Hammer and Concussion Cannon. The Stun Baton already uses it with the Repulsor mod. Use a shorter effect on Infernal and Fused zombies, and a separate limit on Bulwarks. Players mustn't be able to keep zombies down forever.
+- **Stun:** test the Hydraulic Gauntlets separately, because they use stun instead of knockdown.
+
 ## Balance rules
 
 The first three rules are for weapons. Grenades, mines and charges are balanced by what they do and cost.
@@ -318,6 +335,8 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 - **Ammo types:** test special ammo too, such as AP and HP rounds, because it can also cancel a drawback.
 - **Block damage:** apart from the Breaching Charge, High Tech explosives and rockets should do very little, so they don't wreck the player's own base on horde night.
 - **Explosive perks:** test the Demolitions Expert bonus before setting final damage. A vanilla Frag Rocket comment suggests it was broken at some point, and vanilla mines don't have its tag.
+- **Armour piercing:** test Judgement, the Torsion Bow, the Rocket Hammer, the Laser Sword, AP ammo and perks against Glassbacks. Armour piercing should help without removing the whole shell.
+- **Special zombies:** a weapon can be a strong or weak choice, but players must never need one particular weapon. Balance each weapon against vanilla zombies first.
 
 ## Prototypes and technical checks
 
@@ -332,6 +351,10 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 | **Siren Grenade** | Rocks and snowballs have 25 m and 15 m distraction radius settings, but aren't timed bombs. Vanilla comments say timed fuses have a 6-second maximum. | Does distraction work on a timed grenade, on enemies already chasing the player, and on blood moons? |
 | **Arc Mine** | Some item blasts use the `Buff` setting. No vanilla block blast does, including mines. | Can a mine's blast apply a shock effect to a group? If not, redesign it or use C#. |
 | **Caustic Charge** | `ParticleIndex` 7 has a lingering area, used with `buffRadiationPool`. That buff's damage only affects players. | Does the area work with a placed charge, and can our own buff damage zombies and players? Who gets kill XP? |
+| **Knockdown and `Ragdoll`** | Infernals resist the knockdown buffs. The Stun Baton's Repulsor effect uses the `Ragdoll` action. | Does `Ragdoll` get around their resistance? Can it be shorter for Infernal, Fused and Bulwark zombies? Can players keep them down forever? |
+| **Crack, Disrupt and Anchor** | Vanilla buffs can turn other effects off, such as radiated regeneration. | Do they turn abilities off and back on reliably, including in multiplayer? Does Anchor stop leaping without breaking movement? |
+| **Cauterise** | Vanilla already has buffs that block radiated regeneration. | Does it work on radiated zombies and Knitters from every weapon that uses it, including the Caustic Charge's cloud? |
+| **Grounded** | `onOtherAttackedSelf` triggers when you're attacked. | Can shock damage be reduced and turned into charge, without Livewire's shock counting twice? |
 | **Hailstorm** | The Nailgun uses the `Launcher` class and holds 10 rounds. The Rocket Launcher holds one. | Reloading, firing speed, and how the loaded rockets look. |
 | **Mine spacing** | A vanilla comment says mines destroyed by an explosion have only a 33% chance to go off. | How far apart should High Tech mines be? Explain this in their descriptions if needed. |
 | **Reading books at the vanilla limit** | The menu treats the book as known once its vanilla skill is full. That check only appears to be used by menus, and nothing was found that would turn off **Read**. | Do books still raise the High Tech skill, using both **Read** in the inventory and the book in the player's hand? If not, choose another skill plan before building the skills. |
@@ -364,7 +387,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 - `XUi_InGame/`: the Prototype Bench window.
 - `progression.xml`: Prototype Engineering, the 12 High Tech weapon skills and the 13 book-finding bonuses.
 - `loot.xml`: wasteland-only Prototype Components and magazines, plus the `ProbT4` table, a Q1–Q3 quality table, and loot groups for weapons, special ammo, grenades and mines.
-- `buffs.xml`: charge, slow, burn, shock, stun, caustic and other effects.
+- `buffs.xml`: charge, slow, burn, shock, stun, caustic and other effects, including Crack, Disrupt and Anchor.
 - `item_modifiers.xml`: check which mods fit each weapon.
 - `Localization.csv`: names, and descriptions that explain the strength and drawback of each weapon and explosive. The skill and book descriptions explain when each High Tech skill starts.
 - **Assets:** tinted vanilla models at first, then custom models, animations, effects and sounds. Icons follow the [art guide](../guides/art-guide.md).
@@ -374,6 +397,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 
 - **`BinaryNest_Weapons`:** this mod.
 - **`BinaryNest_Weapons_Named`:** the [Named Weapons](named-weapons.md) add-on. It requires this mod, and its name makes it load afterwards. This is the same setup as Farming and Cooking.
+- **`BinaryNest_Zombies`:** [New Zombie Types](new-zombies.md), a separate mod. It works with this mod, but neither needs the other.
 
 ## Plan
 
@@ -386,7 +410,7 @@ There are 12 weapon types and 24 High Tech weapons, plus 7 grenades, mines and c
 5. **Phase 5, grenades and mines:** add the High Tech Explosives skill and its grenade and mine unlocks. Finish the Siren Grenade and Arc Mine, then add the Stasis Grenade, Nova Grenade and Punch Mine.
 6. **Phase 6, charges:** prototype the Caustic Charge's cloud. Test the Breaching Charge, then decide whether to include it. Add the charge unlocks to High Tech Explosives.
 7. **Phase 7, launchers:** prototype Hailstorm's reload, then finish both launchers and their rockets. Add the launcher unlocks and quality levels to High Tech Explosives, and unlock the rockets at Prototype Engineering 20.
-8. **Phase 8, balance:** compare every weapon with T3 in and out of its niche, including perks, mods, ammo types and multiplayer. Test explosives for damage to bases, crafting cost, perks and multiplayer. Check loot stages and drop rates, and make sure crafting is still worthwhile.
+8. **Phase 8, balance:** compare every weapon with T3 in and out of its niche, including perks, mods, ammo types and multiplayer. Test explosives for damage to bases, crafting cost, perks and multiplayer. Check loot stages and drop rates, and make sure crafting is still worthwhile. Add each special zombie effect when its weapon or explosive is built, but test it on vanilla zombies or a simple test zombie so this mod doesn't have to wait for New Zombie Types. Once that mod is ready, test them together.
 9. **Phase 9, custom assets:** replace the placeholder models, effects and sounds.
 
 Named weapons have [their own plan](named-weapons.md#plan).
@@ -407,4 +431,6 @@ Named weapons have [their own plan](named-weapons.md#plan).
 - How much special ammo, and how many grenades or mines, should be in a found stack?
 - Does the Prototype Bench need fuel, or only its tool add-ons?
 - Should repairs also need a Repair Kit?
+- How long should Crack last for each hammer, and how long should Cauterise, Disrupt and Anchor last?
+- How much shock damage should Grounded block, and how much charge should it give?
 - Are the working names final?
