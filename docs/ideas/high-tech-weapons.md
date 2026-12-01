@@ -166,7 +166,7 @@ Its magazines are found only in the wasteland. Each one normally gives one level
 
 Except for the named weapons themselves, weapons, grenades, mines and charges also need their High Tech skill unlock. Alloy, special ammo and Power Core recipes unlock at the levels in the table.
 
-- **Special ammo:** unlocks at level 20 and needs the Precision Lathe, but not Power Cores. High Tech loot can appear from level 10, so players may find Judgement or a launcher before they can make its ammo. They'll need to save it until someone can craft the ammo.
+- **Special ammo:** its recipes unlock at level 20 and need the Precision Lathe, but not Power Cores. From level 10, players can also find it through the [loot rules](#loot-rules). If they find Judgement or a launcher before level 20, they can use any matching ammo they find. Crafting gives them a steady supply from level 20.
 - **Add-ons:** craft them at the Prototype Bench. They don't need each other or Power Cores, so players can't get stuck.
 - **Relic building:** the 10-level gap makes it the long-term goal. Vanilla does something similar with the Crucible: the second-to-last Forge Ahead unlock is at 56, and the Crucible is at 75.
 - **Levels 1–9:** these don't unlock anything, so the first 10 magazines must be reasonably easy to find. If this feels too slow, make early magazines more common or lower the bench level. Keep the loot skill check at the same level as the bench.
@@ -175,7 +175,7 @@ Except for the named weapons themselves, weapons, grenades, mines and charges al
 
 ## Loot rules
 
-High Tech weapons, grenades and mines only appear in loot when **all three** checks pass:
+High Tech weapons, special ammo, grenades and mines only appear in loot when **all three** checks pass:
 
 | Check | Rule |
 | --- | --- |
@@ -198,11 +198,12 @@ A loot entry could look like this. The group and skill names are placeholders:
 | --- | --- |
 | **Weapons** | Yes: rare, random and Q1–Q3. Players may find one before they can craft that type, because loot doesn't check High Tech weapon skills. |
 | **Grenades and mines** | Yes: more common than weapons, in small stacks. Loot doesn't check High Tech Explosives, so players may find them before they can craft them. |
+| **Special ammo** (Trinitite Slugs, Hailstorm Rockets and Tankbuster Rockets) | Yes: more common than weapons, in small stacks. Players can find it from Prototype Engineering 10 if the other checks pass, but can't craft it until 20. |
 | **Charges** | No, craft-only, at least until the Breaching Charge is balanced. |
-| **Trinitite Slugs, Hailstorm Rockets and Tankbuster Rockets** | No, craft-only. |
 | **Prototype Engineering magazines and Prototype Components** | Yes, wasteland only. They don't use the skill check, because players need them to unlock and build the bench. |
 
-- **Where they drop:** put weapons, grenades and mines only in a few places, such as the main loot in tough wasteland POIs and some military containers. Keep them out of general loot groups.
+- **Ammo is separate:** Judgement and the launchers are always found empty and never come bundled with ammo. Special ammo has its own loot rolls, so players have to find or craft it. Both can still appear in the same container by chance. Vanilla's loot code sets a gun's loaded rounds (`Meta`) to 0, so this shouldn't need extra code. Check that found weapons are empty in game.
+- **Where they drop:** put weapons, special ammo, grenades and mines only in a few places, such as the main loot in tough wasteland POIs and some military containers. Keep them out of general loot groups.
 - **Traders and quests:** High Tech weapons, ammo, explosives and Prototype Engineering magazines aren't in trader stock or quest rewards. Vanilla weapon books keep their normal loot, trader and quest sources. Traders use a separate stage system, so the loot checks don't cover them. Raw materials follow the [same rule](#materials).
 - **Skill check:** it checks that the player has unlocked the bench, not that they've built or used it. The vanilla workbench unlocks at Workstations level 10 out of 75, which is too early to use for this tier.
 - **Don't use a `CVar` requirement** to track whether a player has built the bench. A vanilla comment says it doesn't work on servers.
@@ -211,7 +212,7 @@ A loot entry could look like this. The group and skill names are placeholders:
 
 ## Ammo
 
-- High Tech weapons use vanilla ammo of the matching type, except Judgement and the launchers. Their ammo unlocks at Prototype Engineering 20. It's crafted at the Prototype Bench with the Precision Lathe, and doesn't use Power Cores.
+- High Tech weapons use vanilla ammo of the matching type, except Judgement and the launchers. Recipes for their ammo unlock at Prototype Engineering 20. It's crafted at the Prototype Bench with the Precision Lathe, and doesn't use Power Cores. Players can also find it by following the [loot rules](#loot-rules).
 - **Trinitite Slug:** Judgement's only ammo.
 - **Hailstorm Rocket and Tankbuster Rocket:** each launcher only uses its own rocket. Base damage and blast size are set on the rocket, so sharing rockets would blur the launchers' roles.
 - There's no energy ammo system.
@@ -362,7 +363,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 - `recipes.xml`: materials, the bench, add-ons, ammo, weapons and explosives.
 - `XUi_InGame/`: the Prototype Bench window.
 - `progression.xml`: Prototype Engineering, the 12 High Tech weapon skills and the 13 book-finding bonuses.
-- `loot.xml`: wasteland-only Prototype Components and magazines, plus the `ProbT4` table, a Q1–Q3 quality table, and loot groups for weapons, grenades and mines.
+- `loot.xml`: wasteland-only Prototype Components and magazines, plus the `ProbT4` table, a Q1–Q3 quality table, and loot groups for weapons, special ammo, grenades and mines.
 - `buffs.xml`: charge, slow, burn, shock, stun, caustic and other effects.
 - `item_modifiers.xml`: check which mods fit each weapon.
 - `Localization.csv`: names, and descriptions that explain the strength and drawback of each weapon and explosive. The skill and book descriptions explain when each High Tech skill starts.
@@ -379,7 +380,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 There are 12 weapon types and 24 High Tech weapons, plus 7 grenades, mines and charges. That makes 31 High Tech items, not counting ammo. The 13 named weapons, including both a bow and a crossbow, bring the total to 44. Models, animations and sounds will probably take more work than the XML, so start with placeholders.
 
 1. **Phase 1, prototypes:** test Farsight, the Power Scythe, the Volley Crossbow, the Siren Grenade and the Arc Mine using debug-spawned items. Change any design that doesn't work. Also make a basic High Tech Rifles skill to test reading Rifles books at the vanilla limit. The skill plan depends on this working.
-2. **Phase 2, first complete path:** the materials, Prototype Bench, Prototype Engineering, both rifles and both blades, along with their loot rules. Finish High Tech Rifles and High Tech Blades, which cover the 100 and 75 start levels, and run all the skill tests on them. In phases 3 and 4, add the High Tech skills for those weapons. Test the level 50 start with batons in Phase 3. High Tech Explosives is added in Phase 5. Test each Prototype Engineering unlock in order. Check that special ammo stays locked until level 20 and needs the Precision Lathe, and that players can craft every add-on. Include the Precision Lathe, Induction Coil, Core Calibrator and Trinitite Slugs. Test it from finding Trinitite to crafting a weapon, and from unlocking the bench to finding a weapon. Test the skill check on a dedicated server before adding more loot. Add later weapons, grenades and mines to loot in the phase that adds them.
+2. **Phase 2, first complete path:** the materials, Prototype Bench, Prototype Engineering, both rifles and both blades, along with their loot rules. Finish High Tech Rifles and High Tech Blades, which cover the 100 and 75 start levels, and run all the skill tests on them. In phases 3 and 4, add the High Tech skills for those weapons. Test the level 50 start with batons in Phase 3. High Tech Explosives is added in Phase 5. Test each Prototype Engineering unlock in order. Check that special ammo recipes stay locked until level 20 and need the Precision Lathe, that Trinitite Slugs can drop from level 10 when the other loot checks pass, and that players can craft every add-on. Include the Precision Lathe, Induction Coil, Core Calibrator and Trinitite Slugs. Test it from finding Trinitite to crafting a weapon, and from unlocking the bench to finding a weapon. Test the skill check on a dedicated server before adding more loot. Add later weapons, special ammo, grenades and mines to loot in the phase that adds them.
 3. **Phase 3, other melee weapons:** clubs, sledgehammers, spears, knuckles and batons.
 4. **Phase 4, other ranged weapons:** the bow, crossbow, pistols, machine guns and shotguns.
 5. **Phase 5, grenades and mines:** add the High Tech Explosives skill and its grenade and mine unlocks. Finish the Siren Grenade and Arc Mine, then add the Stasis Grenade, Nova Grenade and Punch Mine.
@@ -403,7 +404,7 @@ Named weapons have [their own plan](named-weapons.md#plan).
 - What should the `ProbT4` chances be, and is loot stage 185 the right place to start?
 - Which POIs and military containers should have High Tech loot?
 - How likely should Q1, Q2 and Q3 be?
-- How many grenades or mines should be in a found stack?
+- How much special ammo, and how many grenades or mines, should be in a found stack?
 - Does the Prototype Bench need fuel, or only its tool add-ons?
 - Should repairs also need a Repair Kit?
 - Are the working names final?
