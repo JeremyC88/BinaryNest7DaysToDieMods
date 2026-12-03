@@ -1,0 +1,150 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english
+gunRifleT4Farsight,items,Gun,,,Farsight
+gunRifleT4FarsightDesc,items,Gun,,,"A High Tech long-range rifle. The further away its target is, the more damage it does, but it's weaker than a steel rifle up close.\n\nUnder 10 m: 0.6x damage\n10-30 m: 1x\n30-60 m: 1.5x\n60 m and over: 2x\n\nRepair with Trinitite."
+gunRifleT4Judgement,items,Gun,,,Judgement
+gunRifleT4JudgementDesc,items,Gun,,,"A High Tech rifle that fires one massive shot, ignoring half of the target's armour. Best against tough targets at medium range.\n\nIt holds one round, takes about 4 seconds to reload, and only fires Trinitite Slugs. Damage starts falling after about 40 m.\n\nRepair with Trinitite."
+ammoTrinititeSlug,items,Ammo,,,Trinitite Slug
+ammoTrinititeSlugDesc,items,Ammo,,,"Judgement's only ammo. Ignores half of the target's armour.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+meleeWpnBladeT4PowerScythe,items,Melee,,,Power Scythe
+meleeWpnBladeT4PowerScytheDesc,items,Melee,,,"A High Tech blade with a salvaged motor. Wide swings hit several enemies at once.\n\nIt's slow and uses a lot of stamina, so it's a poor choice against a single target.\n\nRepair with Trinitite."
+meleeWpnBladeT4LaserSword,items,Melee,,,Laser Sword
+meleeWpnBladeT4LaserSwordDesc,items,Melee,,,"A converted industrial cutter with a short, flat beam. Best against radiated enemies: hits stop them regenerating, can set them on fire and ignore some armour.\n\nIt seals wounds, so it can't cause bleeding. It wears out quickly, and its glow makes you easier to spot.\n\nRepair with Trinitite."
+gunBowT4VolleyCrossbow,items,Gun,,,Volley Crossbow
+gunBowT4VolleyCrossbowDesc,items,Gun,,,"A High Tech crossbow. Close ambushes: fires three bolts in a spread.\n\nIt uses three bolts per shot, it's poor at range, and it's slow to reload. With only one or two bolts loaded, it fires one at a time.\n\nRepair with Trinitite."
+thrownGrenadeT4Siren,items,Ammo,,,Siren Grenade
+thrownGrenadeT4SirenDesc,items,Ammo,,,"Ambushes: draws in nearby zombies, then explodes after 10 seconds.\n\nIt only lures zombies that are awake and haven't noticed you, so it won't help in an emergency."
+mineT4Arc,blocks,Trap,,,Arc Mine
+mineT4ArcDesc,blocks,Trap,,,"Choke points: shocks, slows and Disrupts everything nearby.\n\nIt does little damage, so finish the zombies off while they're slowed. It can shock you too."
+mineT4Punch,blocks,Trap,,,Punch Mine
+mineT4PunchDesc,blocks,Trap,,,"Tough enemies: does about 2000 damage in a tiny 1.5 m area.\n\nA weak enemy can waste it, and it's poor against groups."
+thrownGrenadeT4Nova,items,Ammo,,,Nova Grenade
+thrownGrenadeT4NovaDesc,items,Ammo,,,"A large blast on impact: about 700 damage in 6 m, twice a Contact Grenade's.\n\nIt does little damage to blocks, and the large blast can hurt you."
+thrownGrenadeT4Stasis,items,Ammo,,,Stasis Grenade
+thrownGrenadeT4StasisDesc,items,Ammo,,,"Escapes: on impact, slows everything within 6 m by 70% for 6 seconds, and Anchors enemies.\n\nIt does almost no damage, and it can slow you too."
+thrownChargeT4Caustic,items,Ammo,,,Caustic Charge
+thrownChargeT4CausticDesc,items,Ammo,,,"Doorways: sticks in place, then poisons everything within 4 m for 10 seconds and stops radiated enemies healing.\n\nThe damage is slow, it can poison you too, and enemies that arrive after it goes off aren't affected."
+thrownChargeT4Breaching,items,Ammo,,,Breaching Charge
+thrownChargeT4BreachingDesc,items,Ammo,,,"Walls and doors: very high block damage in a small area.\n\nIt's a poor weapon, and dangerous near your base."
+ammoRocketT4Hailstorm,items,Ammo,,,Hailstorm Rocket
+ammoRocketT4HailstormDesc,items,Ammo,,,"Ammo for the Hailstorm launcher only. A small blast of about 250 damage in 3 m.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+ammoRocketT4Tankbuster,items,Ammo,,,Tankbuster Rocket
+ammoRocketT4TankbusterDesc,items,Ammo,,,"Ammo for the Tankbuster launcher only. About 2000 damage in a tiny 1.5 m area.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+highTechExplosivesT1-1,progression,Crafting Skill,,,Nova Grenade and Punch Mine
+highTechExplosivesT1-2,progression,Crafting Skill,,,Stasis Grenade and Arc Mine
+highTechExplosivesT1-3,progression,Crafting Skill,,,Siren Grenade
+highTechExplosivesT1-4,progression,Crafting Skill,,,Caustic Charge
+highTechExplosivesT1-5,progression,Crafting Skill,,,Breaching Charge
+buffBNCrackName,buffs,Buff,,,Cracked
+buffBNDisruptName,buffs,Buff,,,Disrupted
+buffBNAnchorName,buffs,Buff,,,Anchored
+buffBNStasisName,buffs,Buff,,,Stasis
+buffBNStasisDesc,buffs,Buff,,,You're slowed by a Stasis Grenade.
+buffBNRocketHammerRecoilName,buffs,Buff,,,Rocket Hammer Recoil
+buffBNRocketHammerRecoilDesc,buffs,Buff,,,You're slowed after a Rocket Hammer power attack.
+buffBNOverloadName,buffs,Buff,,,Overload
+buffBNSpoolingName,buffs,Buff,,,Spooling
+buffBNCausticName,buffs,Buff,,,Caustic Poison
+buffBNCausticDesc,buffs,Buff,,,You're poisoned by a Caustic Charge.
+resourceTrinitite,items,Item,,,Trinitite
+resourceTrinititeDesc,items,Item,,,"Green glass formed when nuclear blasts melted the ground. Find it in the wasteland, in boulders and underground ore.\n\nUsed for High Tech crafting, and to repair High Tech weapons."
+resourcePrototypeComponents,items,Item,,,Prototype Components
+resourcePrototypeComponentsDesc,items,Item,,,"Salvaged military prototype parts. Only found in the wasteland, in military containers, army trucks and hardened chests."
+resourceTrinititeAlloy,items,Item,,,Trinitite Alloy
+resourceTrinititeAlloyDesc,items,Item,,,Trinitite and forged steel. Used for High Tech frames and blades. Crafted at the Prototype Bench.
+resourcePowerCore,items,Item,,,Power Core
+resourcePowerCoreDesc,items,Item,,,"Powers High Tech weapons such as Judgement and the Laser Sword. Crafted at the Prototype Bench with the Core Calibrator."
+oreTrinititeBoulder,blocks,Block,,,Trinitite Boulder
+oreTrinititeBoulderDesc,blocks,Block,,,Mine it for Trinitite. Look for more underground.
+terrOreTrinitite,blocks,Block,,,Trinitite Ore
+terrOreTrinititeDesc,blocks,Block,,,Mine it for Trinitite.
+prototypeBench,blocks,Workstation,,,Prototype Bench
+prototypeBenchDesc,blocks,Workstation,,,"Used to make High Tech weapons and parts. Add-ons unlock more recipes:\n\nInduction Coil: melee weapons\nPrecision Lathe: guns and Trinitite Slugs\nCore Calibrator: Power Cores"
+toolInductionCoil,items,Item,,,Induction Coil
+toolInductionCoilDesc,items,Item,,,A Prototype Bench add-on. Needed to make High Tech melee weapons.
+toolPrecisionLathe,items,Item,,,Precision Lathe
+toolPrecisionLatheDesc,items,Item,,,A Prototype Bench add-on. Needed to make High Tech guns and Trinitite Slugs.
+toolCoreCalibrator,items,Item,,,Core Calibrator
+toolCoreCalibratorDesc,items,Item,,,A Prototype Bench add-on. Needed to make Power Cores.
+prototypeSkillMagazine,items,Book,,,Prototype Engineering Magazine
+prototypeSkillMagazineDesc,items,Book,,,"Read these to raise your Prototype Engineering skill. Only found in the wasteland."
+craftingPrototypeName,progression,Crafting Skill,,,Prototype Engineering
+craftingPrototypeDesc,progression,Crafting Skill,,,Learn to build and upgrade the Prototype Bench.
+craftingPrototypeLongDesc,progression,Crafting Skill,,,"Read Prototype Engineering magazines, found only in the wasteland, to raise this skill.\n\nAt level 10, you can also find High Tech weapons and Trinitite Slugs in tough wasteland locations."
+prototypeT1-1,progression,Crafting Skill,,,Prototype Bench
+prototypeT1-2,progression,Crafting Skill,,,Induction Coil
+prototypeT1-3,progression,Crafting Skill,,,Precision Lathe
+prototypeT1-4,progression,Crafting Skill,,,Core Calibrator
+craftingHighTechRiflesName,progression,Crafting Skill,,,High Tech Rifles
+craftingHighTechRiflesDesc,progression,Crafting Skill,,,Learn to craft High Tech rifles.
+craftingHighTechRiflesLongDesc,progression,Crafting Skill,,,"Read Rifle World magazines to raise this skill. They only start counting after your Rifles skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech rifles also needs a Prototype Bench with the Precision Lathe."
+craftingHighTechBladesName,progression,Crafting Skill,,,High Tech Blades
+craftingHighTechBladesDesc,progression,Crafting Skill,,,Learn to craft High Tech blades.
+craftingHighTechBladesLongDesc,progression,Crafting Skill,,,"Read Knife Guy magazines to raise this skill. They only start counting after your Blades skill reaches 75, and the next one you read unlocks level 1.\n\nCrafting High Tech blades also needs a Prototype Bench with the Induction Coil."
+meleeWpnClubT4Skullbreaker,items,Melee,,,Skullbreaker
+meleeWpnClubT4SkullbreakerDesc,items,Melee,,,"A High Tech club. Very high headshot damage. Drawback: weak body hits (base damage 26, the T3 steel club does 32.5).\n\nRepair with Trinitite."
+meleeWpnClubT4GyroBat,items,Melee,,,Gyro Bat
+meleeWpnClubT4GyroBatDesc,items,Melee,,,"A High Tech club. Long fights: each hit in a row (up to 5) adds 6% attack speed and, from the second, restores 3 stamina. A miss or putting it away resets the bonus. The bonus carries over between enemies. Drawback: low base damage.\n\nRepair with Trinitite."
+meleeWpnSledgeT4SeismicHammer,items,Melee,,,Seismic Hammer
+meleeWpnSledgeT4SeismicHammerDesc,items,Melee,,,"A High Tech sledgehammer. Crowds: a power attack knocks down enemies within 3 m of the target and Cracks them for 10 seconds. Drawbacks: low single-target damage (44, the T3 sledgehammer does 55), and power attacks cost 95 stamina instead of 81.\n\nRepair with Trinitite."
+meleeWpnSledgeT4RocketHammer,items,Melee,,,Rocket Hammer
+meleeWpnSledgeT4RocketHammerDesc,items,Melee,,,"A High Tech sledgehammer. Tough enemies: the power attack does 3 times normal damage instead of 2.25, ignores 30% of armour and Cracks the target for 15 seconds. Drawbacks: each power attack slows you for 2 seconds, and it's poor against groups.\n\nRepair with Trinitite."
+meleeWpnSpearT4RailLance,items,Melee,,,Rail Lance
+meleeWpnSpearT4RailLanceDesc,items,Melee,,,"A High Tech spear. Doorways and corridors: the power attack pierces up to 3 enemies in a line, without the Penetrating Shaft book. Drawbacks: a narrow attack, power attacks cost 50 stamina instead of 40.3, and it's weak when surrounded.\n\nRepair with Trinitite."
+meleeWpnSpearT4StasisPike,items,Melee,,,Stasis Pike
+meleeWpnSpearT4StasisPikeDesc,items,Melee,,,"A High Tech spear. Kiting: 0.5 m more reach on normal attacks, and hits slow the target by 40% and Anchor it for 3 seconds. Drawbacks: low damage, and it only controls one enemy at a time.\n\nRepair with Trinitite."
+meleeWpnKnucklesT4HydraulicGauntlets,items,Melee,,,Hydraulic Gauntlets
+meleeWpnKnucklesT4HydraulicGauntletsDesc,items,Melee,,,"A High Tech set of knuckles. One-on-one: power attacks stun the target, and normal hits do 60% more damage to stunned enemies. Drawbacks: weak before the stun (base damage 17, the T3 steel knuckles do 19), and other enemies can still attack you.\n\nRepair with Trinitite."
+meleeWpnKnucklesT4ReactiveGauntlets,items,Melee,,,Reactive Gauntlets
+meleeWpnKnucklesT4ReactiveGauntletsDesc,items,Melee,,,"A High Tech set of knuckles. Being surrounded: each hit you take adds charge (up to 5). A power attack with charge knocks back enemies within 2.5 m and does 20% more damage per charge, then uses it all. Drawbacks: weak without charge, and you have to take damage to build it.\n\nRepair with Trinitite."
+meleeWpnBatonT4ArcBaton,items,Melee,,,Arc Baton
+meleeWpnBatonT4ArcBatonDesc,items,Melee,,,"A High Tech baton. Crowd control: when charged, hits shock and Disrupt every enemy within 3 m. Uncharged hits still work like the Stun Baton. Drawbacks: 15% lower damage, and it needs charging.\n\nRepair with Trinitite."
+meleeWpnBatonT4OverloadRod,items,Melee,,,Overload Rod
+meleeWpnBatonT4OverloadRodDesc,items,Melee,,,"A High Tech baton. Elites: every fifth hit on the same enemy does four times the damage. The count is on the enemy and fades 3 seconds after your last hit on it. Drawback: poor against groups.\n\nRepair with Trinitite."
+gunBowT4TorsionBow,items,Gun,,,Torsion Bow
+gunBowT4TorsionBowDesc,items,Gun,,,"A High Tech bow. Planned shots: a full draw hits very hard and ignores 40% of armour. Drawback: the draw takes twice as long, and arrow damage depends on how far it's drawn, so partly drawn shots are worse than a T3 bow's.\n\nRepair with Trinitite."
+gunHandgunT4CoilPistol,items,Gun,,,Coil Pistol
+gunHandgunT4CoilPistolDesc,items,Gun,,,"A High Tech handgun. Stealth: 70% quieter, with +150% headshot damage. Drawbacks: slow to fire, holds 6 rounds, and body shots are weak.\n\nRepair with Trinitite."
+gunHandgunT4FlechetteSMG,items,Gun,,,Flechette SMG
+gunHandgunT4FlechetteSMGDesc,items,Gun,,,"A High Tech handgun. Wearing down tough targets: every hit adds bleeding, which builds up with sustained fire. Drawbacks: low damage upfront, so targets keep coming, and it uses a lot of ammo.\n\nRepair with Trinitite."
+gunMGT4SpoolGun,items,Gun,,,Spool Gun
+gunMGT4SpoolGunDesc,items,Gun,,,"A High Tech machine gun. Horde defence: sustained fire builds up to 60% extra damage over 10 shots, which resets when you stop firing. Drawbacks: a weak start, it slows you by 15% while held, and a long reload.\n\nRepair with Trinitite."
+gunMGT4BurstCarbine,items,Gun,,,Burst Carbine
+gunMGT4BurstCarbineDesc,items,Gun,,,"A High Tech machine gun. POIs: accurate while moving, and the third shot of each burst does double damage. Drawbacks: holds 24 rounds, and lower sustained damage.\n\nRepair with Trinitite."
+gunShotgunT4Scorcher,items,Gun,,,Scorcher
+gunShotgunT4ScorcherDesc,items,Gun,,,"A High Tech shotgun. Groups: each pellet has a 20% chance to set the target on fire for 6 seconds, and hits Cauterise radiated enemies. Drawback: low impact damage, so burning enemies can still reach you.\n\nRepair with Trinitite."
+gunShotgunT4ConcussionCannon,items,Gun,,,Concussion Cannon
+gunShotgunT4ConcussionCannonDesc,items,Gun,,,"A High Tech shotgun. Emergencies: two blasts that knock down enemies within 8 m. Drawbacks: damage drops off after about 8 m, and a slow reload.\n\nRepair with Trinitite."
+gunExplosivesT4Hailstorm,items,Gun,,,Hailstorm
+gunExplosivesT4HailstormDesc,items,Gun,,,"A High Tech launcher. Groups: holds four small Hailstorm Rockets (about 250 damage each in 3 m). Drawbacks: weak single hits, it uses a lot of ammo, and reloading takes longer.\n\nRepair with Trinitite."
+gunExplosivesT4Tankbuster,items,Gun,,,Tankbuster
+gunExplosivesT4TankbusterDesc,items,Gun,,,"A High Tech launcher. Elites: one Tankbuster Rocket does about 2,000 damage in a tiny 1.5 m area. Drawbacks: a miss wastes the shot, and it's poor against groups.\n\nRepair with Trinitite."
+craftingHighTechClubsName,progression,Crafting Skill,,,High Tech Clubs
+craftingHighTechClubsDesc,progression,Crafting Skill,,,Learn to craft High Tech clubs.
+craftingHighTechClubsLongDesc,progression,Crafting Skill,,,"Read Big Hitters magazines to raise this skill. They only start counting after your Clubs skill reaches 75, and the next one you read unlocks level 1.\n\nCrafting High Tech clubs also needs a Prototype Bench with the Induction Coil."
+craftingHighTechSledgehammersName,progression,Crafting Skill,,,High Tech Sledgehammers
+craftingHighTechSledgehammersDesc,progression,Crafting Skill,,,Learn to craft High Tech sledgehammers.
+craftingHighTechSledgehammersLongDesc,progression,Crafting Skill,,,"Read Get Hammered magazines to raise this skill. They only start counting after your Sledgehammers skill reaches 75, and the next one you read unlocks level 1.\n\nCrafting High Tech sledgehammers also needs a Prototype Bench with the Induction Coil."
+craftingHighTechSpearsName,progression,Crafting Skill,,,High Tech Spears
+craftingHighTechSpearsDesc,progression,Crafting Skill,,,Learn to craft High Tech spears.
+craftingHighTechSpearsLongDesc,progression,Crafting Skill,,,"Read Sharp Sticks magazines to raise this skill. They only start counting after your Spears skill reaches 75, and the next one you read unlocks level 1.\n\nCrafting High Tech spears also needs a Prototype Bench with the Induction Coil."
+craftingHighTechKnucklesName,progression,Crafting Skill,,,High Tech Knuckles
+craftingHighTechKnucklesDesc,progression,Crafting Skill,,,Learn to craft High Tech knuckles.
+craftingHighTechKnucklesLongDesc,progression,Crafting Skill,,,"Read Furious Fists magazines to raise this skill. They only start counting after your Knuckles skill reaches 75, and the next one you read unlocks level 1.\n\nCrafting High Tech knuckles also needs a Prototype Bench with the Induction Coil."
+craftingHighTechBatonsName,progression,Crafting Skill,,,High Tech Batons
+craftingHighTechBatonsDesc,progression,Crafting Skill,,,Learn to craft High Tech batons.
+craftingHighTechBatonsLongDesc,progression,Crafting Skill,,,"Read Tech Planet magazines to raise this skill. They only start counting after your Robotics skill reaches 50, and the next one you read unlocks level 1. A Robotics book read between Robotics 50 and 99 raises both skills.\n\nCrafting High Tech batons also needs a Prototype Bench with the Induction Coil."
+craftingHighTechBowsName,progression,Crafting Skill,,,High Tech Bows
+craftingHighTechBowsDesc,progression,Crafting Skill,,,Learn to craft High Tech bows and crossbows.
+craftingHighTechBowsLongDesc,progression,Crafting Skill,,,"Read Bow Hunters magazines to raise this skill. They only start counting after your Bows skill reaches 75, and the next one you read unlocks level 1.\n\nCrafting High Tech bows and crossbows also needs a Prototype Bench with the Precision Lathe."
+craftingHighTechHandgunsName,progression,Crafting Skill,,,High Tech Handguns
+craftingHighTechHandgunsDesc,progression,Crafting Skill,,,Learn to craft High Tech handguns.
+craftingHighTechHandgunsLongDesc,progression,Crafting Skill,,,"Read Handgun Magazine magazines to raise this skill. They only start counting after your Handguns skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech handguns also needs a Prototype Bench with the Precision Lathe."
+craftingHighTechShotgunsName,progression,Crafting Skill,,,High Tech Shotguns
+craftingHighTechShotgunsDesc,progression,Crafting Skill,,,Learn to craft High Tech shotguns.
+craftingHighTechShotgunsLongDesc,progression,Crafting Skill,,,"Read Shotgun Weekly magazines to raise this skill. They only start counting after your Shotguns skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech shotguns also needs a Prototype Bench with the Precision Lathe."
+craftingHighTechMachineGunsName,progression,Crafting Skill,,,High Tech Machine Guns
+craftingHighTechMachineGunsDesc,progression,Crafting Skill,,,Learn to craft High Tech machine guns.
+craftingHighTechMachineGunsLongDesc,progression,Crafting Skill,,,"Read Tactical Warfare magazines to raise this skill. They only start counting after your Machine Guns skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech machine guns also needs a Prototype Bench with the Precision Lathe."
+craftingHighTechExplosivesName,progression,Crafting Skill,,,High Tech Explosives
+craftingHighTechExplosivesDesc,progression,Crafting Skill,,,Learn to craft High Tech launchers, grenades, mines and charges.
+craftingHighTechExplosivesLongDesc,progression,Crafting Skill,,,"Read Explosive Magazine magazines to raise this skill. They only start counting after your Explosives skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech launchers, grenades, mines and charges also needs a Prototype Bench with the Precision Lathe."

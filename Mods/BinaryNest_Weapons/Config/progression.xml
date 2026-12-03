@@ -1,0 +1,301 @@
+<configs>
+	<!-- ========================= HIGH TECH WEAPON SKILLS ========================= -->
+	<!--
+		Each uses its vanilla skill's books, and stays at 0 until the vanilla skill is full.
+		The next book gives level 1 (items.xml patches the books). Vanilla skills don't change.
+
+		min_level="0" is needed. Without it, the skill starts at 1 like vanilla crafting
+		skills, which unlocks Q1 from the start. The game only uses min_level when it first
+		adds the skill to a player, so changing it doesn't lower the level in existing saves.
+
+		Q1 to Q6 unlock at 1, 8, 16, 24, 32 and 40. Keep display_entry and CraftingTier the
+		same. Both weapons of a type unlock together. Crafting them also needs the Prototype
+		Bench with the right add-on, and Power Cores for Judgement and the Laser Sword.
+	-->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingRifles']">
+		<crafting_skill name="craftingHighTechRifles" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechRiflesName" desc_key="craftingHighTechRiflesDesc" long_desc_key="craftingHighTechRiflesLongDesc" icon="ui_game_symbol_long_shot">
+			<display_entry item="gunRifleT4Judgement" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunRifleT4Farsight" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunRifleT4Judgement,gunRifleT4Farsight"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunRifleT4Judgement,gunRifleT4Farsight"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- Starts after Blades, which is full at 75, so Q1 unlocks at 76 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingBlades']">
+		<crafting_skill name="craftingHighTechBlades" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechBladesName" desc_key="craftingHighTechBladesDesc" long_desc_key="craftingHighTechBladesLongDesc" icon="ui_game_symbol_knife">
+			<display_entry item="meleeWpnBladeT4PowerScythe" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="meleeWpnBladeT4LaserSword" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="meleeWpnBladeT4PowerScythe,meleeWpnBladeT4LaserSword"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="meleeWpnBladeT4PowerScythe,meleeWpnBladeT4LaserSword"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+
+	<!-- ========================= BOOK-FINDING BONUSES ========================= -->
+	<!--
+		Weapon perks make their books easier to find until the vanilla skill is full. These
+		carry the bonus on from then until High Tech level 40, without changing the vanilla
+		effects. Vanilla also sets LootProb with base_set once the skill is full, so test them
+		together.
+	-->
+	<insertAfter xpath="/progression/perks/perk[@name='perkDeadEye']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='riflesCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="riflesCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingRifles" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechRifles" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkDeepCuts']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='bladesCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="bladesCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingBlades" operation="GTE" value="75"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechBlades" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+
+	<!-- ========================= PHASE 3-7 HIGH TECH SKILLS ========================= -->
+	<!-- The same pattern as High Tech Rifles and Blades above. High Tech Batons uses Robotics books from Robotics 50, and the Robotics book keeps its vanilla Unlocks, because High Tech Batons can fill up first. -->
+	<!-- High Tech Clubs: starts after craftingClubs 75, so Q1 unlocks at 76 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingClubs']">
+		<crafting_skill name="craftingHighTechClubs" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechClubsName" desc_key="craftingHighTechClubsDesc" long_desc_key="craftingHighTechClubsLongDesc" icon="ui_game_symbol_club">
+			<display_entry item="meleeWpnClubT4Skullbreaker" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="meleeWpnClubT4GyroBat" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="meleeWpnClubT4Skullbreaker,meleeWpnClubT4GyroBat"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="meleeWpnClubT4Skullbreaker,meleeWpnClubT4GyroBat"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Sledgehammers: starts after craftingSledgehammers 75, so Q1 unlocks at 76 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingSledgehammers']">
+		<crafting_skill name="craftingHighTechSledgehammers" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechSledgehammersName" desc_key="craftingHighTechSledgehammersDesc" long_desc_key="craftingHighTechSledgehammersLongDesc" icon="ui_game_symbol_sledge">
+			<display_entry item="meleeWpnSledgeT4SeismicHammer" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="meleeWpnSledgeT4RocketHammer" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="meleeWpnSledgeT4SeismicHammer,meleeWpnSledgeT4RocketHammer"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="meleeWpnSledgeT4SeismicHammer,meleeWpnSledgeT4RocketHammer"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Spears: starts after craftingSpears 75, so Q1 unlocks at 76 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingSpears']">
+		<crafting_skill name="craftingHighTechSpears" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechSpearsName" desc_key="craftingHighTechSpearsDesc" long_desc_key="craftingHighTechSpearsLongDesc" icon="ui_game_symbol_spear">
+			<display_entry item="meleeWpnSpearT4RailLance" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="meleeWpnSpearT4StasisPike" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="meleeWpnSpearT4RailLance,meleeWpnSpearT4StasisPike"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="meleeWpnSpearT4RailLance,meleeWpnSpearT4StasisPike"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Knuckles: starts after craftingKnuckles 75, so Q1 unlocks at 76 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingKnuckles']">
+		<crafting_skill name="craftingHighTechKnuckles" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechKnucklesName" desc_key="craftingHighTechKnucklesDesc" long_desc_key="craftingHighTechKnucklesLongDesc" icon="ui_game_symbol_boxer">
+			<display_entry item="meleeWpnKnucklesT4HydraulicGauntlets" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="meleeWpnKnucklesT4ReactiveGauntlets" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="meleeWpnKnucklesT4HydraulicGauntlets,meleeWpnKnucklesT4ReactiveGauntlets"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="meleeWpnKnucklesT4HydraulicGauntlets,meleeWpnKnucklesT4ReactiveGauntlets"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Batons: starts after craftingRobotics 50, so Q1 unlocks at 51 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']">
+		<crafting_skill name="craftingHighTechBatons" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechBatonsName" desc_key="craftingHighTechBatonsDesc" long_desc_key="craftingHighTechBatonsLongDesc" icon="ui_game_symbol_junk_turret">
+			<display_entry item="meleeWpnBatonT4ArcBaton" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="meleeWpnBatonT4OverloadRod" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="meleeWpnBatonT4ArcBaton,meleeWpnBatonT4OverloadRod"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="meleeWpnBatonT4ArcBaton,meleeWpnBatonT4OverloadRod"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Bows: starts after craftingBows 75, so Q1 unlocks at 76 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingBows']">
+		<crafting_skill name="craftingHighTechBows" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechBowsName" desc_key="craftingHighTechBowsDesc" long_desc_key="craftingHighTechBowsLongDesc" icon="ui_game_symbol_archery">
+			<display_entry item="gunBowT4TorsionBow" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunBowT4VolleyCrossbow" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunBowT4TorsionBow,gunBowT4VolleyCrossbow"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunBowT4TorsionBow,gunBowT4VolleyCrossbow"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Handguns: starts after craftingHandguns 100, so Q1 unlocks at 101 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingHandguns']">
+		<crafting_skill name="craftingHighTechHandguns" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechHandgunsName" desc_key="craftingHighTechHandgunsDesc" long_desc_key="craftingHighTechHandgunsLongDesc" icon="ui_game_symbol_pistol">
+			<display_entry item="gunHandgunT4CoilPistol" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunHandgunT4FlechetteSMG" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunHandgunT4CoilPistol,gunHandgunT4FlechetteSMG"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunHandgunT4CoilPistol,gunHandgunT4FlechetteSMG"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Shotguns: starts after craftingShotguns 100, so Q1 unlocks at 101 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingShotguns']">
+		<crafting_skill name="craftingHighTechShotguns" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechShotgunsName" desc_key="craftingHighTechShotgunsDesc" long_desc_key="craftingHighTechShotgunsLongDesc" icon="ui_game_symbol_shotgun">
+			<display_entry item="gunShotgunT4Scorcher" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunShotgunT4ConcussionCannon" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunShotgunT4Scorcher,gunShotgunT4ConcussionCannon"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunShotgunT4Scorcher,gunShotgunT4ConcussionCannon"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech MachineGuns: starts after craftingMachineGuns 100, so Q1 unlocks at 101 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingMachineGuns']">
+		<crafting_skill name="craftingHighTechMachineGuns" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechMachineGunsName" desc_key="craftingHighTechMachineGunsDesc" long_desc_key="craftingHighTechMachineGunsLongDesc" icon="ui_game_symbol_rifle">
+			<display_entry item="gunMGT4SpoolGun" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunMGT4BurstCarbine" unlock_level="1,8,16,24,32,40"/>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunMGT4SpoolGun,gunMGT4BurstCarbine"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunMGT4SpoolGun,gunMGT4BurstCarbine"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+	<!-- High Tech Explosives: starts after craftingExplosives 100, so Q1 unlocks at 101 in effect. -->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingExplosives']">
+		<crafting_skill name="craftingHighTechExplosives" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechExplosivesName" desc_key="craftingHighTechExplosivesDesc" long_desc_key="craftingHighTechExplosivesLongDesc" icon="ui_game_symbol_explosion">
+			<display_entry item="gunExplosivesT4Hailstorm" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunExplosivesT4Tankbuster" unlock_level="1,8,16,24,32,40"/>
+			<display_entry icon="thrownGrenadeT4Nova,thrownGrenadeT4Stasis,thrownGrenadeT4Siren,thrownChargeT4Caustic,thrownChargeT4Breaching" name_key="highTechExplosivesT1-1,highTechExplosivesT1-2,highTechExplosivesT1-3,highTechExplosivesT1-4,highTechExplosivesT1-5" has_quality="false" unlock_level="4,12,20,28,36">
+				<unlock_entry item="thrownGrenadeT4Nova,mineT4Punch" unlock_tier="1"/>
+				<unlock_entry item="thrownGrenadeT4Stasis,mineT4Arc" unlock_tier="2"/>
+				<unlock_entry item="thrownGrenadeT4Siren" unlock_tier="3"/>
+				<unlock_entry item="thrownChargeT4Caustic" unlock_tier="4"/>
+				<unlock_entry item="thrownChargeT4Breaching" unlock_tier="5"/>
+			</display_entry>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunExplosivesT4Hailstorm,gunExplosivesT4Tankbuster"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunExplosivesT4Hailstorm,gunExplosivesT4Tankbuster"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,40" value="1" tags="thrownGrenadeT4Nova,mineT4Punch"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,40" value="1" tags="thrownGrenadeT4Stasis,mineT4Arc"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,40" value="1" tags="thrownGrenadeT4Siren"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="28,40" value="1" tags="thrownChargeT4Caustic"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="36,40" value="1" tags="thrownChargeT4Breaching"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+
+	<!-- Book-finding bonuses for the Phase 3-7 skills. The Robotics ones start at Robotics 100, so they don't overlap with vanilla. -->
+	<insertAfter xpath="/progression/perks/perk[@name='perkPummelPete']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='clubsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="clubsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingClubs" operation="GTE" value="75"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechClubs" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkSkullCrusher']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='sledgehammersCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="sledgehammersCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingSledgehammers" operation="GTE" value="75"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechSledgehammers" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkJavelinMaster']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='spearsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="spearsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingSpears" operation="GTE" value="75"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechSpears" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkBrawler']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='knucklesCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="knucklesCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingKnuckles" operation="GTE" value="75"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechKnuckles" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkElectrocutioner']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='roboticsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="roboticsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingRobotics" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechBatons" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkTurrets']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='roboticsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="roboticsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingRobotics" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechBatons" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkArchery']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='bowsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="bowsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingBows" operation="GTE" value="75"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechBows" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkGunslinger']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='handgunsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="handgunsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingHandguns" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechHandguns" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkBoomstick']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='shotgunsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="shotgunsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingShotguns" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechShotguns" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkMachineGunner']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='machineGunsCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="machineGunsCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingMachineGuns" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechMachineGuns" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+	<insertAfter xpath="/progression/perks/perk[@name='perkDemolitionsExpert']/effect_group/passive_effect[@name='LootProb'][@operation='base_set'][@tags='explosivesCSM']">
+		<passive_effect name="LootProb" operation="perc_add" level="1,5" value="2,10" tags="explosivesCSM">
+			<requirement name="ProgressionLevel" progression_name="craftingExplosives" operation="GTE" value="100"/>
+			<requirement name="ProgressionLevel" progression_name="craftingHighTechExplosives" operation="LT" value="40"/>
+		</passive_effect>
+	</insertAfter>
+
+	<!-- ========================= PROTOTYPE ENGINEERING ========================= -->
+	<!--
+		Starts at 0 (it needs min_level="0", as explained above) and stops at 25. The Wasteland
+		Relics add-on will raise that to 35, so every unlock effect must last to level 100.
+		Level 10 is also the skill check for High Tech weapon and Slug loot (loot.xml).
+
+		  10  Prototype Bench and Trinitite Alloy
+		  15  Induction Coil (melee weapons)
+		  20  Precision Lathe (guns, bows, explosives), Trinitite Slugs and both rockets
+		  25  Core Calibrator and Power Cores
+	-->
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']">
+		<crafting_skill name="craftingPrototype" min_level="0" max_level="25" parent="attCrafting" name_key="craftingPrototypeName" desc_key="craftingPrototypeDesc" long_desc_key="craftingPrototypeLongDesc" icon="ui_game_symbol_wrench">
+			<display_entry icon="prototypeBench,toolInductionCoil,toolPrecisionLathe,toolCoreCalibrator" name_key="prototypeT1-1,prototypeT1-2,prototypeT1-3,prototypeT1-4" has_quality="false" unlock_level="10,15,20,25">
+				<unlock_entry item="prototypeBench,resourceTrinititeAlloy" unlock_tier="1"/>
+				<unlock_entry item="toolInductionCoil" unlock_tier="2"/>
+				<unlock_entry item="toolPrecisionLathe,ammoTrinititeSlug,ammoRocketT4Hailstorm,ammoRocketT4Tankbuster" unlock_tier="3"/>
+				<unlock_entry item="toolCoreCalibrator,resourcePowerCore" unlock_tier="4"/>
+			</display_entry>
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="10,100" value="1" tags="prototypeBench,resourceTrinititeAlloy"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="15,100" value="1" tags="toolInductionCoil"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,100" value="1" tags="toolPrecisionLathe,ammoTrinititeSlug,ammoRocketT4Hailstorm,ammoRocketT4Tankbuster"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="25,100" value="1" tags="toolCoreCalibrator,resourcePowerCore"/>
+			</effect_group>
+		</crafting_skill>
+	</insertAfter>
+
+	<!-- ========================= NO BLEEDING (bnNoBleed) ========================= -->
+	<!--
+		Stops perks starting, adding to or extending bleeding with weapons that have the
+		bnNoBleed tag, such as the Laser Sword. It doesn't affect other weapons. It also
+		doesn't clear existing bleeding, because that would remove other players' bleeding.
+
+		Each patch adds our requirement before a group's first one. All of a group's
+		requirements must pass.
+
+		Deep Cuts: 10 groups, covering normal, power and grazing hits, and the slowdown it
+		adds to bleeding enemies. Its damage, stamina and loot bonuses don't change.
+	-->
+	<insertBefore xpath="/progression/perks/perk[@name='perkDeepCuts']/effect_group[triggered_effect[@buff='buffInjuryBleeding' or @cvar='bleedCounter' or @cvar='$bleedSlowdown']]/requirement[1]">
+		<requirement name="!ItemHasTags" tags="bnNoBleed"/>
+	</insertBefore>
+	<!--
+		Agility Mastery and Perception Mastery each have a group that keeps an enemy bleeding
+		when ANY weapon hits it, so they need the same requirement. Their groups that start
+		bleeding don't need it, because they only work with other weapon types.
+	-->
+	<insertBefore xpath="/progression/perks/perk[@name='perkAgilityMastery' or @name='perkPerceptionMastery']/effect_group[triggered_effect[@trigger='onSelfPrimaryActionRayHit'][@buff='buffInjuryBleeding']]/requirement[1]">
+		<requirement name="!ItemHasTags" tags="bnNoBleed"/>
+	</insertBefore>
+</configs>

@@ -1,4 +1,4 @@
-# Named Weapons
+# Wasteland Relics
 
 **Status:** Designing
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-The final weapon tier, above [High Tech](high-tech-weapons.md). There's one named weapon for each weapon type, except bows and crossbows, which share a type but get one each. Each has its own special ability. Players collect relic fragments from tough wasteland POIs, and later from bosses, then craft the weapon at the Prototype Bench.
+The final weapon tier, above [High Tech](high-tech-weapons.md). There's one Wasteland Relic for each weapon type, except bows and crossbows, which share a type but get one each. Each has its own special ability. Players collect relic fragments from tough wasteland POIs, and later from bosses, then craft the weapon at the Prototype Bench.
 
 ## Goals
 
@@ -17,20 +17,20 @@ The final weapon tier, above [High Tech](high-tech-weapons.md). There's one name
 
 ## How players get them
 
-1. **Find Relic Fragments** in tough wasteland POIs, and later from bosses. Each fragment is for a specific named weapon.
+1. **Find Relic Fragments** in tough wasteland POIs, and later from bosses. Each fragment is for a specific Wasteland Relic.
 2. **Craft the weapon** at the Prototype Bench with the Core Calibrator. It needs about five matching fragments, plus Power Cores, Trinitite Alloy and Legendary Parts.
 3. **Or find a Complete Relic**, a very rare drop that replaces all five fragments. The other materials are still needed.
 
-**Relic building** is the last [Prototype Engineering](high-tech-weapons.md#prototype-engineering) unlock. It comes after the bench and its add-ons, at level 35, and unlocks every named weapon recipe. This mod raises the skill's maximum from 25 to 35. Players can collect fragments before then.
+**Relic building** is the last [Prototype Engineering](high-tech-weapons.md#prototype-engineering) unlock. It comes after the bench and its add-ons, at level 35, and unlocks every Wasteland Relic recipe. This mod raises the skill's maximum from 25 to 35. Players can collect fragments before then.
 
-Unlike High Tech weapons, finished named weapons don't drop as loot, and traders don't sell them, their fragments or their relics. [Boss POIs](boss-pois.md) can become a source later, but this mod doesn't have to wait for them.
+Unlike High Tech weapons, finished Wasteland Relics don't drop as loot, and traders don't sell them, their fragments or their relics. [Boss POIs](boss-pois.md) can become a source later, but this mod doesn't have to wait for them.
 
 ## Balance rules
 
 - **Power:** about 10–15% better than High Tech.
 - **Ability:** each weapon breaks one normal rule of its weapon type.
 - **Drawback:** most weapons should have one. In the table below, some are part of the ability and others still need deciding.
-- **Keep abilities unique:** High Tech weapons shouldn't use a named weapon's main ability. For example, no High Tech shotgun uses kill streaks, and Judgement doesn't shoot through several enemies.
+- **Keep abilities unique:** High Tech weapons shouldn't use a Wasteland Relic's main ability. For example, no High Tech shotgun uses kill streaks, and Judgement doesn't shoot through several enemies.
 
 ## Weapons
 
@@ -76,7 +76,7 @@ More ability ideas for later weapons or changes:
 - Ammo effects (penetration, ricochet, splash damage)
 - Cursed weapons with a bigger drawback
 
-Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, mines and charges don't have named versions because they're used up.
+Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, mines and charges don't have Wasteland Relic versions because they're used up.
 
 ## Inspiration
 
@@ -85,7 +85,7 @@ Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, m
 
 ## Game systems involved
 
-- `items.xml`: Relic Fragments, Complete Relics and the named weapons. Weapons can use `Extends` to inherit from a suitable vanilla or High Tech weapon, then override its stats, name and look. Probably fixed at quality 6.
+- `items.xml`: Relic Fragments, Complete Relics and the Wasteland Relics. Weapons can use `Extends` to inherit from a suitable vanilla or High Tech weapon, then override its stats, name and look. Probably fixed at quality 6.
 - `recipes.xml`: Prototype Bench recipes, with one version using fragments and another using a Complete Relic.
 - `progression.xml`: raise Prototype Engineering's maximum from 25 to 35 and add the relic building unlock. Check that the main mod's unlocks still work at the new levels.
 - `item_modifiers.xml`: built-in mods that can't be removed, if an ability needs them.
@@ -96,7 +96,7 @@ Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, m
 - `Localization.csv`: names, descriptions and flavour text.
 - **Assets:** a unique tint, effect and icon, so each weapon can be recognised at a glance. Custom models can come later.
 
-This is a separate modlet, `BinaryNest_Weapons_Named`, so it loads after `BinaryNest_Weapons`. Its README and `ModInfo.xml` should say it needs High Tech Weapons.
+This is a separate modlet, `BinaryNest_Weapons_Relics`, so it loads after `BinaryNest_Weapons`. Its README and `ModInfo.xml` should say it needs High Tech Weapons.
 
 ## Plan
 
@@ -105,7 +105,7 @@ Start after the [first complete High Tech path](high-tech-weapons.md#plan) works
 1. **Phase 1:** make One Man Army as a test, with stats, one special buff, and a debug way to spawn it.
 2. **Phase 2:** add The Penetrator and work out a reusable pattern for abilities.
 3. **Phase 3:** add fragments, Complete Relics, the relic building unlock, recipes and loot for those two weapons. Update `adminSkillMagazine` to use the new maximum. Test the full path and balance the drop rates.
-4. **Phase 4:** add the other 11 named weapons as their weapon types are added to High Tech. Prototype Final Notice's extra explosions once the High Tech launchers work.
+4. **Phase 4:** add the other 11 Wasteland Relics as their weapon types are added to High Tech. Prototype Final Notice's extra explosions once the High Tech launchers work.
 5. **Phase 5:** give each weapon its own look (colour, effects, icon and possibly a model).
 6. **Phase 6:** test the boss drops from New Zombie Types and add Boss POI drops when those mods are ready.
 
@@ -113,10 +113,12 @@ Start after the [first complete High Tech path](high-tech-weapons.md#plan) works
 
 - Can players repair, scrap or add mods to these weapons?
 - Should the stats be fixed, or vary a little between crafted weapons?
-- Can players craft more than one of the same named weapon?
+- Can players craft more than one of the same Wasteland Relic?
 - Should fragment drops depend on loot stage, POI tier or both? Should they also use the [High Tech skill check](high-tech-weapons.md#loot-rules)? If so, should Complete Relics use it too?
 - Which POIs drop fragments for each weapon, and can players trade duplicates with each other?
-- Should locked named weapon recipes be visible from the start, or stay hidden until Prototype Engineering unlocks them?
+- Should locked Wasteland Relic recipes be visible from the start, or stay hidden until Prototype Engineering unlocks them?
 - Should Final Notice use Hailstorm Rockets, Tankbuster Rockets or its own ammo?
 - For The Redeemer, how much damage should its powered-up shot do, how much should it heal, and how long should the cooldown be? Does the bonus expire if it isn't used, or if the player heals above 25% first?
 - What drawbacks should Lights Out, Aftershock, Dead Circuit, The Penetrator and One Man Army have?
+- The weapons are now called Wasteland Relics, so should Complete Relics get a different name, so players don't mistake one for a finished weapon? Relic Fragments are probably clear enough.
+- Bosses can drop fragments, and bosses may appear outside the wasteland. Is "Wasteland Relics" still the right name if some come from elsewhere?

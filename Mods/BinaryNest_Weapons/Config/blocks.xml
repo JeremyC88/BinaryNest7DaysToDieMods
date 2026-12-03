@@ -1,0 +1,145 @@
+<configs>
+	<!-- ========================= MINES ========================= -->
+	<!--
+		Unlocked by High Tech Explosives: Punch Mine at 4, Arc Mine at 12. Mine4 means
+		Infiltrator rank 4 can pick them up, like the Air Filter Mine.
+
+		Arc Mine: no vanilla block uses Buff in its Explosion settings, but mines read those
+		settings with the same code as item explosions, and it works in game. buffShocked
+		lasts about four seconds and starts by slowing targets by 90%. It also affects players
+		in the blast. It also adds Disrupt for New Zombie Types (buffs.xml). 60 blast damage was
+		a little too high. The shock also does about 5 damage a second, so 40 blast damage
+		comes to about 60 in total.
+
+		Punch Mine: huge damage in a tiny area, for tough enemies.
+	-->
+	<append xpath="/blocks">
+		<block name="mineT4Arc">
+			<property name="Extends" value="mineAirFilter" param1="UnlockedBy"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="mineT4ArcDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="mineAirFilter"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Tags" value="T4,Mine,Mine4"/>
+			<property class="Explosion">
+				<property name="RadiusBlocks" value="1"/>
+				<property name="BlockDamage" value="1"/>
+				<property name="RadiusEntities" value="5"/>
+				<property name="EntityDamage" value="40"/>
+				<property name="Buff" value="buffBNArcShock"/>
+			</property>
+		</block>
+		<block name="mineT4Punch">
+			<property name="Extends" value="mineAirFilter" param1="UnlockedBy"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="mineT4PunchDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="mineAirFilter"/>
+			<property name="CustomIconTint" value="255,110,90"/>
+			<property name="Tags" value="T4,Mine,Mine4"/>
+			<property class="Explosion">
+				<property name="RadiusBlocks" value="1"/>
+				<property name="BlockDamage" value="10"/>
+				<property name="RadiusEntities" value="1.5"/>
+				<property name="EntityDamage" value="2000"/> <!-- the Air Filter Mine does 690 in about 5 m -->
+			</property>
+		</block>
+	</append>
+
+	<!-- ========================= PROTOTYPE BENCH ========================= -->
+	<!--
+		Like the Food Preparation Station: tools and output, but no fuel. Three tool slots,
+		in the same order as windowToolsPrototype's required_tools (XUi_InGame/windows.xml).
+		The game opens the window group "workstation_" + the block name.
+
+		It uses a tinted vanilla workbench model until we have a custom one. That model
+		doesn't have tool slots, so add-ons don't show on it. The game skips tools it can't
+		find on the model.
+	-->
+	<append xpath="/blocks">
+		<block name="prototypeBench">
+			<property name="Extends" value="workbench"/>
+			<property name="Class" value="Workstation"/>
+			<property class="Workstation">
+				<property name="Modules" value="tools,output"/>
+				<property name="CraftingAreaRecipes" value="prototypeBench"/>
+				<property name="ToolNames" value="1,2,3"/>
+			</property>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="prototypeBenchDesc"/>
+			<property name="WorkstationIcon" value="ui_game_symbol_wrench"/>
+			<property name="CraftIcon" value="ui_game_symbol_wrench"/>
+			<property name="TintColor" value="110,220,160"/>
+			<property name="Tags" value=""/>
+			<property name="EconomicValue" value="5000"/>
+			<property name="SellableToTrader" value="false"/>
+			<property class="RepairItems">
+				<property name="resourceForgedSteel" value="10"/>
+				<property name="resourceTrinitite" value="10"/>
+			</property>
+			<dropextendsoff/>
+			<drop event="Harvest" name="resourceForgedSteel" count="10" tag="salvageHarvest"/>
+			<drop event="Harvest" name="resourceTrinitite" count="10" tag="salvageHarvest"/>
+			<drop event="Harvest" name="resourceMechanicalParts" count="5" tag="salvageHarvest"/>
+			<drop event="Destroy" count="0"/>
+			<property name="SortOrder1" value="B281"/>
+			<property name="SortOrder2" value="0310"/>
+		</block>
+	</append>
+
+	<!-- ========================= TRINITITE ========================= -->
+	<!--
+		dropextendsoff removes the boulder's inherited drops. Both blocks should only drop
+		Trinitite, not stone, lead or lucky strike gems. The ore is based on a vanilla ore
+		block, but doesn't use Extends. It uses the oil shale texture, because the
+		wasteland's other ores don't. Mining perks and tools can still change the yield
+		through oreWoodHarvest. biomes.xml places both blocks.
+	-->
+	<append xpath="/blocks">
+		<!--
+			Set up like vanilla's ore boulders: one block, using the lead boulder model, which
+			looks like a small group of rocks. The large 3 by 3 wilderness boulder was too
+			big. The game can't scale models. Its 80 Trinitite is as much as 16 ore blocks.
+		-->
+		<block name="oreTrinititeBoulder">
+			<property name="Extends" value="oreBoulderMaster"/>
+			<property name="CreativeMode" value="Dev"/>
+			<property name="DescriptionKey" value="oreTrinititeBoulderDesc"/>
+			<property name="Model" value="@:Entities/Minerals/oreLeadBoulderPrefab.prefab"/>
+			<property name="MapColor" value="110,220,160"/>
+			<property name="TintColor" value="110,220,160"/>
+			<property name="SellableToTrader" value="false"/>
+			<dropextendsoff/>
+			<drop event="Harvest" name="resourceTrinitite" count="80" tag="oreWoodHarvest"/>
+			<drop event="Destroy" count="0"/>
+			<property name="SortOrder2" value="0190"/>
+		</block>
+		<block name="terrOreTrinitite">
+			<property name="CanMobsSpawnOn" value="true"/>
+			<property name="CreativeMode" value="Dev"/>
+			<property name="DescriptionKey" value="terrOreTrinititeDesc"/>
+			<property name="DisplayType" value="blockTerrain"/>
+			<property name="MapColor" value="110,220,160"/>
+			<property name="Material" value="MoreStone"/> <!-- MoreMetal is in the forge's lead category -->
+			<property name="Shape" value="Terrain"/>
+			<property name="Mesh" value="terrain"/>
+			<property name="Texture" value="440"/>
+			<property name="ImposterExclude" value="true"/>
+			<property name="Weight" value="100"/>
+			<property name="EconomicValue" value="5"/>
+			<property name="EconomicBundleSize" value="1"/>
+			<property name="SellableToTrader" value="false"/>
+			<drop event="Harvest" name="resourceTrinitite" count="5" tag="oreWoodHarvest"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" name="resourceTrinitite" count="5" prob="0.4" stick_chance="0"/>
+			<property name="SortOrder1" value="0000"/>
+			<property name="SortOrder2" value="1090"/>
+			<property name="Tags" value="ore,deepOre"/>
+			<property name="FilterTags" value="MC_outdoor,SC_terrain"/>
+		</block>
+	</append>
+</configs>

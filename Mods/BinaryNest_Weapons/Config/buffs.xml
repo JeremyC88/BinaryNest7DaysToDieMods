@@ -1,0 +1,106 @@
+<configs>
+	<append xpath="/buffs">
+		<!--
+			Volley Crossbow: keeps BurstRoundCount at 3 from just before the bolts are taken
+			until they launch. See the crossbow's notes in items.xml. Keep this at 0.15 seconds
+			or less, or an empty click might not reload. Don't use 0, because the buff would
+			never end.
+		-->
+		<buff name="buffBNVolleyShot" name_key="buffBNVolleyShot" icon="ui_game_symbol_archery" hidden="true">
+			<stack_type value="replace"/>
+			<duration value=".05"/>
+		</buff>
+
+		<!-- ========================= SPECIAL ZOMBIE EFFECTS ========================= -->
+		<!--
+			Crack, Disrupt and Anchor don't do anything on their own. New Zombie Types checks for
+			them by name: Crack breaks shells, Disrupt turns off auras and hit-back shocks, and
+			Anchor stops leaps. Keep these names the same.
+		-->
+		<buff name="buffBNCrack" name_key="buffBNCrackName" icon="ui_game_symbol_brokenbone" icon_color="255,170,60" hidden="true">
+			<stack_type value="replace"/>
+			<duration value="10"/> <!-- Seismic Hammer: shorter, but hits a group -->
+		</buff>
+		<buff name="buffBNCrackRocket" name_key="buffBNCrackName" icon="ui_game_symbol_brokenbone" icon_color="255,110,90" hidden="true">
+			<stack_type value="replace"/>
+			<duration value="15"/> <!-- Rocket Hammer: longer, one target -->
+		</buff>
+		<buff name="buffBNDisrupt" name_key="buffBNDisruptName" icon="ui_game_symbol_electric_power" hidden="true">
+			<stack_type value="replace"/>
+			<duration value="5"/>
+		</buff>
+		<buff name="buffBNAnchor" name_key="buffBNAnchorName" icon="ui_game_symbol_run" hidden="true">
+			<stack_type value="replace"/>
+			<duration value="6"/>
+		</buff>
+
+		<!-- ========================= WEAPON EFFECTS ========================= -->
+		<!-- Arc Mine: the vanilla shock, plus Disrupt. A blast can only apply one buff. -->
+		<buff name="buffBNArcShock" name_key="buffBNDisruptName" icon="ui_game_symbol_electric_power" hidden="true">
+			<stack_type value="replace"/>
+			<duration value=".1"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffShocked"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffBNDisrupt"/>
+			</effect_group>
+		</buff>
+		<!-- Stasis Pike: each hit slows the target by 40% for 3 seconds. -->
+		<buff name="buffBNStasisSlow" name_key="buffBNStasisName" icon="ui_game_symbol_run" icon_color="160,120,255" hidden="true">
+			<stack_type value="replace"/>
+			<duration value="3"/>
+			<effect_group>
+				<passive_effect name="WalkSpeed" operation="perc_add" value="-.4"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="-.4"/>
+			</effect_group>
+		</buff>
+		<!-- Stasis Grenade: slows everything in the blast by 70% for 6 seconds, and Anchors it. Not hidden, because it can hit players. -->
+		<buff name="buffBNStasis" name_key="buffBNStasisName" description_key="buffBNStasisDesc" icon="ui_game_symbol_run" icon_color="160,120,255">
+			<stack_type value="replace"/>
+			<duration value="6"/>
+			<effect_group>
+				<passive_effect name="WalkSpeed" operation="perc_add" value="-.7"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="-.7"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffBNAnchor"/>
+			</effect_group>
+		</buff>
+		<!-- Rocket Hammer: each power attack slows you by 40% for 2 seconds. -->
+		<buff name="buffBNRocketHammerRecoil" name_key="buffBNRocketHammerRecoilName" description_key="buffBNRocketHammerRecoilDesc" icon="ui_game_symbol_run" icon_color="255,110,90">
+			<stack_type value="replace"/>
+			<duration value="2"/>
+			<effect_group>
+				<passive_effect name="WalkSpeed" operation="perc_add" value="-.4"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="-.4"/>
+			</effect_group>
+		</buff>
+		<!-- Overload Rod: the hit count on an enemy fades 3 seconds after the last hit. Re-adding the buff resets its timer without removing it. -->
+		<buff name="buffBNOverload" name_key="buffBNOverloadName" icon="ui_game_symbol_electric_power" hidden="true">
+			<stack_type value="replace"/>
+			<duration value="3"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar="bnOverload" operation="set" value="0"/>
+			</effect_group>
+		</buff>
+		<!-- Spool Gun: the spin-up resets 0.6 seconds after the last shot. -->
+		<buff name="buffBNSpooling" name_key="buffBNSpoolingName" icon="ui_game_symbol_rifle" hidden="true">
+			<stack_type value="replace"/>
+			<duration value=".6"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".bnSpool" operation="set" value="0"/>
+			</effect_group>
+		</buff>
+		<!--
+			Caustic Charge: 15 damage a second for 10 seconds, and Cauterise (no radiated
+			regeneration). Players caught in it are poisoned too.
+		-->
+		<buff name="buffBNCaustic" name_key="buffBNCausticName" description_key="buffBNCausticDesc" icon="ui_game_symbol_radiation" icon_color="160,255,80">
+			<damage_type value="radiation"/>
+			<stack_type value="replace"/>
+			<duration value="10"/>
+			<update_rate value="1"/>
+			<effect_group>
+				<passive_effect name="HealthChangeOT" operation="base_subtract" value="15"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffRadiatedRegenBlock15"/>
+			</effect_group>
+		</buff>
+	</append>
+</configs>

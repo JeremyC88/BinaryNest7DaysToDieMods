@@ -25,6 +25,7 @@ $ErrorActionPreference = 'Stop'
 $mods = @(
     'BinaryNest_Farming'
     'BinaryNest_Farming_Cooking'
+    'BinaryNest_Weapons'
 )
 
 $repo = Split-Path $PSScriptRoot -Parent

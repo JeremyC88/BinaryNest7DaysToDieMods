@@ -10,8 +10,8 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | --- | --- | --- |
 | Adapting Farming | New crops (carrots, wheat) and fruit trees (apple, coconut, cocoa), plus possible changes to how farming works | [farming.md](docs/ideas/farming.md), [roadmap](docs/roadmap/adapting-farming.md) |
 | Expanded Cooking | Add-on to Adapting Farming: new recipes, a Food Preparation Station and an Oven, each upgraded with tool add-ons. Requires Adapting Farming | [cooking.md](docs/ideas/cooking.md), [roadmap](docs/roadmap/expanded-cooking.md) |
-| High Tech Weapons | A weapon tier above steel, made from wasteland materials at a new crafting station, with two weapons to choose from for each type, plus new grenades, mines and charges. New High Tech skills still use the vanilla weapon books | [high-tech-weapons.md](docs/ideas/high-tech-weapons.md) |
-| Named Weapons | Add-on to High Tech Weapons: uniquely named weapons with special abilities, covering every High Tech weapon type and crafted from relic fragments. Requires High Tech Weapons | [named-weapons.md](docs/ideas/named-weapons.md) |
+| High Tech Weapons | A weapon tier above steel, made from wasteland materials at a new crafting station, with two weapons to choose from for each type, plus new grenades, mines and charges. New High Tech skills still use the vanilla weapon books | [high-tech-weapons.md](docs/ideas/high-tech-weapons.md), [roadmap](docs/roadmap/high-tech-weapons-roadmap.md), [mod](Mods/BinaryNest_Weapons/README.md) |
+| Wasteland Relics | Add-on to High Tech Weapons: one-of-a-kind weapons with special abilities, covering every High Tech weapon type and crafted from relic fragments. Requires High Tech Weapons | [wasteland-relics.md](docs/ideas/wasteland-relics.md) |
 | Return of the Throwing Spears | New stone, iron and steel throwing spears: melee on the primary attack, a throw on the power attack, and they can be picked back up like arrows | [throwing-spears.md](docs/ideas/throwing-spears.md) |
 | Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [typed-storage.md](docs/ideas/typed-storage.md) |
 | New Zombie Types | A new Fused tier above Infernal, special zombies that different weapons work better against, and bosses. Entirely new enemy types come later | [new-zombies.md](docs/ideas/new-zombies.md) |
@@ -60,7 +60,7 @@ Mods that only change XML usually run with Easy Anti-Cheat (EAC) on. Mods with c
 
 ## Deploying mods for testing
 
-[tools/deploy-mods.ps1](tools/deploy-mods.ps1) copies the Farming and Cooking mods (`BinaryNest_Farming`, `BinaryNest_Farming_Cooking`) into a game install's `Mods` folder. Run it from the repo root.
+[tools/deploy-mods.ps1](tools/deploy-mods.ps1) copies the Farming and Cooking mods and the High Tech Weapons prototypes (`BinaryNest_Farming`, `BinaryNest_Farming_Cooking`, `BinaryNest_Weapons`) into a game install's `Mods` folder. Run it from the repo root.
 
 The first time, point it at the game folder (the one with `7DaysToDie.exe`). It saves the folder to `tools/deploy-mods.local.txt`, which git ignores, so each computer keeps its own:
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="BinaryNest_Weapons" />
+	<DisplayName value="High Tech Weapons" />
+	<Description value="FOR TESTING: the full High Tech weapon set. Trinitite, the Prototype Bench, Prototype Engineering, 12 High Tech weapon skills, 24 weapons, special ammo, grenades, mines and charges." />
+	<Author value="BinaryNest" />
+	<Version value="0.2.0" />
+	<Website value="" />
+</xml>

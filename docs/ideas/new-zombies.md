@@ -2,7 +2,7 @@
 
 **Status:** Designing
 
-**Works with:** [High Tech Weapons](high-tech-weapons.md) and [Named Weapons](named-weapons.md), but doesn't need either
+**Works with:** [High Tech Weapons](high-tech-weapons.md) and [Wasteland Relics](wasteland-relics.md), but doesn't need either
 
 ## Summary
 
@@ -15,7 +15,7 @@ Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosse
 - Reward players for choosing the right weapon, without making them need one particular weapon.
 - Give each High Tech weapon at least one zombie it's a strong choice against.
 - Give groups a reason to use different weapons together.
-- Add bosses that are worth fighting. When Named Weapons is installed, they can drop relic fragments for [Named Weapons](named-weapons.md).
+- Add bosses that are worth fighting. When Wasteland Relics is installed, they can drop relic fragments for [Wasteland Relics](wasteland-relics.md).
 
 ## How it fits with vanilla
 
@@ -68,7 +68,7 @@ These use changed vanilla zombies and XML, with no C#. Names are working names. 
 | **Bulwark** | About 5,000 health; resists knockdown, stun and slows | Judgement, Overload Rod, Rocket Hammer, Tankbuster, Punch Mine | Seismic Hammer, Stasis Pike, Concussion Cannon | Sniper rifles, rockets |
 | **Lunger** | Leaps at the player from a distance | Stasis Pike★, Stasis Grenade★, Burst Carbine, Concussion Cannon; Rail Lance in doorways | Judgement, Torsion Bow | Shotguns, or guns with `modGunCrippleEm` |
 | **Lobber** | Slow, but launches radiation pools from up to about 40 m | Farsight, Torsion Bow | Short-range weapons | Sniper rifles, bows |
-| **Shepherd** ⚠ | Frail, but strengthens nearby zombies | Farsight, Coil Pistol, Rail Lance, Arc Baton★, Arc Mine★; Siren Grenade if it can lure the others away | Spool Gun fired into the crowd | Scoped headshots |
+| **Shepherd** ⚠ | Frail, but strengthens nearby zombies | Farsight, Coil Pistol, Rail Lance, Arc Baton★, Arc Mine★; Siren Grenade to lure the others away, if they haven't noticed you yet | Spool Gun fired into the crowd | Scoped headshots |
 | **Livewire** ⚠ | Shocks players who hit it with melee weapons | Reactive Gauntlets★, Arc Baton★, any gun | Gyro Bat, Power Scythe | Guns, bows |
 | **Powderkeg** | Explodes when badly hurt; takes double blast damage | Burst Carbine, Hailstorm, Nova Grenade; Stasis Grenade to escape | Overload Rod, Hydraulic Gauntlets | Guns, or grenades from a distance |
 | **Hollow** ⚠ | Takes less headshot damage | Hydraulic Gauntlets, Overload Rod, Flechette SMG, Spool Gun | Skullbreaker, Coil Pistol | Body shots, shotguns |
@@ -110,7 +110,7 @@ Start with changed vanilla models in Phase 1d. Bosses are rare and guarantee goo
 | **The Matriarch** ⚠ | Calls waves of Skitters. Clear the groups while still damaging her. Spawning Skitters may need more than XML. |
 | **The Warden** ⚠ | Strengthens nearby zombies and shocks melee attackers. Disrupt it, or fight from range. |
 
-Each can drop relic fragments when Named Weapons is installed. Build the Monolith first, because it uses the shell from Phase 1. The bosses can also be used in [Boss POIs](boss-pois.md).
+Each can drop relic fragments when Wasteland Relics is installed. Build the Monolith first, because it uses the shell from Phase 1. The bosses can also be used in [Boss POIs](boss-pois.md).
 
 ## Phase 2: new enemy types
 
@@ -128,7 +128,7 @@ This mod must work on its own, with High Tech Weapons, and with both weapon mods
 
 - **Weapon effects:** High Tech Weapons adds buffs such as Crack and Disrupt. Zombies check for those buffs by name. If the weapons mod isn't installed, zombies keep their abilities and players can use the vanilla options. Test that missing buff names don't cause errors.
 - **Weapon tags:** resistances use vanilla tags first, so they work on weapons from vanilla and other mods. Use our own tags only when vanilla doesn't have a suitable one.
-- **Relic drops:** name this mod `BinaryNest_Zombies`, so it loads after `BinaryNest_Weapons_Named`. Put the relic loot changes inside a conditional XML patch that uses `mod_loaded('BinaryNest_Weapons_Named')`. Without Named Weapons, bosses drop their normal loot. Test that the loot loads without errors both ways.
+- **Relic drops:** name this mod `BinaryNest_Zombies`, so it loads after `BinaryNest_Weapons_Relics`. Put the relic loot changes inside a conditional XML patch that uses `mod_loaded('BinaryNest_Weapons_Relics')`. Without Wasteland Relics, bosses drop their normal loot. Test that the loot loads without errors both ways.
 
 ## Technical checks
 
@@ -161,7 +161,7 @@ This mod must work on its own, with High Tech Weapons, and with both weapon mods
 - `gamestages.xml`: when Fused and special zombies join blood moons and wandering hordes.
 - `buffs.xml`: shells, regeneration, auras, hit-back shocks and other abilities.
 - `items.xml`: zombie attacks and projectiles, such as the Lobber's radiation pool.
-- `loot.xml`: boss loot, with relic drops only when Named Weapons is installed.
+- `loot.xml`: boss loot, with relic drops only when Wasteland Relics is installed.
 - `gameevents.xml`: possible Skitter spawning for the Matriarch and Splitter.
 - `Localization.csv`: names.
 - **Assets:** tints, sounds and effects at first, so each type is easy to recognise.
@@ -172,7 +172,7 @@ This mod must work on its own, with High Tech Weapons, and with both weapon mods
 1. **Phase 1a, first prototypes:** make Glassback, Knitter and Skitters, and spawn them with the debug menu. Test resistances, blocked healing and group fights. Test vanilla weapons first, then each matching High Tech weapon once it's built. Prototype Livewire, Shepherd, Hollow and Listener early too, and change any that don't work.
 2. **Phase 1b, spawns:** make one Fused zombie. Add it and the first working specials to wasteland and late-game spawn groups. Test difficulty, performance and base damage in normal play and on blood moons.
 3. **Phase 1c, full set:** add the rest of the Fused tier and the remaining Phase 1 specials, then test the mixed groups.
-4. **Phase 1d, bosses:** make the Monolith, then the Warden and the Matriarch if their prototypes work. Use them in [Boss POIs](boss-pois.md) and add the optional relic drops once Named Weapons has fragments.
+4. **Phase 1d, bosses:** make the Monolith, then the Warden and the Matriarch if their prototypes work. Use them in [Boss POIs](boss-pois.md) and add the optional relic drops once Wasteland Relics has fragments.
 5. **Phase 2, new enemy types:** test the Splitter's game event first, then choose between the Shieldbearer and the Burrower.
 
 ## Open questions

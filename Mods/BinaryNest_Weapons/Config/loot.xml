@@ -1,0 +1,176 @@
+<configs>
+	<!--
+		High Tech loot. See the Loot section of docs/roadmap/high-tech-weapons.md.
+
+		How the loot code works (V3.4.0 code, and the Stage 1 tests):
+		- The biome check uses where the player opening the container is standing, not where
+		  the container is. Stage 1 confirmed this in single-player.
+		- The skill check uses the player who opens the container. Stage 1 confirmed this in
+		  single-player. A dedicated server hasn't been tested yet.
+		- All four vanilla groups below use count="all". In these groups, an entry ignores
+		  its chance unless it has force_prob="true". Stage 1 confirmed that a 20% chance
+		  works with it.
+		- An entry uses its chance table (loot_prob_template), not its own prob.
+		- The group that lists the weapons sets their quality, overriding the container's.
+		- Only these four containers' groups are used. No other loot list uses them.
+
+		Components and magazines only need the wasteland check, because players need them to
+		unlock and build the bench. High Tech weapons, special ammo, grenades and mines also
+		need Prototype Engineering 10 and loot stage 185 (ProbT4 and ProbT4Supplies). Charges
+		are craft-only.
+	-->
+
+	<!-- ========================= CHANCE AND QUALITY TABLES ========================= -->
+	<append xpath="/lootcontainers/lootprobtemplates">
+		<!-- Weapons, in each T4 or T5 hardened chest. -->
+		<lootprobtemplate name="ProbT4">
+			<loot level="0,184" prob="0"/>
+			<loot level="185,199" prob=".05"/>
+			<loot level="200,219" prob=".08"/>
+			<loot level="220,999999" prob=".12"/>
+		</lootprobtemplate>
+		<!-- Special ammo, grenades and mines, in each allowed container. -->
+		<lootprobtemplate name="ProbT4Supplies">
+			<loot level="0,184" prob="0"/>
+			<loot level="185,199" prob=".1"/>
+			<loot level="200,219" prob=".15"/>
+			<loot level="220,999999" prob=".2"/>
+		</lootprobtemplate>
+	</append>
+	<!-- Found weapons are Q1 to Q3. The chances are cumulative: 60/30/10%, then 40/40/20%. -->
+	<append xpath="/lootcontainers/lootqualitytemplates[lootqualitytemplate[@name='QLTemplateT3']]">
+		<lootqualitytemplate name="QLTemplateT4">
+			<qualitytemplate level="0,219" default_quality="1">
+				<loot quality="1" prob=".6"/>
+				<loot quality="2" prob=".9"/>
+				<loot quality="3" prob="1"/>
+			</qualitytemplate>
+			<qualitytemplate level="220,999999" default_quality="1">
+				<loot quality="1" prob=".4"/>
+				<loot quality="2" prob=".8"/>
+				<loot quality="3" prob="1"/>
+			</qualitytemplate>
+		</lootqualitytemplate>
+	</append>
+
+	<!-- ========================= HIGH TECH GROUPS ========================= -->
+	<!--
+		Each group picks one item, with an equal chance for each. Weapons are found empty, and
+		ammo has its own rolls. These go before the first group that uses them. Vanilla
+		sometimes uses groups before defining them, so this is only a precaution.
+	-->
+	<insertBefore xpath="/lootcontainers/lootgroup[@name='groupMilitaryFootlocker']">
+		<lootgroup name="groupBNHighTechWeapons" count="1" loot_quality_template="QLTemplateT4">
+			<item name="meleeWpnClubT4Skullbreaker"/>
+			<item name="meleeWpnClubT4GyroBat"/>
+			<item name="meleeWpnSledgeT4SeismicHammer"/>
+			<item name="meleeWpnSledgeT4RocketHammer"/>
+			<item name="meleeWpnSpearT4RailLance"/>
+			<item name="meleeWpnSpearT4StasisPike"/>
+			<item name="meleeWpnKnucklesT4HydraulicGauntlets"/>
+			<item name="meleeWpnKnucklesT4ReactiveGauntlets"/>
+			<item name="meleeWpnBatonT4ArcBaton"/>
+			<item name="meleeWpnBatonT4OverloadRod"/>
+			<item name="meleeWpnBladeT4PowerScythe"/>
+			<item name="meleeWpnBladeT4LaserSword"/>
+			<item name="gunBowT4TorsionBow"/>
+			<item name="gunBowT4VolleyCrossbow"/>
+			<item name="gunHandgunT4CoilPistol"/>
+			<item name="gunHandgunT4FlechetteSMG"/>
+			<item name="gunMGT4SpoolGun"/>
+			<item name="gunMGT4BurstCarbine"/>
+			<item name="gunRifleT4Judgement"/>
+			<item name="gunRifleT4Farsight"/>
+			<item name="gunShotgunT4Scorcher"/>
+			<item name="gunShotgunT4ConcussionCannon"/>
+			<item name="gunExplosivesT4Hailstorm"/>
+			<item name="gunExplosivesT4Tankbuster"/>
+		</lootgroup>
+		<lootgroup name="groupBNHighTechAmmo" count="1">
+			<item name="ammoTrinititeSlug" count="2,4"/>
+			<item name="ammoRocketT4Hailstorm" count="2,4"/>
+			<item name="ammoRocketT4Tankbuster" count="1,2"/>
+		</lootgroup>
+		<lootgroup name="groupBNHighTechExplosives" count="1">
+			<item name="thrownGrenadeT4Nova" count="1,2"/>
+			<item name="thrownGrenadeT4Stasis" count="1,2"/>
+			<item name="thrownGrenadeT4Siren" count="1,2"/>
+			<item name="mineT4Arc" count="1,2"/>
+			<item name="mineT4Punch" count="1"/>
+		</lootgroup>
+	</insertBefore>
+
+	<!-- ========================= T5 HARDENED CHESTS ========================= -->
+	<append xpath="/lootcontainers/lootgroup[@name='groupHardenedChestT5']">
+		<item name="resourcePrototypeComponents" count="4,6">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item name="prototypeSkillMagazine" count="2">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item group="groupBNHighTechWeapons" loot_prob_template="ProbT4" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+		<item group="groupBNHighTechAmmo" loot_prob_template="ProbT4Supplies" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+		<item group="groupBNHighTechExplosives" loot_prob_template="ProbT4Supplies" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+	</append>
+
+	<!-- ========================= T4 HARDENED CHESTS ========================= -->
+	<append xpath="/lootcontainers/lootgroup[@name='groupHardenedChestT4']">
+		<item name="resourcePrototypeComponents" count="2,4">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item name="prototypeSkillMagazine" count="1">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item group="groupBNHighTechWeapons" loot_prob_template="ProbT4" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+		<item group="groupBNHighTechAmmo" loot_prob_template="ProbT4Supplies" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+		<item group="groupBNHighTechExplosives" loot_prob_template="ProbT4Supplies" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+	</append>
+
+	<!-- ========================= MILITARY CONTAINERS ========================= -->
+	<!-- Footlockers, military wooden chests, shelves and goods. No weapons. -->
+	<append xpath="/lootcontainers/lootgroup[@name='groupMilitaryFootlocker']">
+		<item name="resourcePrototypeComponents" count="1,2" loot_prob_template="medLow" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item name="prototypeSkillMagazine" count="1" loot_prob_template="medLow" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item group="groupBNHighTechAmmo" loot_prob_template="ProbT4Supplies" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+		<item group="groupBNHighTechExplosives" loot_prob_template="ProbT4Supplies" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+			<requirement class="Progression" name="craftingPrototype" operation="GTE" value="10"/>
+		</item>
+	</append>
+
+	<!-- ========================= ARMY TRUCKS ========================= -->
+	<!-- Materials and magazines only, so players have more places to look before level 10. -->
+	<append xpath="/lootcontainers/lootgroup[@name='groupArmyTruck']">
+		<item name="resourcePrototypeComponents" count="1,2" loot_prob_template="medLow" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+		<item name="prototypeSkillMagazine" count="1" loot_prob_template="medLow" force_prob="true">
+			<requirement class="Biome" biomes="wasteland"/>
+		</item>
+	</append>
+</configs>

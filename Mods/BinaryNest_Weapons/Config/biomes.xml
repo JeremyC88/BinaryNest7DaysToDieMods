@@ -1,0 +1,27 @@
+<configs>
+	<!-- ========================= TRINITITE ========================= -->
+	<!--
+		Trinitite goes in the wasteland's Radiated Mushrooms areas, because they don't have
+		any ore. Another biome has a sub-biome with the same noise and offset, so always
+		include the biome name. Don't use its position, because other mods can add
+		sub-biomes.
+
+		Underground: ore only appears in veins, and prob is the share of a vein's blocks that
+		become ore. .2 means 20% of the vein. Other wasteland ores use .7.
+	-->
+	<append xpath="/worldgeneration/biomes/biome[@name='wasteland']//subbiome[@noise='.033, 0, .3'][@noiseoffset='4000, 444']/layers/layer[@depth='*'][@blockname='terrStone']">
+		<resource blockname="terrOreTrinitite" prob=".2" rwgGenerationType="all"/>
+	</append>
+	<!--
+		On the surface: checkresource="-7" only allows a boulder if there's an ore vein 7
+		blocks below. Vanilla only uses this for prefabs, but the code for blocks supports it.
+		Playtesting found .01 too rare, so it's now .03.
+
+		The boulder must come first. The game tries decorations in order and stops at the
+		first one it places. This list ends with very common grass, so the boulder would
+		be much rarer after it.
+	-->
+	<insertBefore xpath="/worldgeneration/biomes/biome[@name='wasteland']//subbiome[@noise='.033, 0, .3'][@noiseoffset='4000, 444']/decorations/decoration[1]">
+		<decoration type="block" blockname="oreTrinititeBoulder" prob=".03" rotatemax="3" checkresource="-7"/>
+	</insertBefore>
+</configs>

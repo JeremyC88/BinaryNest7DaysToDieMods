@@ -6,8 +6,8 @@ Design notes for planned mods. Each idea has its own page with goals, the game s
 | --- | --- |
 | [Adapting Farming](farming.md) | v0.1 released, v0.2 in progress |
 | [Expanded Cooking](cooking.md) (requires Adapting Farming) | v0.2 in progress |
-| [High Tech Weapons](high-tech-weapons.md) | Designing |
-| [Named Weapons](named-weapons.md) (requires High Tech Weapons) | Designing |
+| [High Tech Weapons](high-tech-weapons.md) | In progress (Phases 2–7 built, testing) |
+| [Wasteland Relics](wasteland-relics.md) (requires High Tech Weapons) | Designing |
 | [Return of the Throwing Spears](throwing-spears.md) | Idea |
 | [Typed Storage Boxes](typed-storage.md) | Idea |
 | [New Zombie Types](new-zombies.md) | Designing |

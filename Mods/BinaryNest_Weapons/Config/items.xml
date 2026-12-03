@@ -1,0 +1,2348 @@
+<configs>
+	<!--
+		Phase 2: the first complete path (materials, Prototype Bench, Prototype Engineering,
+		both rifles and both blades), plus the Phase 1 prototypes that aren't finished yet
+		(Volley Crossbow, Siren Grenade, Arc Mine). See README.md for the tests,
+		docs/ideas/high-tech-weapons.md for the design and docs/roadmap/high-tech-weapons.md
+		for the Phase 2 spec.
+
+		- Extends copies an item's properties, including Action0, Action1 and Explosion, and
+		  we can override single values inside them. It does NOT copy effect_group or stats,
+		  so each item needs its full set of effects here.
+		- There are no <stats> blocks yet, so High Tech weapons have no random stat bonuses.
+		  That's planned for Stage 6 (balance).
+		- Models and icons are tinted vanilla ones.
+		- Nothing is in traders or quests.
+	-->
+	<append xpath="/items">
+
+		<!-- ========================= FARSIGHT ========================= -->
+		<!--
+			Damage rises with distance, using TargetRange (confirmed in game). Apart from the
+			distance bonus and falloff, the stats match the T3 sniper, so the two are easy
+			to compare. The bonus is perc_add, so it adds to quality and perk bonuses
+			instead of multiplying them. Use Q1 with no perks for exact results.
+		-->
+		<item name="gunRifleT4Farsight">
+			<property name="Extends" value="gunRifleT3SniperRifle"/>
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,magazine,firingMode,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="gunRifleT3SniperRifle"/>
+			<property name="DescriptionKey" value="gunRifleT4FarsightDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechRifles"/>
+			<property name="RepairTools" value="resourceTrinitite"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="gunRifleT3SniperRifle"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="TintColor" value="110,220,160"/>
+
+			<effect_group name="gunRifleT4Farsight">
+				<passive_effect name="MaxRange" operation="base_set" value="150" tags="perkDeadEye"/>
+				<!-- Falloff only starts at MaxRange, so it can't cancel the distance bonus. -->
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="150" tags="perkDeadEye"/>
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="140" tags="perkDeadEye"/>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkDeadEye"/>
+				<passive_effect name="MagazineSize" operation="base_set" value="12" tags="perkDeadEye"/>
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value="1" tags="perkDeadEye"/>
+				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,4,4,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_add" value="53" tags="perkDeadEye"/> <!-- 100 with ammo762mmBulletBall (47) -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkDeadEye"/> <!-- tier bonus -->
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDeadEye"/> <!-- tier bonus -->
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="6" tags="perkDeadEye"/>
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="6" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".06" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="1.5" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="3.0" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.2" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".2" tags="perkDeadEye"/>
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="11" tags="perkDeadEye"/>
+				<passive_effect name="WeaponHandling" operation="base_set" value=".75" tags="perkDeadEye"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="700,1100" tier="1,6" tags="perkDeadEye"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDeadEye"/>
+				<passive_effect name="DamageModifier" operation="base_add" value="200" tags="head"/>
+			</effect_group>
+
+			<!-- Under 10 m: 0.6x. 10 to 30 m: 1x (no bonus). 30 to 60 m: 1.5x. 60 m and over: 2x. -->
+			<effect_group name="Farsight distance bonus">
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.4" tags="perkDeadEye">
+					<requirement name="TargetRange" target="other" operation="LT" value="10"/>
+				</passive_effect>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".5" tags="perkDeadEye">
+					<requirement name="TargetRange" target="other" operation="GTE" value="30"/>
+					<requirement name="TargetRange" target="other" operation="LT" value="60"/>
+				</passive_effect>
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="perkDeadEye">
+					<requirement name="TargetRange" target="other" operation="GTE" value="60"/>
+				</passive_effect>
+			</effect_group>
+		</item>
+
+		<!-- ========================= POWER SCYTHE ========================= -->
+		<!--
+			One swing does useful damage to several enemies (confirmed in game). The enemy you
+			aim at takes a normal hit. Others in the sweep take a graze, which does 10% damage
+			by default. GrazeDamagePercentage raises that to 80%. GrazeStart and GrazeEnd are
+			wider than on the machete, so a wider swing gets more checks and is less likely
+			to miss enemies at low frame rates.
+		-->
+		<item name="meleeWpnBladeT4PowerScythe">
+			<property name="Extends" value="meleeWpnBladeT3Machete" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,machete,melee,grunting,light,longShaft,perkFlurryOfAgility,weapon,meleeWeapon,attAgility,perkDeepCuts,perkTheHuntsman,canHaveCosmetic,bladeSkill,corpseRemoval"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="meleeWpnBladeT3Machete"/>
+			<property name="DescriptionKey" value="meleeWpnBladeT4PowerScytheDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechBlades"/>
+			<property name="RepairTools" value="resourceTrinitite"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="meleeWpnBladeT3Machete"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="TintColor" value="110,220,160"/>
+			<property class="Action0">
+				<property name="GrazeDamagePercentage" value=".8"/>
+				<property name="GrazeStart" value=".22"/>
+				<property name="GrazeEnd" value=".46"/>
+				<property name="SwingDegrees" value="120"/>
+			</property>
+			<property class="Action1">
+				<property name="GrazeDamagePercentage" value=".8"/>
+				<property name="GrazeStart" value=".24"/>
+				<property name="GrazeEnd" value=".48"/>
+				<property name="SwingDegrees" value="-150"/>
+			</property>
+
+			<effect_group name="meleeWpnBladeT4PowerScythe">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="45" tags="perkDeepCuts,perkFlurryOfAgility"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="26" tags="primary"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="1000,2000" tier="1,6" tags="perkDeepCuts"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDeepCuts"/>
+				<passive_effect name="MaxRange" operation="base_set" value="2.8" tags="perkDeepCuts"/>
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkDeepCuts"/>
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="28" tags="perkDeepCuts"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkDeepCuts"/> <!-- tier bonus -->
+				<passive_effect name="BlockDamage" operation="base_set" value="21" tags="perkDeepCuts"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkDeepCuts"/> <!-- tier bonus -->
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="earth"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="stone"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="metal"/>
+				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest"/>
+				<passive_effect name="DismemberChance" operation="base_add" value="1"/>
+			</effect_group>
+
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="45" tags="secondary"/>
+			</effect_group>
+
+			<effect_group name="sneak damage bonus">
+				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other"/>
+				<passive_effect name="DamageBonus" operation="base_add" value="4"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value="4" tags="perkDeepCuts"/>
+				<display_value name="dEntityDamageSneak" value="4"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= VOLLEY CROSSBOW ========================= -->
+		<!--
+			Fires three bolts at once. The Launcher class fires BurstRoundCount bolts per shot
+			and takes the same number from the loaded count.
+
+			Don't just set BurstRoundCount to 3. Guns also use it for burst fire, so after one
+			three-bolt shot the game thinks two shots are left and keeps trying to fire them.
+			Launchers don't clear the burst when they reload, so the crossbow can fire by
+			itself afterwards. The leftover burst also stops an empty click from reloading.
+			With one or two bolts loaded, the count goes below zero.
+
+			So BurstRoundCount is normally 1, and only 3 when three bolts are loaded. The game
+			takes the bolts BEFORE it launches them, which would change it back to 1 too early
+			and launch only one. buffBNVolleyShot (buffs.xml) starts before the bolts are taken
+			and keeps it at 3 until they launch. It must end quickly so the burst can end: 0.15
+			seconds or less worked in a simulation of the game code, but 0.2 didn't. With one
+			or two bolts loaded, it fires one at a time.
+
+			MagazineSize must stay at 3. If more bolts could be loaded, three could still be
+			left after a shot, and the burst would carry on.
+		-->
+		<item name="gunBowT4VolleyCrossbow">
+			<property name="Extends" value="gunBowT3CompoundCrossbow" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,sideAttachments,smallTopAttachments,mediumTopAttachments,bottomAttachments,attAgility,perkArchery,crossbow,attachmentsIncluded,canHaveCosmetic,bowSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="gunBowT3CompoundCrossbow"/>
+			<property name="DescriptionKey" value="gunBowT4VolleyCrossbowDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechBows"/>
+			<property name="RepairTools" value="resourceTrinitite"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="gunBowT3CompoundCrossbow"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="TintColor" value="110,220,160"/>
+
+			<effect_group name="gunBowT4VolleyCrossbow">
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="15" tags="perkArchery"/>
+				<passive_effect name="MaxRange" operation="base_set" value="60" tags="perkArchery"/>
+				<passive_effect name="MagazineSize" operation="base_set" value="3" tags="perkArchery"/>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkArchery"/>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="3" tags="perkArchery">
+					<requirement name="RoundsInMagazine" operation="GTE" value="3"/>
+				</passive_effect>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="3" tags="perkArchery">
+					<requirement name="HasBuff" buff="buffBNVolleyShot"/>
+				</passive_effect>
+				<triggered_effect trigger="onSelfRangedBurstShotStart" action="AddBuff" buff="buffBNVolleyShot">
+					<requirement name="RoundsInMagazine" operation="GTE" value="3"/>
+				</triggered_effect>
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".35" tags="perkArchery"/> <!-- T3 is .5 -->
+				<!-- 45 per iron bolt (59), so 135 if all three hit. The T3 crossbow does 84. -->
+				<passive_effect name="EntityDamage" operation="base_add" value="-14" tags="perkArchery"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".08,.4" tier="2,6" tags="perkArchery"/> <!-- tier bonus -->
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkArchery"/> <!-- tier bonus -->
+				<!-- T3 spread is 3.35, and .10 when aiming. Aiming still needs some spread here, or all three bolts land together. -->
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="5" tags="perkArchery"/>
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="10" tags="perkArchery"/>
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".6" tags="perkArchery"/>
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkArchery"/>
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkArchery"/>
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.2" tags="perkArchery"/>
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkArchery"/>
+				<passive_effect name="WeaponHandling" operation="base_set" value=".6" tags="perkArchery"/>
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="75" tags="perkArchery"/>
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="2" tags="perkArchery"/>
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="2" tags="perkArchery"/>
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-1" tags="perkArchery"/>
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="1" tags="perkArchery"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="350,600" tier="1,6" tags="perkArchery"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkArchery"/>
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+			</effect_group>
+
+			<effect_group name="sneak damage bonus">
+				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other"/>
+				<passive_effect name="DamageBonus" operation="base_add" value="2"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value="2" tags="perkArchery"/>
+				<display_value name="dEntityDamageSneak" value="2"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= SIREN GRENADE ========================= -->
+		<!--
+			Tests whether a timed grenade can use the rock's distraction settings.
+
+			KNOWN LIMIT: the game's lure AI won't start if a zombie already has a target, and
+			it ignores sleeping zombies. In XML, this can only lure zombies that are awake and
+			haven't noticed you. Making it noisier won't help, because the game ignores noise
+			from thrown items with ThrowableDecoy.
+
+			Zombies that haven't noticed you walk slowly, so six seconds may be too short.
+			Vanilla comments say fuses have a six-second maximum, but the Molotov uses 20000
+			and the code doesn't limit FuseTime. This tests a 10-second fuse.
+		-->
+		<item name="thrownGrenadeT4Siren">
+			<property name="Extends" value="thrownGrenade" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="thrownGrenade"/>
+			<property name="DescriptionKey" value="thrownGrenadeT4SirenDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="thrownGrenade"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="TintColor" value="110,220,160"/>
+			<property name="FuseTime" value="10"/>
+			<property name="DistractionTags" value="zombie,requires_contact"/> <!-- starts when it lands -->
+			<property class="Explosion">
+				<property name="EntityDamage" value="250"/> <!-- well below the Nova Grenade's planned 700 -->
+			</property>
+
+			<effect_group name="thrownGrenadeT4Siren" tiered="false">
+				<passive_effect name="DistractionRadius" operation="base_set" value="25"/>
+				<passive_effect name="DistractionLifetime" operation="base_set" value="10"/> <!-- attracts zombies about once a second, this many times -->
+				<passive_effect name="DistractionStrength" operation="base_set" value="100"/>
+				<display_value name="dExRadius" value="5"/>
+				<display_value name="dExBlockDamage" value="10"/>
+				<display_value name="dExEntityDamage" value="250"/>
+				<display_value name="dFuseTime" value="10"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= MATERIALS ========================= -->
+		<!--
+			None of these is based on a metal item, so a forge can't smelt them into iron or
+			lead. NoScrapping stops players turning them back into vanilla materials. Trinitite
+			is also the repair item for every High Tech weapon. A repair uses enough to cover
+			the damage, at 100 durability each.
+		-->
+		<item name="resourceTrinitite">
+			<property name="Extends" value="resourcePotassiumNitratePowder"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="resourceTrinititeDesc"/>
+			<property name="CustomIcon" value="resourceRawDiamond"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Stacknumber" value="1000"/>
+			<property name="RepairTime" value="1"/>
+			<property name="RepairAmount" value="100"/>
+			<property name="NoScrapping" value="true"/>
+			<property name="SellableToTrader" value="false"/>
+		</item>
+		<item name="resourcePrototypeComponents">
+			<property name="Extends" value="resourceElectricParts"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value=""/>
+			<property name="DescriptionKey" value="resourcePrototypeComponentsDesc"/>
+			<property name="CustomIcon" value="resourceElectricParts"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Stacknumber" value="50"/>
+			<property name="EconomicValue" value="200"/>
+			<property name="NoScrapping" value="true"/>
+			<property name="SellableToTrader" value="false"/>
+		</item>
+		<item name="resourceTrinititeAlloy">
+			<property name="Extends" value="resourcePotassiumNitratePowder"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="resourceTrinititeAlloyDesc"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CustomIcon" value="resourceForgedSteel"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Stacknumber" value="100"/>
+			<property name="EconomicValue" value="150"/>
+			<property name="CraftingIngredientTime" value="5"/>
+			<property name="NoScrapping" value="true"/>
+			<property name="SellableToTrader" value="false"/>
+		</item>
+		<item name="resourcePowerCore">
+			<property name="Extends" value="resourceElectricParts"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value=""/>
+			<property name="DescriptionKey" value="resourcePowerCoreDesc"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CustomIcon" value="carBattery"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Stacknumber" value="10"/>
+			<property name="EconomicValue" value="1000"/>
+			<property name="CraftingIngredientTime" value="30"/>
+			<property name="NoScrapping" value="true"/>
+			<property name="SellableToTrader" value="false"/>
+		</item>
+
+		<!-- ========================= PROTOTYPE BENCH ADD-ONS ========================= -->
+		<!--
+			Each goes in one of the Prototype Bench's three tool slots. A recipe can only
+			need one, so weapons that use Power Cores need the Coil or Lathe, and the Core
+			Calibrator is needed to craft the cores. They don't have quality, and they're
+			placeholders that use the sack model until we have custom ones.
+		-->
+		<item name="toolInductionCoil">
+			<property name="Extends" value="toolCookingPot"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value="toolInductionCoil"/>
+			<property name="DescriptionKey" value="toolInductionCoilDesc"/>
+			<property name="Group" value="Tools/Traps"/>
+			<property name="DisplayType" value=""/>
+			<property name="ItemTypeIcon" value=""/>
+			<property name="ShowQuality" value="false"/>
+			<property name="CustomIcon" value="resourceElectricParts"/>
+			<property name="CustomIconTint" value="255,170,60"/>
+			<property name="EconomicValue" value="2000"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="SellableToTrader" value="false"/>
+		</item>
+		<item name="toolPrecisionLathe">
+			<property name="Extends" value="toolInductionCoil"/>
+			<property name="Tags" value="toolPrecisionLathe"/>
+			<property name="DescriptionKey" value="toolPrecisionLatheDesc"/>
+			<property name="CustomIcon" value="toolAnvil"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+		</item>
+		<item name="toolCoreCalibrator">
+			<property name="Extends" value="toolInductionCoil"/>
+			<property name="Tags" value="toolCoreCalibrator"/>
+			<property name="DescriptionKey" value="toolCoreCalibratorDesc"/>
+			<property name="CustomIcon" value="carBattery"/>
+			<property name="CustomIconTint" value="80,160,255"/>
+		</item>
+
+		<!-- ========================= PROTOTYPE ENGINEERING MAGAZINE ========================= -->
+		<!--
+			Only found in wasteland loot (loot.xml). Keep it out of vanilla magazine groups
+			and trader stock. The effects match Forge Ahead's, including the Nerd outfit or
+			Intellect Mastery bonus.
+		-->
+		<item name="prototypeSkillMagazine">
+			<property name="Extends" value="masterSkillMagazine"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value="prototypeCSM,csm"/>
+			<property name="CustomIcon" value="bookForgeAhead"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="DescriptionKey" value="prototypeSkillMagazineDesc"/>
+			<property name="Unlocks" value="craftingPrototype"/>
+			<property name="SellableToTrader" value="false"/>
+
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingPrototype" level="1"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="GiveExp" exp="50"/>
+			</effect_group>
+
+			<effect_group tiered="false">
+				<requirement_group op="or">
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="3"/>
+					<requirement name="HasBuff" buff="buffNerdOutfit"/>
+				</requirement_group>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="nerdPointChance" operation="set" value="1"/>
+			</effect_group>
+
+			<effect_group tiered="false">
+				<requirement name="CVarCompare" cvar="nerdPointChance" operation="EQ" value="1"/>
+				<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="@$nerdOutfitSkillPointChance"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingPrototype" level="1"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="PlaySound" sound="nerd_outfit_perk" play_in_head="true"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveCVar" cvar="nerdPointChance"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= LASER SWORD ========================= -->
+		<!--
+			Best against radiated enemies: hits stop them regenerating (Cauterise) and can set
+			them on fire. Drawbacks: it can't cause bleeding, it wears out fast, and its glow
+			makes you easier to spot.
+
+			Bleeding comes from perks, not the weapon. Keep the perkDeepCuts tag so the sword
+			still gets its other Blades bonuses. progression.xml stops perks causing bleeding
+			with any weapon that has the bnNoBleed tag. noBlades blocks the Serrated Blade mod.
+			Tested in Stage 1 without perks, and with Deep Cuts 3 and Agility Mastery 3.
+
+			The glow uses LightMultiplier, like the Burning Shaft mod, which makes the player
+			easier to spot. It doesn't look like it glows until we have a custom model.
+		-->
+		<item name="meleeWpnBladeT4LaserSword">
+			<property name="Extends" value="meleeWpnBladeT3Machete" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,machete,melee,grunting,light,longShaft,perkFlurryOfAgility,weapon,meleeWeapon,attAgility,perkDeepCuts,perkTheHuntsman,canHaveCosmetic,bladeSkill,corpseRemoval,bnNoBleed,noBlades"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="meleeWpnBladeT3Machete"/>
+			<property name="DescriptionKey" value="meleeWpnBladeT4LaserSwordDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechBlades"/>
+			<property name="RepairTools" value="resourceTrinitite"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="meleeWpnBladeT3Machete"/>
+			<property name="CustomIconTint" value="255,110,90"/>
+			<property name="TintColor" value="255,110,90"/>
+
+			<effect_group name="meleeWpnBladeT4LaserSword">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="75" tags="perkDeepCuts,perkFlurryOfAgility"/> <!-- T3 machete: 65 -->
+				<passive_effect name="StaminaLoss" operation="base_set" value="14" tags="primary"/> <!-- T3 machete: 16 -->
+				<passive_effect name="DegradationMax" operation="base_set" value="500,1000" tier="1,6" tags="perkDeepCuts"/> <!-- half the T3 machete's -->
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDeepCuts"/>
+				<passive_effect name="MaxRange" operation="base_set" value="2.1" tags="perkDeepCuts"/> <!-- T3 machete: 2.3 -->
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkDeepCuts"/>
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="27" tags="perkDeepCuts"/> <!-- T3 machete: 25 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkDeepCuts"/> <!-- tier bonus -->
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.25" tags="perkDeepCuts"/> <!-- ignores 25% of armour -->
+				<display_value name="dTargetArmor" value="-.25"/>
+				<passive_effect name="BlockDamage" operation="base_set" value="21" tags="perkDeepCuts"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkDeepCuts"/> <!-- tier bonus -->
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="earth"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="stone"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="metal"/>
+				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest"/>
+				<passive_effect name="DismemberChance" operation="base_add" value="1"/>
+			</effect_group>
+
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="30" tags="secondary"/> <!-- T3 machete: 32.7 -->
+			</effect_group>
+
+			<effect_group name="sneak damage bonus">
+				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other"/>
+				<passive_effect name="DamageBonus" operation="base_add" value="4"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value="4" tags="perkDeepCuts"/>
+				<display_value name="dEntityDamageSneak" value="4"/>
+			</effect_group>
+
+			<!-- Cauterise: the vanilla radiated regeneration blocker, refreshed by each hit. -->
+			<effect_group name="Cauterise" tiered="false">
+				<requirement name="EntityTagCompare" target="other" tags="radiated,charged,infernal"/>
+				<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffRadiatedRegenBlock30"/>
+				<display_value name="dRegenerationBlocker" value="30"/>
+			</effect_group>
+
+			<!-- Burn: a 25% chance of a 5-second burn, like the Burning Shaft mod but shorter. -->
+			<effect_group name="Burn" tiered="false">
+				<requirement name="CVarCompare" cvar="_underwater" operation="LT" value=".93"/>
+				<requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="25"/>
+				<triggered_effect trigger="onSelfAttackedOther" action="AddBuff" target="other" buff="buffBurningElement"/>
+				<triggered_effect trigger="onSelfAttackedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="5"/>
+			</effect_group>
+
+			<!-- Glow: like the Burning Shaft mod, it raises your light level, making you easier to spot. -->
+			<effect_group name="Glow" tiered="false">
+				<passive_effect name="LightMultiplier" operation="base_add" value=".28"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= TRINITITE SLUG ========================= -->
+		<!--
+			Judgement's only ammo. 400 of Judgement's 450 base damage comes from the Slug, and
+			it ignores half of the target's armour. It doesn't pierce through enemies.
+		-->
+		<item name="ammoTrinititeSlug">
+			<property name="Extends" value="ammo762mmBulletBall"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value="ammo,ammoTrinititeSlug"/>
+			<property name="DescriptionKey" value="ammoTrinititeSlugDesc"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CustomIcon" value="ammo762mmBulletAP"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Stacknumber" value="50"/>
+			<property name="EconomicValue" value="60"/>
+			<property name="DisplayType" value="ammoBulletAP"/>
+			<property name="SellableToTrader" value="false"/>
+
+			<effect_group name="ammoTrinititeSlug" tiered="false">
+				<passive_effect name="EntityDamage" operation="base_set" value="400" tags="perkDeadEye"/>
+				<passive_effect name="BlockDamage" operation="base_set" value="10" tags="perkDeadEye"/>
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkDeadEye"/>
+				<display_value name="dTargetArmor" value="-.5"/>
+				<passive_effect name="EntityPenetrationCount" operation="base_set" value="0"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="earth"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= JUDGEMENT ========================= -->
+		<!--
+			One massive shot for tough targets at medium range. Drawbacks: one round, about a
+			4-second reload, Trinitite Slugs only, and full damage only to about 40 m.
+
+			Tags leave out "magazine" and "firingMode", so magazine and trigger group mods
+			can't change the one-round magazine. Don't add random MagazineSize stats.
+			Base damage is 400 from the Slug plus 50 here.
+		-->
+		<item name="gunRifleT4Judgement">
+			<property name="Extends" value="gunRifleT3SniperRifle"/>
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="gunRifleT3SniperRifle"/>
+			<property name="DescriptionKey" value="gunRifleT4JudgementDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechRifles"/>
+			<property name="RepairTools" value="resourceTrinitite"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="CustomIcon" value="gunRifleT3SniperRifle"/>
+			<property name="CustomIconTint" value="255,170,60"/>
+			<property name="TintColor" value="255,170,60"/>
+			<property class="Action0">
+				<property name="Magazine_items" value="ammoTrinititeSlug"/>
+			</property>
+
+			<effect_group name="gunRifleT4Judgement">
+				<passive_effect name="MaxRange" operation="base_set" value="80" tags="perkDeadEye"/>
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="40" tags="perkDeadEye"/>
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="60" tags="perkDeadEye"/>
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkDeadEye"/>
+				<passive_effect name="MagazineSize" operation="base_set" value="1" tags="perkDeadEye"/>
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".675" tags="perkDeadEye"/> <!-- about 4 s; the sniper's 1 is 2.7 s -->
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_add" value="50" tags="perkDeadEye"/> <!-- 450 with a Slug (400) -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkDeadEye"/> <!-- tier bonus -->
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDeadEye"/> <!-- tier bonus -->
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="6" tags="perkDeadEye"/>
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="6" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".06" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkDeadEye"/>
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="3" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="5" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.5" tags="perkDeadEye"/>
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".5" tags="perkDeadEye"/>
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="11" tags="perkDeadEye"/>
+				<passive_effect name="WeaponHandling" operation="base_set" value=".75" tags="perkDeadEye"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="300,500" tier="1,6" tags="perkDeadEye"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDeadEye"/>
+				<passive_effect name="DamageModifier" operation="base_add" value="200" tags="head"/>
+			</effect_group>
+		</item>
+	</append>
+
+	<!-- ========================= PHASES 3 TO 7 ========================= -->
+	<!--
+		Each weapon copies its vanilla base weapon's effect groups, because Extends doesn't copy
+		them. Our changes are marked with "High Tech:" comments. The special zombie effects
+		(Crack, Disrupt, Anchor) are in buffs.xml.
+	-->
+	<append xpath="/items">
+		<!-- ========================= meleeWpnClubT4Skullbreaker ========================= -->
+		<!-- Based on meleeWpnClubT3SteelClub. Very high headshot damage. Drawback: weak body hits (base damage 26, the T3 steel club does 32.5). -->
+		<item name="meleeWpnClubT4Skullbreaker">
+			<property name="Extends" value="meleeWpnClubT3SteelClub" param1="UnlockedBy" />
+			<property name="Tags" value="T4,blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnClubT3SteelClub" />
+			<property name="DescriptionKey" value="meleeWpnClubT4SkullbreakerDesc" />
+			<property name="UnlockedBy" value="craftingHighTechClubs" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnClubT3SteelClub" />
+			<property name="CustomIconTint" value="200,200,255" />
+			<property name="TintColor" value="200,200,255" />
+			<effect_group name="meleeWpnClubT3SteelClub">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="52" tags="perkPummelPete,perkFlurryOfStrength" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="23.7" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="500,1000" tier="1,6" tags="perkPummelPete" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkPummelPete" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.4" tags="perkPummelPete" />
+				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkPummelPete" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="26" tags="perkPummelPete" />
+				<!-- High Tech: EntityDamage was 32.5 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkPummelPete" />
+				<passive_effect name="BlockDamage" operation="base_set" value="30" tags="perkPummelPete" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkPummelPete" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="earth" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+				<passive_effect name="DamageModifier" operation="base_add" value="150" tags="head" /> <!-- High Tech: +150% headshot damage --></effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="40.3" tags="secondary" />
+			</effect_group>
+		</item>
+		<!-- ========================= meleeWpnClubT4GyroBat ========================= -->
+		<!-- Based on meleeWpnClubT3SteelClub. Long fights: each hit in a row (up to 5) adds 6% attack speed and, from the second, restores 3 stamina. A miss or putting it away resets the bonus. The bonus carries over between enemies. Drawback: low base damage. -->
+		<item name="meleeWpnClubT4GyroBat">
+			<property name="Extends" value="meleeWpnClubT3SteelClub" param1="UnlockedBy" />
+			<property name="Tags" value="T4,blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnClubT3SteelClub" />
+			<property name="DescriptionKey" value="meleeWpnClubT4GyroBatDesc" />
+			<property name="UnlockedBy" value="craftingHighTechClubs" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnClubT3SteelClub" />
+			<property name="CustomIconTint" value="255,170,60" />
+			<property name="TintColor" value="255,170,60" />
+			<effect_group name="meleeWpnClubT3SteelClub">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="52" tags="perkPummelPete,perkFlurryOfStrength" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="23.7" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="500,1000" tier="1,6" tags="perkPummelPete" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkPummelPete" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.4" tags="perkPummelPete" />
+				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkPummelPete" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="27" tags="perkPummelPete" />
+				<!-- High Tech: EntityDamage was 32.5 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkPummelPete" />
+				<passive_effect name="BlockDamage" operation="base_set" value="30" tags="perkPummelPete" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkPummelPete" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="earth" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="40.3" tags="secondary" />
+			</effect_group>
+			<effect_group name="Gyro Bat: hits in a row" tiered="false">
+		<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" cvar=".bnGyro" operation="add" value="1">
+			<requirement name="CVarCompare" cvar=".bnGyro" operation="LT" value="5" />
+			<requirement name="IsAlive" target="other" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" cvar=".bnGyro" operation="add" value="1">
+			<requirement name="CVarCompare" cvar=".bnGyro" operation="LT" value="5" />
+			<requirement name="IsAlive" target="other" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyStats" stat="Stamina" operation="add" value="3">
+			<requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="2" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyStats" stat="Stamina" operation="add" value="3">
+			<requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="2" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfPrimaryActionMissEntity" action="ModifyCVar" cvar=".bnGyro" operation="set" value="0" />
+		<triggered_effect trigger="onSelfSecondaryActionMissEntity" action="ModifyCVar" cvar=".bnGyro" operation="set" value="0" />
+		<triggered_effect trigger="onSelfEquipStop" action="ModifyCVar" cvar=".bnGyro" operation="set" value="0" />
+		<passive_effect name="AttacksPerMinute" operation="perc_add" value=".06" tags="perkPummelPete"><requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="1" /></passive_effect>
+		<passive_effect name="AttacksPerMinute" operation="perc_add" value=".06" tags="perkPummelPete"><requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="2" /></passive_effect>
+		<passive_effect name="AttacksPerMinute" operation="perc_add" value=".06" tags="perkPummelPete"><requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="3" /></passive_effect>
+		<passive_effect name="AttacksPerMinute" operation="perc_add" value=".06" tags="perkPummelPete"><requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="4" /></passive_effect>
+		<passive_effect name="AttacksPerMinute" operation="perc_add" value=".06" tags="perkPummelPete"><requirement name="CVarCompare" cvar=".bnGyro" operation="GTE" value="5" /></passive_effect>
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnSledgeT4SeismicHammer ========================= -->
+		<!-- Based on meleeWpnSledgeT3SteelSledgehammer. Crowds: a power attack knocks down enemies within 3 m of the target and Cracks them for 10 seconds. Drawbacks: low single-target damage (44, the T3 sledgehammer does 55), and power attacks cost 95 stamina instead of 81. -->
+		<item name="meleeWpnSledgeT4SeismicHammer">
+			<property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer" param1="UnlockedBy" />
+			<property name="Tags" value="T4,blunt,melee,grunting,heavy,sledge,weapon,meleeWeapon,longShaft,attStrength,perkSkullCrusher,perkFlurryOfStrength,canHaveCosmetic,sledgeSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnSledgeT3SteelSledgehammer" />
+			<property name="DescriptionKey" value="meleeWpnSledgeT4SeismicHammerDesc" />
+			<property name="UnlockedBy" value="craftingHighTechSledgehammers" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer" />
+			<property name="CustomIconTint" value="110,220,160" />
+			<property name="TintColor" value="110,220,160" />
+			<effect_group name="meleeWpnSledgeT3SteelSledgehammer">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="34" tags="perkSkullCrusher,perkFlurryOfStrength" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="40.5" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="400,800" tier="1,6" tags="perkSkullCrusher" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkSkullCrusher" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.6" tags="perkSkullCrusher" />
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkSkullCrusher" />
+				<passive_effect name="DismemberChance" operation="base_add" value=".1" tags="perkSkullCrusher,primary" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="44" tags="perkSkullCrusher" />
+				<!-- High Tech: EntityDamage was 55 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkSkullCrusher" />
+				<passive_effect name="BlockDamage" operation="base_set" value="85" tags="perkSkullCrusher" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkSkullCrusher" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1.25" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="95" tags="secondary" />
+				<!-- High Tech: StaminaLoss was 81 -->
+				<passive_effect name="DismemberChance" operation="base_add" value=".3" tags="secondary" />
+			</effect_group>
+			<effect_group name="crippled morale">
+				<triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="sledge2ndHit" />
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="1" relative="false" key="sledge2ndHit">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+			</effect_group>
+			<effect_group name="Seismic Hammer: shockwave" tiered="false">
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="3" duration="2" force="120" target_tags="zombie,animal" />
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="otherAOE" range="3" buff="buffBNCrack" target_tags="zombie,animal" />
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnSledgeT4RocketHammer ========================= -->
+		<!-- Based on meleeWpnSledgeT3SteelSledgehammer. Tough enemies: the power attack does 3 times normal damage instead of 2.25, ignores 30% of armour and Cracks the target for 15 seconds. Drawbacks: each power attack slows you for 2 seconds, and it's poor against groups. -->
+		<item name="meleeWpnSledgeT4RocketHammer">
+			<property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer" param1="UnlockedBy" />
+			<property name="Tags" value="T4,blunt,melee,grunting,heavy,sledge,weapon,meleeWeapon,longShaft,attStrength,perkSkullCrusher,perkFlurryOfStrength,canHaveCosmetic,sledgeSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnSledgeT3SteelSledgehammer" />
+			<property name="DescriptionKey" value="meleeWpnSledgeT4RocketHammerDesc" />
+			<property name="UnlockedBy" value="craftingHighTechSledgehammers" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer" />
+			<property name="CustomIconTint" value="255,110,90" />
+			<property name="TintColor" value="255,110,90" />
+			<effect_group name="meleeWpnSledgeT3SteelSledgehammer">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="34" tags="perkSkullCrusher,perkFlurryOfStrength" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="40.5" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="400,800" tier="1,6" tags="perkSkullCrusher" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkSkullCrusher" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.6" tags="perkSkullCrusher" />
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkSkullCrusher" />
+				<passive_effect name="DismemberChance" operation="base_add" value=".1" tags="perkSkullCrusher,primary" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="55" tags="perkSkullCrusher" />
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkSkullCrusher" />
+				<passive_effect name="BlockDamage" operation="base_set" value="85" tags="perkSkullCrusher" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkSkullCrusher" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.3" tags="perkSkullCrusher" /> <!-- High Tech: ignores 30% of armour --></effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="2" tags="secondary" />
+				<!-- High Tech: EntityDamage was 1.25 -->
+				<passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="81" tags="secondary" />
+				<passive_effect name="DismemberChance" operation="base_add" value=".3" tags="secondary" />
+			</effect_group>
+			<effect_group name="crippled morale">
+				<triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="sledge2ndHit" />
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="1" relative="false" key="sledge2ndHit">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+			</effect_group>
+			<effect_group name="Rocket Hammer: power attack" tiered="false">
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffBNCrackRocket" />
+		<triggered_effect trigger="onSelfSecondaryActionEnd" action="AddBuff" buff="buffBNRocketHammerRecoil" />
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnSpearT4RailLance ========================= -->
+		<!-- Based on meleeWpnSpearT3SteelSpear. Doorways and corridors: the power attack pierces up to 3 enemies in a line, without the Penetrating Shaft book. Drawbacks: a narrow attack, power attacks cost 50 stamina instead of 40.3, and it's weak when surrounded. -->
+		<item name="meleeWpnSpearT4RailLance">
+			<property name="Extends" value="meleeWpnSpearT3SteelSpear" param1="UnlockedBy" />
+			<property name="Tags" value="T4,melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnSpearT3SteelSpear" />
+			<property name="DescriptionKey" value="meleeWpnSpearT4RailLanceDesc" />
+			<property name="UnlockedBy" value="craftingHighTechSpears" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnSpearT3SteelSpear" />
+			<property name="CustomIconTint" value="80,160,255" />
+			<property name="TintColor" value="80,160,255" />
+			<effect_group name="meleeWpnSpearT3SteelSpear">
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkJavelinMaster" />
+				<display_value name="dTargetArmor" value="-.5" />
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="55" tags="perkJavelinMaster,perkFlurryOfPerception" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="22.4" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="400,800" tier="1,6" tags="perkJavelinMaster" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkJavelinMaster" />
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkJavelinMaster" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="33" tags="perkJavelinMaster" />
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster" />
+				<passive_effect name="BlockDamage" operation="base_set" value="15" tags="perkJavelinMaster" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+				<passive_effect name="EntityPenetrationCount" operation="base_set" value="3" tags="perkJavelinMaster">
+					<requirement name="IsSecondaryAttack" />
+				</passive_effect> <!-- High Tech: power attack pierces 3 --></effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="50" tags="secondary" />
+				<!-- High Tech: StaminaLoss was 40.3 -->
+				<passive_effect name="EntityPenetrationCount" operation="base_set" value="1" tags="perkJavelinMaster">
+					<requirement name="ItemHasTags" tags="perkJavelinMaster" />
+					<requirement name="IsSecondaryAttack" />
+					<requirement name="ProgressionLevel" progression_name="perkSpearHunter6PenetratingShaft" operation="Equals" value="1" />
+				</passive_effect>
+				<passive_effect name="BlockPenetrationFactor" operation="base_set" value="10000" tags="perkJavelinMaster" />
+			</effect_group>
+		</item>
+		<!-- ========================= meleeWpnSpearT4StasisPike ========================= -->
+		<!-- Based on meleeWpnSpearT3SteelSpear. Kiting: 0.5 m more reach on normal attacks, and hits slow the target by 40% and Anchor it for 3 seconds. Drawbacks: low damage, and it only controls one enemy at a time. -->
+		<item name="meleeWpnSpearT4StasisPike">
+			<property name="Extends" value="meleeWpnSpearT3SteelSpear" param1="UnlockedBy" />
+			<property name="Tags" value="T4,melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnSpearT3SteelSpear" />
+			<property name="DescriptionKey" value="meleeWpnSpearT4StasisPikeDesc" />
+			<property name="UnlockedBy" value="craftingHighTechSpears" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnSpearT3SteelSpear" />
+			<property name="CustomIconTint" value="160,120,255" />
+			<property name="TintColor" value="160,120,255" />
+			<effect_group name="meleeWpnSpearT3SteelSpear">
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkJavelinMaster" />
+				<display_value name="dTargetArmor" value="-.5" />
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="55" tags="perkJavelinMaster,perkFlurryOfPerception" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="22.4" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="400,800" tier="1,6" tags="perkJavelinMaster" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkJavelinMaster" />
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkJavelinMaster" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="26" tags="perkJavelinMaster" />
+				<!-- High Tech: EntityDamage was 33 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster" />
+				<passive_effect name="BlockDamage" operation="base_set" value="15" tags="perkJavelinMaster" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+				<passive_effect name="MaxRange" operation="base_add" value=".5" tags="primary" /> <!-- High Tech: longer reach on normal attacks --></effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="40.3" tags="secondary" />
+				<passive_effect name="EntityPenetrationCount" operation="base_set" value="1" tags="perkJavelinMaster">
+					<requirement name="ItemHasTags" tags="perkJavelinMaster" />
+					<requirement name="IsSecondaryAttack" />
+					<requirement name="ProgressionLevel" progression_name="perkSpearHunter6PenetratingShaft" operation="Equals" value="1" />
+				</passive_effect>
+				<passive_effect name="BlockPenetrationFactor" operation="base_set" value="10000" tags="perkJavelinMaster" />
+			</effect_group>
+			<effect_group name="Stasis Pike: slow and Anchor" tiered="false">
+		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBNStasisSlow" />
+		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBNAnchor" />
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnKnucklesT4HydraulicGauntlets ========================= -->
+		<!-- Based on meleeWpnKnucklesT3SteelKnuckles. One-on-one: power attacks stun the target, and normal hits do 60% more damage to stunned enemies. Drawbacks: weak before the stun (base damage 17, the T3 steel knuckles do 19), and other enemies can still attack you. -->
+		<item name="meleeWpnKnucklesT4HydraulicGauntlets">
+			<property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" param1="UnlockedBy" />
+			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnKnucklesT3SteelKnuckles" />
+			<property name="DescriptionKey" value="meleeWpnKnucklesT4HydraulicGauntletsDesc" />
+			<property name="UnlockedBy" value="craftingHighTechKnuckles" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnKnucklesT3SteelKnuckles" />
+			<property name="CustomIconTint" value="255,170,60" />
+			<property name="TintColor" value="255,170,60" />
+			<effect_group name="meleeWpnKnucklesT3SteelKnuckles">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="100" tags="perkBrawler,perkFlurryOfFortitude" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="10.2" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="700,1400" tier="1,6" tags="perkBrawler" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBrawler" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.0" tags="perkBrawler" />
+				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkBrawler" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="17" tags="perkBrawler" />
+				<!-- High Tech: EntityDamage was 19 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkBrawler" />
+				<passive_effect name="BlockDamage" operation="base_set" value="6" tags="perkBrawler" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkBrawler" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="earth" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="1.7" tags="organic" />
+				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
+				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
+				<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
+				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="17.3" tags="secondary" />
+			</effect_group>
+			<effect_group name="Hydraulic Gauntlets: stun" tiered="false">
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffInjuryStunned01" />
+		<passive_effect name="EntityDamage" operation="perc_add" value=".6" tags="primary">
+			<requirement name="HasBuff" target="other" buff="buffInjuryStunned01,buffInjuryStunned02,buffInjuryStunned03" />
+		</passive_effect>
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnKnucklesT4ReactiveGauntlets ========================= -->
+		<!-- Based on meleeWpnKnucklesT3SteelKnuckles. Being surrounded: each hit you take adds charge (up to 5). A power attack with charge knocks back enemies within 2.5 m and does 20% more damage per charge, then uses it all. Drawbacks: weak without charge, and you have to take damage to build it. -->
+		<item name="meleeWpnKnucklesT4ReactiveGauntlets">
+			<property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" param1="UnlockedBy" />
+			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnKnucklesT3SteelKnuckles" />
+			<property name="DescriptionKey" value="meleeWpnKnucklesT4ReactiveGauntletsDesc" />
+			<property name="UnlockedBy" value="craftingHighTechKnuckles" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnKnucklesT3SteelKnuckles" />
+			<property name="CustomIconTint" value="80,160,255" />
+			<property name="TintColor" value="80,160,255" />
+			<effect_group name="meleeWpnKnucklesT3SteelKnuckles">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="100" tags="perkBrawler,perkFlurryOfFortitude" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="10.2" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="700,1400" tier="1,6" tags="perkBrawler" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBrawler" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.0" tags="perkBrawler" />
+				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkBrawler" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="16" tags="perkBrawler" />
+				<!-- High Tech: EntityDamage was 19 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkBrawler" />
+				<passive_effect name="BlockDamage" operation="base_set" value="6" tags="perkBrawler" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkBrawler" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="earth" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="1.7" tags="organic" />
+				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
+				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
+				<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
+				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="17.3" tags="secondary" />
+			</effect_group>
+			<effect_group name="Reactive Gauntlets: charge" tiered="false">
+		<triggered_effect trigger="onOtherDamagedSelf" action="ModifyCVar" cvar=".bnReactive" operation="add" value="1">
+			<requirement name="CVarCompare" cvar=".bnReactive" operation="LT" value="5" />
+		</triggered_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".2" tags="secondary"><requirement name="CVarCompare" cvar=".bnReactive" operation="GTE" value="1" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".2" tags="secondary"><requirement name="CVarCompare" cvar=".bnReactive" operation="GTE" value="2" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".2" tags="secondary"><requirement name="CVarCompare" cvar=".bnReactive" operation="GTE" value="3" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".2" tags="secondary"><requirement name="CVarCompare" cvar=".bnReactive" operation="GTE" value="4" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".2" tags="secondary"><requirement name="CVarCompare" cvar=".bnReactive" operation="GTE" value="5" /></passive_effect>
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="2.5" duration="1.5" force="140" target_tags="zombie,animal">
+			<requirement name="CVarCompare" cvar=".bnReactive" operation="GTE" value="1" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfSecondaryActionEnd" action="ModifyCVar" cvar=".bnReactive" operation="set" value="0" />
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnBatonT4ArcBaton ========================= -->
+		<!-- Based on meleeWpnBatonT2StunBaton. Crowd control: when charged, hits shock and Disrupt every enemy within 3 m. Uncharged hits still work like the Stun Baton. Drawbacks: 15% lower damage, and it needs charging. -->
+		<item name="meleeWpnBatonT4ArcBaton">
+			<property name="Extends" value="meleeWpnBatonT2StunBaton" param1="UnlockedBy" />
+			<property name="Tags" value="T4,melee,grunting,light,perkFlurryOfIntellect,weapon,meleeWeapon,attIntellect,perkElectrocutioner,canHaveCosmetic,roboticsSkill,stunBaton,meleeIntellect,batonJunkie" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnBatonT2StunBaton" />
+			<property name="DescriptionKey" value="meleeWpnBatonT4ArcBatonDesc" />
+			<property name="UnlockedBy" value="craftingHighTechBatons" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnBatonT2StunBaton" />
+			<property name="CustomIconTint" value="110,220,160" />
+			<property name="TintColor" value="110,220,160" />
+			<effect_group name="meleeWpnBatonT2StunBaton">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="70" tags="perkElectrocutioner,perkFlurryOfIntellect" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="15.5" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="300,700" tier="1,6" tags="perkElectrocutioner" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkElectrocutioner" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.4" tags="perkElectrocutioner" />
+				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkElectrocutioner" />
+				<passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="20" tags="perkElectrocutioner" />
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkElectrocutioner" />
+				<passive_effect name="BlockDamage" operation="base_set" value="12" tags="perkElectrocutioner" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkElectrocutioner" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="earth" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal" />
+				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.15" tags="perkElectrocutioner" /> <!-- High Tech: 15% lower damage --></effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="26.4" tags="secondary" />
+			</effect_group>
+			<effect_group name="apply damage buff, meleeWpnBatonT2StunBaton">
+				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="Sparks" />
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="4" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="4" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="0" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4.8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="1" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="5.6">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="2" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="6.4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="3" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="7.2">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="4" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="0" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4.8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="1" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="5.6">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="2" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="6.4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="3" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="7.2">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="4" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="perkIntelMaster5" operation="set" value="1">
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="perkIntelMaster5" operation="set" value="1">
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+			</effect_group>
+			<effect_group name="increase charges">
+				<triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="charge" />
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkTechJunkie6BatonCharge" operation="Equals" value="1" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="25" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkTechJunkie6BatonCharge" operation="Equals" value="1" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="50" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="1" relative="true" key="charge">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="1" relative="true" key="charge">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="3" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="2" relative="true" key="charge">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="2" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit1">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="1" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit1">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="1" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit2">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="2" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit2">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="2" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit3">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="3" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit3">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="3" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit4">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit4">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit5">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit5">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="other" duration="@stunBatonDuration" force="175">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="other" duration="@stunBatonDuration" force="175">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.1" duration="2.5" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.3" duration="2.5" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.1" duration="@stunBatonDuration" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.3" duration="@stunBatonDuration" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="other" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="otherAOE" range="1.1" target_tags="zombie,animal" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="otherAOE" range="1.3" target_tags="zombie,animal" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="RemovePart" part="Sparks">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="RemovePart" part="Sparks">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="0" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="0" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+			</effect_group>
+			<effect_group name="Arc Baton: charged arc" tiered="false">
+		<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="otherAOE" range="3" buff="buffShocked" target_tags="zombie,animal">
+			<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="otherAOE" range="3" buff="buffBNDisrupt" target_tags="zombie,animal">
+			<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="otherAOE" range="3" buff="buffShocked" target_tags="zombie,animal">
+			<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="otherAOE" range="3" buff="buffBNDisrupt" target_tags="zombie,animal">
+			<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+		</triggered_effect>
+	</effect_group>
+		</item>
+		<!-- ========================= meleeWpnBatonT4OverloadRod ========================= -->
+		<!-- Based on meleeWpnBatonT2StunBaton. Elites: every fifth hit on the same enemy does four times the damage. The count is on the enemy and fades 3 seconds after your last hit on it. Drawback: poor against groups. -->
+		<item name="meleeWpnBatonT4OverloadRod">
+			<property name="Extends" value="meleeWpnBatonT2StunBaton" param1="UnlockedBy" />
+			<property name="Tags" value="T4,melee,grunting,light,perkFlurryOfIntellect,weapon,meleeWeapon,attIntellect,perkElectrocutioner,canHaveCosmetic,roboticsSkill,stunBaton,meleeIntellect,batonJunkie" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="meleeWpnBatonT2StunBaton" />
+			<property name="DescriptionKey" value="meleeWpnBatonT4OverloadRodDesc" />
+			<property name="UnlockedBy" value="craftingHighTechBatons" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="meleeWpnBatonT2StunBaton" />
+			<property name="CustomIconTint" value="255,110,90" />
+			<property name="TintColor" value="255,110,90" />
+			<effect_group name="meleeWpnBatonT2StunBaton">
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="70" tags="perkElectrocutioner,perkFlurryOfIntellect" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="15.5" tags="primary" />
+				<passive_effect name="DegradationMax" operation="base_set" value="300,700" tier="1,6" tags="perkElectrocutioner" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkElectrocutioner" />
+				<passive_effect name="MaxRange" operation="base_set" value="2.4" tags="perkElectrocutioner" />
+				<passive_effect name="BlockRange" operation="base_set" value="3" tags="perkElectrocutioner" />
+				<passive_effect name="ModSlots" operation="base_set" value="2,2,3,3,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_set" value="20" tags="perkElectrocutioner" />
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkElectrocutioner" />
+				<passive_effect name="BlockDamage" operation="base_set" value="12" tags="perkElectrocutioner" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkElectrocutioner" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="earth" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone" />
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal" />
+				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Power Attack">
+				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
+				<passive_effect name="StaminaLoss" operation="base_set" value="26.4" tags="secondary" />
+			</effect_group>
+			<effect_group name="apply damage buff, meleeWpnBatonT2StunBaton">
+				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="Sparks" />
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="4" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="GTE" value="4" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="0" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4.8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="1" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="5.6">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="2" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="6.4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="3" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="7.2">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="4" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="0" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="4.8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="1" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="5.6">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="2" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="6.4">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="3" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="7.2">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="4" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="stunBatonDuration" operation="set" value="8">
+					<requirement name="ProgressionLevel" progression_name="perkElectrocutioner" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="ModifyCVar" target="other" cvar="perkIntelMaster5" operation="set" value="1">
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="ModifyCVar" target="other" cvar="perkIntelMaster5" operation="set" value="1">
+					<requirement name="ProgressionLevel" progression_name="perkIntellectMastery" operation="Equals" value="5" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="4" key="charge" />
+				</triggered_effect>
+			</effect_group>
+			<effect_group name="increase charges">
+				<triggered_effect trigger="onSelfEquipStart" action="SetItemMetaFloat" change="0" relative="true" key="charge" />
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkTechJunkie6BatonCharge" operation="Equals" value="1" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="25" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="3" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="3" key="charge" />
+					<requirement name="ProgressionLevel" progression_name="perkTechJunkie6BatonCharge" operation="Equals" value="1" />
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="50" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="1" relative="true" key="charge">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="1" relative="true" key="charge">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="GTE" value="3" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="2" relative="true" key="charge">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="LTE" value="2" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit1">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="1" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit1">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="1" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit2">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="2" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit2">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="2" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit3">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="3" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit3">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="3" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit4">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit4">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit5">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" mode="before" action="PlaySound" sound="stunbaton_hit5">
+					<requirement name="IsAlive" target="other" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddPart" part="Sparks" prefab="@:ParticleEffects/p_electric_shock_small.prefab" parentTransform="Handle" localPos="0,0,0" localRot="0,0,0">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="4" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="other" duration="@stunBatonDuration" force="175">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="other" duration="@stunBatonDuration" force="175">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!EntityTagCompare" target="other" tags="trader" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.1" duration="2.5" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.3" duration="2.5" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="!HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.1" duration="@stunBatonDuration" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="Ragdoll" target="otherAOE" range="1.3" duration="@stunBatonDuration" force="175" target_tags="zombie,animal">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffmodMeleeStunBatonRepulsor" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="other" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="other" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="AddBuff" target="otherAOE" range="1.1" target_tags="zombie,animal" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="AddBuff" target="otherAOE" range="1.3" target_tags="zombie,animal" buff="buffShocked" duration="@stunBatonDuration">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+					<requirement name="HasBuff" buff="buffDrugNerdTats" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="RemovePart" part="Sparks">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="RemovePart" part="Sparks">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionRayHit" action="SetItemMetaFloat" change="0" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+				<triggered_effect trigger="onSelfSecondaryActionRayHit" action="SetItemMetaFloat" change="0" relative="false" key="charge">
+					<requirement name="CompareItemMetaFloat" operation="Equals" value="5" key="charge" />
+				</triggered_effect>
+			</effect_group>
+			<effect_group name="Overload Rod: build up" tiered="false">
+		<passive_effect name="EntityDamage" operation="perc_add" value="3" tags="perkElectrocutioner">
+			<requirement name="CVarCompare" target="other" cvar="bnOverload" operation="GTE" value="4" />
+		</passive_effect>
+		<triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bnOverload" operation="add" value="1" />
+		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBNOverload" />
+		<triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bnOverload" operation="set" value="0">
+			<requirement name="CVarCompare" target="other" cvar="bnOverload" operation="GTE" value="5" />
+		</triggered_effect>
+	</effect_group>
+		</item>
+		<!-- ========================= gunBowT4TorsionBow ========================= -->
+		<!-- Based on gunBowT3CompoundBow. Planned shots: a full draw hits very hard and ignores 40% of armour. Drawback: the draw takes twice as long, and arrow damage depends on how far it's drawn, so partly drawn shots are worse than a T3 bow's. -->
+		<item name="gunBowT4TorsionBow">
+			<property name="Extends" value="gunBowT3CompoundBow" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,bowDrawPenalty,archery,bow,attAgility,perkArchery,canHaveCosmetic,bowSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunBowT3CompoundBow" />
+			<property name="DescriptionKey" value="gunBowT4TorsionBowDesc" />
+			<property name="UnlockedBy" value="craftingHighTechBows" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunBowT3CompoundBow" />
+			<property name="CustomIconTint" value="200,200,255" />
+			<property name="TintColor" value="200,200,255" />
+			<property class="Action0">
+				<property name="Max_strain_time" value=".86" />
+			</property>
+			<effect_group name="gunBowT3CompoundBow">
+				<passive_effect name="ProjectileVelocity" operation="perc_add" value=".2" tags="perkArchery" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="34" tags="perkArchery" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.1,.08" tier="1,6" tags="perkArchery" />
+				<passive_effect name="MaxRange" operation="base_set" value="100" tags="perkArchery" />
+				<passive_effect name="MagazineSize" operation="base_set" value="1" tags="perkArchery" />
+				<passive_effect name="EntityDamage" operation="base_add" value="55" tags="perkArchery" />
+				<!-- High Tech: EntityDamage was 29 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".07,.35" tier="2,6" tags="perkArchery" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkArchery" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkArchery" />
+				<passive_effect name="ProjectileVelocity" operation="perc_add" value="-.08,.08" tags="perkArchery" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkArchery" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="2.67" tags="perkArchery" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="2.67" tags="perkArchery" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".06" tags="perkArchery" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".5" tags="perkArchery" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.2" tags="perkArchery" />
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.0" tags="perkArchery" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".9" tags="perkArchery" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkArchery" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".9" tags="perkArchery" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="75" tags="perkArchery,bowDrawPenalty" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkArchery" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value=".5" tags="perkArchery" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value=".5" tags="perkArchery" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.2" tags="perkArchery" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".2" tags="perkArchery" />
+				<passive_effect name="DegradationMax" operation="base_set" value="350,600" tier="1,6" tags="perkArchery" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkArchery" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.4" tags="perkArchery" /> <!-- High Tech: ignores 40% of armour --></effect_group>
+			<effect_group name="sneak damage bonus">
+				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1" />
+				<requirement name="CVarCompare" cvar="_notAlerted" operation="GT" value="0" target="other" />
+				<passive_effect name="DamageBonus" operation="base_add" value="2" />
+				<passive_effect name="EntityDamage" operation="perc_add" value="2" tags="perkArchery" />
+				<display_value name="dEntityDamageSneak" value="2" />
+			</effect_group>
+		</item>
+		<!-- ========================= gunHandgunT4CoilPistol ========================= -->
+		<!-- Based on gunHandgunT3DesertVulture. Stealth: 70% quieter, with +150% headshot damage. Drawbacks: slow to fire, holds 6 rounds, and body shots are weak. -->
+		<item name="gunHandgunT4CoilPistol">
+			<property name="Extends" value="gunHandgunT3DesertVulture" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,revolver,44enforcer,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,attachmentsIncluded,canHaveCosmetic,handgunSkill,enforcerReload" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunHandgunT3DesertVulture" />
+			<property name="DescriptionKey" value="gunHandgunT4CoilPistolDesc" />
+			<property name="UnlockedBy" value="craftingHighTechHandguns" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunHandgunT3DesertVulture" />
+			<property name="CustomIconTint" value="110,220,160" />
+			<property name="TintColor" value="110,220,160" />
+			<effect_group name="gunHandgunT3DesertVulture">
+				<passive_effect name="MaxRange" operation="base_set" value="50" tags="perkGunslinger" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="30" tags="perkGunslinger" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.2,.2" tier="1,6" tags="perkGunslinger" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="90" tags="perkGunslinger" />
+				<!-- High Tech: RoundsPerMinute was 130 -->
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkGunslinger" />
+				<passive_effect name="MagazineSize" operation="base_set" value="6" tags="perkGunslinger" />
+				<!-- High Tech: MagazineSize was 8.8 -->
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value="1" tags="perkGunslinger" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_add" value="8" tags="perkGunslinger" />
+				<!-- High Tech: EntityDamage was 20 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkGunslinger" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkGunslinger" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkGunslinger" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkGunslinger" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="1.3" tags="perkGunslinger" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="1.3" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".35" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.2" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="3.5" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="4" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.3" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".15" tags="perkGunslinger" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="3.2" tags="perkGunslinger" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".6" tags="perkGunslinger" />
+				<passive_effect name="DegradationMax" operation="base_set" value="500,700" tier="1,6" tags="perkGunslinger" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkGunslinger" />
+				<passive_effect name="DamageModifier" operation="base_add" value="150" tags="head" /> <!-- High Tech: +150% headshot damage -->
+	<passive_effect name="NoiseMultiplier" operation="perc_add" value="-.7" /> <!-- High Tech: 70% quieter --></effect_group>
+		</item>
+		<!-- ========================= gunHandgunT4FlechetteSMG ========================= -->
+		<!-- Based on gunHandgunT3SMG5. Wearing down tough targets: every hit adds bleeding, which builds up with sustained fire. Drawbacks: low damage upfront, so targets keep coming, and it uses a lot of ammo. -->
+		<item name="gunHandgunT4FlechetteSMG">
+			<property name="Extends" value="gunHandgunT3SMG5" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,firingMode,bottomAttachments,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunHandgunT3SMG5" />
+			<property name="DescriptionKey" value="gunHandgunT4FlechetteSMGDesc" />
+			<property name="UnlockedBy" value="craftingHighTechHandguns" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunHandgunT3SMG5" />
+			<property name="CustomIconTint" value="255,110,90" />
+			<property name="TintColor" value="255,110,90" />
+			<effect_group name="gunHandgunT3SMG5">
+				<passive_effect name="MaxRange" operation="base_set" value="65" tags="perkGunslinger,9mmGun" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="30" tags="perkGunslinger,9mmGun" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.2,.2" tier="1,6" tags="perkGunslinger,9mmGun" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="480" tags="perkGunslinger" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="0" tags="perkGunslinger" />
+				<passive_effect name="MagazineSize" operation="base_set" value="30" tags="perkGunslinger" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value="1" tags="perkGunslinger" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_add" value="10" tags="perkGunslinger" />
+				<!-- High Tech: EntityDamage was 18 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkGunslinger" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkGunslinger" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkGunslinger" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkGunslinger" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="1.35" tags="perkGunslinger" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="1.35" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".35" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkGunslinger" />
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.2" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value=".5" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="1" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.3" tags="perkGunslinger" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".3" tags="perkGunslinger" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1.6" tags="perkGunslinger,9mmGun" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".8" tags="perkGunslinger" />
+				<passive_effect name="DegradationMax" operation="base_set" value="500,700" tier="1,6" tags="perkGunslinger,9mmGun" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkGunslinger,9mmGun" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Flechette SMG: bleeding" tiered="false">
+		<triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
+			<requirement name="CVarCompare" cvar="bleedCounter" operation="LT" value="@$maxBleedCounter" target="other" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffInjuryBleeding" />
+	</effect_group>
+		</item>
+		<!-- ========================= gunMGT4SpoolGun ========================= -->
+		<!-- Based on gunMGT3M60. Horde defence: sustained fire builds up to 60% extra damage over 10 shots, which resets when you stop firing. Drawbacks: a weak start, it slows you by 15% while held, and a long reload. -->
+		<item name="gunMGT4SpoolGun">
+			<property name="Extends" value="gunMGT3M60" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,bottomAttachments,mediumTopAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,attachmentsIncluded,canHaveCosmetic,machinegunSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunMGT3M60" />
+			<property name="DescriptionKey" value="gunMGT4SpoolGunDesc" />
+			<property name="UnlockedBy" value="craftingHighTechMachineGuns" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunMGT3M60" />
+			<property name="CustomIconTint" value="255,170,60" />
+			<property name="TintColor" value="255,170,60" />
+			<effect_group name="gunMGT3M60">
+				<passive_effect name="MaxRange" operation="base_set" value="90" tags="perkMachineGunner" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="58" tags="perkMachineGunner" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.1,.05" tier="1,6" tags="perkMachineGunner" />
+				<passive_effect name="EntityDamage" operation="base_add" value="15" tags="perkMachineGunner" />
+				<!-- High Tech: EntityDamage was 23 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkMachineGunner" />
+				<passive_effect name="BlockDamage" operation="base_add" value="-2" tags="perkMachineGunner" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkMachineGunner" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkMachineGunner" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkMachineGunner" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="440" tags="perkMachineGunner" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="0" tags="perkMachineGunner" />
+				<passive_effect name="MagazineSize" operation="base_set" value="60" tags="perkMachineGunner" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".7" tags="perkMachineGunner" />
+				<!-- High Tech: ReloadSpeedMultiplier was 1 -->
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="2.8" tags="perkMachineGunner" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="2.8" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".33" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.2" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="-.4" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="1.1" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-1" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="1" tags="perkMachineGunner" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1.5" tags="perkMachineGunner" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".83" tags="perkMachineGunner" />
+				<passive_effect name="DegradationMax" operation="base_set" value="700,1100" tier="1,6" tags="perkMachineGunner,perkBookAutoWeapons" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMachineGunner,perkBookAutoWeapons" />
+				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="WalkSpeed" operation="perc_add" value="-.15" /> <!-- High Tech: slows you while held -->
+	<passive_effect name="RunSpeed" operation="perc_add" value="-.15" /></effect_group>
+			<effect_group name="Spool Gun: spin up" tiered="false">
+		<triggered_effect trigger="onSelfRangedBurstShotStart" action="ModifyCVar" cvar=".bnSpool" operation="add" value="1">
+			<requirement name="CVarCompare" cvar=".bnSpool" operation="LT" value="10" />
+		</triggered_effect>
+		<triggered_effect trigger="onSelfRangedBurstShotStart" action="AddBuff" buff="buffBNSpooling" />
+		<triggered_effect trigger="onSelfEquipStop" action="ModifyCVar" cvar=".bnSpool" operation="set" value="0" />
+		<passive_effect name="EntityDamage" operation="perc_add" value=".12" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnSpool" operation="GTE" value="2" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".12" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnSpool" operation="GTE" value="4" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".12" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnSpool" operation="GTE" value="6" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".12" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnSpool" operation="GTE" value="8" /></passive_effect>
+		<passive_effect name="EntityDamage" operation="perc_add" value=".12" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnSpool" operation="GTE" value="10" /></passive_effect>
+	</effect_group>
+		</item>
+		<!-- ========================= gunMGT4BurstCarbine ========================= -->
+		<!-- Based on gunMGT2TacticalAR. POIs: accurate while moving, and the third shot of each burst does double damage. Drawbacks: holds 24 rounds, and lower sustained damage. -->
+		<item name="gunMGT4BurstCarbine">
+			<property name="Extends" value="gunMGT2TacticalAR" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,stock,magazine,drumMagazine,firingMode,bottomAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,canHaveCosmetic,attachmentsIncluded,machinegunSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunMGT2TacticalAR" />
+			<property name="DescriptionKey" value="gunMGT4BurstCarbineDesc" />
+			<property name="UnlockedBy" value="craftingHighTechMachineGuns" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunMGT2TacticalAR" />
+			<property name="CustomIconTint" value="80,160,255" />
+			<property name="TintColor" value="80,160,255" />
+			<effect_group name="gunMGT2TacticalAR">
+				<passive_effect name="MaxRange" operation="base_set" value="90" tags="perkMachineGunner" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="49" tags="perkMachineGunner" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.1,.05" tier="1,6" tags="perkMachineGunner" />
+				<passive_effect name="EntityDamage" operation="base_add" value="10" tags="perkMachineGunner" />
+				<!-- High Tech: EntityDamage was 6 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkMachineGunner" />
+				<passive_effect name="BlockDamage" operation="base_add" value="-2" tags="perkMachineGunner" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkMachineGunner" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkMachineGunner" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkMachineGunner" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="405" tags="perkMachineGunner" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="3" tags="perkMachineGunner" />
+				<passive_effect name="MagazineSize" operation="base_set" value="24" tags="perkMachineGunner" />
+				<!-- High Tech: MagazineSize was 30 -->
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".7" tags="perkMachineGunner" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="2.8" tags="perkMachineGunner" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="2.8" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".22" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkMachineGunner" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1" tags="perkMachineGunner" />
+				<!-- High Tech: SpreadMultiplierWalking was 1.5 -->
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="1.3" tags="perkMachineGunner" />
+				<!-- High Tech: SpreadMultiplierRunning was 2.2 -->
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="-.5" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="1" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-1" tags="perkMachineGunner" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="1" tags="perkMachineGunner" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1.9" tags="perkMachineGunner" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".7" tags="perkMachineGunner" />
+				<passive_effect name="DegradationMax" operation="base_set" value="400,700" tier="1,6" tags="perkMachineGunner,perkBookAutoWeapons" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMachineGunner,perkBookAutoWeapons" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Burst Carbine: third shot" tiered="false">
+		<triggered_effect trigger="onSelfRangedBurstShotStart" action="ModifyCVar" cvar=".bnBurst" operation="add" value="1" />
+		<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnBurst" operation="GTE" value="3" /></passive_effect>
+		<triggered_effect trigger="onSelfRangedBurstShotEnd" action="ModifyCVar" cvar=".bnBurst" operation="set" value="0">
+			<requirement name="CVarCompare" cvar=".bnBurst" operation="GTE" value="3" />
+		</triggered_effect>
+		<triggered_effect trigger="onReloadStart" action="ModifyCVar" cvar=".bnBurst" operation="set" value="0" />
+		<triggered_effect trigger="onSelfEquipStop" action="ModifyCVar" cvar=".bnBurst" operation="set" value="0" />
+	</effect_group>
+		</item>
+		<!-- ========================= gunShotgunT4Scorcher ========================= -->
+		<!-- Based on gunShotgunT3AutoShotgun. Groups: each pellet has a 20% chance to set the target on fire for 6 seconds, and hits Cauterise radiated enemies. Drawback: low impact damage, so burning enemies can still reach you. -->
+		<item name="gunShotgunT4Scorcher">
+			<property name="Extends" value="gunShotgunT3AutoShotgun" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,barrelAttachments,sideAttachments,smallTopAttachments,noScopes,stock,magazine,drumMagazine,firingMode,bottomAttachments,attStrength,perkBoomstick,attachmentsIncluded,canHaveCosmetic,shotgunSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunShotgunT3AutoShotgun" />
+			<property name="DescriptionKey" value="gunShotgunT4ScorcherDesc" />
+			<property name="UnlockedBy" value="craftingHighTechShotguns" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunShotgunT3AutoShotgun" />
+			<property name="CustomIconTint" value="255,110,90" />
+			<property name="TintColor" value="255,110,90" />
+			<effect_group name="gunShotgunT3AutoShotgun">
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="70" tags="perkBoomstick" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="0" tags="perkBoomstick" />
+				<passive_effect name="MagazineSize" operation="base_set" value="16" tags="perkBoomstick" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value="1" tags="perkBoomstick" />
+				<passive_effect name="ModSlots" operation="base_set" value="4,4,4,4,4,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_add" value="2" tags="perkBoomstick" />
+				<!-- High Tech: EntityDamage was 10 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkBoomstick" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkBoomstick" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkBoomstick" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.085,.085" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="4.2" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="4.2" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-2.5" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="2.5" tags="perkBoomstick" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkBoomstick" />
+				<passive_effect name="WeaponHandling" operation="base_set" value="1.7" tags="perkBoomstick" />
+				<passive_effect name="DegradationMax" operation="base_set" value="700,1100" tier="1,6" tags="perkBoomstick" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBoomstick" />
+				<display_value name="dStatStunEffect" value="4" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+			<effect_group name="Scorcher: burn" tiered="false">
+		<requirement name="CVarCompare" cvar="_underwater" operation="LT" value=".93" />
+		<requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="20" />
+		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffBurningElement" />
+		<triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="$buffBurningElementDuration" operation="set" value="6" />
+	</effect_group>
+	<effect_group name="Cauterise" tiered="false">
+		<requirement name="EntityTagCompare" target="other" tags="radiated,charged,infernal" />
+		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffRadiatedRegenBlock30" />
+		<display_value name="dRegenerationBlocker" value="30" />
+	</effect_group></item>
+		<!-- ========================= gunShotgunT4ConcussionCannon ========================= -->
+		<!-- Based on gunShotgunT1DoubleBarrel. Emergencies: two blasts that knock down enemies within 8 m. Drawbacks: damage drops off after about 8 m, and a slow reload. -->
+		<item name="gunShotgunT4ConcussionCannon">
+			<property name="Extends" value="gunShotgunT1DoubleBarrel" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,dBarrel,barrelAttachments,sideAttachments,stock,bottomAttachments,attStrength,perkBoomstick,canHaveCosmetic,attachmentsIncluded,shotgunSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunShotgunT1DoubleBarrel" />
+			<property name="DescriptionKey" value="gunShotgunT4ConcussionCannonDesc" />
+			<property name="UnlockedBy" value="craftingHighTechShotguns" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunShotgunT1DoubleBarrel" />
+			<property name="CustomIconTint" value="255,170,60" />
+			<property name="TintColor" value="255,170,60" />
+			<effect_group name="gunShotgunT1DoubleBarrel">
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="1" tags="perkBoomstick" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkBoomstick" />
+				<passive_effect name="MagazineSize" operation="base_set" value="2" tags="perkBoomstick" />
+				<passive_effect name="ModSlots" operation="base_set" value="2,2,2,3,3,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="EntityDamage" operation="base_add" value="6" tags="perkBoomstick" />
+				<!-- High Tech: EntityDamage was 1 -->
+				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkBoomstick" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkBoomstick" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkBoomstick" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="4.2" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="4.2" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-2.5" tags="perkBoomstick" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="2.5" tags="perkBoomstick" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkBoomstick" />
+				<passive_effect name="WeaponHandling" operation="base_set" value="1.7" tags="perkBoomstick" />
+				<passive_effect name="DegradationMax" operation="base_set" value="200,400" tier="1,6" tags="perkBoomstick" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBoomstick" />
+				<display_value name="dStatStunEffect" value="4" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="8" tags="perkBoomstick" /> <!-- High Tech: short range -->
+	<passive_effect name="MaxRange" operation="base_set" value="20" tags="perkBoomstick" />
+	<passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="-.4" tags="perkBoomstick" /> <!-- High Tech: slow reload --></effect_group>
+			<effect_group name="Concussion Cannon: knockdown" tiered="false">
+		<triggered_effect trigger="onSelfDamagedOther" action="Ragdoll" target="other" duration="1.5" force="150" target_tags="zombie,animal">
+			<requirement name="TargetRange" target="other" operation="LT" value="8" />
+		</triggered_effect>
+	</effect_group>
+		</item>
+		<!-- ========================= gunExplosivesT4Hailstorm ========================= -->
+		<!-- Based on gunExplosivesT3RocketLauncher. Groups: holds four small Hailstorm Rockets (about 250 damage each in 3 m). Drawbacks: weak single hits, it uses a lot of ammo, and reloading takes longer. -->
+		<item name="gunExplosivesT4Hailstorm">
+			<property name="Extends" value="gunExplosivesT3RocketLauncher" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,launcher,attPerception,perkDemolitionsExpert,canHaveCosmetic,barrelAttachments,noSilencer,sideAttachments,explosivesSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunExplosivesT3RocketLauncher" />
+			<property name="DescriptionKey" value="gunExplosivesT4HailstormDesc" />
+			<property name="UnlockedBy" value="craftingHighTechExplosives" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunExplosivesT3RocketLauncher" />
+			<property name="CustomIconTint" value="255,170,60" />
+			<property name="TintColor" value="255,170,60" />
+			<property class="Action0">
+				<property name="Magazine_items" value="ammoRocketT4Hailstorm" />
+			</property>
+			<effect_group name="gunExplosivesT3RocketLauncher">
+				<passive_effect name="MaxRange" operation="base_set" value="100" tags="perkDemolitionsExpert" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="70" tags="perkDemolitionsExpert" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.2,.2" tier="1,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="EntityDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionEntityDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionEntityDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionBlockDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionBlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="ProjectileVelocity" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="150" tags="perkDemolitionsExpert" />
+				<!-- High Tech: RoundsPerMinute was 75 -->
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkDemolitionsExpert" />
+				<passive_effect name="MagazineSize" operation="base_set" value="4" tags="perkDemolitionsExpert" />
+				<!-- High Tech: MagazineSize was 1 -->
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".45" tags="perkDemolitionsExpert" />
+				<!-- High Tech: ReloadSpeedMultiplier was .7 -->
+				<passive_effect name="ModSlots" operation="base_set" value="1,1,2,2,3,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="7" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="7" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".15" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="10" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="10" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.5" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".5" tags="perkDemolitionsExpert" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2.2" tags="perkDemolitionsExpert" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".4" tags="perkDemolitionsExpert" />
+				<passive_effect name="DegradationMax" operation="base_set" value="100,200" tier="1,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDemolitionsExpert" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+		</item>
+		<!-- ========================= gunExplosivesT4Tankbuster ========================= -->
+		<!-- Based on gunExplosivesT3RocketLauncher. Elites: one Tankbuster Rocket does about 2,000 damage in a tiny 1.5 m area. Drawbacks: a miss wastes the shot, and it's poor against groups. -->
+		<item name="gunExplosivesT4Tankbuster">
+			<property name="Extends" value="gunExplosivesT3RocketLauncher" param1="UnlockedBy" />
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,launcher,attPerception,perkDemolitionsExpert,canHaveCosmetic,barrelAttachments,noSilencer,sideAttachments,explosivesSkill" />
+			<property name="CreativeMode" value="Player" />
+			<property name="PreviousTechItem" value="gunExplosivesT3RocketLauncher" />
+			<property name="DescriptionKey" value="gunExplosivesT4TankbusterDesc" />
+			<property name="UnlockedBy" value="craftingHighTechExplosives" />
+			<property name="RepairTools" value="resourceTrinitite" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CustomIcon" value="gunExplosivesT3RocketLauncher" />
+			<property name="CustomIconTint" value="255,110,90" />
+			<property name="TintColor" value="255,110,90" />
+			<property class="Action0">
+				<property name="Magazine_items" value="ammoRocketT4Tankbuster" />
+			</property>
+			<effect_group name="gunExplosivesT3RocketLauncher">
+				<passive_effect name="MaxRange" operation="base_set" value="100" tags="perkDemolitionsExpert" />
+				<passive_effect name="DamageFalloffRange" operation="base_set" value="70" tags="perkDemolitionsExpert" />
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="-.2,.2" tier="1,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="EntityDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="EntityDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionEntityDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionEntityDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionBlockDamage" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="ExplosionBlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="ProjectileVelocity" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="75" tags="perkDemolitionsExpert" />
+				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkDemolitionsExpert" />
+				<passive_effect name="MagazineSize" operation="base_set" value="1" tags="perkDemolitionsExpert" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".7" tags="perkDemolitionsExpert" />
+				<passive_effect name="ModSlots" operation="base_set" value="1,1,2,2,3,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="7" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="7" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".15" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkDemolitionsExpert" />
+				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesVerticalMin" operation="base_set" value="10" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesVerticalMax" operation="base_set" value="10" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesHorizontalMin" operation="base_set" value="-.5" tags="perkDemolitionsExpert" />
+				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value=".5" tags="perkDemolitionsExpert" />
+				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2.2" tags="perkDemolitionsExpert" />
+				<passive_effect name="WeaponHandling" operation="base_set" value=".4" tags="perkDemolitionsExpert" />
+				<passive_effect name="DegradationMax" operation="base_set" value="100,200" tier="1,6" tags="perkDemolitionsExpert" />
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDemolitionsExpert" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+		</item>
+
+		<!-- ========================= ROCKETS ========================= -->
+		<!--
+			Each launcher only uses its own rocket, because base damage and blast size are set on
+			the rocket. Crafted at the Prototype Bench with the Precision Lathe from Prototype
+			Engineering 20. Low block damage, so they don't wreck your own base.
+		-->
+		<item name="ammoRocketT4Hailstorm">
+			<property name="Extends" value="ammoRocketHE"/>
+			<property name="Tags" value="T4,ammo,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="ammoRocketT4HailstormDesc"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CustomIcon" value="ammoRocketHE"/>
+			<property name="CustomIconTint" value="255,170,60"/>
+			<property name="Stacknumber" value="40"/>
+			<property name="SellableToTrader" value="false"/>
+			<property class="Action1">
+				<property class="Explosion">
+					<property name="BlockDamage" value="20"/>
+					<property name="EntityDamage" value="250"/>
+					<property name="RadiusBlocks" value="1"/>
+					<property name="RadiusEntities" value="3"/>
+				</property>
+			</property>
+			<effect_group name="ammoRocketT4Hailstorm" tiered="false">
+				<passive_effect name="BlockDamage" operation="base_set" value="10"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="10"/>
+				<passive_effect name="ProjectileVelocity" operation="base_set" value="40" tags="perkDemolitionsExpert"/>
+				<display_value name="dExRadius" value="3"/>
+				<display_value name="dExBlockDamage" value="20"/>
+				<display_value name="dExEntityDamage" value="250"/>
+			</effect_group>
+		</item>
+		<item name="ammoRocketT4Tankbuster">
+			<property name="Extends" value="ammoRocketHE"/>
+			<property name="Tags" value="T4,ammo,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="DescriptionKey" value="ammoRocketT4TankbusterDesc"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CustomIcon" value="ammoRocketHE"/>
+			<property name="CustomIconTint" value="255,110,90"/>
+			<property name="Stacknumber" value="10"/>
+			<property name="SellableToTrader" value="false"/>
+			<property class="Action1">
+				<property class="Explosion">
+					<property name="BlockDamage" value="50"/>
+					<property name="EntityDamage" value="2000"/>
+					<property name="RadiusBlocks" value="1"/>
+					<property name="RadiusEntities" value="1.5"/>
+				</property>
+			</property>
+			<effect_group name="ammoRocketT4Tankbuster" tiered="false">
+				<passive_effect name="BlockDamage" operation="base_set" value="50"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="50"/>
+				<passive_effect name="ProjectileVelocity" operation="base_set" value="35" tags="perkDemolitionsExpert"/>
+				<display_value name="dExRadius" value="1.5"/>
+				<display_value name="dExBlockDamage" value="50"/>
+				<display_value name="dExEntityDamage" value="2000"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= GRENADES ========================= -->
+		<!--
+			Unlocked by High Tech Explosives: Nova at 4, Stasis at 12, Siren at 20. They don't
+			use Power Cores. Item explosions read Buff with the same code as mines, and the Arc
+			Mine confirmed that works in game.
+		-->
+		<item name="thrownGrenadeT4Nova">
+			<property name="Extends" value="thrownGrenadeContact" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="thrownGrenadeContact"/>
+			<property name="DescriptionKey" value="thrownGrenadeT4NovaDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="CustomIcon" value="thrownGrenadeContact"/>
+			<property name="CustomIconTint" value="255,170,60"/>
+			<property name="TintColor" value="255,170,60"/>
+			<property name="SellableToTrader" value="false"/>
+			<property class="Explosion">
+				<property name="EntityDamage" value="700"/> <!-- the Contact Grenade does 341 -->
+				<property name="RadiusEntities" value="6"/> <!-- the Contact Grenade's is 5 -->
+			</property>
+			<effect_group tiered="false">
+				<display_value name="dExRadius" value="6"/>
+				<display_value name="dExBlockDamage" value="10"/>
+				<display_value name="dExEntityDamage" value="700"/>
+			</effect_group>
+		</item>
+		<item name="thrownGrenadeT4Stasis">
+			<property name="Extends" value="thrownGrenadeContact" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="thrownGrenadeContact"/>
+			<property name="DescriptionKey" value="thrownGrenadeT4StasisDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="CustomIcon" value="thrownGrenadeContact"/>
+			<property name="CustomIconTint" value="160,120,255"/>
+			<property name="TintColor" value="160,120,255"/>
+			<property name="SellableToTrader" value="false"/>
+			<property class="Explosion">
+				<property name="BlockDamage" value="0"/>
+				<property name="EntityDamage" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlastPower" value="0"/>
+				<property name="Buff" value="buffBNStasis"/> <!-- slows by 70% for 6 seconds and Anchors. It can slow you too -->
+			</property>
+			<effect_group tiered="false">
+				<display_value name="dExRadius" value="6"/>
+				<display_value name="dExBlockDamage" value="0"/>
+				<display_value name="dExEntityDamage" value="5"/>
+			</effect_group>
+		</item>
+
+		<!-- ========================= CHARGES ========================= -->
+		<!--
+			Craft-only. Caustic at High Tech Explosives 28, Breaching at 36.
+
+			Caustic Charge: the design wanted a lingering cloud. Vanilla's lingering area only
+			damages players, so this version poisons everything in the blast for 10 seconds
+			instead. Enemies that walk in later aren't affected.
+
+			Breaching Charge: high block damage in a small area, with no extra damage against
+			doors and safes (the Timed Charge does 38 times more against them). Test it against
+			land claims before keeping it.
+		-->
+		<item name="thrownChargeT4Caustic">
+			<property name="Extends" value="thrownTimedCharge" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="thrownTimedCharge"/>
+			<property name="DescriptionKey" value="thrownChargeT4CausticDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="CustomIcon" value="thrownTimedCharge"/>
+			<property name="CustomIconTint" value="160,255,80"/>
+			<property name="TintColor" value="160,255,80"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="FuseTime" value="3"/>
+			<property class="Explosion">
+				<property name="BlockDamage" value="1"/>
+				<property name="BlockTags" value=""/>
+				<property name="EntityDamage" value="60"/>
+				<property name="RadiusBlocks" value=".5"/>
+				<property name="RadiusEntities" value="4"/>
+				<property name="Buff" value="buffBNCaustic"/>
+			</property>
+			<effect_group tiered="false">
+				<display_value name="dExRadius" value="4"/>
+				<display_value name="dExBlockDamage" value="1"/>
+				<display_value name="dExEntityDamage" value="60"/>
+				<display_value name="dFuseTime" value="3"/>
+			</effect_group>
+		</item>
+		<item name="thrownChargeT4Breaching">
+			<property name="Extends" value="thrownTimedCharge" param1="UnlockedBy"/>
+			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="PreviousTechItem" value="thrownTimedCharge"/>
+			<property name="DescriptionKey" value="thrownChargeT4BreachingDesc"/>
+			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
+			<property name="CustomIcon" value="thrownTimedCharge"/>
+			<property name="CustomIconTint" value="255,110,90"/>
+			<property name="TintColor" value="255,110,90"/>
+			<property name="SellableToTrader" value="false"/>
+			<property class="Explosion">
+				<property name="BlockDamage" value="1500"/>
+				<property name="BlockTags" value=""/>
+				<property name="EntityDamage" value="250"/>
+				<property name="RadiusBlocks" value="1.5"/>
+				<property name="RadiusEntities" value="2"/>
+			</property>
+			<effect_group tiered="false">
+				<display_value name="dExRadius" value="1.5"/>
+				<display_value name="dExBlockDamage" value="1500"/>
+				<display_value name="dExEntityDamage" value="250"/>
+				<display_value name="dFuseTime" value="4"/>
+			</effect_group>
+		</item>
+	</append>
+
+	<!-- ========================= HIGH TECH RIFLES BOOKS ========================= -->
+	<!--
+		Rifle books still raise High Tech Rifles once Rifles is full. Our effect must come
+		BEFORE each vanilla one. Effects run in order, so ours checks Rifles before the book
+		raises it. The book that takes Rifles to 100 only finishes Rifles, and the next one
+		(in effect, level 101) gives High Tech Rifles 1. This matches two effects: the normal
+		level and the Nerd outfit or Intellect Mastery bonus level. If a player at 99 gets
+		the bonus, it counts as level 101.
+	-->
+	<insertBefore xpath="/items/item[@name='riflesSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingRifles']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechRifles" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingRifles" operation="GTE" value="100"/>
+		</triggered_effect>
+	</insertBefore>
+	<!--
+		Unlocks decides when menus show the book as already read (the open book icon). They
+		show it once this skill is full. Vanilla uses craftingRifles, so the book looks read
+		at Rifles 100, while it still raises High Tech Rifles. High Tech Rifles can only fill
+		up after Rifles, so using it here keeps the book unread until both are full. It
+		doesn't affect reading or levels.
+
+		Don't do this for the Robotics book: High Tech Batons can fill up before Robotics.
+	-->
+	<set xpath="/items/item[@name='riflesSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechRifles</set>
+
+	<!-- ========================= HIGH TECH BLADES BOOKS ========================= -->
+	<!--
+		The same as the rifle book, but Blades is full at 75. The book that takes Blades to
+		75 only finishes Blades. The next one (in effect, level 76) gives High Tech Blades 1.
+	-->
+	<insertBefore xpath="/items/item[@name='bladesSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingBlades']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechBlades" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingBlades" operation="GTE" value="75"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='bladesSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechBlades</set>
+	<!-- The developer magazine that maxes every crafting skill. -->
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingRifles']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechRifles" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingBlades']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechBlades" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingWorkstations']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingPrototype" level="25" show_message="false"/>
+	</insertAfter>
+
+	<!-- ========================= PHASE 3-7 BOOKS ========================= -->
+	<!-- The same pattern as the rifle and blade books above: our effect goes before each vanilla one, and checks the vanilla skill first. -->
+	<insertBefore xpath="/items/item[@name='clubsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingClubs']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechClubs" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingClubs" operation="GTE" value="75"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='clubsSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechClubs</set>
+	<insertBefore xpath="/items/item[@name='sledgehammersSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingSledgehammers']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechSledgehammers" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingSledgehammers" operation="GTE" value="75"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='sledgehammersSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechSledgehammers</set>
+	<insertBefore xpath="/items/item[@name='spearsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingSpears']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechSpears" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingSpears" operation="GTE" value="75"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='spearsSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechSpears</set>
+	<insertBefore xpath="/items/item[@name='knucklesSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingKnuckles']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechKnuckles" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingKnuckles" operation="GTE" value="75"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='knucklesSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechKnuckles</set>
+	<insertBefore xpath="/items/item[@name='roboticsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingRobotics']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechBatons" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingRobotics" operation="GTE" value="50"/>
+		</triggered_effect>
+	</insertBefore>
+	<insertBefore xpath="/items/item[@name='bowsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingBows']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechBows" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingBows" operation="GTE" value="75"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='bowsSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechBows</set>
+	<insertBefore xpath="/items/item[@name='handgunsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingHandguns']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechHandguns" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingHandguns" operation="GTE" value="100"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='handgunsSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechHandguns</set>
+	<insertBefore xpath="/items/item[@name='shotgunsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingShotguns']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechShotguns" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingShotguns" operation="GTE" value="100"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='shotgunsSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechShotguns</set>
+	<insertBefore xpath="/items/item[@name='machineGunsSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingMachineGuns']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechMachineGuns" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingMachineGuns" operation="GTE" value="100"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='machineGunsSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechMachineGuns</set>
+	<insertBefore xpath="/items/item[@name='explosivesSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingExplosives']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechExplosives" level="1">
+			<requirement name="ProgressionLevel" progression_name="craftingExplosives" operation="GTE" value="100"/>
+		</triggered_effect>
+	</insertBefore>
+	<set xpath="/items/item[@name='explosivesSkillMagazine']/property[@name='Unlocks']/@value">craftingHighTechExplosives</set>
+	<!-- The developer magazine maxes the Phase 3-7 skills too. -->
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingClubs']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechClubs" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingSledgehammers']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechSledgehammers" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingSpears']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechSpears" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingKnuckles']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechKnuckles" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingRobotics']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechBatons" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingBows']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechBows" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingHandguns']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechHandguns" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingShotguns']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechShotguns" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingMachineGuns']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechMachineGuns" level="40" show_message="false"/>
+	</insertAfter>
+	<insertAfter xpath="/items/item[@name='adminSkillMagazine']/effect_group/triggered_effect[@action='AddProgressionLevel'][@progression_name='craftingExplosives']">
+		<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHighTechExplosives" level="40" show_message="false"/>
+	</insertAfter>
+</configs>
