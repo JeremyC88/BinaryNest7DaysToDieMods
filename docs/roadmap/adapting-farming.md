@@ -187,7 +187,7 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 | `Config/blocks.xml` | Tomato stages, both tree stages and wild trees, three wild forage plants |
 | `Config/recipes.xml` | Tomato Seed, Apple Sapling, Coconut Sapling |
 | `Config/progression.xml` | Seed and sapling unlocks |
-| `Config/biomes.xml` | Wild apple trees and forage (forest), wild coconut trees (desert) |
+| `Config/biomes.xml` | Wild apple trees and forage (forest), wild coconut and cocoa trees (desert). Wild carrots turned off (forest) |
 | `Config/loot.xml`, `Config/traders.xml` | Tomato Seeds and saplings |
 | `Config/Localization.csv` | All new names and descriptions |
 | `UIAtlases/ItemIconAtlas/` | Icons for all new items |
@@ -203,6 +203,7 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 - [ ] A wild fruiting tree gives fruit once, then becomes a plain vanilla tree.
 - [ ] Check whether saplings can be placed in a farm plot (see open questions).
 - [ ] Wild apple trees and forage plants spawn in the forest, and wild coconut and cocoa trees in the desert.
+- [ ] Wild carrots no longer spawn in a new forest world. Carrot Seeds still turn up in loot and Trader Rekt's stock.
 - [ ] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.
 - [ ] No XML errors with and without Expanded Cooking installed.
 
@@ -210,6 +211,7 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 
 - **Wild coconut and cocoa trees spawn in the desert.** 7 Days to Die has no tropical biome, and checking for coastline would be fiddly, so the desert is the closest fit.
 - **Forage plants can't be farmed.** Sunflower, flax and sesame stay wild-only, so trail mix is a reason to explore the forest.
+- **Wild carrots no longer spawn in the forest.** This keeps food scarce early in the game. Trail Mix from forest forage is now a way to find some food, and it's still a challenge without a good supply of pumpkin seeds. Carrot Seeds still come from loot, Trader Rekt and crafting. The wild carrot block and model are kept, and the spawn is only commented out in `biomes.xml`. Existing worlds keep the wild carrots they already have.
 
 - **Fruit trees regrow with `DowngradeBlock`, in XML only.** No C# needed (see [Fruit trees](#3-fruit-trees)).
 - **Placeholder models.** Tomato uses the blueberry bush, the apple tree uses the small oak, the coconut tree uses the juniper, and the forage plants use vanilla flower billboards. The v0.2 inventory icons are in the mod atlas.
@@ -226,5 +228,6 @@ Rough ideas based on the [plan in the idea page](../ideas/farming.md#plan). They
 - **v0.3:** the remaining farm plot crops (onion, cabbage, sugar cane or sugar beet as a crafted sweetener).
 - **v0.4:** balance and polish, and the hooks [Expanded Cooking](../ideas/cooking.md) needs.
 - **Farming skill books (version TBD):** move seed and crop unlocks from the vanilla perk to a set of farming skill books.
+- **Wild carrots (maybe, version TBD):** consider bringing wild carrots back to the forest, for example rarer than before or in another biome. They were turned off in v0.2 to keep early food scarce. To restore them, remove the comment markers around the carrot patch in `biomes.xml`.
 - **v1.0:** first public release.
 - **Later:** optional farming mechanics (watering, fertiliser, crop quality, seasons).

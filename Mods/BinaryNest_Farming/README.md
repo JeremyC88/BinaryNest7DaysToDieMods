@@ -23,6 +23,8 @@ Adds new crops to 7 Days to Die. See the [roadmap & spec](../../docs/roadmap/ada
 
 **Forage:** `plantedSunflower3Harvest`, `plantedFlax3Harvest` and `plantedSesame3Harvest` spawn in the pine forest. They have no seeds and can't be planted.
 
+**Wild carrots:** no longer spawn in the pine forest, to keep food scarce early in the game. Carrot Seeds still come from loot, Trader Rekt and crafting. The wild carrot block and model are kept, and the spawn is commented out in `Config/biomes.xml` in case it comes back later. This only affects new worlds.
+
 The v0.2 inventory icons are in `UIAtlases/ItemIconAtlas/`. Tomato, apple, coconut and cocoa each have three growth models in `Resources/binarynestfarmingv02.unity3d`. The bundle also contains the three wild forage models. Wild fruit trees share the player-grown fruiting models.
 
 ## What's in v0.1
@@ -42,7 +44,7 @@ Display names come from `Config/Localization.csv`. The game only loads a mod's l
 
 | What | Status |
 | --- | --- |
-| Carrot models (3 stages) | ✅ Custom models in `Resources/BinaryNestFarming.unity3d`, with cut-out leaf cards and 3 LODs each (grown carrot: 710 / 374 / 186 triangles). Wild carrots use a bigger `CarrotWild` model with white flower heads so they're easy to spot |
+| Carrot models (3 stages) | ✅ Custom models in `Resources/BinaryNestFarming.unity3d`, with cut-out leaf cards and 3 LODs each (grown carrot: 710 / 374 / 186 triangles). Wild carrots use a bigger `CarrotWild` model with white flower heads so they're easy to spot (they don't spawn in v0.2, but the model is kept) |
 | Carrot and Carrot Seeds icons | ✅ `UIAtlases/ItemIconAtlas/foodCropCarrot.png`, `plantedCarrot1.png` (made with ChatGPT) |
 | Wheat models (3 stages) | ✅ Custom models in the same bundle, built from cut-out cards with 3 LODs each (grown wheat: 1,056 / 704 / 264 triangles) |
 | Wheat and Wheat Seeds icons | ✅ `resourceCropWheat.png`, `plantedWheat1.png` (made with ChatGPT) |
