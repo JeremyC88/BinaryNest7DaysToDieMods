@@ -18,7 +18,7 @@ import random
 
 import bmesh
 import bpy
-from mathutils import Vector, noise
+from mathutils import Quaternion, Vector, noise
 
 TAU = math.tau
 RNG = random.Random(4417)
@@ -429,6 +429,20 @@ STENCIL_RED = weathered('Stencil red', ('4a1210', '7a2018', '93362a'), 90, .8, f
                         edge_amount=0, cavity=0, dust=0)
 LABEL_PAPER = weathered('Faded label', ('8f8466', 'c2b78f', 'dbd2ad'), 25, .85, fine=.35, marks='6a5638',
                         threshold=.6, edge='6a604a', edge_amount=.8, cavity=.3, dust=0)
+BLUE = weathered('Faded utility blue', ('1a2630', '2f4558', '4d6578'), 22, .66, marks='4b3f30', threshold=.7,
+                 fine=.12, streaks=.35, under=BARE, chips=.5, rust=.35, scratches=.35)
+CHROME = weathered('Pitted chrome rod', ('5a5c5e', '9a9da0', 'c8cacb'), 40, .28, .95, fine=.15, rust=.15,
+                   scratches=.5, edge_amount=.2, cavity=.5, dust=.1)
+# Indicator lamps and energy parts. Keep these moderate: bright glows are effects.
+ARC = glowing('Arc discharge', 'd8ecff', '8fc8ff', 6, .2)
+STASIS = glowing('Stasis emitter', 'c4f6ff', '5fe0ff', 4, .15)
+LAMP_RED = glowing('Red indicator lamp', '5a1008', 'ff3a1a', 2.5, .2)
+LAMP_AMBER = glowing('Amber indicator lamp', '5a3a08', 'ffb030', 2.5, .2)
+LAMP_OFF = weathered('Unlit lamp lens', ('140808', '221412', '3a2a26'), 20, .2, fine=.1, edge_amount=0, cavity=.3,
+                     dust=.3)
+PILOT_FLAME = glowing('Pilot flame', 'ffd2a0', 'ff8a30', 5, .4, alpha=.6)
+CAUSTIC_FLUID = grimy_glass('Caustic fluid window', '5a6a18', 'c8ff3a', 1.2, .5)
+STASIS_GLASS = grimy_glass('Stasis coolant window', '3a5a66', '7fe8ff', 1.0, .4)
 
 
 # ---------------------------------------------------------------- meshes
@@ -532,6 +546,55 @@ def rings(name, profile, mat, p=(0, 0, 0), n=32, assign=None, smooth=True, rot=(
             for poly in obj.data.polygons[offsets[row]:offsets[row] + len(bands[row])]:
                 poly.material_index = obj.data.materials.find(material.name)
     return obj
+
+
+def hoop(name, profile, mat, p=(0, 0, 0), n=32, rot=(0, 0, 0), smooth=True):
+    """Revolve a closed (radius, z) loop around Z: a true ring with an open middle
+    (washers, flywheel rims, coils, muzzle crowns). rings() caps its ends instead."""
+    verts, faces, m = [], [], len(profile)
+    for radius, z in profile:
+        verts.extend((radius * math.cos(TAU * i / n), radius * math.sin(TAU * i / n), z) for i in range(n))
+    for j in range(m):
+        a, b = j * n, ((j + 1) % m) * n
+        for i in range(n):
+            faces.append((a + i, a + (i + 1) % n, b + (i + 1) % n, b + i))
+    obj = mesh(name, verts, faces, mat, smooth)
+    obj.location = p
+    obj.rotation_euler = rot
+    return obj
+
+
+def torus(name, p, axis, radius, thickness, mat, n=32, m=8):
+    """A round hoop around `axis`: coil turns, guard rings, emitter loops."""
+    profile = [(radius + thickness * math.cos(TAU * i / m), thickness * math.sin(TAU * i / m)) for i in range(m)]
+    obj = hoop(name, profile, mat, p, n)
+    obj.rotation_euler = Vector(axis).normalized().to_track_quat('Z', 'Y').to_euler()
+    return obj
+
+
+def pipe(name, a, b, outer, inner, mat, n=24):
+    """A truly hollow pipe from a to b (tube() is capped inside): sleeves, bores,
+    launcher tubes, anything you should be able to see into or cut through."""
+    a, b = Vector(a), Vector(b)
+    h = (b - a).length / 2
+    lip = min(.002, (outer - inner) * .3)
+    obj = hoop(name, [(inner, -h), (outer - lip, -h), (outer, -h + lip), (outer, h - lip), (outer - lip, h),
+                      (inner, h)], mat, (a + b) / 2, n)
+    return orient(obj, a, b)
+
+
+def turned(name, profile, mat, p, axis=(1, 0, 0), n=24):
+    """rings() pointed along `axis` instead of Z: turned parts on a weapon's bore line."""
+    obj = rings(name, profile, mat, p, n)
+    obj.rotation_euler = Vector(axis).normalized().to_track_quat('Z', 'Y').to_euler()
+    return obj
+
+
+def spin(p, angle, axis='X', centre=(0, 0, 0)):
+    """Rotate point `p` by `angle` around an axis through `centre` (for radial parts)."""
+    v = Vector(p) - Vector(centre)
+    v.rotate(Quaternion(Vector({'X': (1, 0, 0), 'Y': (0, 1, 0), 'Z': (0, 0, 1)}[axis]), angle))
+    return v + Vector(centre)
 
 
 def orient(obj, a, b):

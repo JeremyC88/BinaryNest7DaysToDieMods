@@ -212,6 +212,7 @@ Keep emission moderate in models: Power Core glass about 1–9, indicator lamps 
 | Asset | Orientation and origin |
 | --- | --- |
 | Hand weapons | Point along +X (muzzle or tip). Up is +Z. The side view looks at the -Y side. The origin is at the main grip. |
+| Clubs, sledgehammers, spears, batons, gauntlets | Like hand weapons: lie along +X with the striking end at +X. They read better in side views than standing up |
 | Poles (scythe) | Stand along +Z, with the origin at the lower hand |
 | Stations and add-ons | Origin at the bottom centre, front facing -Y. Add-on anchor positions are shared with the Unity builder. |
 | Items, ore | Origin at the bottom centre |
@@ -235,6 +236,15 @@ Booleans and rounded bevels add triangles fast. In the second pass:
 | Judgement | about 14,500 before stencils, 31,000 with them |
 | Volley Crossbow | about 9,500 before stencils, 25,500 with them |
 | Other weapons | 9,000–12,500 |
+
+The third batch (the other 26 weapons, explosives and rockets) came in at:
+
+| Asset | Triangles |
+| --- | --- |
+| Guns and launchers | 12,000–18,000 |
+| Melee weapons | 7,000–14,500 |
+| Grenades, mines and charges | 3,800–5,600 |
+| Rockets | 1,000–1,900 |
 
 These haven't been compared with vanilla weapon and station counts yet. Before going in game:
 

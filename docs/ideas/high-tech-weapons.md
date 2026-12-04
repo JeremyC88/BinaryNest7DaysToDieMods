@@ -400,7 +400,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 - `buffs.xml`: charge, slow, burn, shock, stun, caustic and other effects, including Crack, Disrupt and Anchor.
 - `item_modifiers.xml`: check which mods fit each weapon.
 - `Localization.csv`: names, and descriptions that explain the strength and drawback of each weapon and explosive. The skill and book descriptions explain when each High Tech skill starts.
-- **Assets:** tinted vanilla models at first, then custom models, animations, effects and sounds. Icons and models follow the [art guide](../guides/art-guide.md). Draft models are in [art/drafts/high-tech-models](../../art/drafts/high-tech-models/).
+- **Assets:** tinted vanilla models at first, then custom models, animations, effects and sounds. Icons and models follow the [art guide](../guides/art-guide.md). Draft models of every High Tech weapon, explosive and ammo item, with previews, are in [art/drafts/high-tech-models](../../art/drafts/high-tech-models/).
 - **Code:** XML first. All the Phase 1 prototypes work in XML. Siren Grenades can't lure zombies that are already chasing a player without C#. If we use C#, follow the [C# modding guide](../guides/csharp-modding.md).
 
 ## Mod structure

@@ -27,11 +27,17 @@ bpy.context.preferences.filepaths.save_version = 0
 import ht_kit as k  # noqa: E402  (materials need the fresh file)
 import assets_workshop  # noqa: E402
 import assets_weapons  # noqa: E402
+import assets_melee  # noqa: E402
+import assets_guns  # noqa: E402
+import assets_explosives  # noqa: E402
 
 LIBRARY = bpy.context.scene
 LIBRARY.name = 'Asset library'
 assets_workshop.build_all()
 assets_weapons.build_all()
+assets_melee.build_all()
+assets_guns.build_all()
+assets_explosives.build_all()
 for info in k.ASSETS.values():
     LIBRARY.collection.children.link(info['collection'])
 LIBRARY.collection.children.link(k.CUTTERS)
