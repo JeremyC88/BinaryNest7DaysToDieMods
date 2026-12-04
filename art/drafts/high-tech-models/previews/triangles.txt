@@ -1,0 +1,16 @@
+prototypeBench	30176
+toolInductionCoil	10582
+toolPrecisionLathe	16484
+toolCoreCalibrator	9798
+oreTrinititeBoulder	3936
+resourceTrinitite	584
+resourceTrinititeAlloy	608
+resourcePowerCore	1472
+resourcePrototypeComponents	5536
+meleeWpnBladeT4LaserSword	12566
+meleeWpnBladeT4PowerScythe	10366
+gunRifleT4Farsight	18556
+gunRifleT4Judgement	31162
+gunBowT4VolleyCrossbow	22540
+thrownGrenadeT4Siren	4770
+ammoTrinititeSlug	1292
