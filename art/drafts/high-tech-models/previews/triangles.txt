@@ -11,6 +11,6 @@ meleeWpnBladeT4LaserSword	12566
 meleeWpnBladeT4PowerScythe	10366
 gunRifleT4Farsight	18556
 gunRifleT4Judgement	31162
-gunBowT4VolleyCrossbow	22540
+gunBowT4VolleyCrossbow	25630
 thrownGrenadeT4Siren	4770
 ammoTrinititeSlug	1292

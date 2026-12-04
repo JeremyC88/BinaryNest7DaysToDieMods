@@ -359,10 +359,10 @@ def judgement():
     cut(heat_shield, *[('box', (.21 + i * .03, -.045, .002), (.012, .006, .006)) for i in range(8)])
     for x in (.2, .43):
         rivet((x, -.0447, .002), (0, -1, 0), .0025)
-    k.stencil('JUDGEMENT', (.317, -.0422, .048), .0095)
-    k.stencil('HT-J4  No. 0047', (.317, -.0422, .0135), .0055)
-    k.label((.0, -.0506, .072), .05, .016, 'DANGER  HV', k.STENCIL_RED)
-    k.stencil('POWER CORE  -  DO NOT OPEN', (.0, -.0537, -.043), .0055, k.STENCIL_BLACK)
+    k.stencil('JUDGEMENT', (.317, -.0422, .0485), .016)
+    k.stencil('HT-J4  No.0047', (.317, -.0422, .0135), .0085)
+    k.label((.088, -.0506, .072), .085, .024, 'DANGER HV', k.STENCIL_RED)
+    k.stencil('POWER CORE - DO NOT OPEN', (.005, -.0537, -.0435), .0115, k.STENCIL_BLACK)
     for i, angle in enumerate((.5, -.4)):
         box('Tape repair', (.43 + i * .012, -.02, .078), (.012, .06, .0015), DUCT_TAPE, 0, rot=(0, 0, angle))
     tube('Heavy barrel', (.17, 0, .035), (.63, 0, .035), .026, .011, BLUED, 24)
@@ -406,19 +406,22 @@ def volley_crossbow():
     rings('Castle nut', [(.016, -.005), (.021, -.004), (.021, .004), (.016, .005)], PARKERIZED, (-.128, 0, .006), 10,
           rot=(0, math.pi / 2, 0))
     tape('Buffer tape', (-.25, 0, .006), (-.16, 0, .006), .0163, BLACK_TAPE, turns=4, seed=12)
-    stock = sweep('Olive stock', [(-.26, 0, .0), (-.45, 0, -.008)], rect_section(.048, .078, .018), OLIVE)
-    k.bevel(stock, .004)
-    cut(stock, *stadium(-.42, -.4, -.022, .008), ('cyl', (-.25, 0, .006), (-.34, 0, .006), .017, 18),
-        *[('box', (-.35, y, z), (.17, .006, .0022)) for y in (-.025, .025) for z in (-.012, .022)],
-        *[('box', (-.3, y, .005), (.0022, .006, .034)) for y in (-.025, .025)])
-    rest = slab('Monopod rest', [(-.43, -.04), (-.32, -.035), (-.34, -.075), (-.42, -.082)], .04, OLIVE, edge=.008,
-                seg=3, round_corners=.01)
-    cut(rest, *[('box', (-.375, -.021, -.06 + i * .008), (.06, .004, .0025)) for i in range(3)])
-    box('Stock release lever', (-.29, 0, -.042), (.04, .012, .008), PARKERIZED, .002, rot=(0, .15, 0))
-    box('Cheek riser', (-.37, 0, .045), (.13, .036, .016), RUBBER, .006, seg=3)
-    slab('Butt pad', [(-.47, -.086), (-.452, -.086), (-.452, .036), (-.468, .036)], .052, RUBBER, edge=.004,
+    # Sculpted stock: the underside sweeps down into a rest, the comb rises to the butt,
+    # with a lightening hole, a recessed side panel and heavily rounded edges.
+    stock = slab('Olive stock', [(-.25, -.018), (-.3, -.03), (-.36, -.05), (-.41, -.075), (-.455, -.082),
+                                 (-.455, .042), (-.41, .046), (-.33, .036), (-.27, .03), (-.25, .024)],
+                 .05, OLIVE, edge=.012, seg=4, round_corners=.014)
+    cut(stock, ('cyl', (-.24, 0, .006), (-.34, 0, .006), .017, 18),
+        *stadium(-.415, -.365, -.033, .011),
+        *stadium(-.445, -.437, -.064, .0045),
+        *[('box', (-.365, y, z), (.11, .006, .0022)) for y in (-.025, .025) for z in (.004, .032)],
+        *[('box', (-.31, y, -.03 - i * .007), (.03, .006, .0022), (0, .35, 0)) for y in (-.025, .025)
+          for i in range(3)])
+    box('Stock release lever', (-.29, 0, -.031), (.04, .012, .008), PARKERIZED, .002, rot=(0, .15, 0))
+    box('Cheek riser', (-.37, 0, .048), (.12, .034, .014), RUBBER, .006, seg=3, rot=(0, .124, 0))
+    slab('Butt pad', [(-.472, -.084), (-.455, -.082), (-.455, .042), (-.47, .04)], .054, RUBBER, edge=.004,
          round_corners=.006)
-    k.stencil('V-3', (-.36, -.0242, .0), .018, k.STENCIL_WHITE)
+    k.stencil('V-3', (-.365, -.0251, .018), .017, k.STENCIL_WHITE)
     # Flight deck: an anodised rail with lightening pockets, three bolt grooves and a hopper
     deck = box('Flight deck', (.15, 0, .01), (.36, .1, .04), k.ANODISED, .005, seg=3)
     cut(deck, *[('cyl', (-.04, y, .032), (.34, y, .032), .0065, 12) for y in (-.03, 0, .03)],
@@ -427,13 +430,13 @@ def volley_crossbow():
     for i in range(5):
         screw((-.002 + i * .075, -.0502, .022), (0, -1, 0), .0028)
     rail(-.01, .14, .03, 0, .02)
-    k.stencil('HT-VOLLEY  3-SHOT', (.255, -.0502, .006), .0058, k.STENCIL_WHITE)
+    k.stencil('HT-VOLLEY 3-SHOT', (.197, -.0502, .005), .0098, k.STENCIL_WHITE)
     hopper = slab('Bolt hopper', [(.0, .03), (.13, .03), (.13, .085), (.01, .085)], .1, YELLOW, edge=.006, seg=3,
                   round_corners=.008)
     cut(hopper, *[('box', (.065, -.05, .057), (.1, .012, .006))])
     for x in (.015, .115):
         screw((x, -.0505, .075), (0, -1, 0), .003)
-    k.label((.065, -.0506, .044), .07, .012, 'LOAD 3 BOLTS')
+    k.label((.065, -.0506, .043), .105, .019, 'LOAD 3 BOLTS')
     for i in range(4):
         box('Hazard chevron', (.025 + i * .012, -.0505, .078), (.005, .0012, .01), HAZARD_BLACK, 0, rot=(0, .6, 0))
     # Trigger, guard and foregrip
@@ -449,7 +452,7 @@ def volley_crossbow():
     cut(riser, ('box', (.34, 0, .005), (.08, .07, .04)),
         *[('cyl', (.34, y, -.05), (.34, y, .06), .011, 14) for y in (-.085, .085)],
         *[('box', (.34, y, .005), (.035, .02, .085)) for y in (-.06, .06)])
-    k.stencil('90', (.34, -.111, .022), .008, k.STENCIL_WHITE, rot=(math.pi / 2, 0, 0))
+    k.stencil('90', (.34, -.111, .024), .013, k.STENCIL_WHITE, rot=(math.pi / 2, 0, 0))
     for side in (-1, 1):
         for dz in (-.014, .014):
             path = [(.35, side * .1, .005 + dz), (.36, side * .2, .005 + dz * 1.1), (.34, side * .3, .005 + dz * 1.3),
@@ -482,9 +485,10 @@ def volley_crossbow():
     sweep('Foot stirrup', [(.37, -.05, -.005), (.43, -.065, -.02), (.46, 0, -.025), (.43, .065, -.02),
                            (.37, .05, -.005)], rect_section(.012, .008, .003), PARKERIZED)
     cylinder('Crank hub', (-.06, -.025, .0), (-.06, -.05, .0), .022, GUNMETAL, 20)
-    sweep('Crank arm', [(-.06, -.052, .0), (-.03, -.054, .03), (-.01, -.054, .045)], rect_section(.01, .006, .002),
+    # The crank arm folds back along the receiver, clear of the hopper
+    sweep('Crank arm', [(-.06, -.052, .0), (-.085, -.054, .018), (-.112, -.054, .03)], rect_section(.01, .006, .002),
           STEEL)
-    rings('Crank knob', [(.0, -.014), (.008, -.012), (.009, .0), (.0, .002)], WOOD, (-.01, -.06, .045), 12,
+    rings('Crank knob', [(.0, -.014), (.008, -.012), (.009, .0), (.0, .002)], WOOD, (-.112, -.06, .03), 12,
           rot=(math.pi / 2, 0, 0))
 
 
