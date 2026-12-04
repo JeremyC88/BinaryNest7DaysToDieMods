@@ -16,7 +16,7 @@ import ht_kit as k
 from ht_kit import (ALLOY, ANODISED, BLACK_GLASS, BLUED, BLACK_TAPE, BRASS, CERAMIC, CLOTH, COPPER, CORE_DIM, CORE_GLASS,
                     DUCT_TAPE, GRIP, GUNMETAL, HARDWARE, HAZARD_BLACK, IVORY, LEATHER, LENS_BLUE, OLIVE,
                     ORANGE, PARKERIZED, RUBBER, RUST_STEEL, STEEL, TERRACOTTA, TRINITITE, WOOD, YELLOW,
-                    box, bolt, cable, cut, cylinder, fillet, hose_clamp, line, rail, rings, rivet,
+                    box, bolt, cable, cut, cylinder, fillet, hose_clamp, line, rail, rings, rivet, stadium,
                     round_section, rect_section, screw, slab, sweep, tape, tapered_slab, tube,
                     wire_wrap, zip_tie)
 
@@ -25,13 +25,6 @@ LASER_HALO = k.glowing('Laser blade halo', 'ff7a20', 'ff5a10', 3, .4, alpha=.15)
 CORE_TUBE = k.grimy_glass('Power Core chamber glass', '3f5a44', '7aff68', 1.2, .3)
 HOSE = k.weathered('Braided black hose', ('0d0d0d', '1c1c1b', '3a3a36'), 120, .7, grain=(1, 1, 1),
                    fine=.6, edge_amount=.5, dust=.4)
-
-
-def stadium(x0, x1, z, r, y=0.0, depth=.3):
-    """A rounded slot cutter running along X, through Y."""
-    return [('cyl', (x0, y - depth / 2, z), (x0, y + depth / 2, z), r, 16),
-            ('cyl', (x1, y - depth / 2, z), (x1, y + depth / 2, z), r, 16),
-            ('box', ((x0 + x1) / 2, y, z), (x1 - x0, depth, r * 2))]
 
 
 def ribbed_grip(name, a, b, radius, mat=GRIP, ribs=8):

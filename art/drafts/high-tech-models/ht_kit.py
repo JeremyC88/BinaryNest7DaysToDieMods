@@ -758,6 +758,14 @@ def vents(x0, x1, count, z, y, width, height, depth=.05, axis='Y'):
     return [('box', (x0 + i * step, y, z), (width, depth, height)) for i in range(count)]
 
 
+def stadium(x0, x1, z, r, y=0.0, depth=.3):
+    """A rounded slot cutter running along X, through Y. Use a small depth centred
+    on a face for a recessed pocket instead of a through-slot."""
+    return [('cyl', (x0, y - depth / 2, z), (x0, y + depth / 2, z), r, 16),
+            ('cyl', (x1, y - depth / 2, z), (x1, y + depth / 2, z), r, 16),
+            ('box', ((x0 + x1) / 2, y, z), (x1 - x0, depth, r * 2))]
+
+
 def holes(points, a_offset, b_offset, radius, sides=14):
     return [('cyl', Vector(p) + Vector(a_offset), Vector(p) + Vector(b_offset), radius, sides) for p in points]
 

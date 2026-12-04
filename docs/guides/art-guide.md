@@ -1,8 +1,13 @@
-# Art Guide: Icons and Crop Models
+# Art Guide: Icons and Models
 
-Rules for the inventory icons and 3D models we make, so new crops (wheat next) match the carrot. These come from what worked in game and from feedback on the carrot.
+Rules for the inventory icons and 3D models we make, so new assets match the game and each other. These come from what worked in game and from review feedback: the carrot for crops, and the High Tech drafts for weapons, stations and ore.
 
-Reference implementations for models: [build_carrot.py](../../art/farming/carrot/build_carrot.py) and [build_wheat.py](../../art/farming/wheat/build_wheat.py) (Blender), and [FarmingBundleBuilder.cs](../../unity/BinaryNestModAssets/Assets/Editor/FarmingBundleBuilder.cs) (Unity). Icons are made with ChatGPT (section 1).
+Reference implementations for models:
+
+- **Crops:** [build_carrot.py](../../art/farming/carrot/build_carrot.py) and [build_wheat.py](../../art/farming/wheat/build_wheat.py) (Blender), and [FarmingBundleBuilder.cs](../../unity/BinaryNestModAssets/Assets/Editor/FarmingBundleBuilder.cs) (Unity).
+- **Weapons, stations, tools and ore:** the High Tech drafts in [art/drafts/high-tech-models](../../art/drafts/high-tech-models/). The shared kit is [ht_kit.py](../../art/drafts/high-tech-models/ht_kit.py) (section 3).
+
+Icons are made with ChatGPT (section 1).
 
 ---
 
@@ -108,7 +113,144 @@ Stay at or under cotton for a low, leafy crop. Wheat is tall and dense, so expec
 
 ---
 
-## 3. Unity and in-game rules (handled by the builder)
+## 3. Hard-surface models: weapons, stations, tools and ore
+
+Lessons from the High Tech drafts. The first pass was called "blocky, shiny and basic". The second pass, built with the rules below, was "much better". Use [ht_kit.py](../../art/drafts/high-tech-models/ht_kit.py) for new props: it has the materials and helpers this section describes.
+
+> **Not yet tested in game.** These rules come from Blender previews. The materials use Cycles-only nodes, so they have to be baked to textures for Unity (see [Baking](#baking-for-unity)). Check the look again once the first High Tech models are in game, and update this section.
+
+### Start from vanilla references
+
+**Before modelling, put the vanilla items you're matching side by side.** The game's item icons in `7 Days To Die/Data/ItemIcons/` are rendered from its own models, so they're the best quick reference. For example, use `gunRifleT3SniperRifle`, `gunBowT3CompoundCrossbow`, `workbench` and `oreIronBoulder`. Make a contact sheet of them with the PowerShell approach in [make_sheets.ps1](../../art/drafts/high-tech-models/make_sheets.ps1).
+
+What the vanilla look has, and our first pass didn't:
+
+| Vanilla | Our first pass (avoid) |
+| --- | --- |
+| Paint worn through to bare metal on edges, plus rust, grime, dust and scratches | Clean, flat colour |
+| Matte. Only glass and fresh metal edges shine | Shiny, plastic-looking surfaces |
+| Real mechanical anatomy: receivers, rails, ports, screws, magazines, wraps | A few boxes per weapon |
+| Rounded, cast or machined shapes with holes and cut-outs | Sharp-edged, flat extruded slabs |
+| Improvised repairs: tape, wire, cloth, odd bolts | Nothing added after "manufacture" |
+| Stations covered in clutter | Tidy stations with a few big parts |
+| Dark, rounded ore boulders | Pale, faceted lumps |
+
+### Materials
+
+Build every surface in layers. `weathered()` in the kit does this, with a parameter for each layer:
+
+1. **Colour variation at three scales:** broad blotches, mid-scale mottling and fine speckle. One flat colour always looks fake.
+2. **Paint over an under-layer:** painted parts chip through to bare steel (`BARE`) or primer (`PRIMER`) along edges. Chipped areas switch to the under-layer's metallic and roughness values. The edge mask comes from a Bevel node compared with the true normal.
+3. **Few random chip patches.** Too many make painted parts look camouflaged. Keep most wear on the edges.
+4. **Rust** in chips and corners, **oily grime** in crevices (Ambient Occlusion node, about 6 cm), and **dust** on surfaces that face up.
+5. **Scratches:** thin lines from stretched noise, showing the bare metal.
+6. **Roughness:** paint 0.6–0.75, worn metal 0.45–0.55, rubber and cloth 0.8–0.95. Only glass, lenses and the glowing parts go below 0.2.
+7. **Height:** chipped paint sits lower than intact paint, and scratches cut in. Feed both into the bump so the wear catches the light.
+
+Avoid:
+
+- **Rust flecks on rock.** They read as spots of orange paint.
+- **Noise bump on glass.** At high distortion it looks like worms.
+- **Bright, saturated green Trinitite.** It looks like slime or jelly. Keep it dark olive or bottle green, mostly opaque (transmission about 0.15), and dull where it has weathered.
+
+### Shapes
+
+- **Smooth shading, sharp edges marked by angle (about 35°), then a Bevel modifier** with 2–3 segments and hardened normals, plus a Weighted Normal modifier. The kit's `mesh()` and `bevel()` do this. Flat-shaded hard edges are what made the first pass look blocky.
+- **Large parts need large bevels.** Stocks, receivers and shrouds use 8–12 mm bevels with 3–4 segments, so they look moulded rather than cut from sheet. Small parts use 1–4 mm.
+- **Round the outline corners too.** Use `fillet()` or `slab(..., round_corners=...)`.
+- **Don't build big parts as one flat extrusion.** Even with good materials, a large flat slab reads as basic. Use one of these instead:
+  - a sweep with a rounded section (`sweep()`, `rect_section()`)
+  - tubes and braces (the Judgement's skeleton stock)
+  - a sculpted profile: an underside that sweeps into a rest, a rising comb, a lightening hole (the Volley Crossbow's stock)
+- **Cut real detail with booleans:** holes, slots, vents, ports, grooves and recessed pockets (`cut()`, `stadium()`). These give the most definition for the least work. Rules:
+  - The kit adds the cut first in the modifier stack, so the bevel rounds the cut edges as well.
+  - Use the Manifold solver. Only cut closed meshes.
+  - Keep the cutters in the non-rendered `Boolean cutters` collection, never in an asset's collection.
+  - Anything that's cut needs a Weighted Normal modifier, or the smooth shading smears into star shapes (this happened on the grenade grille). `cut()` adds one.
+- **Don't use arc mitres on the Bevel modifier.** They can spike vertices to huge distances: one forend blew up to billions of metres and blanked the render.
+- **Thin parts:** use `tube()` for barrels and pipes, so the muzzle and ends are open.
+
+### Breaking up surfaces
+
+**Any flat area bigger than a palm needs something on it.** This was the feedback on the Judgement and crossbow ("the solid metal parts look too basic"). Use several of these:
+
+- **Two-tone construction:** different finishes for neighbouring parts, such as ivory enamel shroud between gunmetal collars, a scratched anodised deck on an olive body, or heat-blued tubes (`BLUED`, `ANODISED`).
+- **Panel grooves and recessed pockets,** cut with booleans.
+- **Fasteners in rows:** screws, bolts and rivets (`screw()`, `bolt()`, `rivet()`).
+- **Repairs and add-ons:** tape (`tape()`), hose clamps, zip ties, cable runs, wire wraps and accessory rails (`rail()`).
+- **Stencils and labels** (`stencil()`, `label()`):
+  - **Size:** about 1–1.6 cm text on a rifle's side, so it reads in the previews. Smaller text disappears.
+  - **Placement:** only on flat areas, not on chamfers or curves, and not inside a recess, where it gets lost.
+  - **Check the side view:** make sure nothing in front covers the text, such as cams, levers or the bowstring.
+  - **Export:** text geometry is very expensive. The stencils took the Judgement from about 14,500 to 31,000 triangles. Use text objects for previews only, and bake the lettering into the base colour and normal maps for the game.
+
+### Stations and tools
+
+**What worked on the Prototype Bench** (approved in review, so start new stations from it):
+
+- **A pegboard with tools hung on it:** wrenches, a hammer, screwdrivers, calipers, coiled leads and pinned notes.
+- **Mixed materials:** a painted angle-iron frame with a plywood worktop and shelves.
+- **An engineering look:** a yellow and black hazard strip along the front edge, a warning plate, dials, lamps and toggles.
+- **Lots of small, interesting things to look at,** rather than a few big parts.
+
+- **Vanilla stations are cluttered,** and that clutter is most of their character. Put 10–20 small props on and around a station: tools on the pegboard, cans of bolts, rags, notebooks, notes, parts bins, spray cans, a multimeter, cables with zip ties.
+- **Build frames from real sections:** angle iron, cross braces, foot plates and bolts, rather than square boxes.
+- **Fine repeated holes,** like pegboard, go in the texture, not the geometry. See `pegboard_material()` in [assets_workshop.py](../../art/drafts/high-tech-models/assets_workshop.py).
+- **Give machine parts machine details:** spoked handwheels, cooling fins, vents and louvres, threaded rods, terminal posts, carry handles, dials with tick marks and glass.
+
+### Ore and minerals
+
+- **Rock:** dark and rounded. Use multi-octave noise, smooth shading, a flattened base so it sits on the ground, and a strong bump.
+- **Glass or crystal on rock:** separate faceted (flat-shaded) crusts and clusters of six-sided crystals. Don't paint glass onto the rock's own faces.
+
+### Glow
+
+Keep emission moderate in models: Power Core glass about 1–9, indicator lamps 2–3. At 22, the laser blade rendered as a flat white slab. Bright glows, beams and pulses are effects (particles or animated shaders), added later.
+
+### Orientation
+
+| Asset | Orientation and origin |
+| --- | --- |
+| Hand weapons | Point along +X (muzzle or tip). Up is +Z. The side view looks at the -Y side. The origin is at the main grip. |
+| Poles (scythe) | Stand along +Z, with the origin at the lower hand |
+| Stations and add-ons | Origin at the bottom centre, front facing -Y. Add-on anchor positions are shared with the Unity builder. |
+| Items, ore | Origin at the bottom centre |
+
+### Previews and review
+
+- **Render a 3/4 view and a side view for each weapon, then make contact sheets.** Use [make_sheets.ps1](../../art/drafts/high-tech-models/make_sheets.ps1). Review every image before sending previews.
+- **Studio:** dark grey, like the game's UI. Use AgX with the Medium High Contrast look and mostly matte materials, so the previews don't flatter the models.
+- **Frame from the evaluated mesh's vertices.** Curve objects report a placeholder 2 m bounding box, which made the first side views tiny.
+- **A blank render** means broken bounds or exploded geometry. Find the object with a huge extent.
+
+### Triangle budget
+
+Booleans and rounded bevels add triangles fast. In the second pass:
+
+| Asset | Triangles |
+| --- | --- |
+| Prototype Bench | about 30,000 |
+| Farsight | about 18,500 |
+| Lathe | about 16,500 |
+| Judgement | about 14,500 before stencils, 31,000 with them |
+| Volley Crossbow | about 9,500 before stencils, 25,500 with them |
+| Other weapons | 9,000–12,500 |
+
+These haven't been compared with vanilla weapon and station counts yet. Before going in game:
+
+- Measure a few vanilla models.
+- Simplify flat areas (decimate planar regions) and drop the segment count on small bevels.
+- Make 3 LODs, like the crops.
+
+Bake the detail into normal maps rather than cutting it from LOD0.
+
+### Baking for Unity
+
+The Bevel and Ambient Occlusion nodes only work in Cycles, so the worn materials must be baked to texture sets (base colour, metallic and roughness, normal) before export. [export_cooking_assets.py](../../art/cooking/export_cooking_assets.py) does this for the cooking props and is the pattern to follow. Bake with enough samples that the edge wear and grime don't speckle.
+
+---
+
+## 4. Unity and in-game rules for crops (handled by the builder)
 
 These are already automated in `FarmingBundleBuilder.cs`. A new crop only needs adding to its `Models` list, a new `MaterialDefs["<Crop>"]` entry and a `SwayDefs["<Crop>"]` entry.
 
@@ -120,7 +262,7 @@ These are already automated in `FarmingBundleBuilder.cs`. A new crop only needs 
 - Textured materials use a white colour so the texture shows.
 - All prefabs go into `Resources/BinaryNestFarming.unity3d`.
 
-## 4. XML and naming rules
+## 5. XML and naming rules
 
 | What | Rule | Carrot example |
 | --- | --- | --- |
@@ -133,7 +275,7 @@ These are already automated in `FarmingBundleBuilder.cs`. A new crop only needs 
 
 ---
 
-## 5. Pipeline per crop
+## 6. Pipeline per crop
 
 1. Copy `art/farming/carrot/build_carrot.py` to `art/farming/<crop>/build_<crop>.py` and change the geometry and colours.
 2. Run it: `blender --background --factory-startup --python art/farming/<crop>/build_<crop>.py`. It writes the FBX files and texture into the Unity project, and previews to `art/farming/<crop>/previews/`.
