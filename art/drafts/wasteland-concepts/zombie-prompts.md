@@ -1,6 +1,6 @@
 # New zombie concept prompts
 
-These prompts are for local image models in ComfyUI, such as Z-Image Turbo or Chroma. They follow the style of the zombie concept sheets made earlier (`wasteland-specials.png` and `fused-and-first-specials.png`), and cover every zombie and boss in the [New Zombie Types design](../../../docs/ideas/new-zombies.md).
+These prompts are for local image models in ComfyUI, such as Z-Image Turbo or Chroma. They follow the style of the zombie concept sheets made earlier (`wasteland-specials.png` and `fused-and-first-specials.png`), and cover every zombie and boss in the [New Zombie Types design](../../../docs/mods/new-zombies/idea.md).
 
 ## How to use them
 

@@ -1,7 +1,7 @@
 <configs>
 	<!--
 		Two crafting skills unlock our recipes. Levels come from the Unlocks table in
-		docs/roadmap/expanded-cooking.md.
+		docs/mods/expanded-cooking/v0.2/spec.md.
 		  craftingExpandedCooking (our skill, Home Cooking Weekly): foods, drinks and ingredients
 		  craftingWorkstations (vanilla, Forge Ahead): the two stations and their tool add-ons
 

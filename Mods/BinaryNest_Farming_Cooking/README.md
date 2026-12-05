@@ -1,6 +1,6 @@
 # Expanded Cooking (BinaryNest_Farming_Cooking)
 
-Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its crops into ingredients, meals and drinks. See the [v0.2 spec](../../docs/roadmap/expanded-cooking.md).
+Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its crops into ingredients, meals and drinks. See the [v0.2 spec](../../docs/mods/expanded-cooking/v0.2/spec.md) and the [roadmap](../../docs/mods/expanded-cooking/roadmap.md).
 
 **Version:** 0.2.0 (in progress)
 **Requires:** Adapting Farming (`BinaryNest_Farming`) 0.2 or later. The folder name sorts after `BinaryNest_Farming`, so it loads second, as it must.
@@ -41,9 +41,4 @@ To rebuild the bundle, open the [cooking Blender file](../../art/drafts/cooking-
 
 ## Testing
 
-1. Copy both `BinaryNest_Farming` and this folder into the game's `Mods` folder.
-2. Start a game and check the `F1` console for errors.
-3. Quick setup from the console: `giveself foodPrepStation`, `giveself cookingOven`, then the tools and ingredients you need (for example `giveself resourceCropWheat 20`).
-   Place both stations, then insert and remove each tool to check its in-world model and slot.
-4. Expanded Cooking and Workstations skill unlocks: raise the skills with the creative menu or the `debugmenu` progression tools, or read Home Cooking Weekly and Forge Ahead magazines.
-5. Work through the acceptance checklist in the [spec](../../docs/roadmap/expanded-cooking.md#acceptance-checklist).
+Setup, tests and the acceptance checklist are in the [v0.2 testing doc](../../docs/mods/expanded-cooking/v0.2/testing.md).

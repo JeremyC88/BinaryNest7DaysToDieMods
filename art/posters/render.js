@@ -86,7 +86,46 @@ function cardView(card, poster, kind, side) {
   return node;
 }
 
+// A small card for the overview poster: render, name and a one-line summary.
+function miniView(card, artDir) {
+  const node = el("article", "mini");
+  if (card.accent) node.style.setProperty("--accent", card.accent);
+  const art = artBox({ ...card, art: card.model }, artDir);
+  if (card.core) art.append(el("span", "mini-core", "⚡ Core"));
+  node.append(art, el("h3", "mini-name", card.name), el("p", "mini-short", card.short));
+  return node;
+}
+
+// The overview poster: a panel for each weapon type, holding its High Tech weapons.
+function overviewView(poster, kind) {
+  const node = el("section", "poster overview");
+  node.dataset.poster = poster.id;
+  const header = el("header", "head");
+  header.append(el("div", "kicker", "BinaryNest mods  /  7 Days to Die"));
+  const title = el("h1", "title");
+  title.append(el("span", "new", `${poster.accentWord || "New"} `), document.createTextNode(poster.heading));
+  header.append(title, el("p", "subtitle", poster.subtitle));
+  node.append(header);
+
+  const groups = el("main", "groups");
+  for (const type of kind.posters.filter((p) => !p.overview && p.rows.flat().some((c) => c.model))) {
+    const group = el("div", "group");
+    group.append(el("h2", "group-title", type.title));
+    const minis = el("div", "minis");
+    type.rows.flat().filter((c) => c.model && !c.relic).forEach((card) => minis.append(miniView(card, poster.artDir)));
+    group.append(minis);
+    groups.append(group);
+  }
+  node.append(groups);
+
+  const footer = el("footer", "foot");
+  poster.footer.forEach((line) => footer.append(el("span", "", line)));
+  node.append(footer);
+  return node;
+}
+
 function posterView(poster, kind) {
+  if (poster.overview) return overviewView(poster, kind);
   const cards = poster.rows.flat();
   const relics = cards.filter((c) => c.relic).length;
   const node = el("section", kind.portrait ? "poster portrait" : "poster");
@@ -142,16 +181,23 @@ function gallery() {
   }
 }
 
-// Shrinks any title that doesn't fit on one line, such as "Bows & Crossbows".
+// Shrinks any title that doesn't fit on one line, such as "Bows & Crossbows",
+// and long weapon names on the overview poster.
 function fitTitles() {
-  for (const title of document.querySelectorAll(".title")) {
-    title.style.fontSize = "";
-    let size = parseFloat(getComputedStyle(title).fontSize);
-    while (title.scrollWidth > title.clientWidth && size > 60) {
-      size -= 2;
-      title.style.fontSize = `${size}px`;
+  for (const [selector, smallest] of [[".title", 60], [".mini-name", 18]]) {
+    for (const title of document.querySelectorAll(selector)) {
+      title.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(title).fontSize);
+      while (title.scrollWidth > title.clientWidth && size > smallest) {
+        size -= 1;
+        title.style.fontSize = `${size}px`;
+      }
     }
   }
+  // Every weapon name on the overview poster uses the same size: the smallest that fits.
+  const names = [...document.querySelectorAll(".mini-name")];
+  const smallest = Math.min(...names.map((name) => parseFloat(name.style.fontSize || getComputedStyle(name).fontSize)));
+  names.forEach((name) => { name.style.fontSize = `${smallest}px`; });
 }
 
 const wanted = new URLSearchParams(location.search).get("poster");

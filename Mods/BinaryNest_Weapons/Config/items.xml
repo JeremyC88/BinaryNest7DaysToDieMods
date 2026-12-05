@@ -3,7 +3,7 @@
 		Phase 2: the first complete path (materials, Prototype Bench, Prototype Engineering,
 		both rifles and both blades), plus the Phase 1 prototypes that aren't finished yet
 		(Volley Crossbow, Siren Grenade, Arc Mine). See README.md for the tests,
-		docs/ideas/high-tech-weapons.md for the design and docs/roadmap/high-tech-weapons.md
+		docs/mods/high-tech-weapons/idea.md for the design and docs/mods/high-tech-weapons/v0.1/spec.md
 		for the Phase 2 spec.
 
 		- Extends copies an item's properties, including Action0, Action1 and Explosion, and
@@ -25,6 +25,7 @@
 		-->
 		<item name="gunRifleT4Farsight">
 			<property name="Extends" value="gunRifleT3SniperRifle"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunRifleT4Farsight"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,magazine,firingMode,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="gunRifleT3SniperRifle"/>
@@ -92,6 +93,7 @@
 		-->
 		<item name="meleeWpnBladeT4PowerScythe">
 			<property name="Extends" value="meleeWpnBladeT3Machete" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnBladeT4PowerScythe"/>
 			<property name="Tags" value="T4,machete,melee,grunting,light,longShaft,perkFlurryOfAgility,weapon,meleeWeapon,attAgility,perkDeepCuts,perkTheHuntsman,canHaveCosmetic,bladeSkill,corpseRemoval"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="meleeWpnBladeT3Machete"/>
@@ -174,6 +176,7 @@
 		-->
 		<item name="gunBowT4VolleyCrossbow">
 			<property name="Extends" value="gunBowT3CompoundCrossbow" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunBowT4VolleyCrossbow"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,sideAttachments,smallTopAttachments,mediumTopAttachments,bottomAttachments,attAgility,perkArchery,crossbow,attachmentsIncluded,canHaveCosmetic,bowSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="gunBowT3CompoundCrossbow"/>
@@ -249,6 +252,7 @@
 		-->
 		<item name="thrownGrenadeT4Siren">
 			<property name="Extends" value="thrownGrenade" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?thrownGrenadeT4Siren"/>
 			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="thrownGrenade"/>
@@ -284,6 +288,7 @@
 		-->
 		<item name="resourceTrinitite">
 			<property name="Extends" value="resourcePotassiumNitratePowder"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?resourceTrinitite"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="resourceTrinititeDesc"/>
 			<property name="CustomIcon" value="resourceRawDiamond"/>
@@ -296,6 +301,7 @@
 		</item>
 		<item name="resourcePrototypeComponents">
 			<property name="Extends" value="resourceElectricParts"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?resourcePrototypeComponents"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="Tags" value=""/>
 			<property name="DescriptionKey" value="resourcePrototypeComponentsDesc"/>
@@ -308,6 +314,7 @@
 		</item>
 		<item name="resourceTrinititeAlloy">
 			<property name="Extends" value="resourcePotassiumNitratePowder"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?resourceTrinititeAlloy"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="resourceTrinititeAlloyDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
@@ -321,6 +328,7 @@
 		</item>
 		<item name="resourcePowerCore">
 			<property name="Extends" value="resourceElectricParts"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?resourcePowerCore"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="Tags" value=""/>
 			<property name="DescriptionKey" value="resourcePowerCoreDesc"/>
@@ -343,6 +351,7 @@
 		-->
 		<item name="toolInductionCoil">
 			<property name="Extends" value="toolCookingPot"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?toolInductionCoil"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="Tags" value="toolInductionCoil"/>
 			<property name="DescriptionKey" value="toolInductionCoilDesc"/>
@@ -358,6 +367,7 @@
 		</item>
 		<item name="toolPrecisionLathe">
 			<property name="Extends" value="toolInductionCoil"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?toolPrecisionLathe"/>
 			<property name="Tags" value="toolPrecisionLathe"/>
 			<property name="DescriptionKey" value="toolPrecisionLatheDesc"/>
 			<property name="CustomIcon" value="toolAnvil"/>
@@ -365,6 +375,7 @@
 		</item>
 		<item name="toolCoreCalibrator">
 			<property name="Extends" value="toolInductionCoil"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?toolCoreCalibrator"/>
 			<property name="Tags" value="toolCoreCalibrator"/>
 			<property name="DescriptionKey" value="toolCoreCalibratorDesc"/>
 			<property name="CustomIcon" value="carBattery"/>
@@ -425,6 +436,7 @@
 		-->
 		<item name="meleeWpnBladeT4LaserSword">
 			<property name="Extends" value="meleeWpnBladeT3Machete" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnBladeT4LaserSword"/>
 			<property name="Tags" value="T4,machete,melee,grunting,light,longShaft,perkFlurryOfAgility,weapon,meleeWeapon,attAgility,perkDeepCuts,perkTheHuntsman,canHaveCosmetic,bladeSkill,corpseRemoval,bnNoBleed,noBlades"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="meleeWpnBladeT3Machete"/>
@@ -501,6 +513,7 @@
 		-->
 		<item name="ammoTrinititeSlug">
 			<property name="Extends" value="ammo762mmBulletBall"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?ammoTrinititeSlug"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="Tags" value="ammo,ammoTrinititeSlug"/>
 			<property name="DescriptionKey" value="ammoTrinititeSlugDesc"/>
@@ -533,6 +546,7 @@
 		-->
 		<item name="gunRifleT4Judgement">
 			<property name="Extends" value="gunRifleT3SniperRifle"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunRifleT4Judgement"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="gunRifleT3SniperRifle"/>
@@ -590,6 +604,7 @@
 		<!-- Based on meleeWpnClubT3SteelClub. Very high headshot damage. Drawback: weak body hits (base damage 26, the T3 steel club does 32.5). -->
 		<item name="meleeWpnClubT4Skullbreaker">
 			<property name="Extends" value="meleeWpnClubT3SteelClub" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnClubT4Skullbreaker"/>
 			<property name="Tags" value="T4,blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnClubT3SteelClub" />
@@ -631,6 +646,7 @@
 		<!-- Based on meleeWpnClubT3SteelClub. Long fights: each hit in a row (up to 5) adds 6% attack speed and, from the second, restores 3 stamina. A miss or putting it away resets the bonus. The bonus carries over between enemies. Drawback: low base damage. -->
 		<item name="meleeWpnClubT4GyroBat">
 			<property name="Extends" value="meleeWpnClubT3SteelClub" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnClubT4GyroBat"/>
 			<property name="Tags" value="T4,blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnClubT3SteelClub" />
@@ -695,6 +711,7 @@
 		<!-- Based on meleeWpnSledgeT3SteelSledgehammer. Crowds: a power attack knocks down enemies within 3 m of the target and Cracks them for 10 seconds. Drawbacks: low single-target damage (44, the T3 sledgehammer does 55), and power attacks cost 95 stamina instead of 81. -->
 		<item name="meleeWpnSledgeT4SeismicHammer">
 			<property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnSledgeT4SeismicHammer"/>
 			<property name="Tags" value="T4,blunt,melee,grunting,heavy,sledge,weapon,meleeWeapon,longShaft,attStrength,perkSkullCrusher,perkFlurryOfStrength,canHaveCosmetic,sledgeSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnSledgeT3SteelSledgehammer" />
@@ -746,6 +763,7 @@
 		<!-- Based on meleeWpnSledgeT3SteelSledgehammer. Tough enemies: the power attack does 3 times normal damage instead of 2.25, ignores 30% of armour and Cracks the target for 15 seconds. Drawbacks: each power attack slows you for 2 seconds, and it's poor against groups. -->
 		<item name="meleeWpnSledgeT4RocketHammer">
 			<property name="Extends" value="meleeWpnSledgeT3SteelSledgehammer" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnSledgeT4RocketHammer"/>
 			<property name="Tags" value="T4,blunt,melee,grunting,heavy,sledge,weapon,meleeWeapon,longShaft,attStrength,perkSkullCrusher,perkFlurryOfStrength,canHaveCosmetic,sledgeSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnSledgeT3SteelSledgehammer" />
@@ -797,6 +815,7 @@
 		<!-- Based on meleeWpnSpearT3SteelSpear. Doorways and corridors: the power attack pierces up to 3 enemies in a line, without the Penetrating Shaft book. Drawbacks: a narrow attack, power attacks cost 50 stamina instead of 40.3, and it's weak when surrounded. -->
 		<item name="meleeWpnSpearT4RailLance">
 			<property name="Extends" value="meleeWpnSpearT3SteelSpear" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnSpearT4RailLance"/>
 			<property name="Tags" value="T4,melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnSpearT3SteelSpear" />
@@ -847,6 +866,7 @@
 		<!-- Based on meleeWpnSpearT3SteelSpear. Kiting: 0.5 m more reach on normal attacks, and hits slow the target by 40% and Anchor it for 3 seconds. Drawbacks: low damage, and it only controls one enemy at a time. -->
 		<item name="meleeWpnSpearT4StasisPike">
 			<property name="Extends" value="meleeWpnSpearT3SteelSpear" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnSpearT4StasisPike"/>
 			<property name="Tags" value="T4,melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnSpearT3SteelSpear" />
@@ -899,6 +919,7 @@
 		<!-- Based on meleeWpnKnucklesT3SteelKnuckles. One-on-one: power attacks stun the target, and normal hits do 60% more damage to stunned enemies. Drawbacks: weak before the stun (base damage 17, the T3 steel knuckles do 19), and other enemies can still attack you. -->
 		<item name="meleeWpnKnucklesT4HydraulicGauntlets">
 			<property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntlets"/>
 			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnKnucklesT3SteelKnuckles" />
@@ -949,6 +970,7 @@
 		<!-- Based on meleeWpnKnucklesT3SteelKnuckles. Being surrounded: each hit you take adds charge (up to 5). A power attack with charge knocks back enemies within 2.5 m and does 20% more damage per charge, then uses it all. Drawbacks: weak without charge, and you have to take damage to build it. -->
 		<item name="meleeWpnKnucklesT4ReactiveGauntlets">
 			<property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntlets"/>
 			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnKnucklesT3SteelKnuckles" />
@@ -1007,6 +1029,7 @@
 		<!-- Based on meleeWpnBatonT2StunBaton. Crowd control: when charged, hits shock and Disrupt every enemy within 3 m. Uncharged hits still work like the Stun Baton. Drawbacks: 15% lower damage, and it needs charging. -->
 		<item name="meleeWpnBatonT4ArcBaton">
 			<property name="Extends" value="meleeWpnBatonT2StunBaton" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnBatonT4ArcBaton"/>
 			<property name="Tags" value="T4,melee,grunting,light,perkFlurryOfIntellect,weapon,meleeWeapon,attIntellect,perkElectrocutioner,canHaveCosmetic,roboticsSkill,stunBaton,meleeIntellect,batonJunkie" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnBatonT2StunBaton" />
@@ -1279,6 +1302,7 @@
 		<!-- Based on meleeWpnBatonT2StunBaton. Elites: every fifth hit on the same enemy does four times the damage. The count is on the enemy and fades 3 seconds after your last hit on it. Drawback: poor against groups. -->
 		<item name="meleeWpnBatonT4OverloadRod">
 			<property name="Extends" value="meleeWpnBatonT2StunBaton" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnBatonT4OverloadRod"/>
 			<property name="Tags" value="T4,melee,grunting,light,perkFlurryOfIntellect,weapon,meleeWeapon,attIntellect,perkElectrocutioner,canHaveCosmetic,roboticsSkill,stunBaton,meleeIntellect,batonJunkie" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnBatonT2StunBaton" />
@@ -1546,6 +1570,7 @@
 		<!-- Based on gunBowT3CompoundBow. Planned shots: a full draw hits very hard and ignores 40% of armour. Drawback: the draw takes twice as long, and arrow damage depends on how far it's drawn, so partly drawn shots are worse than a T3 bow's. -->
 		<item name="gunBowT4TorsionBow">
 			<property name="Extends" value="gunBowT3CompoundBow" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunBowT4TorsionBow"/>
 			<property name="Tags" value="T4,weapon,ranged,bowDrawPenalty,archery,bow,attAgility,perkArchery,canHaveCosmetic,bowSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunBowT3CompoundBow" />
@@ -1605,6 +1630,7 @@
 		<!-- Based on gunHandgunT3DesertVulture. Stealth: 70% quieter, with +150% headshot damage. Drawbacks: slow to fire, holds 6 rounds, and body shots are weak. -->
 		<item name="gunHandgunT4CoilPistol">
 			<property name="Extends" value="gunHandgunT3DesertVulture" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunHandgunT4CoilPistol"/>
 			<property name="Tags" value="T4,weapon,ranged,revolver,44enforcer,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,attachmentsIncluded,canHaveCosmetic,handgunSkill,enforcerReload" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunHandgunT3DesertVulture" />
@@ -1655,6 +1681,7 @@
 		<!-- Based on gunHandgunT3SMG5. Wearing down tough targets: every hit adds bleeding, which builds up with sustained fire. Drawbacks: low damage upfront, so targets keep coming, and it uses a lot of ammo. -->
 		<item name="gunHandgunT4FlechetteSMG">
 			<property name="Extends" value="gunHandgunT3SMG5" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunHandgunT4FlechetteSMG"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,firingMode,bottomAttachments,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunHandgunT3SMG5" />
@@ -1707,6 +1734,7 @@
 		<!-- Based on gunMGT3M60. Horde defence: sustained fire builds up to 60% extra damage over 10 shots, which resets when you stop firing. Drawbacks: a weak start, it slows you by 15% while held, and a long reload. -->
 		<item name="gunMGT4SpoolGun">
 			<property name="Extends" value="gunMGT3M60" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunMGT4SpoolGun"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,magazine,drumMagazine,bottomAttachments,mediumTopAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,attachmentsIncluded,canHaveCosmetic,machinegunSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunMGT3M60" />
@@ -1769,6 +1797,7 @@
 		<!-- Based on gunMGT2TacticalAR. POIs: accurate while moving, and the third shot of each burst does double damage. Drawbacks: holds 24 rounds, and lower sustained damage. -->
 		<item name="gunMGT4BurstCarbine">
 			<property name="Extends" value="gunMGT2TacticalAR" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunMGT4BurstCarbine"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,stock,magazine,drumMagazine,firingMode,bottomAttachments,attFortitude,perkMachineGunner,perkBookAutoWeapons,canHaveCosmetic,attachmentsIncluded,machinegunSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunMGT2TacticalAR" />
@@ -1828,6 +1857,7 @@
 		<!-- Based on gunShotgunT3AutoShotgun. Groups: each pellet has a 20% chance to set the target on fire for 6 seconds, and hits Cauterise radiated enemies. Drawback: low impact damage, so burning enemies can still reach you. -->
 		<item name="gunShotgunT4Scorcher">
 			<property name="Extends" value="gunShotgunT3AutoShotgun" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunShotgunT4Scorcher"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,barrelAttachments,sideAttachments,smallTopAttachments,noScopes,stock,magazine,drumMagazine,firingMode,bottomAttachments,attStrength,perkBoomstick,attachmentsIncluded,canHaveCosmetic,shotgunSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunShotgunT3AutoShotgun" />
@@ -1876,6 +1906,7 @@
 		<!-- Based on gunShotgunT1DoubleBarrel. Emergencies: two blasts that knock down enemies within 8 m. Drawbacks: damage drops off after about 8 m, and a slow reload. -->
 		<item name="gunShotgunT4ConcussionCannon">
 			<property name="Extends" value="gunShotgunT1DoubleBarrel" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunShotgunT4ConcussionCannon"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,dBarrel,barrelAttachments,sideAttachments,stock,bottomAttachments,attStrength,perkBoomstick,canHaveCosmetic,attachmentsIncluded,shotgunSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunShotgunT1DoubleBarrel" />
@@ -1921,6 +1952,7 @@
 		<!-- Based on gunExplosivesT3RocketLauncher. Groups: holds four small Hailstorm Rockets (about 250 damage each in 3 m). Drawbacks: weak single hits, it uses a lot of ammo, and reloading takes longer. -->
 		<item name="gunExplosivesT4Hailstorm">
 			<property name="Extends" value="gunExplosivesT3RocketLauncher" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunExplosivesT4Hailstorm"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,launcher,attPerception,perkDemolitionsExpert,canHaveCosmetic,barrelAttachments,noSilencer,sideAttachments,explosivesSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunExplosivesT3RocketLauncher" />
@@ -1977,6 +2009,7 @@
 		<!-- Based on gunExplosivesT3RocketLauncher. Elites: one Tankbuster Rocket does about 2,000 damage in a tiny 1.5 m area. Drawbacks: a miss wastes the shot, and it's poor against groups. -->
 		<item name="gunExplosivesT4Tankbuster">
 			<property name="Extends" value="gunExplosivesT3RocketLauncher" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunExplosivesT4Tankbuster"/>
 			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,launcher,attPerception,perkDemolitionsExpert,canHaveCosmetic,barrelAttachments,noSilencer,sideAttachments,explosivesSkill" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="gunExplosivesT3RocketLauncher" />
@@ -2035,6 +2068,7 @@
 		-->
 		<item name="ammoRocketT4Hailstorm">
 			<property name="Extends" value="ammoRocketHE"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?ammoRocketT4Hailstorm"/>
 			<property name="Tags" value="T4,ammo,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="ammoRocketT4HailstormDesc"/>
@@ -2062,6 +2096,7 @@
 		</item>
 		<item name="ammoRocketT4Tankbuster">
 			<property name="Extends" value="ammoRocketHE"/>
+			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?ammoRocketT4Tankbuster"/>
 			<property name="Tags" value="T4,ammo,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="ammoRocketT4TankbusterDesc"/>
@@ -2096,6 +2131,7 @@
 		-->
 		<item name="thrownGrenadeT4Nova">
 			<property name="Extends" value="thrownGrenadeContact" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?thrownGrenadeT4Nova"/>
 			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="thrownGrenadeContact"/>
@@ -2117,6 +2153,7 @@
 		</item>
 		<item name="thrownGrenadeT4Stasis">
 			<property name="Extends" value="thrownGrenadeContact" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?thrownGrenadeT4Stasis"/>
 			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="thrownGrenadeContact"/>
@@ -2154,6 +2191,7 @@
 		-->
 		<item name="thrownChargeT4Caustic">
 			<property name="Extends" value="thrownTimedCharge" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?thrownChargeT4Caustic"/>
 			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="thrownTimedCharge"/>
@@ -2181,6 +2219,7 @@
 		</item>
 		<item name="thrownChargeT4Breaching">
 			<property name="Extends" value="thrownTimedCharge" param1="UnlockedBy"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?thrownChargeT4Breaching"/>
 			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="PreviousTechItem" value="thrownTimedCharge"/>

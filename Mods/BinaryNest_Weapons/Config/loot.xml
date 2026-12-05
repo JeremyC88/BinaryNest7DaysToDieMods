@@ -1,6 +1,6 @@
 <configs>
 	<!--
-		High Tech loot. See the Loot section of docs/roadmap/high-tech-weapons.md.
+		High Tech loot. See the Loot section of docs/mods/high-tech-weapons/v0.1/spec.md.
 
 		How the loot code works (V3.4.0 code, and the Stage 1 tests):
 		- The biome check uses where the player opening the container is standing, not where

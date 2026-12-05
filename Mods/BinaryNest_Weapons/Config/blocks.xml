@@ -16,6 +16,7 @@
 	<append xpath="/blocks">
 		<block name="mineT4Arc">
 			<property name="Extends" value="mineAirFilter" param1="UnlockedBy"/>
+			<property name="Model" value="#@modfolder:Resources/binarynesthightech.unity3d?mineT4Arc"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="mineT4ArcDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
@@ -33,6 +34,7 @@
 		</block>
 		<block name="mineT4Punch">
 			<property name="Extends" value="mineAirFilter" param1="UnlockedBy"/>
+			<property name="Model" value="#@modfolder:Resources/binarynesthightech.unity3d?mineT4Punch"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="mineT4PunchDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
@@ -55,14 +57,15 @@
 		in the same order as windowToolsPrototype's required_tools (XUi_InGame/windows.xml).
 		The game opens the window group "workstation_" + the block name.
 
-		It uses a tinted vanilla workbench model until we have a custom one. That model
-		doesn't have tool slots, so add-ons don't show on it. The game skips tools it can't
-		find on the model.
+		Its custom model has hidden slots named 1, 2 and 3 at the root, holding the add-on
+		models. The game shows each one when its add-on is in the tool window. It keeps the
+		workbench's 2 by 2 by 1 size and model offset.
 	-->
 	<append xpath="/blocks">
 		<block name="prototypeBench">
 			<property name="Extends" value="workbench"/>
 			<property name="Class" value="Workstation"/>
+			<property name="Model" value="#@modfolder:Resources/binarynesthightech.unity3d?prototypeBench"/>
 			<property class="Workstation">
 				<property name="Modules" value="tools,output"/>
 				<property name="CraftingAreaRecipes" value="prototypeBench"/>
@@ -73,7 +76,6 @@
 			<property name="DescriptionKey" value="prototypeBenchDesc"/>
 			<property name="WorkstationIcon" value="ui_game_symbol_wrench"/>
 			<property name="CraftIcon" value="ui_game_symbol_wrench"/>
-			<property name="TintColor" value="110,220,160"/>
 			<property name="Tags" value=""/>
 			<property name="EconomicValue" value="5000"/>
 			<property name="SellableToTrader" value="false"/>
@@ -101,17 +103,16 @@
 	-->
 	<append xpath="/blocks">
 		<!--
-			Set up like vanilla's ore boulders: one block, using the lead boulder model, which
-			looks like a small group of rocks. The large 3 by 3 wilderness boulder was too
-			big. The game can't scale models. Its 80 Trinitite is as much as 16 ore blocks.
+			Set up like vanilla's ore boulders: one block. Its custom model is scaled to about
+			1.1 m across, like the vanilla ore boulders. The large 3 by 3 wilderness boulder was
+			too big. Its 80 Trinitite is as much as 16 ore blocks.
 		-->
 		<block name="oreTrinititeBoulder">
 			<property name="Extends" value="oreBoulderMaster"/>
 			<property name="CreativeMode" value="Dev"/>
 			<property name="DescriptionKey" value="oreTrinititeBoulderDesc"/>
-			<property name="Model" value="@:Entities/Minerals/oreLeadBoulderPrefab.prefab"/>
+			<property name="Model" value="#@modfolder:Resources/binarynesthightech.unity3d?oreTrinititeBoulder"/>
 			<property name="MapColor" value="110,220,160"/>
-			<property name="TintColor" value="110,220,160"/>
 			<property name="SellableToTrader" value="false"/>
 			<dropextendsoff/>
 			<drop event="Harvest" name="resourceTrinitite" count="80" tag="oreWoodHarvest"/>
