@@ -5,7 +5,7 @@ and the side view looks at the -Y side. The origin is where the main hand grips.
 (The Power Scythe stands along +Z instead; these read better lying down.)
 
 Each pair shares a weapon type but should look clearly different: the job the
-weapon does is shown by its working end (see docs/ideas/high-tech-weapons.md).
+weapon does is shown by its working end (see docs/mods/high-tech-weapons/idea.md).
 """
 
 import math

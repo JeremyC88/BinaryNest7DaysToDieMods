@@ -68,4 +68,4 @@ Each one is a **separate item** next to the vanilla spear at the same tier, not 
 - Should the spear perk get new throw-related bonuses, or just affect the throw the same way it affects melee?
 - Should melee damage be lowered compared to the vanilla spear, so there's a real choice between the two?
 - Can players carry several and throw them one after another, or should it be limited?
-- Could this fit into [Wasteland Relics](wasteland-relics.md) later, for example a unique spear that comes back to you?
+- Could this fit into [Wasteland Relics](../mods/wasteland-relics/idea.md) later, for example a unique spear that comes back to you?

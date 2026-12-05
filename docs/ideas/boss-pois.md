@@ -10,7 +10,7 @@ New points of interest that go beyond vanilla Tier 5 in size and difficulty: end
 
 - Give fully geared players a real endgame challenge.
 - Big, memorable places with a planned route, story clues, and a final boss room.
-- Rewards worth the effort, such as top-tier loot and relic fragments for [Wasteland Relics](wasteland-relics.md).
+- Rewards worth the effort, such as top-tier loot and relic fragments for [Wasteland Relics](../mods/wasteland-relics/idea.md).
 
 ## Concept ideas
 

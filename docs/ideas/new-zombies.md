@@ -2,11 +2,11 @@
 
 **Status:** Designing
 
-**Works with:** [High Tech Weapons](high-tech-weapons.md) and [Wasteland Relics](wasteland-relics.md), but doesn't need either
+**Works with:** [High Tech Weapons](../mods/high-tech-weapons/idea.md) and [Wasteland Relics](../mods/wasteland-relics/idea.md), but doesn't need either
 
 ## Summary
 
-Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosses with their own abilities. Different weapons work better against different zombies, especially [High Tech Weapons](high-tech-weapons.md). The first zombies use XML and vanilla models. Entirely new enemy types come later.
+Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosses with their own abilities. Different weapons work better against different zombies, especially [High Tech Weapons](../mods/high-tech-weapons/idea.md). The first zombies use XML and vanilla models. Entirely new enemy types come later.
 
 ## Goals
 
@@ -15,7 +15,7 @@ Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosse
 - Reward players for choosing the right weapon, without making them need one particular weapon.
 - Give each High Tech weapon at least one zombie it's a strong choice against.
 - Give groups a reason to use different weapons together.
-- Add bosses that are worth fighting. When Wasteland Relics is installed, they can drop relic fragments for [Wasteland Relics](wasteland-relics.md).
+- Add bosses that are worth fighting. When Wasteland Relics is installed, they can drop relic fragments for [Wasteland Relics](../mods/wasteland-relics/idea.md).
 
 ## How it fits with vanilla
 
@@ -58,7 +58,7 @@ They start in the wasteland, then join late-game blood moons.
 These use changed vanilla zombies and XML, with no C#. Names are working names. All of them need testing.
 
 - **⚠** = needs a prototype before we commit to it.
-- **★** = uses a [High Tech weapon effect](high-tech-weapons.md#effects-on-special-zombies).
+- **★** = uses a [High Tech weapon effect](../mods/high-tech-weapons/idea.md#effects-on-special-zombies).
 
 | Zombie | Ability | Strong High Tech choices | Weak High Tech choices | Vanilla options |
 | --- | --- | --- | --- | --- |

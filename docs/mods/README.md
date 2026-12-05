@@ -1,0 +1,75 @@
+# Mod Docs
+
+Design and planning docs for each mod, organised by mod. Guides that apply to every mod, such as the [art guide](../guides/art-guide.md), are in [docs/guides](../guides/).
+
+## Mods
+
+| Mod | Status | Docs |
+| --- | --- | --- |
+| Adapting Farming | v0.1 released, v0.2 in progress | [idea](../ideas/farming.md), [roadmap](../roadmap/adapting-farming.md) *(not moved yet)* |
+| Expanded Cooking (requires Adapting Farming) | v0.2 in progress | [idea](../ideas/cooking.md), [roadmap](../roadmap/expanded-cooking.md) *(not moved yet)* |
+| High Tech Weapons | v0.1 testing | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), [v0.1 spec](high-tech-weapons/v0.1/spec.md), [v0.1 testing](high-tech-weapons/v0.1/testing.md) |
+| Wasteland Relics (requires High Tech Weapons) | Designing | [idea](wasteland-relics/idea.md) |
+| Return of the Throwing Spears | Idea | [idea](../ideas/throwing-spears.md) *(not moved yet)* |
+| Typed Storage Boxes | Idea | [idea](../ideas/typed-storage.md) *(not moved yet)* |
+| New Zombie Types | Designing | [idea](../ideas/new-zombies.md) *(not moved yet)* |
+| New Boss POIs | Idea | [idea](../ideas/boss-pois.md) *(not moved yet)* |
+| Vehicle Weapons | Idea | [idea](../ideas/vehicle-weapons.md) *(not moved yet)* |
+| Overhaul Mod | Idea | [idea](../ideas/overhaul.md) *(not moved yet)* |
+
+**Mod statuses:** Idea → Designing → In progress → Testing → Released
+
+Mods marked *not moved yet* still use the old `docs/ideas` and `docs/roadmap` folders. They'll move to this structure next.
+
+## Structure
+
+Each mod has its own folder. High Tech Weapons is the example to copy.
+
+```
+docs/mods/
+  <mod-name>/
+    idea.md
+    roadmap.md
+    v0.1/
+      spec.md
+      testing.md
+    v0.2/
+      spec.md
+      testing.md
+```
+
+A mod that's only an idea just has `idea.md`. The roadmap is added once the first version is planned, and each version gets its own folder once its spec is started.
+
+## Document types
+
+| Doc | What it's for | What goes in it | What doesn't |
+| --- | --- | --- | --- |
+| **idea.md** | The user need: what the mod is for and what it adds | Summary, goals, how it fits with vanilla, the new features at a high level, balance rules, out of scope, inspiration, mod structure and design questions. It changes as the mod grows | Exact numbers, recipes, unlock levels, XML, tests and version plans |
+| **roadmap.md** | A snapshot of what each version adds | A version table, a section for each planned version with its status, a short summary with counts and links to its spec and testing doc, a task checklist from **Spec ready** onwards, and the **Later versions** backlog | Exact details, which belong in the spec |
+| **v\<x.y\>/spec.md** | Exact requirements for one version | How each system works, recipes and costs, unlock levels, stats, loot, assets, files touched, build stages, technical findings, decisions and open questions about values | Test steps and results |
+| **v\<x.y\>/testing.md** | Tests for one version | Setup, step-by-step tests, checklists, results so far and the acceptance checklist | Requirements, which belong in the spec |
+
+The mod's own README in `Mods/<ModFolder>/` ships with the mod. It says what's in the build, how to install it and links to these docs.
+
+## Roadmap rules
+
+**Version statuses:** Proposed → Writing spec → Spec ready → Implementing → Testing → Completed
+
+| Status | Meaning |
+| --- | --- |
+| **Proposed** | The version's contents are listed in the roadmap, but there's no spec yet |
+| **Writing spec** | Its spec is being written |
+| **Spec ready** | The spec is agreed, and the roadmap has the version's task checklist |
+| **Implementing** | It's being built |
+| **Testing** | It's built and being tested in game. Fixes and balance changes happen here |
+| **Completed** | Every task is done and the version is released |
+
+- **Adding to the roadmap:** new work goes in the **Later versions** backlog as a short item, without a version number. It moves into a version when that version is planned.
+- **High level:** if the idea says "5 new weapons", the roadmap says which version adds which ones, such as 2 in v0.1 and 3 in v0.2.
+- **Task checklist:** every version at **Spec ready** or later has one. Tick tasks off as they're done.
+
+## Adding a new mod
+
+1. Create `docs/mods/<mod-name>/idea.md` with these sections: **Summary**, **Goals**, **How it fits with vanilla**, the new features, **Out of scope**, **Inspiration**, **Mod structure** and **Open questions**.
+2. Add the mod to the table above, and to the [root README](../../README.md).
+3. When the first version is planned, add `roadmap.md`, then `v0.1/spec.md` and `v0.1/testing.md`.
