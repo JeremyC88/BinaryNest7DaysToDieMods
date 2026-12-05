@@ -401,6 +401,11 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 - `item_modifiers.xml`: check which mods fit each weapon.
 - `Localization.csv`: names, and descriptions that explain the strength and drawback of each weapon and explosive. The skill and book descriptions explain when each High Tech skill starts.
 - **Assets:** tinted vanilla models at first, then custom models, animations, effects and sounds. Icons and models follow the [art guide](../guides/art-guide.md). Draft models of every High Tech weapon, explosive and ammo item, with previews, are in [art/drafts/high-tech-models](../../art/drafts/high-tech-models/).
+- **Effects:** use vanilla particle effects in every phase before Phase 9, and make only a few of our own.
+  - **Vanilla:** guns keep their base weapon's muzzle flash, and the Coil Pistol uses the silencer's. Explosives and rockets choose from about 50 vanilla explosions with `Explosion.ParticleIndex`. Buffs attach `p_onFire` (Scorcher, Laser Sword), `p_electric_shock` (Arc Baton, Arc Mine) and `p_bleeding` (Flechette SMG). The Caustic Charge uses the lingering cloud at index 7.
+  - **Custom:** a stasis burst for the Stasis Grenade and Stasis Pike, and a ground shockwave for the Seismic Hammer, the Reactive Gauntlets and possibly the Concussion Cannon. Until those exist, use a small vanilla dust explosion for the shockwave. The Laser Sword blade needs an animated glowing material rather than particles.
+  - **Optional:** markers on zombies hit by Crack, Disrupt or Anchor, so other players can see them. They only matter with New Zombie Types.
+  - **Test first:** whether a buff can attach a particle from our bundle with `particle="#@modfolder:Resources/<bundle>.unity3d?<prefab>"`, which vanilla has no example of. Also test whether an explosion can use a custom particle without C#. If it can't, attach the stasis burst to the zombies it hits.
 - **Code:** XML first. All the Phase 1 prototypes work in XML. Siren Grenades can't lure zombies that are already chasing a player without C#. If we use C#, follow the [C# modding guide](../guides/csharp-modding.md).
 
 ## Mod structure
