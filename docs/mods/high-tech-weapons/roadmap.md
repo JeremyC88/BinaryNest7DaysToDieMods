@@ -15,16 +15,16 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 
 | Version | Theme | Status |
 | --- | --- | --- |
-| [v0.1](#v01-the-full-high-tech-weapon-set) | The full High Tech weapon set, with placeholder art | Testing |
+| [v0.1](#v01-the-full-high-tech-weapon-set) | The full High Tech weapon set, with custom models and icons | Implementing |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
 
 ## v0.1: The full High Tech weapon set
 
-**Status:** Testing. **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md)
+**Status:** Implementing. **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md)
 
-**What it adds:** a complete path from the wasteland to every High Tech weapon, using tinted vanilla models, icons and effects.
+**What it adds:** a complete path from the wasteland to every High Tech weapon, with custom models and icons. Effects and sounds stay vanilla.
 
 - **4 materials:** Trinitite (mined in the wasteland), Prototype Components (looted in the wasteland), Trinitite Alloy and Power Cores
 - **A new workstation:** the Prototype Bench, with 3 add-ons
@@ -33,6 +33,8 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 - **7 explosives:** 3 grenades, 2 mines and 2 charges
 - **3 special ammo types:** the Trinitite Slug and two launcher rockets
 - **Wasteland-only loot** for materials, magazines, weapons, ammo, grenades and mines
+- **Custom models** for every weapon, explosive, ammo item and material, plus the bench, its add-ons and the Trinitite boulder
+- **Custom inventory icons** for every item, including the Prototype Engineering magazine
 
 **Tasks:**
 
@@ -50,6 +52,12 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 - [ ] Decide whether to keep the Breaching Charge, after testing it against land claims
 - [ ] Stage 6: balance, random stats, mod restrictions, descriptions and README updates
 - [ ] Test removing the mod from a save, and add the result to the README
+- [x] Make draft models, with previews, in [art/drafts/high-tech-models](../../../art/drafts/high-tech-models/)
+- [ ] Finish the custom models, and fit each one to its vanilla base weapon's animations. The grips and directions match vanilla. Still to do: bake the stencils into the textures, add LODs and check the fit in game
+- [x] Show the bench's add-ons on its model
+- [x] Export the models through Unity to a `.unity3d` bundle, and point the XML at them
+- [ ] Make custom inventory icons, rendered from the models, including a cover for the Prototype Engineering magazine
+- [ ] Check every model and icon in game
 - [ ] Pass the acceptance checklist
 - [ ] Release v0.1.0
 
@@ -59,8 +67,6 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 
 The backlog: work for after v0.1, in no particular order. Nothing here has a version until it's chosen for the next one. New roadmap items go here.
 
-- **Custom models:** replace the tinted vanilla models. Draft models of every High Tech weapon, explosive, ammo item and material, plus the bench, its add-ons and the Trinitite boulder, are in [art/drafts/high-tech-models](../../../art/drafts/high-tech-models/). Each one needs fitting to its vanilla base weapon's animations, then exporting through Unity to a `.unity3d` bundle. The bench's add-ons should show on its model.
-- **Icons:** custom inventory icons instead of tinted vanilla ones. They can be rendered from the models. Include a cover for the Prototype Engineering magazine.
 - **Effects:** follow the [effects plan](v0.1/spec.md#effects). Reuse vanilla effects, and make a stasis burst, a ground shockwave and a glowing material for the Laser Sword.
 - **Sounds:** custom sounds for the weapons and explosives.
 - **Trinitite ore texture:** the ore uses oil shale's texture. Either choose a vanilla terrain texture that no ore uses, which works in XML, or make a glassy green Trinitite texture. Custom terrain textures probably need C#, so check what's possible in the current game version first.

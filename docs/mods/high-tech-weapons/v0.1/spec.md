@@ -4,9 +4,9 @@ Exact requirements for v0.1 of [High Tech Weapons](../idea.md): how each system 
 
 All quantities, chances and weapon stats are **starting values for playtesting**.
 
-**Goal:** find materials in the wasteland, unlock and build the Prototype Bench, then craft or find every High Tech weapon, plus special ammo, grenades, mines and charges. Everything uses tinted vanilla models and icons.
+**Goal:** find materials in the wasteland, unlock and build the Prototype Bench, then craft or find every High Tech weapon, plus special ammo, grenades, mines and charges. Every item gets a custom model and icon. Effects and sounds stay vanilla.
 
-**Status:** testing. The [recommendations](#recommendations) are agreed. **Stage 1 passed its main checks in single-player. Stages 2–5 are built and pass the offline checks, but haven't been tested in game.** The [other weapons and explosives](#other-weapons-and-explosives) are built too, so the whole set can be tested together. Stage 6 (balance) comes with full playtesting.
+**Status:** implementing. The custom models and icons are being made. The [recommendations](#recommendations) are agreed. **Stage 1 passed its main checks in single-player. Stages 2–5 are built and pass the offline checks, but haven't been tested in game.** The [other weapons and explosives](#other-weapons-and-explosives) are built too, so the whole set can be tested together. Stage 6 (balance) comes with full playtesting.
 
 ## Scope
 
@@ -19,11 +19,12 @@ All quantities, chances and weapon stats are **starting values for playtesting**
 - High Tech Explosives: both launchers and their rockets, three grenades, two mines and two charges
 - Trinitite Slugs
 - Loot for materials, magazines, weapons, ammo, grenades and mines
+- Custom models and inventory icons, described in [Assets](#assets)
 
 ### Out of scope for v0.1
 
 - Relic building. Prototype Engineering stops at 25, but its unlocks must still work once the [Wasteland Relics](../../wasteland-relics/idea.md) add-on raises it to 35.
-- Custom models, effects and sounds. Use tinted vanilla models and icons for now. They're in the [backlog](../roadmap.md#later-versions).
+- Custom effects and sounds. Use vanilla ones for now. They're in the [backlog](../roadmap.md#later-versions).
 - C#. Everything in this version is planned as XML only. Stage 1 checks the parts we're least sure about.
 
 ## Materials
@@ -480,7 +481,7 @@ This means Prototype Engineering 10 will probably unlock before loot stage 185. 
 
 ## Assets
 
-v0.1 only uses placeholder art. Custom models, icons, effects and sounds are in the [roadmap's backlog](../roadmap.md#later-versions). Draft models of every item and block below are in [art/drafts/high-tech-models](../../../../art/drafts/high-tech-models/). Icons and models follow the [art guide](../../../guides/art-guide.md).
+v0.1 replaces the placeholder models and icons below with custom ones. The models are now in the game, in the [model bundle](#model-bundle). The icons are still placeholders. Effects and sounds stay vanilla, and custom ones are in the [roadmap's backlog](../roadmap.md#later-versions). Draft models of every item and block below, except the magazine and the terrain ore, are in [art/drafts/high-tech-models](../../../../art/drafts/high-tech-models/). Icons and models follow the [art guide](../../../guides/art-guide.md).
 
 ### Items
 
@@ -538,6 +539,27 @@ Each item uses the model of the vanilla item it `Extends`, and a tinted vanilla 
 | Trinitite ore | `terrOreTrinitite` | Terrain texture 440, vanilla oil shale's. Green map colour 110,220,160 | None |
 | Arc Mine | `mineT4Arc` | Extends `mineAirFilter` | 110,220,160 |
 | Punch Mine | `mineT4Punch` | Extends `mineAirFilter` | 255,110,90 |
+
+### Custom models and icons
+
+These replace the placeholders above:
+
+- **Models:** finish a custom model for every weapon, explosive, ammo item and material, plus the bench, its add-ons, the Trinitite boulder and both mines. Fit each weapon to its vanilla base weapon's animations and attachment points, so the vanilla animations still work. Export them through Unity to a `.unity3d` bundle in `Resources/`, and point each item and block at its prefab.
+- **Bench add-ons:** the bench model shows each add-on when it's in its slot, like the Expanded Cooking stations.
+- **Icons:** a custom inventory icon for every item, rendered from its model, in `UIAtlases/ItemIconAtlas/` and named after the item. The Prototype Engineering magazine gets its own cover. Remove the `CustomIcon` and `CustomIconTint` placeholders.
+- **Trinitite ore:** keeps texture 440 in v0.1. A better texture is in the [roadmap's backlog](../roadmap.md#later-versions).
+- **Multiplayer:** the mod now ships an asset bundle, so clients need it installed too, not just the server.
+
+### Model bundle
+
+The approved drafts are built into `Resources/binarynesthightech.unity3d`, with one prefab per item or block, named after it.
+
+- **Pipeline:** [export_high_tech_assets.py](../../../../art/drafts/high-tech-models/export_high_tech_assets.py) joins each model, bakes base colour, metallic and smoothness, normal and glow maps, and writes an FBX to `unity/BinaryNestModAssets/Assets/HighTech/Source`. Then `HighTechBundleBuilder.cs` makes the prefabs, builds the bundle, checks it and copies it into the mod.
+- **Weapons and explosives** use `Meshfile`, so the model is used in the hand and when dropped. Each prefab copies its vanilla base's layout, as described in the [art guide](../../../guides/art-guide.md#held-weapons-in-unity).
+- **Materials, add-ons, Slugs and rockets** use `DropMeshfile`. They keep the vanilla held sack, like vanilla resources, and the rockets keep the vanilla projectile with its smoke trail.
+- **Blocks:** both mines, the Trinitite boulder and the Prototype Bench use `Model`. The bench has hidden slots `1`, `2` and `3`, holding the Induction Coil, Precision Lathe and Core Calibrator in `ToolNames` order. The bench and boulder lose their `TintColor`, which only tinted the vanilla models.
+- **Fitting changes:** the sledgehammers' grip moves up the shaft to match the vanilla sledgehammer, and the boulder is scaled down to 1.1 m across, like the vanilla ore boulders.
+- **Not done yet:** stencil lettering is left out of the game models, because text geometry doubles the triangle count, and should be baked into the textures. There are no LODs and no weapon animators, so magazines and bolts don't move. Glow is capped at 3, because the game's emission is much brighter than Blender's previews.
 
 ### Effects
 
@@ -603,7 +625,7 @@ There are 12 weapon types and 24 High Tech weapons, plus 7 grenades, mines and c
 6. **Phase 6, charges** (built, not tested. The Caustic Charge poisons what's in its blast instead of leaving a cloud, and the Breaching Charge is included until it's tested against land claims)**:** prototype the Caustic Charge's cloud. Test the Breaching Charge, then decide whether to include it. Add the charge unlocks to High Tech Explosives.
 7. **Phase 7, launchers** (built, not tested)**:** prototype Hailstorm's reload, then finish both launchers and their rockets. Add the launcher unlocks and quality levels to High Tech Explosives, and unlock the rockets at Prototype Engineering 20.
 8. **Phase 8, balance** (Stage 6 of this spec)**:** compare every weapon with T3 in and out of its niche, including perks, mods, ammo types and multiplayer. Test explosives for damage to bases, crafting cost, perks and multiplayer. Check loot stages and drop rates, and make sure crafting is still worthwhile. Add each special zombie effect when its weapon or explosive is built, but test it on vanilla zombies or a simple test zombie so this mod doesn't have to wait for New Zombie Types. Once that mod is ready, test them together.
-9. **Phase 9, custom assets:** replace the placeholder models, effects and sounds. This is now in the [roadmap's backlog](../roadmap.md#later-versions).
+9. **Phase 9, custom assets:** replace the placeholder models, effects and sounds. Custom models and icons are now part of v0.1, and custom effects and sounds are in the [roadmap's backlog](../roadmap.md#later-versions).
 
 Wasteland Relics have [their own plan](../../wasteland-relics/idea.md#plan).
 

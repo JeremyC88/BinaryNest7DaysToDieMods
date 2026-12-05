@@ -256,7 +256,25 @@ Bake the detail into normal maps rather than cutting it from LOD0.
 
 ### Baking for Unity
 
-The Bevel and Ambient Occlusion nodes only work in Cycles, so the worn materials must be baked to texture sets (base colour, metallic and roughness, normal) before export. [export_cooking_assets.py](../../art/cooking/export_cooking_assets.py) does this for the cooking props and is the pattern to follow. Bake with enough samples that the edge wear and grime don't speckle.
+The Bevel and Ambient Occlusion nodes only work in Cycles, so the worn materials must be baked to texture sets (base colour, metallic and roughness, normal) before export. [export_cooking_assets.py](../../art/cooking/export_cooking_assets.py) does this for the cooking props and is the pattern to follow. [export_high_tech_assets.py](../../art/drafts/high-tech-models/export_high_tech_assets.py) does the same for the High Tech models, adds a glow (emission) map, and bakes on the GPU: about 15 seconds an asset, against 5 minutes on the CPU. Bake with enough samples that the edge wear and grime don't speckle.
+
+### Held weapons in Unity
+
+The game holds a weapon by its prefab's origin, so a custom weapon must copy the layout of the vanilla prefab its item extends. `VanillaPrefabInspector.cs` in the Unity project writes any vanilla prefab's hierarchy, transforms and bounds to a text file. `HighTechBundleBuilder.cs` builds prefabs to these rules:
+
+| Vanilla prefab | Layout |
+| --- | --- |
+| Guns, bows and launchers | Point along +Z with up +Y, and the grip at the origin. A `Handle` at the origin holds `Muzzle` (`Muzzle_L` and `Muzzle_R` under `Barrel` on the double barrel), `ProjectileJoint` on bows and launchers, and `Attachments` with `Side`, `Barrel` and `Scope` |
+| Clubs, batons, blades and spears | Plain meshes with no `Animator`, along +Y from the grip, with the striking side towards +Z |
+| Sledgehammers | Held mid-shaft: the top of the head is about 0.46 m above the hand |
+| Knuckles | A plate across the fist, punching along +Z |
+| Grenades and timed charges | Tagged `GameTag0`. A `Handle` holds `Pin` and `Release` (grenades) or an `Armed` light (charges) |
+| Blocks (mines, boulders, stations) | Root tagged `T_Block` on layer 16, with the model's floor at y −0.5. Ore boulders are about 1.1 m across |
+
+- **Axes:** Blender's FBX export lands Blender (x, y, z) at Unity (−x, z, −y). A weapon modelled along +X with up +Z therefore needs a 90° turn about Y, and its side view (the −Y side) becomes the weapon's right side.
+- **Animators:** vanilla guns and some melee weapons have a `WeaponController` animator that moves magazines and bolts. The custom prefabs don't have one yet, so moving parts stay still.
+- **Materials and resources** keep the vanilla held sack (`Meshfile`) and use the custom model only when dropped (`DropMeshfile`), like vanilla resources.
+- **Rockets** keep the vanilla rocket as the projectile, which carries the smoke trail and light, and use the custom model when dropped.
 
 ---
 

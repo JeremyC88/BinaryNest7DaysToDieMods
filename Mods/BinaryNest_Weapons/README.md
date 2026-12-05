@@ -1,11 +1,12 @@
 # High Tech Weapons (BinaryNest_Weapons)
 
-**The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet, and everything uses vanilla models and icons, mostly tinted.
+**The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet. Everything has a custom model except the magazine and the Trinitite ore, but the icons are still tinted vanilla ones.
 
 **Version:** 0.1.0 (Phases 2–7, not yet tested in game)
 **Requires:** nothing
 **Built against:** V3.4.0 (b10)
 **Code:** XML only, so it doesn't need EAC turned off
+**Multiplayer:** the models are in an asset bundle, so every client needs the mod installed, not just the server
 
 Use a **new test world**, not a save you want to keep:
 
@@ -92,6 +93,7 @@ High Tech Explosives unlocks these between its launcher quality levels. They're 
 | `Config/buffs.xml` | The Volley Crossbow's timing buff, Crack, Disrupt and Anchor, and the weapon and explosive effects |
 | `Config/XUi_InGame/` | The Prototype Bench's window and tool slots |
 | `Config/Localization.csv` | Names and descriptions |
+| `Resources/binarynesthightech.unity3d` | The custom models: weapons, explosives, ammo, materials, add-ons, mines, the Trinitite boulder and the Prototype Bench, which shows each add-on in its slot. Built by `HighTechBundleBuilder.cs` in the Unity project |
 
 ## Testing
 

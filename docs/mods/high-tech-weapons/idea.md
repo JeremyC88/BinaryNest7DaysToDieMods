@@ -1,6 +1,6 @@
 # High Tech Weapons: Idea
 
-**Status:** v0.1 testing. See the [roadmap](roadmap.md) for what each version adds.
+**Status:** v0.1 implementing. See the [roadmap](roadmap.md) for what each version adds.
 
 **Add-on:** [Wasteland Relics](../wasteland-relics/idea.md)
 

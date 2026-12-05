@@ -427,6 +427,20 @@ v0.1 is done when everything here passes.
 - [ ] All loot checks work on a dedicated server, including after players reconnect.
 - [ ] High Tech items and Prototype Engineering magazines don't appear in trader stock, quest rewards or infested caches.
 
+**Models and icons**
+
+- [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
+- [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.
+- [ ] Muzzle flashes and shots come from each gun's barrel, and from both barrels of the Concussion Cannon. Arrows and bolts leave the bows, and rockets leave the launchers, from the front.
+- [ ] Scopes, lights and other weapon mods still fit and work on the custom guns. The models have attachment points but no mod models of their own.
+- [ ] Melee weapons strike with their head, blade or tip facing forward. The sledgehammers are held part way up the shaft, like the vanilla one.
+- [ ] Grenades and charges show in the hand, fly and land correctly. Charges light their armed lamp.
+- [ ] The Trinitite boulder fits its block without hiding neighbouring blocks, and the mines sit flat on the ground.
+- [ ] Glowing parts, such as Power Cores and the Laser Sword's blade, glow without looking blown out.
+- [ ] The bench shows each add-on when it's in its slot, and hides it when it's removed.
+- [ ] Every item has its custom icon in the inventory, crafting list and item info, with no tint left over. The Prototype Engineering magazine has its own cover.
+- [ ] On a dedicated server, clients with the mod installed see the models. Note what happens to a client without it.
+
 **Full playthrough**
 
 - [ ] Starting in a new world, go from finding Trinitite and magazines to crafting each weapon without using spawned items.

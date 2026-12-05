@@ -3,6 +3,7 @@
 A page that lays out marketing posters for the weapon and zombie mods. Every poster is 1600 × 2000.
 
 - **Weapon posters:** one for each weapon type, like "New High Tech Shotguns", plus one for explosives. Each shows the two High Tech weapons, and the Wasteland Relic in a card with a yellow border. The art comes from [weapon-poster-prompts.md](../drafts/wasteland-concepts/weapon-poster-prompts.md).
+- **The overview poster,** "New High Tech Weapons" (`weapons`): all 24 High Tech weapons on one poster, grouped by type, with renders of their in-game models instead of concept art. It has no Wasteland Relics. It's built from the type posters' High Tech cards, so it needs no art of its own: each card's `model` picks its render from [the model previews](../drafts/high-tech-models/previews/), and its `short` is the one-line summary.
 - **Zombie posters:** for [New Zombie Types](../../docs/mods/new-zombies/idea.md). Each card has the zombie's art and a short description. Bosses have a red border. The art comes from [zombie-prompts.md](../drafts/wasteland-concepts/zombie-prompts.md).
 
 | Zombie poster | Id | Zombies |
@@ -38,7 +39,7 @@ To save only some posters, or at double size (3200 × 4000):
 
 | File | What to change |
 | --- | --- |
-| `posters.js` | Weapon names, descriptions, trade-offs, card colours and which weapons use Power Cores. Set `RELIC_NOTE` to `""` to remove "Coming in the Wasteland Relics add-on" once that add-on is out |
+| `posters.js` | Weapon names, descriptions, trade-offs, card colours and which weapons use Power Cores. The overview poster's summaries are each card's `short`, and its renders are picked by `model`. Set `RELIC_NOTE` to `""` to remove "Coming in the Wasteland Relics add-on" once that add-on is out |
 | `zombies.js` | Zombie names, descriptions, card colours, titles and footers. Change `ZOMBIE_FOOTER` once New Zombie Types is released |
 | `posters.css` | The look: colours, fonts and sizes. The Wasteland Relic yellow is `--relic`, and the boss red is in `.card.boss` |
 | `render.js` | How the posters are built. You shouldn't need to change it |
