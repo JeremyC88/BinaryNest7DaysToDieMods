@@ -57,7 +57,7 @@ The drive-by part is likely the most doable first step: it's mostly about lettin
 - `item_modifiers.xml`: if mounted guns are a vehicle mod (like the vanilla vehicle mods).
 - `recipes.xml`, `progression.xml`: crafting and unlocks, probably tied to vehicle and machine gun perks.
 - `Localization.txt`: names and descriptions.
-- **Code (required):** Harmony patches to allow held items while seated, plus a new vehicle part class for mounted guns. See the [C# modding guide](../guides/csharp-modding.md).
+- **Code (required):** Harmony patches to allow held items while seated, plus a new vehicle part class for mounted guns. See the [C# modding guide](../../guides/csharp-modding.md).
 - **Assets:** a gun model for the roof or bike, and possibly a whole new vehicle model.
 
 ## Plan
@@ -78,4 +78,4 @@ The drive-by part is likely the most doable first step: it's mostly about lettin
 - New armed vehicle, or a vehicle mod that fits existing vehicles?
 - How do we stop it breaking horde night? Ammo cost, vehicle damage, zombies targeting vehicles more?
 - Should mounted guns damage blocks, or only entities?
-- Does this belong in the [Overhaul Mod](overhaul.md) only, or as its own release?
+- Does this belong in the [Overhaul Mod](../overhaul/idea.md) only, or as its own release?

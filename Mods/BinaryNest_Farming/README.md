@@ -1,6 +1,6 @@
 # Adapting Farming (BinaryNest_Farming)
 
-Adds new crops to 7 Days to Die. See the [roadmap & spec](../../docs/roadmap/adapting-farming.md).
+Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farming/roadmap.md) and the [idea](../../docs/mods/adapting-farming/idea.md).
 
 **Version:** 0.2.0 (in progress). 0.1.0 is [released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/v0.1.0).
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
@@ -69,16 +69,4 @@ Because the mod ships an asset bundle, multiplayer clients need the mod installe
 
 ## Testing
 
-1. Copy this folder into the game's `Mods` folder.
-2. Start a new game and check the `F1` console for XML errors.
-3. Use the creative menu (`U`, needs debug or creative mode) to spawn the items, or `giveself plantedCarrot1` in the console.
-4. Work through the acceptance checklist in the [spec](../../docs/roadmap/adapting-farming.md#acceptance-checklist).
-
-### Quick fruit tree test
-
-Growing a tree from a sapling takes a while, so to test regrowth directly:
-
-1. `giveself plantedAppleTree3HarvestPlayer` and place it on grass or dirt.
-2. Hit it until its health runs out. You should get only apples (no sapling or grown tree), and it should turn into the young tree (`plantedAppleTree2`) instead of disappearing.
-3. Wait for it to grow back into a fruiting tree (about one potato growth time), then harvest again.
-4. Repeat with `plantedCoconutTree3HarvestPlayer` and `plantedCocoaTree3HarvestPlayer`, and check a wild tree (`plantedAppleTree3Harvest`) turns into a plain small oak after one harvest.
+Setup, tests and the acceptance checklist are in the testing docs: [v0.1](../../docs/mods/adapting-farming/v0.1/testing.md) and [v0.2](../../docs/mods/adapting-farming/v0.2/testing.md), including the quick fruit tree test.

@@ -3,7 +3,7 @@
 A page that lays out marketing posters for the weapon and zombie mods. Every poster is 1600 × 2000.
 
 - **Weapon posters:** one for each weapon type, like "New High Tech Shotguns", plus one for explosives. Each shows the two High Tech weapons, and the Wasteland Relic in a card with a yellow border. The art comes from [weapon-poster-prompts.md](../drafts/wasteland-concepts/weapon-poster-prompts.md).
-- **Zombie posters:** for [New Zombie Types](../../docs/ideas/new-zombies.md). Each card has the zombie's art and a short description. Bosses have a red border. The art comes from [zombie-prompts.md](../drafts/wasteland-concepts/zombie-prompts.md).
+- **Zombie posters:** for [New Zombie Types](../../docs/mods/new-zombies/idea.md). Each card has the zombie's art and a short description. Bosses have a red border. The art comes from [zombie-prompts.md](../drafts/wasteland-concepts/zombie-prompts.md).
 
 | Zombie poster | Id | Zombies |
 | --- | --- | --- |

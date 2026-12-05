@@ -6,20 +6,18 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 
 | Mod | Status | Docs |
 | --- | --- | --- |
-| Adapting Farming | v0.1 released, v0.2 in progress | [idea](../ideas/farming.md), [roadmap](../roadmap/adapting-farming.md) *(not moved yet)* |
-| Expanded Cooking (requires Adapting Farming) | v0.2 in progress | [idea](../ideas/cooking.md), [roadmap](../roadmap/expanded-cooking.md) *(not moved yet)* |
-| High Tech Weapons | v0.1 testing | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), [v0.1 spec](high-tech-weapons/v0.1/spec.md), [v0.1 testing](high-tech-weapons/v0.1/testing.md) |
+| Adapting Farming | v0.1 released, v0.2 testing | [idea](adapting-farming/idea.md), [roadmap](adapting-farming/roadmap.md), v0.1 [spec](adapting-farming/v0.1/spec.md) and [testing](adapting-farming/v0.1/testing.md), v0.2 [spec](adapting-farming/v0.2/spec.md) and [testing](adapting-farming/v0.2/testing.md) |
+| Expanded Cooking (requires Adapting Farming) | v0.2 testing | [idea](expanded-cooking/idea.md), [roadmap](expanded-cooking/roadmap.md), v0.2 [spec](expanded-cooking/v0.2/spec.md) and [testing](expanded-cooking/v0.2/testing.md) |
+| High Tech Weapons | v0.1 testing | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), v0.1 [spec](high-tech-weapons/v0.1/spec.md) and [testing](high-tech-weapons/v0.1/testing.md) |
 | Wasteland Relics (requires High Tech Weapons) | Designing | [idea](wasteland-relics/idea.md) |
-| Return of the Throwing Spears | Idea | [idea](../ideas/throwing-spears.md) *(not moved yet)* |
-| Typed Storage Boxes | Idea | [idea](../ideas/typed-storage.md) *(not moved yet)* |
-| New Zombie Types | Designing | [idea](../ideas/new-zombies.md) *(not moved yet)* |
-| New Boss POIs | Idea | [idea](../ideas/boss-pois.md) *(not moved yet)* |
-| Vehicle Weapons | Idea | [idea](../ideas/vehicle-weapons.md) *(not moved yet)* |
-| Overhaul Mod | Idea | [idea](../ideas/overhaul.md) *(not moved yet)* |
+| Return of the Throwing Spears | Idea | [idea](throwing-spears/idea.md) |
+| Typed Storage Boxes | Idea | [idea](typed-storage/idea.md) |
+| New Zombie Types | Designing | [idea](new-zombies/idea.md) |
+| New Boss POIs | Idea | [idea](boss-pois/idea.md) |
+| Vehicle Weapons | Idea | [idea](vehicle-weapons/idea.md) |
+| Overhaul Mod | Idea | [idea](overhaul/idea.md) |
 
 **Mod statuses:** Idea → Designing → In progress → Testing → Released
-
-Mods marked *not moved yet* still use the old `docs/ideas` and `docs/roadmap` folders. They'll move to this structure next.
 
 ## Structure
 
@@ -38,7 +36,7 @@ docs/mods/
       testing.md
 ```
 
-A mod that's only an idea just has `idea.md`. The roadmap is added once the first version is planned, and each version gets its own folder once its spec is started.
+A mod that's only an idea just has `idea.md`. Until it has a roadmap, its idea can keep a rough phase plan and notes on the game systems it touches. The roadmap is added once the first version is planned, and each version gets its own folder once its spec is started. When the roadmap is added, the rough plan moves into it, and the game systems notes move into the first spec.
 
 ## Document types
 

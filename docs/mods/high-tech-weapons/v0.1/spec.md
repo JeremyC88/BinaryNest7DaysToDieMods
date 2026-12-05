@@ -644,7 +644,7 @@ Checked against the V3.4.0 (b10) game files.
 - **Vanilla tiers are uneven:** most melee weapons have T0, T1 and T3, so High Tech is their fourth tier. Most guns have T0 to T3, so it's their fifth.
 - **Copying vanilla items:** `Extends` copies properties but not `effect_group` or `stats`, so each weapon needs its full set of effects. Leave out `stats` in prototypes, so random bonuses don't affect the results.
 - **Batons stop at T2:** `meleeWpnBatonT3PlasmaBaton` is only an empty, commented-out entry. Balance the High Tech batons against the steel melee weapons, not against the Stun Baton.
-- **Armour is uncommon:** only four base zombies set their own armour: Utility Worker and Biker (20), Soldier (50) and Demolisher (60). Variants can inherit it. Insect and bee swarms have their own high resistance. Ignoring armour can be a bonus, but not a weapon's main strength. Being poor against armour isn't enough of a drawback. This will still be true with [New Zombie Types](../../../ideas/new-zombies.md), because Glassbacks will be uncommon.
+- **Armour is uncommon:** only four base zombies set their own armour: Utility Worker and Biker (20), Soldier (50) and Demolisher (60). Variants can inherit it. Insect and bee swarms have their own high resistance. Ignoring armour can be a bonus, but not a weapon's main strength. Being poor against armour isn't enough of a drawback. This will still be true with [New Zombie Types](../../new-zombies/idea.md), because Glassbacks will be uncommon.
 - **Explosives mostly focus on blast damage:** that's why most of ours do something different. These are base values, before perks and launcher quality.
 
 | Vanilla explosive | Enemy damage | Enemy blast radius | Block damage |

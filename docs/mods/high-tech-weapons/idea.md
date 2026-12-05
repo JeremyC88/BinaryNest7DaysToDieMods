@@ -24,7 +24,7 @@ There are 12 weapon types and 24 High Tech weapons, plus 7 grenades, mines and c
 - **Tier name:** High Tech is the tier above steel. Items use T4 in their internal names.
 - **Vanilla tiers are uneven:** most melee weapons have T0, T1 and T3, so High Tech is their fourth tier. Most guns have T0 to T3, so it's their fifth.
 - **Batons stop at T2:** vanilla has no T3 baton. Balance the High Tech batons against the steel melee weapons, not against the Stun Baton.
-- **Armour is uncommon:** only a few zombies have their own armour. Ignoring armour can be a bonus, but not a weapon's main strength. Being poor against armour isn't enough of a drawback. This will still be true with [New Zombie Types](../../ideas/new-zombies.md), because Glassbacks will be uncommon.
+- **Armour is uncommon:** only a few zombies have their own armour. Ignoring armour can be a bonus, but not a weapon's main strength. Being poor against armour isn't enough of a drawback. This will still be true with [New Zombie Types](../new-zombies/idea.md), because Glassbacks will be uncommon.
 - **Explosives mostly focus on blast damage:** that's why most of ours do something different.
 - **Vanilla stays the same:** vanilla skill limits, recipes, unlocks and weapon books keep working as before.
 
@@ -43,7 +43,7 @@ Trinitite is real glass formed by the first nuclear test. Having two raw materia
 
 ## Prototype Bench
 
-The new crafting station. It's crafted at the workbench using a small amount of both raw materials, so players need to visit the wasteland first. It's upgraded with tool add-ons, like the [Expanded Cooking](../../ideas/cooking.md) stations. The bench and add-ons unlock one at a time through Prototype Engineering:
+The new crafting station. It's crafted at the workbench using a small amount of both raw materials, so players need to visit the wasteland first. It's upgraded with tool add-ons, like the [Expanded Cooking](../expanded-cooking/idea.md) stations. The bench and add-ons unlock one at a time through Prototype Engineering:
 
 | Bench or add-on | Used for |
 | --- | --- |
@@ -159,7 +159,7 @@ These are used up, so players can carry several kinds and choose the right one f
 
 **Laser Sword:** make it look like a converted industrial cutter with a short, flat beam, not a lightsaber. Use existing item wear for its power cost, so it doesn't need a battery system. It can't cause bleeding, but keeps its other Blades perk bonuses.
 
-**Spears:** both use normal melee attacks. Throwing belongs to [Return of the Throwing Spears](../../ideas/throwing-spears.md). Vanilla spear power attacks already pierce one enemy with the Penetrating Shaft book. The Rail Lance pierces more and doesn't need the book. Decide whether the book adds to this.
+**Spears:** both use normal melee attacks. Throwing belongs to [Return of the Throwing Spears](../throwing-spears/idea.md). Vanilla spear power attacks already pierce one enemy with the Penetrating Shaft book. The Rail Lance pierces more and doesn't need the book. Decide whether the book adds to this.
 
 **Gyro Bat and Overload Rod:** the Gyro Bat's bonus carries over between enemies. The Overload Rod's charge stays on one target.
 
@@ -173,7 +173,7 @@ These are used up, so players can carry several kinds and choose the right one f
 
 ### Effects on special zombies
 
-These effects help against the special zombies in [New Zombie Types](../../ideas/new-zombies.md), and give players in a group different roles. They work as extras, so every weapon must still be worth using without that mod.
+These effects help against the special zombies in [New Zombie Types](../new-zombies/idea.md), and give players in a group different roles. They work as extras, so every weapon must still be worth using without that mod.
 
 | Effect | Used by | What it does | Best against |
 | --- | --- | --- | --- |
@@ -223,7 +223,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 
 - **`BinaryNest_Weapons`:** this mod.
 - **`BinaryNest_Weapons_Relics`:** the [Wasteland Relics](../wasteland-relics/idea.md) add-on. It requires this mod, and its name makes it load afterwards. This is the same setup as Farming and Cooking.
-- **`BinaryNest_Zombies`:** [New Zombie Types](../../ideas/new-zombies.md), a separate mod. It works with this mod, but neither needs the other.
+- **`BinaryNest_Zombies`:** [New Zombie Types](../new-zombies/idea.md), a separate mod. It works with this mod, but neither needs the other.
 
 ## Open questions
 

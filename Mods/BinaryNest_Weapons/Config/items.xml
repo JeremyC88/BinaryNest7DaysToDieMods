@@ -3,7 +3,7 @@
 		Phase 2: the first complete path (materials, Prototype Bench, Prototype Engineering,
 		both rifles and both blades), plus the Phase 1 prototypes that aren't finished yet
 		(Volley Crossbow, Siren Grenade, Arc Mine). See README.md for the tests,
-		docs/ideas/high-tech-weapons.md for the design and docs/roadmap/high-tech-weapons.md
+		docs/mods/high-tech-weapons/idea.md for the design and docs/mods/high-tech-weapons/v0.1/spec.md
 		for the Phase 2 spec.
 
 		- Extends copies an item's properties, including Action0, Action1 and Explosion, and

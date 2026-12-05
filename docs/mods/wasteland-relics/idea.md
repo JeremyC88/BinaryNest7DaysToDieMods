@@ -23,7 +23,7 @@ The final weapon tier, above [High Tech](../high-tech-weapons/idea.md). There's 
 
 **Relic building** is the last [Prototype Engineering](../high-tech-weapons/v0.1/spec.md#prototype-engineering) unlock. It comes after the bench and its add-ons, at level 35, and unlocks every Wasteland Relic recipe. This mod raises the skill's maximum from 25 to 35. Players can collect fragments before then.
 
-Unlike High Tech weapons, finished Wasteland Relics don't drop as loot, and traders don't sell them, their fragments or their relics. [Boss POIs](../../ideas/boss-pois.md) can become a source later, but this mod doesn't have to wait for them.
+Unlike High Tech weapons, finished Wasteland Relics don't drop as loot, and traders don't sell them, their fragments or their relics. [Boss POIs](../boss-pois/idea.md) can become a source later, but this mod doesn't have to wait for them.
 
 ## Balance rules
 
@@ -66,7 +66,7 @@ Notes:
 - **Final Notice:** the extra explosions can't set off more, so one kill can't clear a whole horde or cause lag. Like the other launchers, its rockets and extra explosions should do very little block damage. Two things need testing:
   - **Extra explosions:** vanilla only uses the `Explode` action in a Twitch effect. Test where the blast happens, how the chain limit works, who gets XP and how it works in multiplayer.
   - **Drawback:** vanilla only uses `ExplosionIncomingDamage` to reduce blast damage, so test whether it can increase it.
-- **Spear that returns when thrown:** this idea stays with [Return of the Throwing Spears](../../ideas/throwing-spears.md), because it depends on throwing working first.
+- **Spear that returns when thrown:** this idea stays with [Return of the Throwing Spears](../throwing-spears/idea.md), because it depends on throwing working first.
 
 More ability ideas for later weapons or changes:
 
@@ -91,8 +91,8 @@ Robotics are out of scope for now, the same as in High Tech Weapons. Grenades, m
 - `item_modifiers.xml`: built-in mods that can't be removed, if an ability needs them.
 - `buffs.xml`: triggered effects (on kill, on hit, while held).
 - `loot.xml`: fragments and very rare Complete Relics in tough wasteland POIs. Use the same biome requirement as High Tech materials for these POI drops.
-- **Boss drops:** later, bosses from [New Zombie Types](../../ideas/new-zombies.md#working-with-the-weapon-mods) can drop fragments. That mod loads after this one and adds the drops to its own loot only when this mod is installed, so this mod doesn't need to change its bosses.
-- `quests.xml`: possibly guaranteed fragments from [Boss POIs](../../ideas/boss-pois.md) later.
+- **Boss drops:** later, bosses from [New Zombie Types](../new-zombies/idea.md#working-with-the-weapon-mods) can drop fragments. That mod loads after this one and adds the drops to its own loot only when this mod is installed, so this mod doesn't need to change its bosses.
+- `quests.xml`: possibly guaranteed fragments from [Boss POIs](../boss-pois/idea.md) later.
 - `Localization.csv`: names, descriptions and flavour text.
 - **Assets:** a unique tint, effect and icon, so each weapon can be recognised at a glance. Custom models can come later.
 

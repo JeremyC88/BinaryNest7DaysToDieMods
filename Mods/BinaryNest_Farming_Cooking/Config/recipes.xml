@@ -1,6 +1,6 @@
 <configs>
 	<!--
-		All recipes from the Expanded Cooking v0.2 spec (docs/roadmap/expanded-cooking.md).
+		All recipes from the Expanded Cooking v0.2 spec (docs/mods/expanded-cooking/v0.2/spec.md).
 		Every recipe is "learnable" and is unlocked by an Expanded Cooking or Workstations skill level in
 		progression.xml, except Milk, which the Plant-Based Dairy book unlocks.
 

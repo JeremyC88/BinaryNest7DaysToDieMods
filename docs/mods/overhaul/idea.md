@@ -24,7 +24,7 @@ Not fully defined yet. To start with, this is a combined pack of every BinaryNes
 ## How it could work
 
 - **Option A, mod list:** the overhaul is just a documented list of modlets, plus a script that copies them into the game's `Mods` folder.
-- **Option B, glue modlet:** a small `BinaryNest_zz_NestPack` modlet that loads after the other BinaryNest mods (see [Load order](#load-order)). It contains only the patches needed to link the mods together, such as boss POIs using boss zombies. Don't add relic drops here, because [New Zombie Types](new-zombies.md#working-with-the-weapon-mods) adds them when Wasteland Relics is installed.
+- **Option B, glue modlet:** a small `BinaryNest_zz_NestPack` modlet that loads after the other BinaryNest mods (see [Load order](#load-order)). It contains only the patches needed to link the mods together, such as boss POIs using boss zombies. Don't add relic drops here, because [New Zombie Types](../new-zombies/idea.md#working-with-the-weapon-mods) adds them when Wasteland Relics is installed.
 - **Option C, merged mod:** combine everything into one mod for release.
 
 The likely path is to start with A and B and only consider C when releasing.

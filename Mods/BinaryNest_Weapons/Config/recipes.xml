@@ -1,7 +1,7 @@
 <configs>
 	<!--
 		Phase 2 recipes. Quantities are starting values for playtesting. See the Recipes
-		section of docs/roadmap/high-tech-weapons.md.
+		section of docs/mods/high-tech-weapons/v0.1/spec.md.
 
 		- Prototype Engineering unlocks the bench, add-ons, Trinitite Alloy, Power Cores and
 		  Trinitite Slugs. The High Tech weapon skills unlock the weapons and set quality.

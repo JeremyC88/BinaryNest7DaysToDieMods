@@ -1,10 +1,12 @@
-# Expanded Cooking v0.2 Spec
+# Expanded Cooking v0.2: Spec
 
-Expanded Cooking v0.2 turns the [Adapting Farming](adapting-farming.md) crops into a full set of ingredients, meals and drinks. It adds **two new stations, each upgraded with tool add-ons**, rather than one station per job. It needs Adapting Farming v0.1 (carrot, wheat) and v0.2 (tomato, apple, coconut, forest forage).
+Exact requirements for v0.2 of [Expanded Cooking](../idea.md), its first version. The [roadmap](../roadmap.md) has the version's status and task checklist, and the [testing doc](testing.md) has the tests.
+
+Expanded Cooking v0.2 turns the [Adapting Farming](../../adapting-farming/idea.md) crops into a full set of ingredients, meals and drinks. It adds **two new stations, each upgraded with tool add-ons**, rather than one station per job. It needs Adapting Farming v0.1 (carrot, wheat) and v0.2 (tomato, apple, coconut, forest forage).
 
 All quantities are starting values for playtesting.
 
-**Status:** in progress. The XML, custom models and matching inventory icons are in [`Mods/BinaryNest_Farming_Cooking`](../../Mods/BinaryNest_Farming_Cooking/README.md). The asset bundle passed Unity validation and a local dedicated server boot. Client playtesting is pending.
+**Status:** testing. The XML, custom models and matching inventory icons are in [`Mods/BinaryNest_Farming_Cooking`](../../../../Mods/BinaryNest_Farming_Cooking/README.md). The asset bundle passed Unity validation and a local dedicated server boot. Client playtesting is pending.
 
 ## Stations
 
@@ -213,7 +215,7 @@ The stations and their tool add-ons unlock through the **Workstations skill** (`
 4. **Unlocks:** add the foods to the Expanded Cooking skill, and the stations and tools to the Workstations skill, at the levels in [Unlocks](#unlocks), and set up the tool loot and trader entries in [Getting the tool add-ons](#getting-the-tool-add-ons).
 5. Localization and icons for every new item, block and tool.
 
-The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farming` (see [the idea page](../ideas/cooking.md#dependency-on-adapting-farming)).
+The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farming` (see [the idea page](../idea.md#dependency-on-adapting-farming)).
 
 ### Implementation notes
 
@@ -223,23 +225,6 @@ The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farmin
 - **The recipe book** works like vanilla mod schematics: reading it sets a `foodMilk` cvar, which unlocks the Milk recipe.
 - **`items.xml` is generated** by `tools/gen-cooking-items.ps1` from tables of food values, icons and bases.
 - **Food values** are first guesses in the [meal tiers](#meal-tiers), for example 40 food and 15 health for a burger, and 60 food, 25 health and 15 stamina for Lasagne. They're in the generator tables.
-
-## Acceptance checklist
-
-- [ ] Build a Food Prep Station and make Dough, Mayonnaise and a sandwich with no tools in it.
-- [ ] Recipes that need a tool are hidden or locked until that tool is in the station: Mortar and Pestle → Flour, Pasta Maker → Pasta, Fruit Press → Oil and juices, Fermenting Crock → Vinegar and Cheese.
-- [ ] Build an Oven, fuel it, and bake Bread with the Baking Tray and a Margherita Pizza with the Pizza Stone.
-- [ ] Go from harvested wheat to Bread: Wheat → Flour → Dough → Bread.
-- [ ] Make Pasta both ways (with water and with egg).
-- [ ] Press Coconut Oil before finding the book, and check that Coconut Oil → Milk is locked.
-- [ ] Read the recipe book and check that Coconut Oil → Milk unlocks.
-- [ ] Looted Milk, bought Milk and coconut Milk all work in Cheese and the dairy meals.
-- [ ] Find Baked Beans in loot and at traders, and make Beans on Toast.
-- [ ] Make Chicken Meat from a coop chicken and use it in a sandwich and a pizza.
-- [ ] Make and eat every food and drink, and check the values are applied.
-- [ ] Each Home Cooking Weekly raises both Food and Expanded Cooking. Each food stays locked until its Expanded Cooking level, and each station and tool until its Forge Ahead level (spot-check Expanded Cooking 4, 12, 26 and 51, and Forge Ahead 6, 12 and 40).
-- [ ] Before Forge Ahead level 40, the Pasta Maker and Fruit Press can be found in kitchen loot and bought from traders, but not crafted.
-- [ ] No XML errors or missing item references in the log, with Adapting Farming v0.2 installed.
 
 ## Decisions
 
@@ -252,3 +237,16 @@ The modlet is `BinaryNest_Farming_Cooking`, so it loads after `BinaryNest_Farmin
 - Is 2 Coconuts per Coconut Oil and 2 Milk per Cheese about right, given how often Cheese shows up? (Settle in playtesting.)
 - Final name for the "Plant-Based Dairy" recipe book.
 - **Station windows need an in-game check.** A dedicated server doesn't load the UI, so the boot test couldn't prove the tool windows open correctly.
+
+## Game systems involved
+
+- `blocks.xml`: new workstation blocks using the `Workstation` class, with fuel, tool and output slots.
+- `xui.xml` / XUi windows: the crafting window for each new station. These can usually reuse or copy the campfire or forge window layouts.
+- `recipes.xml`: new recipes using `craft_area` (which station) and `craft_tool` (which tool), and changes to some vanilla food recipes.
+- `items.xml`: ingredients (flour, dough), meals, drinks, and station tools.
+- `buffs.xml`: food and drink buffs.
+- `progression.xml`: how stations and recipes unlock (the Master Chef perk and the Home Cooking Weekly magazines in recent versions).
+- `loot.xml` / `traders.xml`: finding or buying station parts, recipes and tools.
+- `Localization.txt`: names and descriptions.
+- **Assets:** vanilla models can stand in for stations at first (the oven could reuse a kitchen stove model). Icons for new foods would go in `UIAtlases/`.
+

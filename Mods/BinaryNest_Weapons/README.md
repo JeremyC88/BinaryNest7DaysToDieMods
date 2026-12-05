@@ -77,7 +77,7 @@ High Tech Explosives unlocks these between its launcher quality levels. They're 
 | 28 | **Caustic Charge** | `thrownChargeT4Caustic` | Poisons everything in 4 m for 10 seconds, and stops radiated healing |
 | 36 | **Breaching Charge** | `thrownChargeT4Breaching` | 1,500 block damage in 1.5 m |
 
-**Crack, Disrupt and Anchor** don't do anything on their own yet. They're for the special zombies in [New Zombie Types](../../docs/ideas/new-zombies.md), which will check for them by name.
+**Crack, Disrupt and Anchor** don't do anything on their own yet. They're for the special zombies in [New Zombie Types](../../docs/mods/new-zombies/idea.md), which will check for them by name.
 
 ## Files
 

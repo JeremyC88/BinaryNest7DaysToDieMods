@@ -8,16 +8,16 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 
 | Mod | Summary | Docs |
 | --- | --- | --- |
-| Adapting Farming | New crops (carrots, wheat) and fruit trees (apple, coconut, cocoa), plus possible changes to how farming works | [farming.md](docs/ideas/farming.md), [roadmap](docs/roadmap/adapting-farming.md) |
-| Expanded Cooking | Add-on to Adapting Farming: new recipes, a Food Preparation Station and an Oven, each upgraded with tool add-ons. Requires Adapting Farming | [cooking.md](docs/ideas/cooking.md), [roadmap](docs/roadmap/expanded-cooking.md) |
+| Adapting Farming | New crops (carrots, wheat) and fruit trees (apple, coconut, cocoa), plus possible changes to how farming works | [idea](docs/mods/adapting-farming/idea.md), [roadmap](docs/mods/adapting-farming/roadmap.md), [mod](Mods/BinaryNest_Farming/README.md) |
+| Expanded Cooking | Add-on to Adapting Farming: new recipes, a Food Preparation Station and an Oven, each upgraded with tool add-ons. Requires Adapting Farming | [idea](docs/mods/expanded-cooking/idea.md), [roadmap](docs/mods/expanded-cooking/roadmap.md), [mod](Mods/BinaryNest_Farming_Cooking/README.md) |
 | High Tech Weapons | A weapon tier above steel, made from wasteland materials at a new crafting station, with two weapons to choose from for each type, plus new grenades, mines and charges. New High Tech skills still use the vanilla weapon books | [idea](docs/mods/high-tech-weapons/idea.md), [roadmap](docs/mods/high-tech-weapons/roadmap.md), [v0.1 spec](docs/mods/high-tech-weapons/v0.1/spec.md), [v0.1 testing](docs/mods/high-tech-weapons/v0.1/testing.md), [mod](Mods/BinaryNest_Weapons/README.md) |
 | Wasteland Relics | Add-on to High Tech Weapons: one-of-a-kind weapons with special abilities, covering every High Tech weapon type and crafted from relic fragments. Requires High Tech Weapons | [idea](docs/mods/wasteland-relics/idea.md) |
-| Return of the Throwing Spears | New stone, iron and steel throwing spears: melee on the primary attack, a throw on the power attack, and they can be picked back up like arrows | [throwing-spears.md](docs/ideas/throwing-spears.md) |
-| Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [typed-storage.md](docs/ideas/typed-storage.md) |
-| New Zombie Types | A new Fused tier above Infernal, special zombies that different weapons work better against, and bosses. Entirely new enemy types come later | [new-zombies.md](docs/ideas/new-zombies.md) |
-| New Boss POIs | Endgame POIs bigger and harder than Tier 5 | [boss-pois.md](docs/ideas/boss-pois.md) |
-| Vehicle Weapons | Drive-bys (passengers firing handheld guns) and vehicles with mounted guns. Needs C# | [vehicle-weapons.md](docs/ideas/vehicle-weapons.md) |
-| Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [overhaul.md](docs/ideas/overhaul.md) |
+| Return of the Throwing Spears | New stone, iron and steel throwing spears: melee on the primary attack, a throw on the power attack, and they can be picked back up like arrows | [idea](docs/mods/throwing-spears/idea.md) |
+| Typed Storage Boxes | Set a storage box to a type (Food, Construction, Books...); items that don't match are highlighted with a warning. Custom types later | [idea](docs/mods/typed-storage/idea.md) |
+| New Zombie Types | A new Fused tier above Infernal, special zombies that different weapons work better against, and bosses. Entirely new enemy types come later | [idea](docs/mods/new-zombies/idea.md) |
+| New Boss POIs | Endgame POIs bigger and harder than Tier 5 | [idea](docs/mods/boss-pois/idea.md) |
+| Vehicle Weapons | Drive-bys (passengers firing handheld guns) and vehicles with mounted guns. Needs C# | [idea](docs/mods/vehicle-weapons/idea.md) |
+| Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [idea](docs/mods/overhaul/idea.md) |
 
 ## Repository layout
 
@@ -26,9 +26,7 @@ BinaryNest7DaysToDieMods/
 ├── README.md          # This file
 ├── docs/
 │   ├── guides/        # How-to guides (C# modding, art)
-│   ├── mods/          # One folder per mod: idea, roadmap, and a spec and testing doc per version
-│   ├── ideas/         # Older design notes, moving to mods/
-│   └── roadmap/       # Older roadmaps, moving to mods/
+│   └── mods/          # One folder per mod: idea, roadmap, and a spec and testing doc per version
 ├── Mods/              # One folder per modlet
 ├── tools/             # Helper scripts (deploying mods to a game install)
 └── unity/

@@ -1,8 +1,10 @@
-# Expanded Cooking
+# Expanded Cooking: Idea
 
-**Status:** Idea
+**Status:** v0.2 testing. See the [roadmap](roadmap.md) for what each version adds.
 
-**Requires:** [Adapting Farming](farming.md)
+**Requires:** [Adapting Farming](../adapting-farming/idea.md)
+
+This page describes what the mod is for and what it adds. It changes as the mod grows. Exact values are in each version's spec, such as the [v0.2 spec](v0.2/spec.md).
 
 ## Summary
 
@@ -31,7 +33,7 @@ There's no strict "requires" setting in a modlet, so the dependency is handled t
 
 ## Cooking stations
 
-**Decided in v0.2:** a few grouped stations, each upgraded with tool add-ons, rather than one block per job. Vanilla already does this with the cooking pot and grill in the campfire. The [v0.2 spec](../roadmap/expanded-cooking.md#stations) has the details.
+**Decided in v0.2:** a few grouped stations, each upgraded with tool add-ons, rather than one block per job. Vanilla already does this with the cooking pot and grill in the campfire. The [v0.2 spec](v0.2/spec.md#stations) has the details.
 
 | Station | Used for | Tool add-ons |
 | --- | --- | --- |
@@ -59,28 +61,6 @@ Ideas for meal tiers:
 - **Tier 1, snacks** (campfire): small food and water gain, short buffs.
 - **Tier 2, meals** (oven or smoker): bigger food gain, a single buff such as stamina regen, warmth or carry weight.
 - **Tier 3, feasts** (oven plus several ingredients): large food gain and several long-lasting buffs. Rare ingredients from trees.
-
-## Game systems involved
-
-- `blocks.xml`: new workstation blocks using the `Workstation` class, with fuel, tool and output slots.
-- `xui.xml` / XUi windows: the crafting window for each new station. These can usually reuse or copy the campfire or forge window layouts.
-- `recipes.xml`: new recipes using `craft_area` (which station) and `craft_tool` (which tool), and changes to some vanilla food recipes.
-- `items.xml`: ingredients (flour, dough), meals, drinks, and station tools.
-- `buffs.xml`: food and drink buffs.
-- `progression.xml`: how stations and recipes unlock (the Master Chef perk and the Home Cooking Weekly magazines in recent versions).
-- `loot.xml` / `traders.xml`: finding or buying station parts, recipes and tools.
-- `Localization.txt`: names and descriptions.
-- **Assets:** vanilla models can stand in for stations at first (the oven could reuse a kitchen stove model). Icons for new foods would go in `UIAtlases/`.
-
-## Plan
-
-The [v0.2 spec](../roadmap/expanded-cooking.md) covers the stations, every ingredient, meal and drink recipe, and the coconut milk recipe book.
-
-1. **Phase 1 (v0.2), stations and recipes:** the Food Preparation Station and Oven with their tool add-ons, all ingredients, and the full set of meals and drinks.
-2. **Phase 2, more add-ons:** smoking, brewing and other jobs as new tool add-ons for the existing stations.
-3. **Phase 3, buffs:** food buffs for the feast tier.
-4. **Phase 4, balance:** balance food values and buffs across the tiers.
-5. **Phase 5, polish:** custom models and icons, and unlocks through progression.
 
 ## Open questions
 

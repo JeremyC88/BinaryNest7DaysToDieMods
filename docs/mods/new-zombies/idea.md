@@ -2,11 +2,11 @@
 
 **Status:** Designing
 
-**Works with:** [High Tech Weapons](../mods/high-tech-weapons/idea.md) and [Wasteland Relics](../mods/wasteland-relics/idea.md), but doesn't need either
+**Works with:** [High Tech Weapons](../high-tech-weapons/idea.md) and [Wasteland Relics](../wasteland-relics/idea.md), but doesn't need either
 
 ## Summary
 
-Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosses with their own abilities. Different weapons work better against different zombies, especially [High Tech Weapons](../mods/high-tech-weapons/idea.md). The first zombies use XML and vanilla models. Entirely new enemy types come later.
+Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosses with their own abilities. Different weapons work better against different zombies, especially [High Tech Weapons](../high-tech-weapons/idea.md). The first zombies use XML and vanilla models. Entirely new enemy types come later.
 
 ## Goals
 
@@ -15,7 +15,7 @@ Adds **Fused**, a new zombie tier above Infernal, then special zombies and bosse
 - Reward players for choosing the right weapon, without making them need one particular weapon.
 - Give each High Tech weapon at least one zombie it's a strong choice against.
 - Give groups a reason to use different weapons together.
-- Add bosses that are worth fighting. When Wasteland Relics is installed, they can drop relic fragments for [Wasteland Relics](../mods/wasteland-relics/idea.md).
+- Add bosses that are worth fighting. When Wasteland Relics is installed, they can drop relic fragments for [Wasteland Relics](../wasteland-relics/idea.md).
 
 ## How it fits with vanilla
 
@@ -58,7 +58,7 @@ They start in the wasteland, then join late-game blood moons.
 These use changed vanilla zombies and XML, with no C#. Names are working names. All of them need testing.
 
 - **⚠** = needs a prototype before we commit to it.
-- **★** = uses a [High Tech weapon effect](../mods/high-tech-weapons/idea.md#effects-on-special-zombies).
+- **★** = uses a [High Tech weapon effect](../high-tech-weapons/idea.md#effects-on-special-zombies).
 
 | Zombie | Ability | Strong High Tech choices | Weak High Tech choices | Vanilla options |
 | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Start with changed vanilla models in Phase 1d. Bosses are rare and guarantee goo
 | **The Matriarch** ⚠ | Calls waves of Skitters. Clear the groups while still damaging her. Spawning Skitters may need more than XML. |
 | **The Warden** ⚠ | Strengthens nearby zombies and shocks melee attackers. Disrupt it, or fight from range. |
 
-Each can drop relic fragments when Wasteland Relics is installed. Build the Monolith first, because it uses the shell from Phase 1. The bosses can also be used in [Boss POIs](boss-pois.md).
+Each can drop relic fragments when Wasteland Relics is installed. Build the Monolith first, because it uses the shell from Phase 1. The bosses can also be used in [Boss POIs](../boss-pois/idea.md).
 
 ## Phase 2: new enemy types
 
@@ -172,7 +172,7 @@ This mod must work on its own, with High Tech Weapons, and with both weapon mods
 1. **Phase 1a, first prototypes:** make Glassback, Knitter and Skitters, and spawn them with the debug menu. Test resistances, blocked healing and group fights. Test vanilla weapons first, then each matching High Tech weapon once it's built. Prototype Livewire, Shepherd, Hollow and Listener early too, and change any that don't work.
 2. **Phase 1b, spawns:** make one Fused zombie. Add it and the first working specials to wasteland and late-game spawn groups. Test difficulty, performance and base damage in normal play and on blood moons.
 3. **Phase 1c, full set:** add the rest of the Fused tier and the remaining Phase 1 specials, then test the mixed groups.
-4. **Phase 1d, bosses:** make the Monolith, then the Warden and the Matriarch if their prototypes work. Use them in [Boss POIs](boss-pois.md) and add the optional relic drops once Wasteland Relics has fragments.
+4. **Phase 1d, bosses:** make the Monolith, then the Warden and the Matriarch if their prototypes work. Use them in [Boss POIs](../boss-pois/idea.md) and add the optional relic drops once Wasteland Relics has fragments.
 5. **Phase 2, new enemy types:** test the Splitter's game event first, then choose between the Shieldbearer and the Burrower.
 
 ## Open questions
