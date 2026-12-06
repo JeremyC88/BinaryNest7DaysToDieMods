@@ -524,6 +524,46 @@
 			</effect_group>
 		</item>
 
+		<!-- ========================= TRINITITE GRENADE SHELL ========================= -->
+		<!--
+			The FBI Tactical Shotgun's grenade round. A loaded round's effects are applied to the gun
+			(ItemValue.ModifyValue), and the gun's events are passed to it (ItemValue.FireEvent).
+			The round's effects come first and the gun's after, so the gun's base_set values win. That's
+			why the magazine and range use perc_add here:
+			- MagazineSize perc_add -.75: the gun's 4 becomes 1.
+			- MaxRange perc_add 1 and DamageFalloffRange perc_add 4: the gun's 20 m and 8 m become 40 m.
+			- DegradationPerUse perc_add 1: twice the wear. Normal shells keep the normal rate.
+			The blast uses onSelfDamagedOther, which always has the zombie that was hit as "other".
+			onSelfPrimaryActionRayHit can keep a zombie from an earlier hit when the shell hits a block.
+			Misses don't explode. The blast is credited to the zombie that was hit.
+		-->
+		<item name="ammoTrinititeGrenadeShell">
+			<property name="Extends" value="ammoShotgunSlug"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Tags" value="ammo,shotgun,ammoShells,ammoTrinititeGrenadeShell"/>
+			<property name="DescriptionKey" value="ammoTrinititeGrenadeShellDesc"/>
+			<property name="UnlockedBy" value="craftingPrototype"/>
+			<property name="CustomIcon" value="ammoShotgunSlug"/>
+			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="Stacknumber" value="20"/>
+			<property name="EconomicValue" value="90"/>
+			<property name="SellableToTrader" value="false"/>
+
+			<effect_group name="ammoTrinititeGrenadeShell" tiered="false">
+				<passive_effect name="EntityDamage" operation="base_set" value="30"/>
+				<passive_effect name="BlockDamage" operation="base_set" value="10"/>
+				<passive_effect name="RoundRayCount" operation="base_set" value="1"/>
+				<passive_effect name="EntityPenetrationCount" operation="base_set" value="0"/>
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="1.5"/>
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="1.5"/>
+				<passive_effect name="MaxRange" operation="perc_add" value="1"/>
+				<passive_effect name="DamageFalloffRange" operation="perc_add" value="4"/>
+				<passive_effect name="MagazineSize" operation="perc_add" value="-.75"/>
+				<passive_effect name="DegradationPerUse" operation="perc_add" value="1"/>
+				<triggered_effect trigger="onSelfDamagedOther" action="Explode" target="other" entity_damage="300" entity_radius="3" block_damage="10" block_radius="2" blast_power="75"/>
+			</effect_group>
+		</item>
+
 		<!-- ========================= JUDGEMENT ========================= -->
 		<!--
 			One massive shot for tough targets at medium range. Drawbacks: one round, about a
@@ -1845,7 +1885,7 @@
 				<passive_effect name="WeaponHandling" operation="base_set" value="1.7" tags="perkBoomstick" />
 				<passive_effect name="DegradationMax" operation="base_set" value="700,1100" tier="1,6" tags="perkBoomstick" />
 				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBoomstick" />
-				<display_value name="dStatStunEffect" value="4" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<display_value name="dStatStunEffect" value="4" /></effect_group>
 			<effect_group name="Scorcher: burn" tiered="false">
 		<requirement name="CVarCompare" cvar="_underwater" operation="LT" value=".93" />
 		<requirement name="RandomRoll" seed_type="Random" target="self" min_max="0,100" operation="LTE" value="20" />
@@ -1857,28 +1897,33 @@
 		<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffRadiatedRegenBlock30" />
 		<display_value name="dRegenerationBlocker" value="30" />
 	</effect_group></item>
-		<!-- ========================= gunShotgunT4ConcussionCannon ========================= -->
-		<!-- Based on gunShotgunT1DoubleBarrel. Emergencies: two blasts that knock down enemies within 8 m. Drawbacks: damage drops off after about 8 m, and a slow reload. -->
-		<item name="gunShotgunT4ConcussionCannon">
-			<property name="Extends" value="gunShotgunT1DoubleBarrel" param1="UnlockedBy" />
-			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunShotgunT4ConcussionCannon"/>
-			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,dBarrel,barrelAttachments,sideAttachments,stock,bottomAttachments,attStrength,perkBoomstick,canHaveCosmetic,attachmentsIncluded,shotgunSkill" />
+		<!-- ========================= gunShotgunT4FBITacticalShotgun ========================= -->
+		<!-- Based on gunShotgunT2PumpShotgun (Ekalb's idea). Emergencies: 4 shells that knock down enemies within 8 m, and a grenade barrel that fires one Trinitite Grenade Shell at a time. Drawbacks: damage drops off after about 8 m, a slow reload, and grenade shells wear it out twice as fast.
+			- No modGunShotgunTubeExtenderMagazine or magazine tags, so no magazine mods fit: the grenade shell's limit of 1 relies on the magazine staying at 4.
+			- No stats block, so random stats can't raise the magazine either. -->
+		<item name="gunShotgunT4FBITacticalShotgun">
+			<property name="Extends" value="gunShotgunT2PumpShotgun" param1="UnlockedBy" />
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?gunShotgunT4FBITacticalShotgun"/>
+			<property name="Tags" value="T4,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shotgun,shortRange,barrelAttachments,sideAttachments,smallTopAttachments,noScopes,stock,bottomAttachments,attStrength,perkBoomstick,attachmentsIncluded,canHaveCosmetic,shotgunSkill" />
 			<property name="CreativeMode" value="Player" />
-			<property name="PreviousTechItem" value="gunShotgunT1DoubleBarrel" />
-			<property name="DescriptionKey" value="gunShotgunT4ConcussionCannonDesc" />
+			<property name="PreviousTechItem" value="gunShotgunT2PumpShotgun" />
+			<property name="DescriptionKey" value="gunShotgunT4FBITacticalShotgunDesc" />
 			<property name="UnlockedBy" value="craftingHighTechShotguns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
 			<property name="TintColor" value="255,170,60" />
-			<effect_group name="gunShotgunT1DoubleBarrel">
-				<passive_effect name="RoundsPerMinute" operation="base_set" value="1" tags="perkBoomstick" />
+			<property class="Action0">
+				<property name="Magazine_items" value="ammoShotgunShell,ammoShotgunSlug,ammoShotgunBreachingSlug,ammoTrinititeGrenadeShell" />
+			</property>
+			<effect_group name="gunShotgunT2PumpShotgun">
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="60" tags="perkBoomstick" />
 				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkBoomstick" />
-				<passive_effect name="MagazineSize" operation="base_set" value="2" tags="perkBoomstick" />
-				<passive_effect name="ModSlots" operation="base_set" value="2,2,2,3,3,4" tier="1,2,3,4,5,6" />
+				<passive_effect name="MagazineSize" operation="base_set" value="4" tags="perkBoomstick" /> <!-- High Tech: MagazineSize was 8, to limit knockdowns in a row -->
+				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value="1" tags="perkBoomstick" />
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
 				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
 				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />
-				<passive_effect name="EntityDamage" operation="base_add" value="6" tags="perkBoomstick" />
-				<!-- High Tech: EntityDamage was 1 -->
+				<passive_effect name="EntityDamage" operation="base_add" value="10" tags="perkBoomstick" /> <!-- High Tech: EntityDamage was 5 -->
 				<passive_effect name="EntityDamage" operation="perc_add" value=".05,.25" tier="2,6" tags="perkBoomstick" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="-.08,.08" tags="perkBoomstick" />
 				<passive_effect name="BlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkBoomstick" />
@@ -1889,17 +1934,18 @@
 				<passive_effect name="KickDegreesHorizontalMax" operation="base_set" value="2.5" tags="perkBoomstick" />
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2" tags="perkBoomstick" />
 				<passive_effect name="WeaponHandling" operation="base_set" value="1.7" tags="perkBoomstick" />
-				<passive_effect name="DegradationMax" operation="base_set" value="200,400" tier="1,6" tags="perkBoomstick" />
+				<passive_effect name="DegradationMax" operation="base_set" value="400,700" tier="1,6" tags="perkBoomstick" />
 				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkBoomstick" />
 				<display_value name="dStatStunEffect" value="4" />
 				<passive_effect name="DamageFalloffRange" operation="base_set" value="8" tags="perkBoomstick" /> <!-- High Tech: short range -->
-	<passive_effect name="MaxRange" operation="base_set" value="20" tags="perkBoomstick" />
-	<passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="-.4" tags="perkBoomstick" /> <!-- High Tech: slow reload --></effect_group>
-			<effect_group name="Concussion Cannon: knockdown" tiered="false">
-		<triggered_effect trigger="onSelfDamagedOther" action="Ragdoll" target="other" duration="1.5" force="150" target_tags="zombie,animal">
-			<requirement name="TargetRange" target="other" operation="LT" value="8" />
-		</triggered_effect>
-	</effect_group>
+				<passive_effect name="MaxRange" operation="base_set" value="20" tags="perkBoomstick" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="-.4" tags="perkBoomstick" /> <!-- High Tech: slow reload -->
+			</effect_group>
+			<effect_group name="FBI Tactical Shotgun: knockdown" tiered="false">
+				<triggered_effect trigger="onSelfDamagedOther" action="Ragdoll" target="other" duration="1.5" force="150" target_tags="zombie,animal">
+					<requirement name="TargetRange" target="other" operation="LT" value="8" />
+				</triggered_effect>
+			</effect_group>
 		</item>
 		<!-- ========================= gunExplosivesT4Hailstorm ========================= -->
 		<!-- Based on gunExplosivesT3RocketLauncher. Groups: holds four small Hailstorm Rockets (about 250 damage each in 3 m). Drawbacks: weak single hits, it uses a lot of ammo, and reloading takes longer. -->

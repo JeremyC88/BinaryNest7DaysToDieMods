@@ -59,6 +59,12 @@
 			<ingredient name="resourceBulletTip" count="2"/>
 			<ingredient name="resourceBulletCasing" count="1"/>
 		</recipe>
+		<recipe name="ammoTrinititeGrenadeShell" count="1" craft_area="prototypeBench" craft_tool="toolPrecisionLathe" craft_time="8" tags="learnable">
+			<ingredient name="resourceTrinitite" count="5"/>
+			<ingredient name="resourceGunPowder" count="10"/>
+			<ingredient name="resourceMechanicalParts" count="1"/>
+			<ingredient name="resourceForgedIron" count="1"/>
+		</recipe>
 
 		<!-- ========================= RIFLES ========================= -->
 		<recipe name="gunRifleT4Farsight" count="1" craft_area="prototypeBench" craft_tool="toolPrecisionLathe" craft_time="120" tags="learnable,perkDeadEye">
@@ -341,7 +347,8 @@
 			</effect_group>
 		</recipe>
 
-		<recipe name="gunShotgunT4ConcussionCannon" count="1" craft_area="prototypeBench" craft_tool="toolPrecisionLathe" craft_time="120" tags="learnable,perkBoomstick">
+		<!-- The vanilla pump shotgun is also made from double barrel parts. -->
+		<recipe name="gunShotgunT4FBITacticalShotgun" count="1" craft_area="prototypeBench" craft_tool="toolPrecisionLathe" craft_time="120" tags="learnable,perkBoomstick">
 			<ingredient name="gunShotgunT1DoubleBarrelParts" count="13"/>
 			<ingredient name="resourceTrinititeAlloy" count="12"/>
 			<ingredient name="resourcePrototypeComponents" count="4"/>

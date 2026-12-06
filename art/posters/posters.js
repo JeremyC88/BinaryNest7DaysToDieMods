@@ -2,7 +2,7 @@
 //
 // Each poster has rows of cards. A card's art is loaded from art/<slug>.png
 // (or .jpg or .webp), where the slug is its name in lower case with dashes,
-// e.g. "Concussion Cannon" -> art/concussion-cannon.png. Set `art` on a card
+// e.g. "FBI Tactical Shotgun" -> art/fbi-tactical-shotgun.png. Set `art` on a card
 // to use a different file name.
 //
 // Card fields:
@@ -197,10 +197,10 @@ const POSTERS = [
         model: "gunShotgunT4Scorcher", short: "Sets zombies on fire",
         desc: "Sets zombies on fire and stops radiated zombies healing.",
         drawback: "Low impact damage." },
-      { name: "Concussion Cannon", core: true, accent: "#8cc4dc",
-        model: "gunShotgunT4ConcussionCannon", short: "Knocks down zombies within 8 m",
-        desc: "Two blasts that knock down every zombie within 8 metres.",
-        drawback: "Short range, and a slow reload." },
+      { name: "FBI Tactical Shotgun", core: true, accent: "#8cc4dc",
+        model: "gunShotgunT4FBITacticalShotgun", short: "Knockdowns, plus a grenade barrel",
+        desc: "Four shells that knock down zombies within 8 metres, and a grenade barrel for Trinitite Grenade Shells.",
+        drawback: "Short range, a slow reload, and grenade shells load one at a time." },
     ], [
       { name: "One Man Army", relic: true,
         desc: "A bigger magazine, a faster reload, and a kill streak that builds a bonus." },

@@ -37,7 +37,7 @@ namespace BinaryNest.Editor
             ("gunHandgunT4CoilPistol", Kind.Gun), ("gunHandgunT4FlechetteSMG", Kind.Gun),
             ("gunMGT4SpoolGun", Kind.Gun), ("gunMGT4BurstCarbine", Kind.Gun),
             ("gunRifleT4Judgement", Kind.Gun), ("gunRifleT4Farsight", Kind.Gun),
-            ("gunShotgunT4Scorcher", Kind.Gun), ("gunShotgunT4ConcussionCannon", Kind.Gun),
+            ("gunShotgunT4Scorcher", Kind.Gun), ("gunShotgunT4FBITacticalShotgun", Kind.Gun),
             ("gunExplosivesT4Hailstorm", Kind.Gun), ("gunExplosivesT4Tankbuster", Kind.Gun),
             ("meleeWpnClubT4Skullbreaker", Kind.Melee), ("meleeWpnClubT4GyroBat", Kind.Melee),
             ("meleeWpnSledgeT4SeismicHammer", Kind.Sledge), ("meleeWpnSledgeT4RocketHammer", Kind.Sledge),

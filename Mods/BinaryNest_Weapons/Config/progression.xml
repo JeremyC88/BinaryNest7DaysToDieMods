@@ -137,10 +137,10 @@
 	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingShotguns']">
 		<crafting_skill name="craftingHighTechShotguns" min_level="0" max_level="40" parent="attCrafting" name_key="craftingHighTechShotgunsName" desc_key="craftingHighTechShotgunsDesc" long_desc_key="craftingHighTechShotgunsLongDesc" icon="ui_game_symbol_shotgun">
 			<display_entry item="gunShotgunT4Scorcher" unlock_level="1,8,16,24,32,40"/>
-			<display_entry item="gunShotgunT4ConcussionCannon" unlock_level="1,8,16,24,32,40"/>
+			<display_entry item="gunShotgunT4FBITacticalShotgun" unlock_level="1,8,16,24,32,40"/>
 			<effect_group>
-				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunShotgunT4Scorcher,gunShotgunT4ConcussionCannon"/>
-				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunShotgunT4Scorcher,gunShotgunT4ConcussionCannon"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,40" value="1" tags="gunShotgunT4Scorcher,gunShotgunT4FBITacticalShotgun"/>
+				<passive_effect name="CraftingTier" operation="base_add" level="8,16,24,32,40" value="1,2,3,4,5" tags="gunShotgunT4Scorcher,gunShotgunT4FBITacticalShotgun"/>
 			</effect_group>
 		</crafting_skill>
 	</insertAfter>
@@ -263,13 +263,13 @@
 			<display_entry icon="prototypeBench,toolInductionCoil,toolPrecisionLathe,toolCoreCalibrator" name_key="prototypeT1-1,prototypeT1-2,prototypeT1-3,prototypeT1-4" has_quality="false" unlock_level="10,15,20,25">
 				<unlock_entry item="prototypeBench,resourceTrinititeAlloy" unlock_tier="1"/>
 				<unlock_entry item="toolInductionCoil" unlock_tier="2"/>
-				<unlock_entry item="toolPrecisionLathe,ammoTrinititeSlug,ammoRocketT4Hailstorm,ammoRocketT4Tankbuster" unlock_tier="3"/>
+				<unlock_entry item="toolPrecisionLathe,ammoTrinititeSlug,ammoTrinititeGrenadeShell,ammoRocketT4Hailstorm,ammoRocketT4Tankbuster" unlock_tier="3"/>
 				<unlock_entry item="toolCoreCalibrator,resourcePowerCore" unlock_tier="4"/>
 			</display_entry>
 			<effect_group>
 				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="10,100" value="1" tags="prototypeBench,resourceTrinititeAlloy"/>
 				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="15,100" value="1" tags="toolInductionCoil"/>
-				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,100" value="1" tags="toolPrecisionLathe,ammoTrinititeSlug,ammoRocketT4Hailstorm,ammoRocketT4Tankbuster"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,100" value="1" tags="toolPrecisionLathe,ammoTrinititeSlug,ammoTrinititeGrenadeShell,ammoRocketT4Hailstorm,ammoRocketT4Tankbuster"/>
 				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="25,100" value="1" tags="toolCoreCalibrator,resourcePowerCore"/>
 			</effect_group>
 		</crafting_skill>

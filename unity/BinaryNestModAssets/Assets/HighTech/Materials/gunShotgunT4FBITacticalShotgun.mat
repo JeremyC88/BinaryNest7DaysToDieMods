@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: gunShotgunT4ConcussionCannon
+  m_Name: gunShotgunT4FBITacticalShotgun
   m_Shader: {fileID: 4800000, guid: 162b55cd099f4aa41bc224cc6aad60ba, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -24,24 +24,24 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: f056ed6ae9a886d4fba9a49e7eef1bd0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 978cc138b4954af4da9e584fb5b5877c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 2800000, guid: 4e351ca2c15eb8049988a807268d79bb, type: 3}
+        m_Texture: {fileID: 2800000, guid: fa6cd0d32d6067b42a60414f262772a1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 063913abd8896ec43a50dc2ebd67fc36, type: 3}
+        m_Texture: {fileID: 2800000, guid: d6ca657937014c84598e160dd65382f0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: e60f1e6c72bc81a40893b22cade03976, type: 3}
+        m_Texture: {fileID: 2800000, guid: ab5c74451ccd4ab4494d0b9aeda65e37, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _EmissionStrength: 2.5
+    - _EmissionStrength: 3
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -26,7 +26,7 @@ BLEND = bpy.data.filepath
 SIZES = {'prototypeBench': 2048, 'oreTrinititeBoulder': 1024}
 for _name in ('gunBowT4TorsionBow', 'gunBowT4VolleyCrossbow', 'gunHandgunT4CoilPistol', 'gunHandgunT4FlechetteSMG',
               'gunMGT4SpoolGun', 'gunMGT4BurstCarbine', 'gunRifleT4Judgement', 'gunRifleT4Farsight',
-              'gunShotgunT4Scorcher', 'gunShotgunT4ConcussionCannon', 'gunExplosivesT4Hailstorm',
+              'gunShotgunT4Scorcher', 'gunShotgunT4FBITacticalShotgun', 'gunExplosivesT4Hailstorm',
               'gunExplosivesT4Tankbuster', 'meleeWpnClubT4Skullbreaker', 'meleeWpnClubT4GyroBat',
               'meleeWpnSledgeT4SeismicHammer', 'meleeWpnSledgeT4RocketHammer', 'meleeWpnSpearT4RailLance',
               'meleeWpnSpearT4StasisPike', 'meleeWpnKnucklesT4HydraulicGauntlets',
@@ -34,8 +34,8 @@ for _name in ('gunBowT4TorsionBow', 'gunBowT4VolleyCrossbow', 'gunHandgunT4CoilP
               'meleeWpnBladeT4PowerScythe', 'meleeWpnBladeT4LaserSword'):
     SIZES[_name] = 1024
 
-# Guns get muzzle markers at the front face of the barrel. The Concussion Cannon has two.
-TWIN_MUZZLES = {'gunShotgunT4ConcussionCannon'}
+# Guns get muzzle markers at the front face of the barrel. A gun listed here gets two, one each side.
+TWIN_MUZZLES = set()
 
 
 def use_gpu(scene):

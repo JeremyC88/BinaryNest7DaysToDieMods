@@ -37,7 +37,7 @@ $melee = @('meleeWpnClubT4Skullbreaker', 'meleeWpnClubT4GyroBat', 'meleeWpnSledg
     'meleeWpnKnucklesT4HydraulicGauntlets', 'meleeWpnKnucklesT4ReactiveGauntlets', 'meleeWpnBatonT4ArcBaton',
     'meleeWpnBatonT4OverloadRod')
 $guns = @('gunBowT4TorsionBow', 'gunHandgunT4CoilPistol', 'gunHandgunT4FlechetteSMG', 'gunMGT4SpoolGun',
-    'gunMGT4BurstCarbine', 'gunShotgunT4Scorcher', 'gunShotgunT4ConcussionCannon', 'gunExplosivesT4Hailstorm',
+    'gunMGT4BurstCarbine', 'gunShotgunT4Scorcher', 'gunShotgunT4FBITacticalShotgun', 'gunExplosivesT4Hailstorm',
     'gunExplosivesT4Tankbuster')
 New-Sheet $melee 'sheet-melee.png' 4 420 420
 New-Sheet ($melee | ForEach-Object { "$_-side" }) 'sheet-melee-side.png' 2 1050 450

@@ -5,6 +5,8 @@ gunRifleT4Judgement,items,Gun,,,Judgement
 gunRifleT4JudgementDesc,items,Gun,,,"A High Tech rifle that fires one massive shot, ignoring half of the target's armour. Best against tough targets at medium range.\n\nIt holds one round, takes about 4 seconds to reload, and only fires Trinitite Slugs. Damage starts falling after about 40 m.\n\nRepair with Trinitite."
 ammoTrinititeSlug,items,Ammo,,,Trinitite Slug
 ammoTrinititeSlugDesc,items,Ammo,,,"Judgement's only ammo. Ignores half of the target's armour.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+ammoTrinititeGrenadeShell,items,Ammo,,,Trinitite Grenade Shell
+ammoTrinititeGrenadeShellDesc,items,Ammo,,,"The FBI Tactical Shotgun's grenade round. It bursts like a contact grenade on the zombie it hits, doing about 300 damage within 3 m, so keep your distance. Shells that miss don't explode. Only one fits at a time, and each one wears the shotgun out twice as fast.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 meleeWpnBladeT4PowerScythe,items,Melee,,,Power Scythe
 meleeWpnBladeT4PowerScytheDesc,items,Melee,,,"A High Tech blade with a salvaged motor. Wide swings hit several enemies at once.\n\nIt's slow and uses a lot of stamina, so it's a poor choice against a single target.\n\nRepair with Trinitite."
 meleeWpnBladeT4LaserSword,items,Melee,,,Laser Sword
@@ -112,8 +114,8 @@ gunMGT4BurstCarbine,items,Gun,,,Burst Carbine
 gunMGT4BurstCarbineDesc,items,Gun,,,"A High Tech machine gun. POIs: accurate while moving, and the third shot of each burst does double damage. Drawbacks: holds 24 rounds, and lower sustained damage.\n\nRepair with Trinitite."
 gunShotgunT4Scorcher,items,Gun,,,Scorcher
 gunShotgunT4ScorcherDesc,items,Gun,,,"A High Tech shotgun. Groups: each pellet has a 20% chance to set the target on fire for 6 seconds, and hits Cauterise radiated enemies. Drawback: low impact damage, so burning enemies can still reach you.\n\nRepair with Trinitite."
-gunShotgunT4ConcussionCannon,items,Gun,,,Concussion Cannon
-gunShotgunT4ConcussionCannonDesc,items,Gun,,,"A High Tech shotgun. Emergencies: two blasts that knock down enemies within 8 m. Drawbacks: damage drops off after about 8 m, and a slow reload.\n\nRepair with Trinitite."
+gunShotgunT4FBITacticalShotgun,items,Gun,,,FBI Tactical Shotgun
+gunShotgunT4FBITacticalShotgunDesc,items,Gun,,,"A High Tech pump-action shotgun with a grenade barrel. Emergencies: holds 4 shells that knock down enemies within 8 m, and fires Trinitite Grenade Shells that burst on the zombie they hit. Drawbacks: damage drops off after about 8 m, a slow reload, and grenade shells load one at a time and wear it out twice as fast.\n\nRepair with Trinitite."
 gunExplosivesT4Hailstorm,items,Gun,,,Hailstorm
 gunExplosivesT4HailstormDesc,items,Gun,,,"A High Tech launcher. Groups: holds four small Hailstorm Rockets (about 250 damage each in 3 m). Drawbacks: weak single hits, it uses a lot of ammo, and reloading takes longer.\n\nRepair with Trinitite."
 gunExplosivesT4Tankbuster,items,Gun,,,Tankbuster
@@ -146,5 +148,5 @@ craftingHighTechMachineGunsName,progression,Crafting Skill,,,High Tech Machine G
 craftingHighTechMachineGunsDesc,progression,Crafting Skill,,,Learn to craft High Tech machine guns.
 craftingHighTechMachineGunsLongDesc,progression,Crafting Skill,,,"Read Tactical Warfare magazines to raise this skill. They only start counting after your Machine Guns skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech machine guns also needs a Prototype Bench with the Precision Lathe."
 craftingHighTechExplosivesName,progression,Crafting Skill,,,High Tech Explosives
-craftingHighTechExplosivesDesc,progression,Crafting Skill,,,Learn to craft High Tech launchers, grenades, mines and charges.
+craftingHighTechExplosivesDesc,progression,Crafting Skill,,,"Learn to craft High Tech launchers, grenades, mines and charges."
 craftingHighTechExplosivesLongDesc,progression,Crafting Skill,,,"Read Explosive Magazine magazines to raise this skill. They only start counting after your Explosives skill reaches 100, and the next one you read unlocks level 1.\n\nCrafting High Tech launchers, grenades, mines and charges also needs a Prototype Bench with the Precision Lathe."

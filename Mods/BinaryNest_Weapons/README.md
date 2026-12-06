@@ -27,7 +27,7 @@ Nothing is in traders or quests.
 | **Trinitite Alloy** and **Power Cores** | `resourceTrinititeAlloy`, `resourcePowerCore` | Crafted at the Prototype Bench |
 | **Prototype Bench** | `prototypeBench` | A new workstation without fuel. Crafted at a workbench |
 | **Add-ons** | `toolInductionCoil`, `toolPrecisionLathe`, `toolCoreCalibrator` | The Coil makes melee weapons. The Lathe makes guns, bows, launchers, ammo and explosives. The Calibrator makes Power Cores |
-| **Prototype Engineering** | `craftingPrototype`, `prototypeSkillMagazine` | Unlocks the bench (10), Coil (15), Lathe, Slugs and rockets (20), and Calibrator and Power Cores (25). Magazines are only in wasteland loot |
+| **Prototype Engineering** | `craftingPrototype`, `prototypeSkillMagazine` | Unlocks the bench (10), Coil (15), Lathe, Slugs, Grenade Shells and rockets (20), and Calibrator and Power Cores (25). Magazines are only in wasteland loot |
 | **12 High Tech weapon skills** | `craftingHighTech...` | Each uses its vanilla skill's books, and starts once the vanilla skill is full: 75 for melee weapons and bows, 100 for guns and explosives, and Robotics 50 for batons. Q1–Q6 unlock at 1, 8, 16, 24, 32 and 40 |
 | **High Tech loot** | `groupBNHighTechWeapons`, `groupBNHighTechAmmo`, `groupBNHighTechExplosives` | Weapons, special ammo, grenades and mines in tough wasteland loot, once you have Prototype Engineering 10 and loot stage 185 |
 
@@ -58,11 +58,11 @@ Nothing is in traders or quests.
 | Rifle | **Judgement** ⚡ | `gunRifleT4Judgement` | One shot of about 450 damage | One round, 4-second reload, Trinitite Slugs only |
 | Rifle | **Farsight** | `gunRifleT4Farsight` | Damage rises with distance | Weak up close |
 | Shotgun | **Scorcher** | `gunShotgunT4Scorcher` | Sets enemies on fire and stops radiated healing | Low impact damage |
-| Shotgun | **Concussion Cannon** ⚡ | `gunShotgunT4ConcussionCannon` | Two blasts that knock down enemies within 8 m | Short range, slow reload |
+| Shotgun | **FBI Tactical Shotgun** ⚡ | `gunShotgunT4FBITacticalShotgun` | A pump-action shotgun: 4 shells that knock down enemies within 8 m, plus Trinitite Grenade Shells that burst like a contact grenade on the zombie they hit | Short range, slow reload. Grenade shells load one at a time, wear it out twice as fast, and don't explode when they miss |
 | Launcher | **Hailstorm** ⚡ | `gunExplosivesT4Hailstorm` | Holds four small rockets for groups | Weak single hits, uses lots of ammo |
 | Launcher | **Tankbuster** ⚡ | `gunExplosivesT4Tankbuster` | One rocket of about 2,000 damage | Tiny blast, poor against groups |
 
-Each launcher only fires its own rocket: `ammoRocketT4Hailstorm` or `ammoRocketT4Tankbuster`. Judgement only fires `ammoTrinititeSlug`.
+Each launcher only fires its own rocket: `ammoRocketT4Hailstorm` or `ammoRocketT4Tankbuster`. Judgement only fires `ammoTrinititeSlug`. The FBI Tactical Shotgun also loads `ammoTrinititeGrenadeShell`.
 
 ### Grenades, mines and charges
 

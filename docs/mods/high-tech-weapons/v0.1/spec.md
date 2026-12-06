@@ -345,9 +345,9 @@ The other 20 weapons, the rest of the explosives and both rockets were built str
 
 #### FBI Tactical Shotgun
 
-The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. It changes from a double-barrelled shotgun to a pump-action shotgun with a grenade barrel. **Not built yet:** the XML, model, icon, poster and README still show the old double-barrelled Concussion Cannon, as `gunShotgunT4ConcussionCannon`.
+The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. It changes from a double-barrelled shotgun to a pump-action shotgun with a grenade barrel.
 
-- **Name:** FBI Tactical Shotgun, with the internal name `gunShotgunT4FBITacticalShotgun`. Rename the item, recipe, loot entry, skill entries, localisation, model, icon and poster card when it's rebuilt.
+- **Name:** FBI Tactical Shotgun, with the internal name `gunShotgunT4FBITacticalShotgun`.
 - **Look:** an all-black tactical pump-action shotgun, with a narrow shotgun barrel on top and a wider grenade barrel below it, like a rifle with a grenade attachment. It still uses a Power Core, so it keeps a small Power Core window.
 - **Normal shells:** it loads vanilla shotgun shells, slugs and breaching slugs, but holds only 4, half as many as a vanilla pump shotgun, to limit how many knockdowns it can do in a row. Hits within 8 m knock zombies down, as before.
 - **Trinitite Grenade Shell:** a special round that bursts like a contact grenade on the zombie it hits. It holds only one at a time, and each one wears the shotgun out at twice the normal rate.
@@ -362,24 +362,27 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 | Wear | Normal | Twice the normal rate |
 | Ammo | `ammoShotgunShell`, `ammoShotgunSlug`, `ammoShotgunBreachingSlug` | `ammoTrinititeGrenadeShell` |
 
-**How to build it, in XML only:**
+**How it's built, in XML only:**
 
-- **Base weapon:** `Extends` `gunShotgunT2PumpShotgun` instead of the double barrel, and copy its effect groups, as for the other weapons. Keep the knockdown effect, short range, slow reload and Power Core recipe. Change the shotgun parts in the recipe to pump shotgun parts.
-- **Magazine:** set `MagazineSize` to 4, and add `ammoTrinititeGrenadeShell` to the end of the pump shotgun's `Magazine_items`. Don't copy the pump shotgun's random `MagazineSize` stat, which could raise it again. Check whether magazine mods should fit at all.
-- **The shell's own effect group:** the game applies a loaded round's stats to the gun and sends it the gun's events. We checked this in `ItemValue.ModifyValue` and `ItemValue.FireEvent`. So the shell needs:
-  - `MagazineSize` `base_set` 1, so only one is loaded at a time
-  - `RoundRayCount` `base_set` 1, like a slug, so it makes one blast instead of one per pellet
-  - `DegradationPerUse` `perc_add` 1, so it wears the gun twice as fast. Ranged weapons read this through the loaded ammo, so normal shells still wear it at the normal rate
-  - `<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Explode" target="other" entity_damage="300" entity_radius="3" block_damage="10" block_radius="2" blast_power="75"/>`, which sets off the blast at the zombie that was hit
+- **Base weapon:** `Extends` `gunShotgunT2PumpShotgun`, with its effect groups copied, as for the other weapons. It keeps the knockdown effect, short range, slow reload and Power Core recipe. Its damage offset goes from the pump shotgun's 5 to 10, like the other shotguns' High Tech bonus. The recipe still uses double barrel parts, because the vanilla pump shotgun is made from them too.
+- **Magazine:** `MagazineSize` is 4, and `ammoTrinititeGrenadeShell` is added to the end of the pump shotgun's `Magazine_items`. It has no stats block, and it drops the pump shotgun's `modGunShotgunTubeExtenderMagazine` tag, so neither random stats nor magazine mods can change the magazine.
+- **The shell's own effect group:** the game applies a loaded round's effects to the gun and sends it the gun's events. We checked this in `ItemValue.ModifyValue` and `ItemValue.FireEvent`. The round's effects are applied first and the gun's after, so the gun's `base_set` values win over the round's. The shell changes the gun's values with `perc_add` instead:
+  - `MagazineSize` `perc_add` -0.75, so the gun's 4 becomes 1. This depends on the magazine staying at 4
+  - `RoundRayCount` `base_set` 1, like a slug, so it makes one blast instead of one per pellet. The gun doesn't set this
+  - `MaxRange` `perc_add` 1 and `DamageFalloffRange` `perc_add` 4, so the gun's 20 m and 8 m become 40 m
+  - `DegradationPerUse` `perc_add` 1, so it wears the gun twice as fast. Normal shells still wear it at the normal rate
+  - `EntityPenetrationCount` `base_set` 0, so it only hits one zombie
+  - `<triggered_effect trigger="onSelfDamagedOther" action="Explode" target="other" entity_damage="300" entity_radius="3" block_damage="10" block_radius="2" blast_power="75"/>`, which sets off the blast at the zombie that was hit. `onSelfPrimaryActionRayHit` doesn't work for this: when a shot hits a block, its "other" can still be a zombie from an earlier hit
 - **Switching ammo:** vanilla unloads the current shells when the player switches ammo type, so firing a grenade shell takes a reload each way. That's part of the cost.
 - **Knockdown:** it stays on the gun, so it also triggers when a grenade shell hits within 8 m. The blast would knock the zombie down anyway.
+- **Model:** built from round parts like a real tactical pump shotgun, in `assets_guns.py`. It copies the vanilla pump shotgun's layout, whose origin is ahead of the trigger: the trigger is at -0.155 m, the pump at 0.13 to 0.3 m and the muzzle at 0.444 m, against vanilla's 0.442 m.
 
 **Limits and checks:**
 
 - **Misses don't explode.** The `Explode` action only goes off on an entity, so a shell that hits the ground or a wall just does its small hit. Exploding on blocks too would need the shotgun to fire projectiles, a launcher as its second action, or C#.
 - **The blast** is centred on the zombie's head, and uses the Contact Grenade's explosion effect (particle 13), which can't be changed. It's credited to the zombie that was hit, so check kill credit, XP and the zombie's own damage in game.
 - **It hurts the player** within 3 m of the zombie it hits.
-- **Magazine size:** check that the shell's `base_set` 1 wins over the gun's `base_set` 4, and that magazine mods and random stats can't give it a second grenade shell. If the gun's value wins, set the shell's value with a later operation.
+- **Magazine size:** check that a grenade shell loads one at a time and normal shells load 4. If anything else ever changes the gun's magazine, change the shell's `perc_add` to match.
 - **One muzzle:** the game uses one `Muzzle` per gun, so both kinds of shot flash from the top barrel.
 - **Balance:** four knockdown shots in a row is still twice the old two. Watch the [knockdown limits](#special-zombie-effects), and add a chance or cooldown if zombies can be kept down too easily.
 
@@ -541,7 +544,7 @@ Each item uses the model of the vanilla item it `Extends`, and a tinted vanilla 
 | Trinitite Slug | `ammoTrinititeSlug` | `ammo762mmBulletBall` | `ammo762mmBulletAP` | 110,220,160 |
 | Hailstorm Rocket | `ammoRocketT4Hailstorm` | `ammoRocketHE` | `ammoRocketHE` | 255,170,60 |
 | Tankbuster Rocket | `ammoRocketT4Tankbuster` | `ammoRocketHE` | `ammoRocketHE` | 255,110,90 |
-| Trinitite Grenade Shell (not built yet) | `ammoTrinititeGrenadeShell` | `ammoShotgunSlug` | `ammoShotgunSlug` | 110,220,160 |
+| Trinitite Grenade Shell | `ammoTrinititeGrenadeShell` | `ammoShotgunSlug` | `ammoShotgunSlug` | 110,220,160 |
 | Skullbreaker | `meleeWpnClubT4Skullbreaker` | `meleeWpnClubT3SteelClub` | Same as model | 200,200,255 |
 | Gyro Bat | `meleeWpnClubT4GyroBat` | `meleeWpnClubT3SteelClub` | Same as model | 255,170,60 |
 | Seismic Hammer | `meleeWpnSledgeT4SeismicHammer` | `meleeWpnSledgeT3SteelSledgehammer` | Same as model | 110,220,160 |
@@ -563,7 +566,7 @@ Each item uses the model of the vanilla item it `Extends`, and a tinted vanilla 
 | Judgement | `gunRifleT4Judgement` | `gunRifleT3SniperRifle` | Same as model | 255,170,60 |
 | Farsight | `gunRifleT4Farsight` | `gunRifleT3SniperRifle` | Same as model | 110,220,160 |
 | Scorcher | `gunShotgunT4Scorcher` | `gunShotgunT3AutoShotgun` | Same as model | 255,110,90 |
-| FBI Tactical Shotgun (built as the Concussion Cannon) | `gunShotgunT4FBITacticalShotgun` (built as `gunShotgunT4ConcussionCannon`) | `gunShotgunT1DoubleBarrel`, changing to `gunShotgunT2PumpShotgun` | Same as model | 255,170,60 |
+| FBI Tactical Shotgun | `gunShotgunT4FBITacticalShotgun` | `gunShotgunT2PumpShotgun` | Same as model | 255,170,60 |
 | Hailstorm | `gunExplosivesT4Hailstorm` | `gunExplosivesT3RocketLauncher` | Same as model | 255,170,60 |
 | Tankbuster | `gunExplosivesT4Tankbuster` | `gunExplosivesT3RocketLauncher` | Same as model | 255,110,90 |
 | Siren Grenade | `thrownGrenadeT4Siren` | `thrownGrenade` | Same as model | 110,220,160 |

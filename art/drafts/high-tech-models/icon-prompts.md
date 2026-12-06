@@ -22,7 +22,7 @@ The finished icons should sit with the ones already in `Mods/BinaryNest_Weapons/
 
 [generate_icons.py](generate_icons.py) queues every prompt in this file on a running ComfyUI server, using the same graph as the `image_krea2_turbo_t2i` template with the settings above. [cutout_icons.py](cutout_icons.py) then does steps 1 and 2 below: it removes the white background, including large white gaps inside the weapon such as a carry handle, then crops and resizes to 160 × 160. Run both with ComfyUI's own Python, because it already has Pillow and numpy:
 
-```text
+```powershell
 python generate_icons.py <out dir> --seeds 4 [--names gunRifleT4Judgement,...]
 python cutout_icons.py <icon dir> <out dir>/gunRifleT4Judgement_1001.png ...
 python cutout_icons.py --sheet sheet.png <icon dir>/*.png
@@ -84,10 +84,10 @@ For the Torsion Bow, change it to: `The bow stands on a diagonal, with the botto
 [shared style] A long pump-action shotgun with a faded rust-brown wooden stock and a black receiver stencilled "SCORCHER", with a row of red shells visible in a side window. A long black barrel inside a perforated heat shield. Under the barrel runs a red-brown fuel cylinder with a white label band, and a small brass igniter nozzle sits at the muzzle.
 ```
 
-### Concussion Cannon: `gunShotgunT4ConcussionCannon`
+### FBI Tactical Shotgun: `gunShotgunT4FBITacticalShotgun`
 
 ```text
-[shared style] A squat, heavy double-barrelled shotgun. The stock is mottled olive-green camouflage paint, and the boxy bare-steel receiver is stencilled "CONCUSSION". Two fat, dark lacquered barrels sit side by side and end in wide, flared bell muzzles. A cream-white cylinder with a brass tip is fixed underneath.
+[shared style] An all-black modern tactical pump-action shotgun made of round tubes. A matte black receiver with a rounded top and a short accessory rail runs back through a rounded neck into a round buffer tube with a black skeleton M4-style collapsible stock and a rubber butt pad. It has a raked black pistol grip. A narrow round black shotgun barrel runs along the top, and directly under it a much wider round black grenade barrel with a ribbed black pump slide around it, joined at the front by black ring clamps. The wide lower muzzle has a thin glowing green ring inside it. Four red shotgun shells sit in a holder on the side of the receiver, beside a small glowing green glass tube.
 ```
 
 ### Hailstorm: `gunExplosivesT4Hailstorm`

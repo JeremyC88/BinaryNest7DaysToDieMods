@@ -82,12 +82,13 @@
 			<item name="gunRifleT4Judgement"/>
 			<item name="gunRifleT4Farsight"/>
 			<item name="gunShotgunT4Scorcher"/>
-			<item name="gunShotgunT4ConcussionCannon"/>
+			<item name="gunShotgunT4FBITacticalShotgun"/>
 			<item name="gunExplosivesT4Hailstorm"/>
 			<item name="gunExplosivesT4Tankbuster"/>
 		</lootgroup>
 		<lootgroup name="groupBNHighTechAmmo" count="1">
 			<item name="ammoTrinititeSlug" count="2,4"/>
+			<item name="ammoTrinititeGrenadeShell" count="1,3"/>
 			<item name="ammoRocketT4Hailstorm" count="2,4"/>
 			<item name="ammoRocketT4Tankbuster" count="1,2"/>
 		</lootgroup>

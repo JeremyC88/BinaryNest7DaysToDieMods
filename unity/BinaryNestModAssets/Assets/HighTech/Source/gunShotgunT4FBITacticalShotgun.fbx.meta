@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 3ea17f9d808b28445951b1a8ab30f807
+guid: 277021ce15e114349b4833b44eb83fda
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: gunShotgunT4ConcussionCannon_Baked
-    second: {fileID: 2100000, guid: ad0df2f156a30f44da1e3bc1dcefa6a6, type: 2}
+      name: gunShotgunT4FBITacticalShotgun_Baked
+    second: {fileID: 2100000, guid: 31d77664b3ea3224b9c6bbe02ced01aa, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0

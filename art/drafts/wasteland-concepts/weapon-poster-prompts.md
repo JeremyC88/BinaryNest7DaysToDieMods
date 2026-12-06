@@ -357,13 +357,13 @@ The design says The Redeemer must stay an original salvaged crossbow, so keep "n
 
 **Text:** Sets zombies on fire and stops radiated zombies healing. Low impact damage.
 
-### Concussion Cannon ⚡ — HIGH TECH
+### FBI Tactical Shotgun ⚡ — HIGH TECH
 
 ```text
-[shared style] [Power Core] A squat, broad, blunt shotgun with two wide circular muzzles side by side, each with a pale blue ringed face. A chipped cream-painted housing and the Power Core window on the side.
+[shared style] [Power Core] An all-black tactical pump-action shotgun built from round tubes, with a skeleton stock and a pistol grip. A narrow barrel runs along the top, and a much wider grenade barrel sits under it inside a ribbed pump slide, with a thin glowing green ring in its muzzle. Four red shells ride on the side of the receiver, beside the Power Core window.
 ```
 
-**Text:** Two blasts that knock down every zombie within 8 metres. Short range, and a slow reload.
+**Text:** Four shells that knock down zombies within 8 metres, and a grenade barrel for Trinitite Grenade Shells. Short range, a slow reload, and grenade shells load one at a time.
 
 ### One Man Army — WASTELAND RELIC
 
@@ -472,7 +472,7 @@ Qwen-Image is better than most local models at text, so it can attempt a full po
 ```text
 A vertical video game promotional poster on a dark charcoal background. At the top, small cream text "BINARYNEST MODS / 7 DAYS TO DIE", and below it a large bold cream title "New High Tech Shotguns". Below are three stacked horizontal cards with dark grey panels.
 Card 1 has a thin orange edge, a small orange tag "HIGH TECH", the name "Scorcher", a hand-painted gouache concept illustration of a long heat-stained dark red pump-action shotgun with a scorched ceramic barrel shroud, and the caption "Sets zombies on fire and stops radiated zombies healing."
-Card 2 has a thin pale blue edge, a small blue tag "HIGH TECH", the name "Concussion Cannon", a hand-painted gouache concept illustration of a squat cream-painted shotgun with two wide circular pale blue muzzles and a small glowing green glass window, and the caption "Two blasts that knock down every zombie within 8 metres."
+Card 2 has a thin pale blue edge, a small blue tag "HIGH TECH", the name "FBI Tactical Shotgun", a hand-painted gouache concept illustration of an all-black tactical pump-action shotgun with a narrow top barrel, a wide grenade barrel underneath and a small glowing green glass window, and the caption "Four shells that knock down zombies within 8 metres, and a grenade barrel."
 Card 3 is larger, with a thick bright yellow border, a yellow tag "WASTELAND RELIC", the name "One Man Army", a hand-painted gouache concept illustration of a drum-fed olive drab combat shotgun with scratched tally marks and brass inlay, and the caption "A bigger magazine, a faster reload, and a kill streak that builds a bonus."
 Clean modern sans-serif typography, gritty post-apocalyptic survival game style, all text spelled exactly as written.
 ```

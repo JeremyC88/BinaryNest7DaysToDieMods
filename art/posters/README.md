@@ -18,7 +18,7 @@ A page that lays out marketing posters for the weapon and zombie mods. Every pos
 
 1. **Generate the art** from the prompts. Generated images don't need text, because the poster adds it.
 2. **Save it** with its name in lower case with dashes:
-   - **Weapons** go in `art`, such as `art/concussion-cannon.png` or `art/dead-mans-hand.png`.
+   - **Weapons** go in `art`, such as `art/fbi-tactical-shotgun.png` or `art/dead-mans-hand.png`.
    - **Zombies** go in `art/zombies`, such as `art/zombies/glassback.png` or `art/zombies/the-monolith.png`. The Fused builds are `fused-slim`, `fused-normal`, `fused-strong` and `fused-tough`.
 
    PNG, JPG and WebP all work. Until a card has art, it shows the file name it's looking for.

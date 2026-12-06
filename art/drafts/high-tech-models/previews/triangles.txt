@@ -30,7 +30,7 @@ gunHandgunT4FlechetteSMG	12664
 gunMGT4SpoolGun	16830
 gunMGT4BurstCarbine	18050
 gunShotgunT4Scorcher	13952
-gunShotgunT4ConcussionCannon	16528
+gunShotgunT4FBITacticalShotgun	17914
 gunExplosivesT4Hailstorm	19796
 gunExplosivesT4Tankbuster	12840
 ammoRocketT4Hailstorm	1048
