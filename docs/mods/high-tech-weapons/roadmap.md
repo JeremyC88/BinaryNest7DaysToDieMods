@@ -31,7 +31,7 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 - **13 new skills:** Prototype Engineering, with its own magazines, and 12 High Tech weapon skills that use the vanilla weapon books
 - **24 weapons:** two for each of the 12 weapon types
 - **7 explosives:** 3 grenades, 2 mines and 2 charges
-- **3 special ammo types:** the Trinitite Slug and two launcher rockets
+- **4 special ammo types:** the Trinitite Slug, the Trinitite Grenade Shell for the FBI Tactical Shotgun, and two launcher rockets
 - **Wasteland-only loot** for materials, magazines, weapons, ammo, grenades and mines
 - **Custom models** for every weapon, explosive, ammo item and material, plus the bench, its add-ons and the Trinitite boulder
 - **Custom inventory icons** for every item, including the Prototype Engineering magazine
@@ -45,6 +45,7 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 - [x] Stage 4: build High Tech Blades and both blades
 - [x] Stage 5: build the High Tech loot
 - [x] Build the other 20 weapons, explosives, launchers and rockets (Phases 3–7)
+- [ ] Rebuild the Concussion Cannon as the FBI Tactical Shotgun, a pump-action shotgun with Trinitite Grenade Shells (Ekalb's idea). Rename it and redo its XML, recipe, loot, model, icon, poster card and README entry, following the [spec](v0.1/spec.md#fbi-tactical-shotgun)
 - [ ] Finish the remaining Phase 1 checks
 - [ ] Pass the loot checks on a dedicated server
 - [ ] Pass the Phase 2 tests

@@ -86,7 +86,7 @@ High Tech items only appear in tough wasteland loot, and only once the player ha
 | --- | --- |
 | **Weapons** | Yes: rare, random and Q1–Q3. Players may find one before they can craft that type, because loot doesn't check High Tech weapon skills. |
 | **Grenades and mines** | Yes: more common than weapons, in small stacks. Loot doesn't check High Tech Explosives, so players may find them before they can craft them. |
-| **Special ammo** (Trinitite Slugs, Hailstorm Rockets and Tankbuster Rockets) | Yes: more common than weapons, in small stacks. Players can find it before they can craft it. |
+| **Special ammo** (Trinitite Slugs, Trinitite Grenade Shells, Hailstorm Rockets and Tankbuster Rockets) | Yes: more common than weapons, in small stacks. Players can find it before they can craft it. |
 | **Charges** | No, craft-only, at least until the Breaching Charge is balanced. |
 | **Prototype Engineering magazines and Prototype Components** | Yes, wasteland only. They don't need the bench unlocked, because players need them to unlock and build it. |
 
@@ -96,6 +96,7 @@ Judgement and the launchers are always found empty, and special ammo has its own
 
 - High Tech weapons use vanilla ammo of the matching type, except Judgement and the launchers.
 - **Trinitite Slug:** Judgement's only ammo.
+- **Trinitite Grenade Shell:** the FBI Tactical Shotgun's special round. It bursts like a contact grenade on the zombie it hits, but only one fits at a time, and it wears the gun out twice as fast.
 - **Hailstorm Rocket and Tankbuster Rocket:** each launcher only uses its own rocket, so the launchers keep their separate roles.
 - There's no energy ammo system.
 
@@ -133,7 +134,7 @@ Judgement and the launchers are always found empty, and special ammo has its own
 | **Rifle** (Perception) | **Judgement** | Tough targets at medium range: one massive shot | One round, about a 4-second reload, special ammo |
 | | **Farsight** | Open ground and towers: damage rises with distance | Worse than T3 up close |
 | **Shotgun** (Strength) | **Scorcher** | Groups: sets enemies on fire and **Cauterises** them | Low impact damage, so burning enemies can still reach you |
-| | **Concussion Cannon** | Emergencies: two blasts that knock down enemies in front of you | Damage drops off after about 8 m; slow reload |
+| | **FBI Tactical Shotgun** | Emergencies: a pump-action shotgun whose shells knock down enemies in front of you, with a grenade barrel for a Trinitite Grenade Shell | Damage drops off after about 8 m; slow reload; grenade shells load one at a time and wear it out twice as fast |
 | **Launcher** (Perception) | **Hailstorm** ⚠ | Groups: holds four small rockets | Weak single hits, uses lots of ammo, long reload |
 | | **Tankbuster** | Elites: one rocket with huge damage in a tiny area | A miss wastes the shot; poor against groups |
 

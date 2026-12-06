@@ -151,7 +151,7 @@ None of these have been tested in game yet. Use `adminSkillMagazine` to max ever
 | **Spool Gun** | Damage rises during sustained fire, and resets when you stop. You move more slowly while holding it | |
 | **Burst Carbine** | The third shot of each burst does double damage | |
 | **Scorcher** | It often sets zombies on fire | |
-| **Concussion Cannon** | It knocks down zombies within 8 m. Damage falls off quickly beyond that | |
+| **FBI Tactical Shotgun** | Once it's rebuilt as a pump-action shotgun: normal shells hold 8 and knock down zombies within 8 m, with damage falling off quickly beyond that. A Trinitite Grenade Shell loads one at a time, explodes on the zombie it hits, hurts you if you're within 3 m, and doesn't explode on the ground or walls. Note who gets the kill and XP. Each grenade shell takes about twice as much durability as a normal shell. Magazine mods can't load a second grenade shell | |
 | **Hailstorm** | It loads four rockets, fires them one at a time and reloads properly | |
 | **Tankbuster** | One rocket does about 2,000 damage in a tiny area | |
 | **Stasis Grenade** | It slows everything nearby, including you if you're close | |
@@ -171,7 +171,7 @@ None of these have been tested in game yet. Use `adminSkillMagazine` to max ever
 - [ ] All 12 High Tech skills are listed after their vanilla skills, and start at 0/40.
 - [ ] **High Tech Batons** starts after Robotics **50**, not 100. The Tech Planet magazine doesn't look read until Robotics 100.
 - [ ] **High Tech Explosives** shows the two launchers, and the grenades, mines and charges at levels 4, 12, 20, 28 and 36.
-- [ ] Prototype Engineering 20 unlocks both rockets as well as Slugs.
+- [ ] Prototype Engineering 20 unlocks both rockets and Trinitite Grenade Shells as well as Slugs.
 
 **Loot:**
 
@@ -431,7 +431,7 @@ v0.1 is done when everything here passes.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.
-- [ ] Muzzle flashes and shots come from each gun's barrel, and from both barrels of the Concussion Cannon. Arrows and bolts leave the bows, and rockets leave the launchers, from the front.
+- [ ] Muzzle flashes and shots come from each gun's barrel, and from the FBI Tactical Shotgun's top barrel for both kinds of shell. Arrows and bolts leave the bows, and rockets leave the launchers, from the front.
 - [ ] Scopes, lights and other weapon mods still fit and work on the custom guns. The models have attachment points but no mod models of their own.
 - [ ] Melee weapons strike with their head, blade or tip facing forward. The sledgehammers are held part way up the shaft, like the vanilla one.
 - [ ] Grenades and charges show in the hand, fly and land correctly. Charges light their armed lamp.

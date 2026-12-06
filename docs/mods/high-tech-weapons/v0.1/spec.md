@@ -17,7 +17,7 @@ All quantities, chances and weapon stats are **starting values for playtesting**
 - Prototype Engineering and its magazines
 - All 12 High Tech weapon skills and 24 weapons. The [first four](#first-four-weapons-and-slugs) are specified in detail: **Judgement**, **Farsight**, **Power Scythe** and **Laser Sword**
 - High Tech Explosives: both launchers and their rockets, three grenades, two mines and two charges
-- Trinitite Slugs
+- Trinitite Slugs and Trinitite Grenade Shells
 - Loot for materials, magazines, weapons, ammo, grenades and mines
 - Custom models and inventory icons, described in [Assets](#assets)
 
@@ -95,6 +95,7 @@ Costs go up with weapon quality. "Each level" is added for every quality level a
 | Precision Lathe | 15 Trinitite Alloy, 5 Prototype Components, 20 Mechanical Parts, 10 Springs | Prototype Bench | None |
 | Core Calibrator | 20 Trinitite Alloy, 10 Prototype Components, 20 Electrical Parts | Prototype Bench | None |
 | 1 Trinitite Slug | 5 Trinitite, 10 Gunpowder, 2 Bullet Tips, 1 Bullet Casing | Prototype Bench | Precision Lathe |
+| 1 Trinitite Grenade Shell | 5 Trinitite, 10 Gunpowder, 1 Mechanical Parts, 1 Forged Iron | Prototype Bench | Precision Lathe |
 
 The bench and all three add-ons need **500 Trinitite and 25 Components** in total, including the Trinitite in the alloy. At the starting yield, that's about 7 boulders, or 100 ore blocks, before any mining bonuses.
 
@@ -144,7 +145,7 @@ Use `craftingPrototype`, with `min_level="0"` and `max_level="25"`.
 | --- | --- |
 | **10** | Prototype Bench, Trinitite Alloy, and the skill check for weapon and Slug loot |
 | **15** | Induction Coil |
-| **20** | Precision Lathe and Trinitite Slugs |
+| **20** | Precision Lathe, Trinitite Slugs and Trinitite Grenade Shells |
 | **25** | Core Calibrator and Power Cores |
 
 - **Unlock effects must last to level 100**, such as `level="10,100"`. Otherwise they'd lock again when the Wasteland Relics add-on raises the maximum.
@@ -160,7 +161,7 @@ Planned levels, including the Wasteland Relics add-on:
 | --- | --- | --- |
 | **10** | Prototype Bench and the [loot](#loot-rules) skill check | Trinitite Alloy |
 | **15** | Induction Coil | Melee weapons that don't use Power Cores |
-| **20** | Precision Lathe | Guns, bows and crossbows that don't use Power Cores, plus Trinitite Slugs, Hailstorm Rockets, Tankbuster Rockets, grenades, mines and charges |
+| **20** | Precision Lathe | Guns, bows and crossbows that don't use Power Cores, plus Trinitite Slugs, Trinitite Grenade Shells, Hailstorm Rockets, Tankbuster Rockets, grenades, mines and charges |
 | **25** | Core Calibrator | Power Cores. With the Induction Coil or Precision Lathe, players can now make the rest of the weapons, including launchers. |
 | **35** | Relic building (Wasteland Relics add-on only) | Wasteland Relics, using the Core Calibrator |
 
@@ -340,11 +341,51 @@ The other 20 weapons, the rest of the explosives and both rockets were built str
 - **Weapons:** each copies its vanilla base weapon's effect groups, because `Extends` doesn't copy them. Then our changes are applied, and each one is marked with a `High Tech:` comment. A script did this from the vanilla files, and stopped if any change didn't match exactly one value.
 - **Skills:** the same pattern as High Tech Rifles and Blades. Each uses its vanilla books, with our effect before both vanilla effects, `Unlocks` pointing at the new skill, the developer magazine and a book-finding bonus. **High Tech Batons** starts at Robotics 50, keeps the Robotics book's vanilla `Unlocks`, and its two book-finding bonuses start at Robotics 100.
 - **Costs:** the same as the Phase 2 weapons. Melee weapons use 2 of their T3 parts, ranged weapons use 13, and launchers use 2. Weapons with Power Cores use fewer other parts. Grenades, mines and charges are made in batches from Trinitite, gunpowder and vanilla parts, without Power Cores.
-- **Loot:** all 24 weapons share one group. The Slug and both rockets share an ammo group. The three grenades and two mines share an explosives group. Ammo and explosives use `ProbT4Supplies`. Charges are craft-only.
+- **Loot:** all 24 weapons share one group. The Slug, the Trinitite Grenade Shell and both rockets share an ammo group. The three grenades and two mines share an explosives group. Ammo and explosives use `ProbT4Supplies`. Charges are craft-only.
+
+#### FBI Tactical Shotgun
+
+The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. It changes from a double-barrelled shotgun to a pump-action shotgun with a grenade barrel. **Not built yet:** the XML, model, icon, poster and README still show the old double-barrelled Concussion Cannon, as `gunShotgunT4ConcussionCannon`.
+
+- **Name:** FBI Tactical Shotgun, with the internal name `gunShotgunT4FBITacticalShotgun`. Rename the item, recipe, loot entry, skill entries, localisation, model, icon and poster card when it's rebuilt.
+- **Look:** an all-black tactical pump-action shotgun, with a narrow shotgun barrel on top and a wider grenade barrel below it, like a rifle with a grenade attachment. It still uses a Power Core, so it keeps a small Power Core window.
+- **Normal shells:** it loads vanilla shotgun shells, slugs and breaching slugs, and holds about as many as a vanilla pump shotgun. Hits within 8 m knock zombies down, as before.
+- **Trinitite Grenade Shell:** a special round that bursts like a contact grenade on the zombie it hits. It holds only one at a time, and each one wears the shotgun out at twice the normal rate.
+
+| Stat | Normal shells | Trinitite Grenade Shell |
+| --- | --- | --- |
+| Magazine | 8, like the pump shotgun | 1 |
+| Damage | The pump shotgun's, with the High Tech changes | About 300 in a 3 m blast, plus a small hit from the shell itself. The vanilla Contact Grenade does 341 in 5 m |
+| Block damage | The pump shotgun's | 10 in 2 m, so it doesn't dig into bases |
+| Knockdown | Every hit within 8 m (`Ragdoll`, 1.5 seconds) | The blast knocks zombies down |
+| Range | Full damage to 8 m, maximum 20 m | About 40 m |
+| Wear | Normal | Twice the normal rate |
+| Ammo | `ammoShotgunShell`, `ammoShotgunSlug`, `ammoShotgunBreachingSlug` | `ammoTrinititeGrenadeShell` |
+
+**How to build it, in XML only:**
+
+- **Base weapon:** `Extends` `gunShotgunT2PumpShotgun` instead of the double barrel, and copy its effect groups, as for the other weapons. Keep the knockdown effect, short range, slow reload and Power Core recipe. Change the shotgun parts in the recipe to pump shotgun parts.
+- **Magazine:** add `ammoTrinititeGrenadeShell` to the end of the pump shotgun's `Magazine_items`.
+- **The shell's own effect group:** the game applies a loaded round's stats to the gun and sends it the gun's events. We checked this in `ItemValue.ModifyValue` and `ItemValue.FireEvent`. So the shell needs:
+  - `MagazineSize` `base_set` 1, so only one is loaded at a time
+  - `RoundRayCount` `base_set` 1, like a slug, so it makes one blast instead of one per pellet
+  - `DegradationPerUse` `perc_add` 1, so it wears the gun twice as fast. Ranged weapons read this through the loaded ammo, so normal shells still wear it at the normal rate
+  - `<triggered_effect trigger="onSelfPrimaryActionRayHit" action="Explode" target="other" entity_damage="300" entity_radius="3" block_damage="10" block_radius="2" blast_power="75"/>`, which sets off the blast at the zombie that was hit
+- **Switching ammo:** vanilla unloads the current shells when the player switches ammo type, so firing a grenade shell takes a reload each way. That's part of the cost.
+- **Knockdown:** it stays on the gun, so it also triggers when a grenade shell hits within 8 m. The blast would knock the zombie down anyway.
+
+**Limits and checks:**
+
+- **Misses don't explode.** The `Explode` action only goes off on an entity, so a shell that hits the ground or a wall just does its small hit. Exploding on blocks too would need the shotgun to fire projectiles, a launcher as its second action, or C#.
+- **The blast** is centred on the zombie's head, and uses the Contact Grenade's explosion effect (particle 13), which can't be changed. It's credited to the zombie that was hit, so check kill credit, XP and the zombie's own damage in game.
+- **It hurts the player** within 3 m of the zombie it hits.
+- **Magazine size:** check that the shell's `base_set` 1 wins over the gun's `base_set` 8, and that magazine mods and random stats can't give it a second grenade shell. If the gun's value wins, set the shell's value with a later operation.
+- **One muzzle:** the game uses one `Muzzle` per gun, so both kinds of shot flash from the top barrel.
+- **Balance:** eight knockdown shots in a row is much more than the old two. Watch the [knockdown limits](#special-zombie-effects), and add a chance or cooldown if zombies can be kept down too easily.
 
 ### Ammo
 
-- High Tech weapons use vanilla ammo of the matching type, except Judgement and the launchers. Recipes for their ammo unlock at Prototype Engineering 20. It's crafted at the Prototype Bench with the Precision Lathe, and doesn't use Power Cores. Players can also find it by following the [loot rules](#loot-rules).
+- High Tech weapons use vanilla ammo of the matching type, except Judgement and the launchers. The FBI Tactical Shotgun also loads Trinitite Grenade Shells. Recipes for their ammo unlock at Prototype Engineering 20. It's crafted at the Prototype Bench with the Precision Lathe, and doesn't use Power Cores. Players can also find it by following the [loot rules](#loot-rules).
 - **Hailstorm Rocket and Tankbuster Rocket:** each launcher only uses its own rocket. Base damage and blast size are set on the rocket, so sharing rockets would blur the launchers' roles.
 
 ### Special zombie effects
@@ -352,7 +393,7 @@ The other 20 weapons, the rest of the explosives and both rockets were built str
 - **Cauterise:** use one of the vanilla `buffRadiatedRegenBlock` buffs, so it also works on vanilla radiated zombies.
 - **Separate mods:** this mod adds the Crack, Disrupt and Anchor buffs, and New Zombie Types checks for them by name. Grounded reacts to New Zombie Types' shock buff. It must not cause errors if that mod isn't installed. Test High Tech Weapons with and without New Zombie Types.
 - **`blunt` tag:** all High Tech clubs, sledgehammers and knuckles need this tag, like the vanilla steel versions, so they work against shells.
-- **Knockdown:** the 23 vanilla entity classes with 75% knockdown resistance are all Infernals. Test the `Ragdoll` action on the Seismic Hammer and Concussion Cannon. The Stun Baton already uses it with the Repulsor mod. Use a shorter effect on Infernal and Fused zombies, and a separate limit on Bulwarks. Players mustn't be able to keep zombies down forever.
+- **Knockdown:** the 23 vanilla entity classes with 75% knockdown resistance are all Infernals. Test the `Ragdoll` action on the Seismic Hammer and FBI Tactical Shotgun. The Stun Baton already uses it with the Repulsor mod. Use a shorter effect on Infernal and Fused zombies, and a separate limit on Bulwarks. Players mustn't be able to keep zombies down forever.
 - **Stun:** test the Hydraulic Gauntlets separately, because they use stun instead of knockdown.
 
 ## Loot
@@ -500,6 +541,7 @@ Each item uses the model of the vanilla item it `Extends`, and a tinted vanilla 
 | Trinitite Slug | `ammoTrinititeSlug` | `ammo762mmBulletBall` | `ammo762mmBulletAP` | 110,220,160 |
 | Hailstorm Rocket | `ammoRocketT4Hailstorm` | `ammoRocketHE` | `ammoRocketHE` | 255,170,60 |
 | Tankbuster Rocket | `ammoRocketT4Tankbuster` | `ammoRocketHE` | `ammoRocketHE` | 255,110,90 |
+| Trinitite Grenade Shell (not built yet) | `ammoTrinititeGrenadeShell` | `ammoShotgunSlug` | `ammoShotgunSlug` | 110,220,160 |
 | Skullbreaker | `meleeWpnClubT4Skullbreaker` | `meleeWpnClubT3SteelClub` | Same as model | 200,200,255 |
 | Gyro Bat | `meleeWpnClubT4GyroBat` | `meleeWpnClubT3SteelClub` | Same as model | 255,170,60 |
 | Seismic Hammer | `meleeWpnSledgeT4SeismicHammer` | `meleeWpnSledgeT3SteelSledgehammer` | Same as model | 110,220,160 |
@@ -521,7 +563,7 @@ Each item uses the model of the vanilla item it `Extends`, and a tinted vanilla 
 | Judgement | `gunRifleT4Judgement` | `gunRifleT3SniperRifle` | Same as model | 255,170,60 |
 | Farsight | `gunRifleT4Farsight` | `gunRifleT3SniperRifle` | Same as model | 110,220,160 |
 | Scorcher | `gunShotgunT4Scorcher` | `gunShotgunT3AutoShotgun` | Same as model | 255,110,90 |
-| Concussion Cannon | `gunShotgunT4ConcussionCannon` | `gunShotgunT1DoubleBarrel` | Same as model | 255,170,60 |
+| FBI Tactical Shotgun (built as the Concussion Cannon) | `gunShotgunT4FBITacticalShotgun` (built as `gunShotgunT4ConcussionCannon`) | `gunShotgunT1DoubleBarrel`, changing to `gunShotgunT2PumpShotgun` | Same as model | 255,170,60 |
 | Hailstorm | `gunExplosivesT4Hailstorm` | `gunExplosivesT3RocketLauncher` | Same as model | 255,170,60 |
 | Tankbuster | `gunExplosivesT4Tankbuster` | `gunExplosivesT3RocketLauncher` | Same as model | 255,110,90 |
 | Siren Grenade | `thrownGrenadeT4Siren` | `thrownGrenade` | Same as model | 110,220,160 |
@@ -565,7 +607,7 @@ The approved drafts are built into `Resources/binarynesthightech.unity3d`, with 
 
 - **Effects:** use vanilla particle effects in every phase before Phase 9, and make only a few of our own.
 - **Vanilla:** guns keep their base weapon's muzzle flash, and the Coil Pistol uses the silencer's. Explosives and rockets choose from about 50 vanilla explosions with `Explosion.ParticleIndex`. Buffs attach `p_onFire` (Scorcher, Laser Sword), `p_electric_shock` (Arc Baton, Arc Mine) and `p_bleeding` (Flechette SMG). The Caustic Charge uses the lingering cloud at index 7.
-- **Custom:** a stasis burst for the Stasis Grenade and Stasis Pike, and a ground shockwave for the Seismic Hammer, the Reactive Gauntlets and possibly the Concussion Cannon. Until those exist, use a small vanilla dust explosion for the shockwave. The Laser Sword blade needs an animated glowing material rather than particles.
+- **Custom:** a stasis burst for the Stasis Grenade and Stasis Pike, and a ground shockwave for the Seismic Hammer, the Reactive Gauntlets and possibly the FBI Tactical Shotgun. Until those exist, use a small vanilla dust explosion for the shockwave. The Laser Sword blade needs an animated glowing material rather than particles.
 - **Optional:** markers on zombies hit by Crack, Disrupt or Anchor, so other players can see them. They only matter with New Zombie Types.
 - **Test first:** whether a buff can attach a particle from our bundle with `particle="#@modfolder:Resources/<bundle>.unity3d?<prefab>"`, which vanilla has no example of. Also test whether an explosion can use a custom particle without C#. If it can't, attach the stasis burst to the zombies it hits.
 
@@ -752,7 +794,7 @@ The checklist is in the [testing doc](testing.md#acceptance-checklist). v0.1 is 
 
 | Choice | Why |
 | --- | --- |
-| **Power Cores:** one weapon of each pair uses them: Gyro Bat, Rocket Hammer, Rail Lance, Reactive Gauntlets, Overload Rod, Coil Pistol, Spool Gun and Concussion Cannon. Both launchers use them. The bow and crossbow don't | Follows recommendation 1. Launchers are "powered weapons and launchers" in the design |
+| **Power Cores:** one weapon of each pair uses them: Gyro Bat, Rocket Hammer, Rail Lance, Reactive Gauntlets, Overload Rod, Coil Pistol, Spool Gun and FBI Tactical Shotgun. Both launchers use them. The bow and crossbow don't | Follows recommendation 1. Launchers are "powered weapons and launchers" in the design |
 | **Crack, Disrupt and Anchor** are marker buffs that don't do anything yet | New Zombie Types will check for them by name. Grounded isn't built, because it reacts to that mod's shock buff |
 | **Knockdowns** use the vanilla `Ragdoll` action, like the Stun Baton's Repulsor mod. They don't treat Infernal, Fused or Bulwark zombies differently yet | Needs testing against Infernals before adding limits |
 | **Caustic Charge** poisons everything caught in its blast for 10 seconds, instead of leaving a lingering cloud | Vanilla's lingering area only damages players. A real cloud would need more work |
@@ -761,6 +803,7 @@ The checklist is in the [testing doc](testing.md#acceptance-checklist). v0.1 is 
 | **Coil Pistol's quietness** uses `NoiseMultiplier` | The silencer mod is commented out in V3.4 |
 | **Torsion Bow** draws twice as slowly. It doesn't need extra rules for partial draws | Vanilla already scales arrow damage by how far the bow is drawn |
 | **Random stats and mod restrictions** aren't set yet for Phases 3–7 | Part of Stage 6 (balance) |
+| **The Concussion Cannon becomes the FBI Tactical Shotgun:** a pump-action shotgun with a single Trinitite Grenade Shell, keeping the knockdown on normal shells | Ekalb's idea. It gives the shotgun a clearer emergency role, and the grenade shell's double wear and one-at-a-time loading stop it replacing grenades. See [FBI Tactical Shotgun](#fbi-tactical-shotgun) |
 
 ## Open questions
 
