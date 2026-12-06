@@ -151,7 +151,7 @@ None of these have been tested in game yet. Use `adminSkillMagazine` to max ever
 | **Spool Gun** | Damage rises during sustained fire, and resets when you stop. You move more slowly while holding it | |
 | **Burst Carbine** | The third shot of each burst does double damage | |
 | **Scorcher** | It often sets zombies on fire | |
-| **FBI Tactical Shotgun** | Once it's rebuilt as a pump-action shotgun: normal shells hold 8 and knock down zombies within 8 m, with damage falling off quickly beyond that. A Trinitite Grenade Shell loads one at a time, explodes on the zombie it hits, hurts you if you're within 3 m, and doesn't explode on the ground or walls. Note who gets the kill and XP. Each grenade shell takes about twice as much durability as a normal shell. Magazine mods can't load a second grenade shell | |
+| **FBI Tactical Shotgun** | Once it's rebuilt as a pump-action shotgun: normal shells hold 4 and knock down zombies within 8 m, with damage falling off quickly beyond that. A Trinitite Grenade Shell loads one at a time, explodes on the zombie it hits, hurts you if you're within 3 m, and doesn't explode on the ground or walls. Note who gets the kill and XP. Each grenade shell takes about twice as much durability as a normal shell. Magazine mods can't load a second grenade shell | |
 | **Hailstorm** | It loads four rockets, fires them one at a time and reloads properly | |
 | **Tankbuster** | One rocket does about 2,000 damage in a tiny area | |
 | **Stasis Grenade** | It slows everything nearby, including you if you're close | |

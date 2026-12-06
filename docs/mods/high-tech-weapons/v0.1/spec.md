@@ -349,12 +349,12 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 
 - **Name:** FBI Tactical Shotgun, with the internal name `gunShotgunT4FBITacticalShotgun`. Rename the item, recipe, loot entry, skill entries, localisation, model, icon and poster card when it's rebuilt.
 - **Look:** an all-black tactical pump-action shotgun, with a narrow shotgun barrel on top and a wider grenade barrel below it, like a rifle with a grenade attachment. It still uses a Power Core, so it keeps a small Power Core window.
-- **Normal shells:** it loads vanilla shotgun shells, slugs and breaching slugs, and holds about as many as a vanilla pump shotgun. Hits within 8 m knock zombies down, as before.
+- **Normal shells:** it loads vanilla shotgun shells, slugs and breaching slugs, but holds only 4, half as many as a vanilla pump shotgun, to limit how many knockdowns it can do in a row. Hits within 8 m knock zombies down, as before.
 - **Trinitite Grenade Shell:** a special round that bursts like a contact grenade on the zombie it hits. It holds only one at a time, and each one wears the shotgun out at twice the normal rate.
 
 | Stat | Normal shells | Trinitite Grenade Shell |
 | --- | --- | --- |
-| Magazine | 8, like the pump shotgun | 1 |
+| Magazine | 4, half the pump shotgun's 8 | 1 |
 | Damage | The pump shotgun's, with the High Tech changes | About 300 in a 3 m blast, plus a small hit from the shell itself. The vanilla Contact Grenade does 341 in 5 m |
 | Block damage | The pump shotgun's | 10 in 2 m, so it doesn't dig into bases |
 | Knockdown | Every hit within 8 m (`Ragdoll`, 1.5 seconds) | The blast knocks zombies down |
@@ -365,7 +365,7 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 **How to build it, in XML only:**
 
 - **Base weapon:** `Extends` `gunShotgunT2PumpShotgun` instead of the double barrel, and copy its effect groups, as for the other weapons. Keep the knockdown effect, short range, slow reload and Power Core recipe. Change the shotgun parts in the recipe to pump shotgun parts.
-- **Magazine:** add `ammoTrinititeGrenadeShell` to the end of the pump shotgun's `Magazine_items`.
+- **Magazine:** set `MagazineSize` to 4, and add `ammoTrinititeGrenadeShell` to the end of the pump shotgun's `Magazine_items`. Don't copy the pump shotgun's random `MagazineSize` stat, which could raise it again. Check whether magazine mods should fit at all.
 - **The shell's own effect group:** the game applies a loaded round's stats to the gun and sends it the gun's events. We checked this in `ItemValue.ModifyValue` and `ItemValue.FireEvent`. So the shell needs:
   - `MagazineSize` `base_set` 1, so only one is loaded at a time
   - `RoundRayCount` `base_set` 1, like a slug, so it makes one blast instead of one per pellet
@@ -379,9 +379,9 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 - **Misses don't explode.** The `Explode` action only goes off on an entity, so a shell that hits the ground or a wall just does its small hit. Exploding on blocks too would need the shotgun to fire projectiles, a launcher as its second action, or C#.
 - **The blast** is centred on the zombie's head, and uses the Contact Grenade's explosion effect (particle 13), which can't be changed. It's credited to the zombie that was hit, so check kill credit, XP and the zombie's own damage in game.
 - **It hurts the player** within 3 m of the zombie it hits.
-- **Magazine size:** check that the shell's `base_set` 1 wins over the gun's `base_set` 8, and that magazine mods and random stats can't give it a second grenade shell. If the gun's value wins, set the shell's value with a later operation.
+- **Magazine size:** check that the shell's `base_set` 1 wins over the gun's `base_set` 4, and that magazine mods and random stats can't give it a second grenade shell. If the gun's value wins, set the shell's value with a later operation.
 - **One muzzle:** the game uses one `Muzzle` per gun, so both kinds of shot flash from the top barrel.
-- **Balance:** eight knockdown shots in a row is much more than the old two. Watch the [knockdown limits](#special-zombie-effects), and add a chance or cooldown if zombies can be kept down too easily.
+- **Balance:** four knockdown shots in a row is still twice the old two. Watch the [knockdown limits](#special-zombie-effects), and add a chance or cooldown if zombies can be kept down too easily.
 
 ### Ammo
 
