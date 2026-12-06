@@ -2,10 +2,10 @@
 
 Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farming/roadmap.md) and the [idea](../../docs/mods/adapting-farming/idea.md).
 
-**Version:** 0.2.0 (in progress). 0.1.0 is [released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/v0.1.0).
+**Version:** 0.2.0 ([released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/v0.2.0)). 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/v0.1.0).
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
 
-## What's new in v0.2 (in progress)
+## What's new in v0.2
 
 | Item | Internal name | Notes |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farm
 | Cocoa Sapling | `plantedCocoaTree1` | 5 Cocoa Beans, unlocks with Blueberry seeds |
 | Sunflower / Flax / Sesame Seeds | `resourceSunflowerSeeds`, `resourceFlaxSeeds`, `resourceSesameSeeds` | Resources, from wild forest plants only |
 
-**Fruit trees:** `planted<Tree>1` (sapling) → `planted<Tree>2` (young) → `planted<Tree>3HarvestPlayer` (fruiting). Hitting a fruiting tree gives fruit, and when its health runs out it turns back into the young tree (`DowngradeBlock`) and fruits again. Harvesting it doesn't give a sapling. Chop the young tree for wood. Wild trees (`planted<Tree>3Harvest`) fruit once, then become a plain vanilla tree.
+**Fruit trees:** `planted<Tree>1` (sapling) → `planted<Tree>2` (young) → `planted<Tree>3HarvestPlayer` (fruiting). Hitting a fruiting tree gives fruit, and when its health runs out it turns back into the young tree (`DowngradeBlock`) and fruits again. Harvesting it doesn't give a sapling. Chop the young tree for wood. Wild trees (`planted<Tree>3Harvest`) fruit once, then become a plain vanilla tree. Saplings are meant for soil, but they can also be planted in farm plots, because the game has no XML setting to stop it.
 
 **Forage:** `plantedSunflower3Harvest`, `plantedFlax3Harvest` and `plantedSesame3Harvest` spawn in the pine forest. They have no seeds and can't be planted.
 

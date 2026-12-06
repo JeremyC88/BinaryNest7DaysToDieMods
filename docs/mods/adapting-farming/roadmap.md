@@ -5,7 +5,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | Completed (released as v0.1.0) |
-| [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Testing |
+| [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Completed (released as v0.2.0) |
 | [v0.3](#v03-more-farm-plot-crops) | More farm plot crops | Proposed |
 | [v0.4](#v04-balance-and-polish) | Balance and polish | Proposed |
 | [v1.0](#v10-first-public-release) | First public release | Proposed |
@@ -37,7 +37,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 
 ## v0.2: Tomatoes, fruit trees and forest forage
 
-**Status:** Testing. **Spec:** [v0.2 spec](v0.2/spec.md). **Tests:** [v0.2 testing](v0.2/testing.md)
+**Status:** Completed (released as v0.2.0). **Spec:** [v0.2 spec](v0.2/spec.md). **Tests:** [v0.2 testing](v0.2/testing.md)
 
 **What it adds:** every raw ingredient that [Expanded Cooking v0.2](../expanded-cooking/roadmap.md) needs.
 
@@ -55,7 +55,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 - [x] Decide whether saplings can go in farm plots: allowed in v0.2, because blocking them needs C# (see the [backlog](#later-versions))
 - [x] Tune how fruiting trees feel to harvest: they feel right as they are
 - [x] Pass the acceptance checklist
-- [ ] Release v0.2.0
+- [x] Release v0.2.0
 
 ---
 

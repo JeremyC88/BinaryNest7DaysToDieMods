@@ -1,6 +1,6 @@
 # Adapting Farming v0.2: Testing
 
-How to test v0.2 of [Adapting Farming](../idea.md). The [spec](spec.md) has the exact values.
+How to test v0.2 of [Adapting Farming](../idea.md). The [spec](spec.md) has the exact values. v0.2 is released, and every check below passed.
 
 ## Setup
 

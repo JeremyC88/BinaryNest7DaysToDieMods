@@ -2,7 +2,7 @@
 <xml>
 	<Name value="BinaryNest_Farming" />
 	<DisplayName value="Adapting Farming" />
-	<Description value="Adds new crops to grow, find and trade. v0.2 (in progress): tomatoes, apple and coconut trees, and forest forage." />
+	<Description value="Adds new crops to grow, find and trade. v0.2: tomatoes, apple, coconut and cocoa trees, and forest forage." />
 	<Author value="BinaryNest" />
 	<Version value="0.2.0" />
 	<Website value="" />
