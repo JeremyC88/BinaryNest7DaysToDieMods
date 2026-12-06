@@ -54,7 +54,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 - [x] Turn off wild carrots
 - [x] Decide whether saplings can go in farm plots: allowed in v0.2, because blocking them needs C# (see the [backlog](#later-versions))
 - [x] Tune how fruiting trees feel to harvest: they feel right as they are
-- [ ] Pass the acceptance checklist
+- [x] Pass the acceptance checklist
 - [ ] Release v0.2.0
 
 ---

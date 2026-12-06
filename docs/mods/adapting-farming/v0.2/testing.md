@@ -20,15 +20,15 @@ Growing a tree from a sapling takes a while, so to test regrowth directly:
 
 ## Acceptance checklist
 
-- [ ] Find or buy Tomato Seeds, plant them in a farm plot and in soil, and see all three growth stages.
-- [ ] Harvest Tomatoes with the Living Off the Land bonus, and craft seeds after the unlock.
-- [ ] Plant an Apple, Coconut and Cocoa Sapling, and watch each reach the fruiting stage.
-- [ ] Harvest a fruiting tree, get fruit, and see it go back to the young stage and fruit again.
-- [ ] Chopping a young tree gives wood and sometimes the sapling back.
-- [ ] A wild fruiting tree gives fruit once, then becomes a plain vanilla tree.
-- [ ] Saplings can be planted in soil. They can also go in farm plots in v0.2, as expected.
-- [ ] Wild apple trees and forage plants spawn in the forest, and wild coconut and cocoa trees in the desert.
-- [ ] Wild carrots no longer spawn in a new forest world. Carrot Seeds still turn up in loot and Trader Rekt's stock.
-- [ ] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.
-- [ ] No XML errors with and without Expanded Cooking installed.
+- [x] Find or buy Tomato Seeds, plant them in a farm plot and in soil, and see all three growth stages.
+- [x] Harvest Tomatoes with the Living Off the Land bonus, and craft seeds after the unlock.
+- [x] Plant an Apple, Coconut and Cocoa Sapling, and watch each reach the fruiting stage.
+- [x] Harvest a fruiting tree, get fruit, and see it go back to the young stage and fruit again.
+- [x] Chopping a young tree gives wood and sometimes the sapling back.
+- [x] A wild fruiting tree gives fruit once, then becomes a plain vanilla tree.
+- [x] Saplings can be planted in soil. They can also go in farm plots in v0.2, as expected.
+- [x] Wild apple trees and forage plants spawn in the forest, and wild coconut and cocoa trees in the desert.
+- [x] Wild carrots no longer spawn in a new forest world. Carrot Seeds still turn up in loot and Trader Rekt's stock.
+- [x] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.
+- [x] No XML errors with and without Expanded Cooking installed.
 
