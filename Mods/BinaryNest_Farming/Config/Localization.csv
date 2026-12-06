@@ -18,7 +18,7 @@ foodCropTomatoDesc,items,Food,,,"A ripe tomato. Eat it raw, or craft 5 into Toma
 foodCropApple,items,Food,,,Apple
 foodCropAppleDesc,items,Food,,,"A crisp apple. Eat it raw, or craft 5 into an Apple Sapling to grow a tree."
 foodCropCoconut,items,Food,,,Coconut
-foodCropCoconutDesc,items,Food,,,"A hard-shelled coconut. Not much of a meal on its own. Craft 3 into a Coconut Sapling to grow a tree."
+foodCropCoconutDesc,items,Food,,,"A hard-shelled coconut, with a little water inside. Not much of a meal on its own. Craft 3 into a Coconut Sapling to grow a tree."
 resourceSunflowerSeeds,items,Resources,,,Sunflower Seeds
 resourceSunflowerSeedsDesc,items,Resources,,,"Seeds from a wild sunflower. Sunflowers only grow wild in the forest."
 resourceFlaxSeeds,items,Resources,,,Flax Seeds

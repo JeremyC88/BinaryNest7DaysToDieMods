@@ -49,12 +49,13 @@
 			</effect_group>
 		</item>
 
-		<!-- Coconut: edible but gives little food. Its real use is in Expanded Cooking. -->
+		<!-- Coconut: edible, with a little food and water. Its real use is in Expanded Cooking. -->
 		<item name="foodCropCoconut">
 			<property name="Extends" value="foodCropPotato"/>
 			<property name="DescriptionKey" value="foodCropCoconutDesc"/>
 			<effect_group tiered="false" name="Food Tier 0">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="1"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="5"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
 				<display_value name="dSmellUse" value="0"/>
 			</effect_group>

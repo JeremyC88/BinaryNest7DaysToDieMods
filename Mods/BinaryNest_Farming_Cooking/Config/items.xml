@@ -71,8 +71,11 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="12"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="5"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyStats" stat="water" operation="add" value="-5"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".foodStaminaBonusAdd" operation="add" value="5"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
+				<display_value name="$waterAmountAdd" value="-5"/>
 			</effect_group>
 		</item>
 
@@ -526,7 +529,8 @@
 			<property name="Tags" value="toolFruitPress"/>
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
-			<property name="EconomicValue" value="300"/>
+			<!-- Traders sell it for 1000 (x3 markup). The sell price keeps the Cooking Pot's 0.5 sell scale. -->
+			<property name="EconomicValue" value="333.34"/>
 			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 
@@ -539,7 +543,8 @@
 			<property name="Tags" value="toolFermentingCrock"/>
 			<property name="DisplayType" value=""/>
 			<property name="ShowQuality" value="false"/>
-			<property name="EconomicValue" value="80"/>
+			<!-- Traders sell it for 3000 (x3 markup). The sell price keeps the Cooking Pot's 0.5 sell scale. -->
+			<property name="EconomicValue" value="1000"/>
 			<property name="UnlockedBy" value="craftingWorkstations"/>
 		</item>
 

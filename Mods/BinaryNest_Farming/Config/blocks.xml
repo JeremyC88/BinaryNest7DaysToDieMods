@@ -247,6 +247,10 @@
 				<property name="GrowthRate" value="126" />
 			</property>
 			<property name="UnlockedBy" value="craftingSeeds" />
+			<!-- Traders sell saplings one at a time for 600 (200 x the trader's 3x markup), and don't buy them. -->
+			<property name="EconomicValue" value="200" />
+			<property name="EconomicBundleSize" value="1" />
+			<property name="SellableToTrader" value="false" />
 			<dropextendsoff />
 			<drop event="Destroy" name="plantedAppleTree1" count="1" />
 			<property name="SortOrder1" value="B962" />
@@ -320,6 +324,10 @@
 				<property name="GrowthRate" value="126" />
 			</property>
 			<property name="UnlockedBy" value="craftingSeeds" />
+			<!-- Traders sell saplings one at a time for 600 (200 x the trader's 3x markup), and don't buy them. -->
+			<property name="EconomicValue" value="200" />
+			<property name="EconomicBundleSize" value="1" />
+			<property name="SellableToTrader" value="false" />
 			<dropextendsoff />
 			<drop event="Destroy" name="plantedCoconutTree1" count="1" />
 			<property name="SortOrder1" value="B963" />
@@ -392,6 +400,10 @@
 				<property name="GrowthRate" value="126" />
 			</property>
 			<property name="UnlockedBy" value="craftingSeeds" />
+			<!-- Traders sell saplings one at a time for 600 (200 x the trader's 3x markup), and don't buy them. -->
+			<property name="EconomicValue" value="200" />
+			<property name="EconomicBundleSize" value="1" />
+			<property name="SellableToTrader" value="false" />
 			<dropextendsoff />
 			<drop event="Destroy" name="plantedCocoaTree1" count="1" />
 			<property name="SortOrder1" value="B965" />

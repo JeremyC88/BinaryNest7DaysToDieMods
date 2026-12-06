@@ -44,7 +44,7 @@ foodMilkDesc,items,Food,,,"A carton of milk. Found in kitchens and sold by trade
 foodCanBakedBeans,items,Food,,,Can of Baked Beans
 foodCanBakedBeansDesc,items,Food,,,"Beans in tomato sauce. Good cold, better on toast."
 foodTrailMix,items,Food,,,Trail Mix
-foodTrailMixDesc,items,Food,,,"A handful of mixed seeds. A light snack with a little stamina boost."
+foodTrailMixDesc,items,Food,,,"A handful of mixed seeds. A light, dry snack with a little health and stamina boost, but it leaves you thirsty."
 foodBeansOnToast,items,Food,,,Beans on Toast
 foodBeansOnToastDesc,items,Food,,,"A classic. Warm beans on crisp toast."
 foodMeatBurger,items,Food,,,Meat Burger
