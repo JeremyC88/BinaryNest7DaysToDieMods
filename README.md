@@ -18,6 +18,7 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | New Boss POIs | Endgame POIs bigger and harder than Tier 5 | [idea](docs/mods/boss-pois/idea.md) |
 | Vehicle Weapons | Drive-bys (passengers firing handheld guns) and vehicles with mounted guns. Needs C# | [idea](docs/mods/vehicle-weapons/idea.md) |
 | Armour Perk Mods | New armour mods with small, perk-like abilities: more seeds, more of one ore, better trader prices, a higher jump. Some only fit one armour set, such as Farmer | [idea](docs/mods/armour-perk-mods/idea.md) |
+| Better Traps | Scrap-built traps that hold, slow, cut, push or lure zombies: hunter's traps, hidden floor and wall saws, spring rams and tripwire guns | [idea](docs/mods/better-traps/idea.md) |
 | Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [idea](docs/mods/overhaul/idea.md) |
 
 ## Repository layout
