@@ -80,9 +80,6 @@ Suggested internal names, following v0.1: `foodCropTomato`, `foodCropApple`, `fo
 
 - **Fruit trees regrow with `DowngradeBlock`, in XML only.** No C# needed (see [Fruit trees](#3-fruit-trees)).
 - **Placeholder models.** Tomato uses the blueberry bush, the apple tree uses the small oak, the coconut tree uses the juniper, and the forage plants use vanilla flower billboards. The v0.2 inventory icons are in the mod atlas.
-
-## Open questions for v0.2
-
-- **Saplings in farm plots.** The spec wanted soil only, but vanilla tree saplings follow the fertile-ground rule, and farm plots count as fertile. Is it fine to allow it, or do we need to block it? Blocking it may need C#. Check in game first.
-- **Harvest feel.** Does a fruiting tree with 60 health feel right to harvest, and does the fruit drop all at once or a bit per hit? Tune in playtesting.
+- **Saplings can go in farm plots in v0.2.** Soil only is the goal, but XML can't enforce it. The game's plant rule (`BlockPlant.CanGrowOn` and `BlockPlantGrowing.CanGrowOn`) only checks that the ground's fertility is at least the plant's `FertileLevel`. Saplings need 1, dirt (`Mdirt`) is 5 and farmland (`Mfarmland`) is 16, so farm plots always pass. Blocking them needs a Harmony patch on `CanGrowOn`, which would stop the mod being XML-only, so it's in the [backlog](../roadmap.md#later-versions).
+- **Fruit tree harvest feels right.** Fruiting trees keep 60 health, as specced.
 

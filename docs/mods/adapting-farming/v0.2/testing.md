@@ -26,7 +26,7 @@ Growing a tree from a sapling takes a while, so to test regrowth directly:
 - [ ] Harvest a fruiting tree, get fruit, and see it go back to the young stage and fruit again.
 - [ ] Chopping a young tree gives wood and sometimes the sapling back.
 - [ ] A wild fruiting tree gives fruit once, then becomes a plain vanilla tree.
-- [ ] Check whether saplings can be placed in a farm plot (see open questions).
+- [ ] Saplings can be planted in soil. They can also go in farm plots in v0.2, as expected.
 - [ ] Wild apple trees and forage plants spawn in the forest, and wild coconut and cocoa trees in the desert.
 - [ ] Wild carrots no longer spawn in a new forest world. Carrot Seeds still turn up in loot and Trader Rekt's stock.
 - [ ] Sunflower, flax and sesame drop seeds, have no seed or planting recipe, and can't be eaten.

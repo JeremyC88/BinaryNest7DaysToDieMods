@@ -52,8 +52,8 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 - [x] Make the inventory icons
 - [x] Make the custom models and build the v0.2 asset bundle
 - [x] Turn off wild carrots
-- [ ] Decide whether saplings can go in farm plots, after checking in game
-- [ ] Tune how fruiting trees feel to harvest
+- [x] Decide whether saplings can go in farm plots: allowed in v0.2, because blocking them needs C# (see the [backlog](#later-versions))
+- [x] Tune how fruiting trees feel to harvest: they feel right as they are
 - [ ] Pass the acceptance checklist
 - [ ] Release v0.2.0
 
@@ -84,6 +84,7 @@ The backlog: work that isn't in a version yet, in no particular order. New roadm
 - **Farming skill books:** move seed and crop unlocks from the vanilla perk to a set of farming skill books.
 - **Wild carrots (maybe):** consider bringing wild carrots back to the forest, for example rarer than before or in another biome. They were turned off in v0.2 to keep early food scarce. To restore them, remove the comment markers around the carrot patch in `biomes.xml`.
 - **Optional farming mechanics:** watering, fertiliser, crop quality, seasons.
+- **Saplings in soil only:** stop saplings being planted in farm plots. XML can only set the lowest fertility a plant grows on, so this needs a Harmony patch on `CanGrowOn` that also checks a highest fertility. That would make the mod ship a DLL and need EAC turned off. See the [v0.2 spec](v0.2/spec.md#decisions-for-v02).
 
 ## Early plan
 
