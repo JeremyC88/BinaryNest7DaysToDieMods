@@ -2,7 +2,7 @@
 
 Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farming/roadmap.md) and the [idea](../../docs/mods/adapting-farming/idea.md).
 
-**Version:** 0.2.0 ([released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/v0.2.0)). 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/v0.1.0).
+**Version:** 0.2.0 ([released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.0)). 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.1.0).
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
 
 ## What's new in v0.2
