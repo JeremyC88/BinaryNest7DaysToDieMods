@@ -259,8 +259,7 @@
 			<property name="DescriptionKey" value="thrownGrenadeT4SirenDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="thrownGrenade"/>
-			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="CustomIcon" value="thrownGrenadeT4Siren"/>
 			<property name="TintColor" value="110,220,160"/>
 			<property name="FuseTime" value="10"/>
 			<property name="DistractionTags" value="zombie,requires_contact"/> <!-- starts when it lands -->
@@ -291,8 +290,7 @@
 			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?resourceTrinitite"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="resourceTrinititeDesc"/>
-			<property name="CustomIcon" value="resourceRawDiamond"/>
-			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="CustomIcon" value="resourceTrinitite"/>
 			<property name="Stacknumber" value="1000"/>
 			<property name="RepairTime" value="1"/>
 			<property name="RepairAmount" value="100"/>
@@ -392,8 +390,7 @@
 			<property name="Extends" value="masterSkillMagazine"/>
 			<property name="CreativeMode" value="Player"/>
 			<property name="Tags" value="prototypeCSM,csm"/>
-			<property name="CustomIcon" value="bookForgeAhead"/>
-			<property name="CustomIconTint" value="110,220,160"/>
+			<property name="CustomIcon" value="prototypeSkillMagazine"/>
 			<property name="DescriptionKey" value="prototypeSkillMagazineDesc"/>
 			<property name="Unlocks" value="craftingPrototype"/>
 			<property name="SellableToTrader" value="false"/>
@@ -2159,8 +2156,7 @@
 			<property name="PreviousTechItem" value="thrownGrenadeContact"/>
 			<property name="DescriptionKey" value="thrownGrenadeT4StasisDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
-			<property name="CustomIcon" value="thrownGrenadeContact"/>
-			<property name="CustomIconTint" value="160,120,255"/>
+			<property name="CustomIcon" value="thrownGrenadeT4Stasis"/>
 			<property name="TintColor" value="160,120,255"/>
 			<property name="SellableToTrader" value="false"/>
 			<property class="Explosion">
@@ -2197,8 +2193,7 @@
 			<property name="PreviousTechItem" value="thrownTimedCharge"/>
 			<property name="DescriptionKey" value="thrownChargeT4CausticDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
-			<property name="CustomIcon" value="thrownTimedCharge"/>
-			<property name="CustomIconTint" value="160,255,80"/>
+			<property name="CustomIcon" value="thrownChargeT4Caustic"/>
 			<property name="TintColor" value="160,255,80"/>
 			<property name="SellableToTrader" value="false"/>
 			<property name="FuseTime" value="3"/>

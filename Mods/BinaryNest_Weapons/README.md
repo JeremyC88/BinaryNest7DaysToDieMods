@@ -1,6 +1,6 @@
 # High Tech Weapons (BinaryNest_Weapons)
 
-**The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet. Everything has a custom model except the magazine and the Trinitite ore, but the icons are still tinted vanilla ones.
+**The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet. The Prototype Bench, Prototype Engineering Magazine, Trinitite, ore blocks, Siren Grenade, Stasis Grenade, Arc Mine and Caustic Charge have custom inventory icons.
 
 **Version:** 0.1.0 (Phases 2–7, not yet tested in game)
 **Requires:** nothing
@@ -94,6 +94,7 @@ High Tech Explosives unlocks these between its launcher quality levels. They're 
 | `Config/XUi_InGame/` | The Prototype Bench's window and tool slots |
 | `Config/Localization.csv` | Names and descriptions |
 | `Resources/binarynesthightech.unity3d` | The custom models: weapons, explosives, ammo, materials, add-ons, mines, the Trinitite boulder and the Prototype Bench, which shows each add-on in its slot. Built by `HighTechBundleBuilder.cs` in the Unity project |
+| `UIAtlases/ItemIconAtlas/` | Custom 160×160 PNG inventory icons |
 
 ## Testing
 
