@@ -17,6 +17,7 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 | Vehicle Weapons | Idea | [idea](vehicle-weapons/idea.md) |
 | Armour Perk Mods | Idea | [idea](armour-perk-mods/idea.md) |
 | Better Traps | Idea | [idea](better-traps/idea.md) |
+| Minimap (Ekalb's idea) | Idea | [idea](minimap/idea.md) |
 | Overhaul Mod | Idea | [idea](overhaul/idea.md) |
 
 **Mod statuses:** Idea → Designing → In progress → Testing → Released

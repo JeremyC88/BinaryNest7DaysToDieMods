@@ -104,6 +104,7 @@ One mod per resource, so a player who needs lead fits lead mods, and can't get e
 
 - **Fuel Saver** (vehicles use less fuel while worn): vehicle stats probably come from the vehicle, not the driver's armour. Check before planning it.
 - **Night Owl** (perks or stats better at night): needs a time-of-day requirement on a passive effect. Check that one exists.
+- **Sensor Pulse** (a helmet mod that briefly shows nearby enemies): only useful with the [Minimap](../minimap/idea.md) mod, which needs C#. See its later versions.
 - **Pack Rat** (a bigger backpack): vanilla Storage Pockets already cover carrying weight, and changing `BagSize` may break the inventory UI.
 
 ## Balance rules
