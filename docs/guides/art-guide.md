@@ -37,6 +37,8 @@ Workflow:
 4. **Check it at slot size** (about 56 px) next to the vanilla icons in game, or with a scaled-down copy. If you can't tell what it is at that size, regenerate with a simpler composition.
 5. **Licence:** OpenAI's terms currently give you the rights to images you generate, but check the current terms before a release. Don't use stock photos or images from other sites.
 
+**Weapons:** ChatGPT won't generate weapon images, so weapon icons are made locally with Krea 2 in ComfyUI. The prompts, settings and cleanup steps for the High Tech weapons are in [icon-prompts.md](../../art/drafts/high-tech-models/icon-prompts.md). Each prompt describes the weapon as it looks in its model render, so the icon matches the model.
+
 Example prompt (Wheat Seeds):
 
 > Photo-realistic game inventory icon, square: a small heap of reddish-brown wheat grains with a golden ear of wheat lying in front, soft even studio lighting, sharp detail, transparent background, no text, no shadow on the background.
