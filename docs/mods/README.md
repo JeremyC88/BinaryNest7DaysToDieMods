@@ -10,7 +10,7 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 | Expanded Cooking (requires Adapting Farming) | v0.2 testing | [idea](expanded-cooking/idea.md), [roadmap](expanded-cooking/roadmap.md), v0.2 [spec](expanded-cooking/v0.2/spec.md) and [testing](expanded-cooking/v0.2/testing.md) |
 | High Tech Weapons | v0.1 implementing | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), v0.1 [spec](high-tech-weapons/v0.1/spec.md) and [testing](high-tech-weapons/v0.1/testing.md) |
 | Wasteland Relics (requires High Tech Weapons) | Designing | [idea](wasteland-relics/idea.md) |
-| Return of the Throwing Spears | Idea | [idea](throwing-spears/idea.md) |
+| Return of the Throwing Spears | v0.1 implementing | [idea](throwing-spears/idea.md), [roadmap](throwing-spears/roadmap.md), v0.1 [spec](throwing-spears/v0.1/spec.md) and [testing](throwing-spears/v0.1/testing.md) |
 | Typed Storage Boxes | Idea | [idea](typed-storage/idea.md) |
 | New Zombie Types | Designing | [idea](new-zombies/idea.md) |
 | New Boss POIs | Idea | [idea](boss-pois/idea.md) |

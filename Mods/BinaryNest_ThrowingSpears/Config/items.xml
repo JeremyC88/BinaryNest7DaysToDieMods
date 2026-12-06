@@ -1,0 +1,353 @@
+<configs>
+	<!--
+		v0.1: Stone, Iron and Steel Throwing Spears. Melee on the primary attack, a throw on the
+		power attack. See docs/mods/throwing-spears/v0.1/spec.md for the values and why.
+
+		- Each one Extends the vanilla spear at its tier, so it keeps the model, melee attack
+		  (Action0), repair, scrap, tags and unlocks. param1="Action1" stops the vanilla power
+		  attack being copied, because Extends merges the inner properties of a class.
+		- Extends does NOT copy effect_group or stats, so each item has its full set here.
+		  The melee values match vanilla. The vanilla "Power Attack" group is replaced by "Throw".
+		- Action1 is the game's old ThrownWeapon action, which is still in the code (the old
+		  values are kept as comments in vanilla items.xml). It needs the BinaryNest.ThrowingSpears
+		  DLL: without it, the thrown spear loses its item data in flight, does no damage and
+		  can't be picked up properly.
+		- IsSticky lets a spear that hits a block stay there to be picked up (look at it and press
+		  the interact key). A spear stuck in a zombie or animal drops to the ground when the body
+		  goes. The whole item travels with it, so quality, durability and mods are kept.
+		- StickyMaterial is left out on purpose: the old materials may no longer be in the game.
+	-->
+	<append xpath="/items">
+
+		<!-- ===================== Stone Throwing Spear ===================== -->
+		<item name="meleeWpnSpearT0StoneThrowingSpear">
+			<property name="Extends" value="meleeWpnSpearT0StoneSpear" param1="Action1"/>
+			<property name="CustomIcon" value="meleeWpnSpearT0StoneSpear"/>
+			<property name="CustomIconTint" value="ffe0a0"/>
+			<property name="NavObject" value="spear"/>
+			<property name="IsSticky" value="true"/>
+			<property name="StickyOffset" value=".7"/>
+			<property name="StickyColliderUp" value="1"/>
+			<property name="StickyColliderRadius" value=".1"/>
+			<property name="StickyColliderLength" value="2"/>
+			<property name="DescriptionKey" value="meleeWpnSpearT0StoneThrowingSpearDesc"/>
+
+			<property class="Action1">
+				<requirement name="StatCompareCurrent" stat="Stamina" operation="GTE" value="20.1"/>
+				<property name="Class" value="ThrownWeapon"/>
+				<property name="Hitmask_override" value="Bullet"/>
+				<property name="Delay" value="1.2"/>
+				<property name="Throw_strength_default" value="6"/>
+				<property name="Throw_strength_max" value="18"/>
+				<property name="Max_strain_time" value="1"/>
+				<property name="Sound_start" value="spear_fire"/>
+				<property name="FlyTime" value="0"/>
+				<property name="Gravity" value="-7.5"/>
+				<property name="LifeTime" value="60"/>
+				<property class="HitSounds">
+					<property name="Override0" value="organic" param1="metalstaborganic"/>
+				</property>
+			</property>
+
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
+			<!-- Melee values: the same as the vanilla Stone Spear. -->
+			<effect_group name="meleeWpnSpearT0StoneThrowingSpear">
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.3" tags="perkJavelinMaster"/>
+				<display_value name="dTargetArmor" value="-.3"/>
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="55" tags="perkJavelinMaster,perkFlurryOfPerception"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="18.5" tags="primary"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="100,200" tier="1,6" tags="perkJavelinMaster"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkJavelinMaster"/>
+				<passive_effect name="ModSlots" operation="base_set" value="1,1,1,2,2,3" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="12" tags="perkJavelinMaster"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="base_set" value="5" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal"/>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest"/>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest"/>
+			</effect_group>
+			<!-- The throw: the old vanilla values (3.85x melee damage). -->
+			<effect_group name="Throw">
+				<passive_effect name="EntityDamage" operation="perc_add" value="2.85" tags="secondary"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="2.85" tags="secondary"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="36.9" tags="secondary"/>
+			</effect_group>
+		</item>
+
+		<!-- ===================== Iron Throwing Spear ===================== -->
+		<item name="meleeWpnSpearT1IronThrowingSpear">
+			<property name="Extends" value="meleeWpnSpearT1IronSpear" param1="Action1"/>
+			<property name="PreviousTechItem" value="meleeWpnSpearT0StoneThrowingSpear"/>
+			<property name="CustomIcon" value="meleeWpnSpearT1IronSpear"/>
+			<property name="CustomIconTint" value="ffe0a0"/>
+			<property name="NavObject" value="spear"/>
+			<property name="IsSticky" value="true"/>
+			<property name="StickyOffset" value=".7"/>
+			<property name="StickyColliderUp" value="1"/>
+			<property name="StickyColliderRadius" value=".1"/>
+			<property name="StickyColliderLength" value="2"/>
+			<property name="DescriptionKey" value="meleeWpnSpearT1IronThrowingSpearDesc"/>
+
+			<property class="Action1">
+				<requirement name="StatCompareCurrent" stat="Stamina" operation="GTE" value="22.8"/>
+				<property name="Class" value="ThrownWeapon"/>
+				<property name="Hitmask_override" value="Bullet"/>
+				<property name="Delay" value="1.2"/>
+				<property name="Throw_strength_default" value="6"/>
+				<property name="Throw_strength_max" value="18"/>
+				<property name="Max_strain_time" value="1"/>
+				<property name="Sound_start" value="spear_fire"/>
+				<property name="FlyTime" value="0"/>
+				<property name="Gravity" value="-6"/>
+				<property name="LifeTime" value="60"/>
+				<property class="HitSounds">
+					<property name="Override0" value="organic" param1="metalstaborganic"/>
+				</property>
+			</property>
+
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
+			<!-- Melee values: the same as the vanilla Iron Spear. -->
+			<effect_group name="meleeWpnSpearT1IronThrowingSpear">
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.4" tags="perkJavelinMaster"/>
+				<display_value name="dTargetArmor" value="-.4"/>
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="55" tags="perkJavelinMaster,perkFlurryOfPerception"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="20.3" tags="primary"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="200,400" tier="1,6" tags="perkJavelinMaster"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkJavelinMaster"/>
+				<passive_effect name="ModSlots" operation="base_set" value="2,2,2,3,3,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="20" tags="perkJavelinMaster"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="base_set" value="8" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal"/>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest"/>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest"/>
+			</effect_group>
+			<effect_group name="Throw">
+				<passive_effect name="EntityDamage" operation="perc_add" value="2.85" tags="secondary"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="2.85" tags="secondary"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="40.6" tags="secondary"/>
+			</effect_group>
+		</item>
+
+		<!-- ===================== Steel Throwing Spear ===================== -->
+		<item name="meleeWpnSpearT3SteelThrowingSpear">
+			<property name="Extends" value="meleeWpnSpearT3SteelSpear" param1="Action1"/>
+			<property name="PreviousTechItem" value="meleeWpnSpearT1IronThrowingSpear"/>
+			<property name="CustomIcon" value="meleeWpnSpearT3SteelSpear"/>
+			<property name="CustomIconTint" value="ffe0a0"/>
+			<property name="NavObject" value="spear"/>
+			<property name="IsSticky" value="true"/>
+			<property name="StickyOffset" value=".7"/>
+			<property name="StickyColliderUp" value="1"/>
+			<property name="StickyColliderRadius" value=".1"/>
+			<property name="StickyColliderLength" value="2"/>
+			<property name="DescriptionKey" value="meleeWpnSpearT3SteelThrowingSpearDesc"/>
+
+			<property class="Action1">
+				<requirement name="StatCompareCurrent" stat="Stamina" operation="GTE" value="22.8"/>
+				<property name="Class" value="ThrownWeapon"/>
+				<property name="Hitmask_override" value="Bullet"/>
+				<property name="Delay" value="1.2"/>
+				<property name="Throw_strength_default" value="6"/>
+				<property name="Throw_strength_max" value="18"/>
+				<property name="Max_strain_time" value="1"/>
+				<property name="Sound_start" value="spear_fire"/>
+				<property name="FlyTime" value="0"/>
+				<property name="Gravity" value="-6"/>
+				<property name="LifeTime" value="60"/>
+				<property class="HitSounds">
+					<property name="Override0" value="organic" param1="metalstaborganic"/>
+				</property>
+			</property>
+
+			<stats>
+				<!-- Base_Random_Roll -->
+				<stat name="EntityDamage"			value="0,0,1,0,.1"/>
+				<stat name="BlockDamage" 			value="0,0,1,0,.1"/>
+				<stat name="AttacksPerMinute" 		value="0,0,1,0,.02"/>
+				<stat name="StaminaLoss" 			value="0,0,1,-.01,0"/>
+				<stat name="DegradationMax" 		value="0,0,1,0,.1"/>
+				<!-- Q1_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="1,0,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="1,0,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="1,0,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="1,0,.3,.1,.5"/>
+				<!-- Q2_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="2,10,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="2,10,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="2,10,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="2,10,.3,.1,.5"/>
+				<!-- Q3_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="3,11,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="3,11,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="3,11,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="3,11,.3,.1,.5"/>
+				<!-- Q4_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="4,12,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="4,12,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="4,12,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="4,12,.3,.1,.5"/>
+				<!-- Q5_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="5,14,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="5,14,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="5,14,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="5,14,.3,.1,.5"/>
+				<!-- Q6_Boosted_Rolls -->
+				<stat name="EntityDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="BlockDamage" 			value="6,16,.3,.1,.5"/>
+				<stat name="AttacksPerMinute" 		value="6,16,.3,.02,.1"/>
+				<stat name="StaminaLoss" 			value="6,16,.3,-.5,-.1"/>
+				<stat name="DegradationMax" 		value="6,16,.3,.1,.5"/>
+				<stat name="EntityDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="BlockDamage" 			value="6,20,.3,.5,.7"/>
+				<stat name="AttacksPerMinute" 		value="6,20,.3,.1,.2"/>
+				<stat name="StaminaLoss" 			value="6,20,.3,-.1,-.05"/>
+				<stat name="DegradationMax" 		value="6,20,.3,.5,.7"/>
+			</stats>
+
+			<!-- Melee values: the same as the vanilla Steel Spear. -->
+			<effect_group name="meleeWpnSpearT3SteelThrowingSpear">
+				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkJavelinMaster"/>
+				<display_value name="dTargetArmor" value="-.5"/>
+				<passive_effect name="AttacksPerMinute" operation="base_set" value="55" tags="perkJavelinMaster,perkFlurryOfPerception"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="22.4" tags="primary"/>
+				<passive_effect name="DegradationMax" operation="base_set" value="400,800" tier="1,6" tags="perkJavelinMaster"/>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockRange" operation="base_set" value="3.5" tags="perkJavelinMaster"/>
+				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6"/>
+				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage"/>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue"/>
+				<passive_effect name="EntityDamage" operation="base_set" value="33" tags="perkJavelinMaster"/>
+				<passive_effect name="EntityDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="base_set" value="15" tags="perkJavelinMaster"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkJavelinMaster"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.8" tags="wood"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="stone"/>
+				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal"/>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest"/>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest"/>
+			</effect_group>
+			<effect_group name="Throw">
+				<passive_effect name="EntityDamage" operation="perc_add" value="2.85" tags="secondary"/>
+				<passive_effect name="BlockDamage" operation="perc_add" value="2.85" tags="secondary"/>
+				<passive_effect name="StaminaLoss" operation="base_set" value="44.8" tags="secondary"/>
+			</effect_group>
+		</item>
+
+	</append>
+</configs>

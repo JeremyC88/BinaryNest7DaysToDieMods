@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="BinaryNest_ThrowingSpears" />
+	<DisplayName value="Return of the Throwing Spears" />
+	<Description value="FOR TESTING: Stone, Iron and Steel Throwing Spears. Stab with the attack, throw with the power attack, then pick the spear back up. Needs EAC turned off." />
+	<Author value="BinaryNest" />
+	<Version value="0.1.0" />
+	<Website value="" />
+	<SkipWithAntiCheat value="true" />
+</xml>

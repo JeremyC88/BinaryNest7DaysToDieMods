@@ -15,3 +15,7 @@ dist/
 
 # Local deploy settings (game folder differs per computer)
 tools/deploy-mods.local.txt
+
+# C# build output
+src/**/bin/
+src/**/obj/

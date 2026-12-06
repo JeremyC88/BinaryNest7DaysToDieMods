@@ -1,0 +1,21 @@
+<configs>
+	<!--
+		v0.1 unlocks: each throwing spear unlocks with the vanilla spear at the same tier, in the
+		vanilla Spears crafting skill (craftingSpears, levelled by the Spear Hunter magazines).
+		Quality tiers unlock at the same levels too. Keep display_entry and CraftingTier the same.
+	-->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSpears']">
+		<display_entry item="meleeWpnSpearT0StoneThrowingSpear" unlock_level="1,2,4,6,8,10"/>
+		<display_entry item="meleeWpnSpearT1IronThrowingSpear" unlock_level="11,15,20,25,30,35"/>
+		<display_entry item="meleeWpnSpearT3SteelThrowingSpear" unlock_level="36,43,51,59,67,75"/>
+	</append>
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSpears']/effect_group">
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,75" value="1" tags="meleeWpnSpearT0StoneThrowingSpear"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="11,75" value="1" tags="meleeWpnSpearT1IronThrowingSpear"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="36,75" value="1" tags="meleeWpnSpearT3SteelThrowingSpear"/>
+
+		<passive_effect name="CraftingTier" operation="base_add" level="2,4,6,8,10,75" value="1,2,3,4,5,5" tags="meleeWpnSpearT0StoneThrowingSpear"/>
+		<passive_effect name="CraftingTier" operation="base_add" level="15,20,25,30,35,75" value="1,2,3,4,5,5" tags="meleeWpnSpearT1IronThrowingSpear"/>
+		<passive_effect name="CraftingTier" operation="base_add" level="43,51,59,67,75" value="1,2,3,4,5" tags="meleeWpnSpearT3SteelThrowingSpear"/>
+	</append>
+</configs>

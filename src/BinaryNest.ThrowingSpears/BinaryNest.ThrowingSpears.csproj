@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BinaryNest.ThrowingSpears</AssemblyName>
+    <RootNamespace>BinaryNest.ThrowingSpears</RootNamespace>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!--
+      Game install, first found wins: -p:GameDir=..., the BINARYNEST_7D2D_DIR environment
+      variable, tools/deploy-mods.local.txt (the deploy script's saved folder), then Steam's default.
+    -->
+    <GameDirFile>$(MSBuildThisFileDirectory)..\..\tools\deploy-mods.local.txt</GameDirFile>
+    <GameDir Condition="'$(GameDir)' == ''">$(BINARYNEST_7D2D_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' And Exists('$(GameDirFile)')">$([System.IO.File]::ReadAllText('$(GameDirFile)').Trim())</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die</GameDir>
+    <ManagedDir>$(GameDir)\7DaysToDie_Data\Managed</ManagedDir>
+    <ModDir>$(MSBuildThisFileDirectory)..\..\Mods\BinaryNest_ThrowingSpears</ModDir>
+  </PropertyGroup>
+
+  <!-- Game references: Private=false means "compile against, never copy". The game already has them. -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LogLibrary"><HintPath>$(ManagedDir)\LogLibrary.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)\Mods\0_TFP_Harmony\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Copy only our DLL (and pdb) into the modlet folder after build. -->
+  <Target Name="CopyToMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModDir)" />
+  </Target>
+</Project>
