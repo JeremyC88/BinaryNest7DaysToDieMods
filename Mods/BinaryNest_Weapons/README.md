@@ -1,6 +1,6 @@
 # High Tech Weapons (BinaryNest_Weapons)
 
-**The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet. The Prototype Bench, Prototype Engineering Magazine, Trinitite, ore blocks, Siren Grenade, Stasis Grenade, Arc Mine and Caustic Charge have custom inventory icons.
+**The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet. All 24 weapons, the Prototype Bench, Prototype Engineering Magazine, Trinitite, ore blocks, Siren Grenade, Stasis Grenade, Arc Mine and Caustic Charge have custom inventory icons. The other items still use tinted vanilla icons.
 
 **Version:** 0.1.0 (Phases 2–7, not yet tested in game)
 **Requires:** nothing

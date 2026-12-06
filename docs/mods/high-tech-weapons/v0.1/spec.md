@@ -481,7 +481,7 @@ This means Prototype Engineering 10 will probably unlock before loot stage 185. 
 
 ## Assets
 
-v0.1 replaces the placeholder models and icons below with custom ones. The models are now in the game, in the [model bundle](#model-bundle). The icons are still placeholders. Effects and sounds stay vanilla, and custom ones are in the [roadmap's backlog](../roadmap.md#later-versions). Draft models of every item and block below, except the magazine and the terrain ore, are in [art/drafts/high-tech-models](../../../../art/drafts/high-tech-models/). Icons and models follow the [art guide](../../../guides/art-guide.md).
+v0.1 replaces the placeholder models and icons below with custom ones. The models are now in the game, in the [model bundle](#model-bundle). The 24 weapons and some other items have custom icons, and the roadmap lists the rest. Effects and sounds stay vanilla, and custom ones are in the [roadmap's backlog](../roadmap.md#later-versions). Draft models of every item and block below, except the magazine and the terrain ore, are in [art/drafts/high-tech-models](../../../../art/drafts/high-tech-models/). Icons and models follow the [art guide](../../../guides/art-guide.md).
 
 ### Items
 
@@ -546,7 +546,7 @@ These replace the placeholders above:
 
 - **Models:** finish a custom model for every weapon, explosive, ammo item and material, plus the bench, its add-ons, the Trinitite boulder and both mines. Fit each weapon to its vanilla base weapon's animations and attachment points, so the vanilla animations still work. Export them through Unity to a `.unity3d` bundle in `Resources/`, and point each item and block at its prefab.
 - **Bench add-ons:** the bench model shows each add-on when it's in its slot, like the Expanded Cooking stations.
-- **Icons:** a custom inventory icon for every item, rendered from its model, in `UIAtlases/ItemIconAtlas/` and named after the item. The Prototype Engineering magazine gets its own cover. Remove the `CustomIcon` and `CustomIconTint` placeholders.
+- **Icons:** a custom inventory icon for every item, matching its model, in `UIAtlases/ItemIconAtlas/` and named after the item. The Prototype Engineering magazine gets its own cover. Remove the `CustomIcon` and `CustomIconTint` placeholders.
 - **Trinitite ore:** keeps texture 440 in v0.1. A better texture is in the [roadmap's backlog](../roadmap.md#later-versions).
 - **Multiplayer:** the mod now ships an asset bundle, so clients need it installed too, not just the server.
 

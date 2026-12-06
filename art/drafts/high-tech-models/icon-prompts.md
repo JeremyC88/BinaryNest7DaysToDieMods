@@ -18,6 +18,18 @@ The finished icons should sit with the ones already in `Mods/BinaryNest_Weapons/
 
 **Style reference:** ComfyUI also has a "Krea-2 Int8: Image Style Reference" template. It takes one or two images and copies their look, but not their shape. If the plain prompts drift from the existing icons, use that template. Load two finished icons, such as `thrownGrenadeT4Stasis.png` and `mineT4Arc.png`, as the style images, and keep the prompt the same. It can't copy a weapon's shape from its render, so the prompt still has to describe the weapon.
 
+## Generating them all with the scripts
+
+[generate_icons.py](generate_icons.py) queues every prompt in this file on a running ComfyUI server, using the same graph as the `image_krea2_turbo_t2i` template with the settings above. [cutout_icons.py](cutout_icons.py) then does steps 1 and 2 below: it removes the white background, including large white gaps inside the weapon such as a carry handle, then crops and resizes to 160 × 160. Run both with ComfyUI's own Python, because it already has Pillow and numpy:
+
+```text
+python generate_icons.py <out dir> --seeds 4 [--names gunRifleT4Judgement,...]
+python cutout_icons.py <icon dir> <out dir>/gunRifleT4Judgement_1001.png ...
+python cutout_icons.py --sheet sheet.png <icon dir>/*.png
+```
+
+On a laptop RTX 4080, each image takes about 35 seconds. The current icons came from seeds 1001 to 1004, and the best of the four was kept for each weapon. If an image misses something, such as the two pistols one seed drew, rerun that weapon with `--names` and `--first-seed`.
+
 ## After generating
 
 1. **Remove the background.** Use a background removal node such as BiRefNet, or any other cutout tool. The prompts ask for a plain white background to make this easy.
@@ -31,7 +43,7 @@ The finished icons should sit with the ones already in `Mods/BinaryNest_Weapons/
 Start every prompt with this block, then add the weapon's own description.
 
 ```text
-Photo-realistic 3D render of a single weapon as a video game inventory icon for a gritty post-apocalyptic zombie survival game. The whole weapon lies on a diagonal across a square frame, with the grip, stock or handle at the lower left and the muzzle, blade or head at the upper right. It is seen in three-quarter view from slightly above and fills the frame with a small margin. It looks like a salvaged pre-war industrial prototype: chipped and faded enamel paint, bare steel worn through at the edges, oxidised dark metal, scuffed rubber and tape, and small stencilled labels. Soft even studio lighting, crisp detail, realistic materials. Isolated on a plain pure white background, no shadow, no people, no hands, no other objects, no border.
+Photo-realistic 3D render of a single weapon as a video game inventory icon for a gritty post-apocalyptic zombie survival game. The whole weapon lies on a diagonal across a square frame, with the grip, stock or handle at the lower left and the muzzle, blade or head at the upper right. It is seen in three-quarter view from slightly above and fills most of the frame, with every part fully visible and an empty white margin around it, so nothing touches the edges of the image. It looks like a salvaged pre-war industrial prototype: chipped and faded enamel paint, bare steel worn through at the edges, oxidised dark metal, scuffed rubber and tape, and small stencilled labels. Soft even studio lighting, crisp detail, realistic materials. Isolated on a plain pure white background, no shadow, no people, no hands, no other objects, no border.
 ```
 
 For the gauntlets, change the second sentence to: `One single gauntlet is shown in three-quarter view, with the forearm end at the lower left and the knuckle plate at the upper right.`

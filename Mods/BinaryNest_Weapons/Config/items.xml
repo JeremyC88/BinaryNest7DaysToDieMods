@@ -33,8 +33,6 @@
 			<property name="UnlockedBy" value="craftingHighTechRifles"/>
 			<property name="RepairTools" value="resourceTrinitite"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="gunRifleT3SniperRifle"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="TintColor" value="110,220,160"/>
 
 			<effect_group name="gunRifleT4Farsight">
@@ -101,8 +99,6 @@
 			<property name="UnlockedBy" value="craftingHighTechBlades"/>
 			<property name="RepairTools" value="resourceTrinitite"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="meleeWpnBladeT3Machete"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="TintColor" value="110,220,160"/>
 			<property class="Action0">
 				<property name="GrazeDamagePercentage" value=".8"/>
@@ -184,8 +180,6 @@
 			<property name="UnlockedBy" value="craftingHighTechBows"/>
 			<property name="RepairTools" value="resourceTrinitite"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="gunBowT3CompoundCrossbow"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="TintColor" value="110,220,160"/>
 
 			<effect_group name="gunBowT4VolleyCrossbow">
@@ -441,8 +435,6 @@
 			<property name="UnlockedBy" value="craftingHighTechBlades"/>
 			<property name="RepairTools" value="resourceTrinitite"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="meleeWpnBladeT3Machete"/>
-			<property name="CustomIconTint" value="255,110,90"/>
 			<property name="TintColor" value="255,110,90"/>
 
 			<effect_group name="meleeWpnBladeT4LaserSword">
@@ -551,8 +543,6 @@
 			<property name="UnlockedBy" value="craftingHighTechRifles"/>
 			<property name="RepairTools" value="resourceTrinitite"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="gunRifleT3SniperRifle"/>
-			<property name="CustomIconTint" value="255,170,60"/>
 			<property name="TintColor" value="255,170,60"/>
 			<property class="Action0">
 				<property name="Magazine_items" value="ammoTrinititeSlug"/>
@@ -609,8 +599,6 @@
 			<property name="UnlockedBy" value="craftingHighTechClubs" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnClubT3SteelClub" />
-			<property name="CustomIconTint" value="200,200,255" />
 			<property name="TintColor" value="200,200,255" />
 			<effect_group name="meleeWpnClubT3SteelClub">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="52" tags="perkPummelPete,perkFlurryOfStrength" />
@@ -651,8 +639,6 @@
 			<property name="UnlockedBy" value="craftingHighTechClubs" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnClubT3SteelClub" />
-			<property name="CustomIconTint" value="255,170,60" />
 			<property name="TintColor" value="255,170,60" />
 			<effect_group name="meleeWpnClubT3SteelClub">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="52" tags="perkPummelPete,perkFlurryOfStrength" />
@@ -716,8 +702,6 @@
 			<property name="UnlockedBy" value="craftingHighTechSledgehammers" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer" />
-			<property name="CustomIconTint" value="110,220,160" />
 			<property name="TintColor" value="110,220,160" />
 			<effect_group name="meleeWpnSledgeT3SteelSledgehammer">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="34" tags="perkSkullCrusher,perkFlurryOfStrength" />
@@ -768,8 +752,6 @@
 			<property name="UnlockedBy" value="craftingHighTechSledgehammers" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnSledgeT3SteelSledgehammer" />
-			<property name="CustomIconTint" value="255,110,90" />
 			<property name="TintColor" value="255,110,90" />
 			<effect_group name="meleeWpnSledgeT3SteelSledgehammer">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="34" tags="perkSkullCrusher,perkFlurryOfStrength" />
@@ -820,8 +802,6 @@
 			<property name="UnlockedBy" value="craftingHighTechSpears" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnSpearT3SteelSpear" />
-			<property name="CustomIconTint" value="80,160,255" />
 			<property name="TintColor" value="80,160,255" />
 			<effect_group name="meleeWpnSpearT3SteelSpear">
 				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkJavelinMaster" />
@@ -871,8 +851,6 @@
 			<property name="UnlockedBy" value="craftingHighTechSpears" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnSpearT3SteelSpear" />
-			<property name="CustomIconTint" value="160,120,255" />
 			<property name="TintColor" value="160,120,255" />
 			<effect_group name="meleeWpnSpearT3SteelSpear">
 				<passive_effect name="TargetArmor" operation="perc_add" value="-.5" tags="perkJavelinMaster" />
@@ -924,8 +902,6 @@
 			<property name="UnlockedBy" value="craftingHighTechKnuckles" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnKnucklesT3SteelKnuckles" />
-			<property name="CustomIconTint" value="255,170,60" />
 			<property name="TintColor" value="255,170,60" />
 			<effect_group name="meleeWpnKnucklesT3SteelKnuckles">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="100" tags="perkBrawler,perkFlurryOfFortitude" />
@@ -975,8 +951,6 @@
 			<property name="UnlockedBy" value="craftingHighTechKnuckles" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnKnucklesT3SteelKnuckles" />
-			<property name="CustomIconTint" value="80,160,255" />
 			<property name="TintColor" value="80,160,255" />
 			<effect_group name="meleeWpnKnucklesT3SteelKnuckles">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="100" tags="perkBrawler,perkFlurryOfFortitude" />
@@ -1034,8 +1008,6 @@
 			<property name="UnlockedBy" value="craftingHighTechBatons" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnBatonT2StunBaton" />
-			<property name="CustomIconTint" value="110,220,160" />
 			<property name="TintColor" value="110,220,160" />
 			<effect_group name="meleeWpnBatonT2StunBaton">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="70" tags="perkElectrocutioner,perkFlurryOfIntellect" />
@@ -1307,8 +1279,6 @@
 			<property name="UnlockedBy" value="craftingHighTechBatons" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="meleeWpnBatonT2StunBaton" />
-			<property name="CustomIconTint" value="255,110,90" />
 			<property name="TintColor" value="255,110,90" />
 			<effect_group name="meleeWpnBatonT2StunBaton">
 				<passive_effect name="AttacksPerMinute" operation="base_set" value="70" tags="perkElectrocutioner,perkFlurryOfIntellect" />
@@ -1575,8 +1545,6 @@
 			<property name="UnlockedBy" value="craftingHighTechBows" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunBowT3CompoundBow" />
-			<property name="CustomIconTint" value="200,200,255" />
 			<property name="TintColor" value="200,200,255" />
 			<property class="Action0">
 				<property name="Max_strain_time" value=".86" />
@@ -1635,8 +1603,6 @@
 			<property name="UnlockedBy" value="craftingHighTechHandguns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunHandgunT3DesertVulture" />
-			<property name="CustomIconTint" value="110,220,160" />
 			<property name="TintColor" value="110,220,160" />
 			<effect_group name="gunHandgunT3DesertVulture">
 				<passive_effect name="MaxRange" operation="base_set" value="50" tags="perkGunslinger" />
@@ -1686,8 +1652,6 @@
 			<property name="UnlockedBy" value="craftingHighTechHandguns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunHandgunT3SMG5" />
-			<property name="CustomIconTint" value="255,110,90" />
 			<property name="TintColor" value="255,110,90" />
 			<effect_group name="gunHandgunT3SMG5">
 				<passive_effect name="MaxRange" operation="base_set" value="65" tags="perkGunslinger,9mmGun" />
@@ -1739,8 +1703,6 @@
 			<property name="UnlockedBy" value="craftingHighTechMachineGuns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunMGT3M60" />
-			<property name="CustomIconTint" value="255,170,60" />
 			<property name="TintColor" value="255,170,60" />
 			<effect_group name="gunMGT3M60">
 				<passive_effect name="MaxRange" operation="base_set" value="90" tags="perkMachineGunner" />
@@ -1802,8 +1764,6 @@
 			<property name="UnlockedBy" value="craftingHighTechMachineGuns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunMGT2TacticalAR" />
-			<property name="CustomIconTint" value="80,160,255" />
 			<property name="TintColor" value="80,160,255" />
 			<effect_group name="gunMGT2TacticalAR">
 				<passive_effect name="MaxRange" operation="base_set" value="90" tags="perkMachineGunner" />
@@ -1862,8 +1822,6 @@
 			<property name="UnlockedBy" value="craftingHighTechShotguns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunShotgunT3AutoShotgun" />
-			<property name="CustomIconTint" value="255,110,90" />
 			<property name="TintColor" value="255,110,90" />
 			<effect_group name="gunShotgunT3AutoShotgun">
 				<passive_effect name="RoundsPerMinute" operation="base_set" value="70" tags="perkBoomstick" />
@@ -1911,8 +1869,6 @@
 			<property name="UnlockedBy" value="craftingHighTechShotguns" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunShotgunT1DoubleBarrel" />
-			<property name="CustomIconTint" value="255,170,60" />
 			<property name="TintColor" value="255,170,60" />
 			<effect_group name="gunShotgunT1DoubleBarrel">
 				<passive_effect name="RoundsPerMinute" operation="base_set" value="1" tags="perkBoomstick" />
@@ -1957,8 +1913,6 @@
 			<property name="UnlockedBy" value="craftingHighTechExplosives" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunExplosivesT3RocketLauncher" />
-			<property name="CustomIconTint" value="255,170,60" />
 			<property name="TintColor" value="255,170,60" />
 			<property class="Action0">
 				<property name="Magazine_items" value="ammoRocketT4Hailstorm" />
@@ -2014,8 +1968,6 @@
 			<property name="UnlockedBy" value="craftingHighTechExplosives" />
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
-			<property name="CustomIcon" value="gunExplosivesT3RocketLauncher" />
-			<property name="CustomIconTint" value="255,110,90" />
 			<property name="TintColor" value="255,110,90" />
 			<property class="Action0">
 				<property name="Magazine_items" value="ammoRocketT4Tankbuster" />
