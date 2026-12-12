@@ -446,11 +446,12 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **Flechette SMG top:** it was plain. It should have spare flechettes beside the rail, three indicator lamps behind the sight, copper fins ahead of it, and a steel cover and orange band at the back.
 - [ ] **Scorcher:** the hands held the receiver and the bare barrel. The right hand should be on the grip and the left on the new wooden forend, with the fuel tank ahead of it.
 - [ ] **Grips on the other guns:** the Flechette SMG, Burst Carbine, Spool Gun, Judgement, Farsight and Volley Crossbow were moved so the right hand holds the grip. Check both views and reloading.
-
-Known problems, not fixed yet:
-
-- **Blocked view when aiming:** the carry handles on the Spool Gun and Judgement, the Farsight's solid scope and the FBI Tactical Shotgun's receiver all sit on the aim line. Seen in test renders, not checked in game.
-- **Grips:** the FBI Tactical Shotgun's grip is about 4 cm ahead of the hand, and the hands don't line up with the grips on the Hailstorm and Tankbuster.
+- [ ] **Aiming view:** the gun itself blocked the view when aiming these four. Aim with each one, and check the sight is on the crosshair and the shots land there.
+  - **Spool Gun and Judgement:** the carry handle is folded to the side, and there's a rear ring and a front post.
+  - **Farsight:** the scope is hollow, with a red dot. It doesn't magnify, like the T3 sniper rifle without a scope mod.
+  - **FBI Tactical Shotgun:** the receiver and rail are lower, with a new ghost ring and front post.
+- [ ] **FBI Tactical Shotgun grip:** it's now behind the receiver, in the right hand.
+- [ ] **Hailstorm and Tankbuster:** rebuilt to match how the vanilla rocket launcher is held. One hand is on the trigger grip, the other on the ribbed wrap, and the sight is up on the left. Check both views, aiming and reloading, and that rockets leave from the front.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.

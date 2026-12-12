@@ -22,6 +22,7 @@ from ht_kit import (ALLOY, ANODISED, BLACK_GLASS, BLUED, BLACK_TAPE, BRASS, CERA
 
 LASER = k.glowing('Laser blade core', 'ffe2b8', 'ffd2a0', 7, .2)
 LASER_HALO = k.glowing('Laser blade edge', 'ff7a20', 'ff5a10', 3, .4)
+OPTIC_GLASS = k.grimy_glass('Sight glass', '24506a', None, 0, .12)
 CORE_TUBE = k.grimy_glass('Power Core chamber glass', '3f5a44', '7aff68', 1.2, .3)
 HOSE = k.weathered('Braided black hose', ('0d0d0d', '1c1c1b', '3a3a36'), 120, .7, grain=(1, 1, 1),
                    fine=.6, edge_amount=.5, dust=.4)
@@ -37,6 +38,20 @@ def ribbed_grip(name, a, b, radius, mat=GRIP, ribs=8):
     profile.append((radius * .75, length / 2))
     obj = rings(name, profile, mat, (a + b) / 2, 16)
     return k.orient(obj, a, b)
+
+
+def iron_sights(rear, front):
+    """A rear ring and a front post. Each is (x, bottom z, aim line z): the post's tip and the middle of the ring
+    both have to be on the gun's aim line."""
+    x, bottom, z = rear
+    k.torus('Rear sight ring', (x, 0, z), (1, 0, 0), .0085, .0016, PARKERIZED, 24, 8)
+    if z - .009 > bottom:
+        box('Rear sight stem', (x, 0, (bottom + z - .009) / 2), (.006, .006, z - .0085 - bottom), PARKERIZED, .001)
+    box('Rear sight base', (x, 0, bottom), (.022, .022, .006), GUNMETAL, .0015)
+    x, bottom, z = front
+    slab('Front sight post', [(x - .012, bottom), (x + .012, bottom), (x + .003, z), (x - .003, z)], .0036, PARKERIZED,
+         edge=.0006)
+    cylinder('Front sight dot', (x - .0042, 0, z - .0024), (x - .003, 0, z - .0024), .0015, k.LAMP_RED, 10, rim=0)
 
 
 def core_chamber(a, b, radius):
@@ -242,34 +257,41 @@ def farsight():
         rings('Bipod foot', [(.0, 0), (.008, 0), (.008, .006), (.0, .008)], RUBBER, (.3, side * .016, -.04), 10,
               rot=(0, -math.pi / 2, 0))
     box('Bipod hinge', (.48, 0, -.03), (.02, .04, .014), GUNMETAL, .003)
-    # Salvaged surveying optic in scope rings
+    # Salvaged surveying optic in scope rings. It's hollow, so you can see through it, and wide, so you can see enough.
+    # The sniper rifle's aim line drops 35 mm per metre towards the muzzle, so the scope tilts with it.
+    tilt = .035
+
+    def at(x, y=0.0, up=0.0):
+        return (x, y, .1162 - tilt * (x + .231) + up)
+
     for x in (-.02, .14):
-        ring = slab('Scope ring', [(x - .012, .04), (x + .012, .04), (x + .012, .092), (x - .012, .092)], .05,
-                    PARKERIZED, edge=.003, round_corners=.006)
-        cut(ring, ('cyl', (x - .03, 0, .11), (x + .03, 0, .11), .0205, 24))
-        bolt((x, -.026, .056), (0, -1, 0), .0045)
-    tube('Survey optic tube', (-.12, 0, .11), (.2, 0, .11), .02, .016, OLIVE, 28)
-    rings('Objective bell', [(.016, 0), (.02, 0), (.034, .05), (.036, .07), (.036, .09), (.03, .09),
-                             (.03, .085)], OLIVE, (.2, 0, .11), 28, rot=(0, math.pi / 2, 0))
-    tube('Sunshade', (.29, 0, .11), (.33, 0, .11), .037, .033, PARKERIZED, 28)
-    cylinder('Objective lens', (.296, 0, .11), (.3, 0, .11), .031, LENS_BLUE, 28, rim=.001)
-    rings('Eyepiece', [(.016, 0), (.021, 0), (.022, .02), (.026, .045), (.026, .055), (.019, .055),
-                       (.019, .05)], RUBBER, (-.12, 0, .11), 24, rot=(0, -math.pi / 2, 0))
-    for x in (-.1, .055, .21):
-        rings('Brass band', [(.0205 if x < .2 else .035, -.004), (.0225 if x < .2 else .0375, -.003),
-                             (.0225 if x < .2 else .0375, .003), (.0205 if x < .2 else .035, .004)], BRASS,
-              (x, 0, .11), 28, rot=(0, math.pi / 2, 0))
+        z = at(x)[2]
+        ring = slab('Scope ring', [(x - .012, .04), (x + .012, .04), (x + .012, z + .004), (x - .012, z + .004)], .062,
+                    PARKERIZED, edge=.003, round_corners=.004)
+        cut(ring, ('cyl', at(x - .03), at(x + .03), .0262, 32))
+        bolt((x, -.032, .056), (0, -1, 0), .0045)
+    k.pipe('Survey optic tube', at(-.07), at(.17), .0265, .0235, OLIVE, 32)
+    k.hoop('Objective bell', [(.0235, 0), (.0265, 0), (.039, .045), (.042, .06), (.042, .085), (.0385, .085), (.0385, .06),
+                              (.0235, .004)], OLIVE, at(.17), 32, rot=(0, math.pi / 2 + tilt, 0))
+    k.pipe('Sunshade', at(.25), at(.275), .043, .039, PARKERIZED, 32)
+    k.pipe('Eyepiece', at(-.1), at(-.065), .03, .0235, RUBBER, 32)
+    cylinder('Lens glass', at(.235), at(.236), .0385, OPTIC_GLASS, 32, rim=0)
+    k.socket('Lens', at(.235))
+    for x in (-.055, .055, .21):
+        r = .0268 if x < .2 else .041
+        k.hoop('Brass band', [(r - .001, -.004), (r + .002, -.003), (r + .002, .003), (r - .001, .004)], BRASS, at(x), 32,
+               rot=(0, math.pi / 2 + tilt, 0))
     turret = [(.0, 0), (.012, 0), (.012, .004)]
     for i in range(5):
         turret += [(.0135, .005 + i * .003), (.012, .0065 + i * .003)]
     turret += [(.012, .022), (.0, .023)]
-    rings('Elevation turret', turret, BRASS, (.06, 0, .128), 16)
-    rings('Windage turret', turret, BRASS, (.06, -.018, .11), 16, rot=(math.pi / 2, 0, 0))
+    rings('Elevation turret', turret, BRASS, at(.06, up=.025), 16)
+    rings('Windage turret', turret, BRASS, at(.06, -.025), 16, rot=(math.pi / 2, 0, 0))
     # Flip-up lens caps, hanging open
-    rings('Flip cap', [(.0, 0), (.038, 0), (.038, .006), (.0, .006)], RUBBER, (.352, 0, .15), 24,
+    rings('Flip cap', [(.0, 0), (.038, 0), (.038, .006), (.0, .006)], RUBBER, at(.302, up=.047), 24,
           rot=(0, math.radians(-12), 0))
-    box('Flip cap hinge', (.33, 0, .148), (.012, .014, .008), RUBBER, .002)
-    cylinder('Level vial', (.0, -.022, .135), (.04, -.022, .135), .005,
+    box('Flip cap hinge', at(.277, up=.045), (.012, .014, .008), RUBBER, .002)
+    cylinder('Level vial', at(-.005, -.02, .0235), at(.035, -.02, .0235), .005,
              k.grimy_glass('Level vial glass', '3a5a30', '9fd99a', .4, .55), 10)
     for x in (-.4, .45):
         rings('Sling swivel', [(.006, -.0015), (.01, -.0015), (.01, .0015), (.006, .0015)], STEEL,
@@ -332,13 +354,15 @@ def judgement():
           STEEL)
     rings('Lever knob', [(.0, -.012), (.011, -.01), (.014, -.002), (.013, .008), (.0, .012)], RUBBER,
           (-.135, -.078, .102), 14, rot=(math.pi / 2, 0, 0))
-    # Carry handle on two blocks
+    # Carry handle on two blocks, folded down to the side so it's out of the way when aiming
     for x in (-.07, .1):
-        box('Handle block', (x, 0, .105), (.026, .03, .022), PARKERIZED, .003)
-        screw((x, -.0155, .105), (0, -1, 0), .003)
-    sweep('Carry handle', [(-.07, 0, .114), (-.06, 0, .145), (-.02, 0, .155), (.06, 0, .155), (.09, 0, .145),
-                           (.1, 0, .114)], rect_section(.016, .012, .004), PARKERIZED)
-    tape('Handle tape', (-.025, 0, .155), (.055, 0, .155), .0095, BLACK_TAPE, turns=5, seed=9)
+        box('Handle block', (x, -.034, .101), (.026, .022, .016), PARKERIZED, .003)
+        screw((x, -.0455, .102), (0, -1, 0), .003)
+    sweep('Carry handle', [(-.07, -.038, .105), (-.06, -.07, .107), (-.02, -.08, .108), (.06, -.08, .108),
+                           (.09, -.07, .107), (.1, -.038, .105)], rect_section(.016, .012, .004), PARKERIZED)
+    tape('Handle tape', (-.025, -.08, .108), (.055, -.08, .108), .0095, BLACK_TAPE, turns=5, seed=9)
+    # The sniper rifle's aim line drops 35 mm per metre towards the muzzle
+    iron_sights((-.03, .096, .1088), (.46, .077, .0917))
     # Vented barrel shroud over a heavy barrel
     # Chamfered ivory shroud between gunmetal collars, with a vented top rib
     shroud = sweep('Barrel shroud', [(.18, 0, .035), (.455, 0, .035)], rect_section(.084, .08, .014), IVORY)

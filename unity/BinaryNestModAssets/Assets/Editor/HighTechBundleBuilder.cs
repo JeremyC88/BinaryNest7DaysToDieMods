@@ -66,13 +66,15 @@ namespace BinaryNest.Editor
             ["gunHandgunT4FlechetteSMG"] = (0f, -0.16f), ["gunMGT4SpoolGun"] = (0f, -0.02f),
             ["gunMGT4BurstCarbine"] = (0f, -0.085f), ["gunRifleT4Judgement"] = (0f, 0.065f),
             ["gunRifleT4Farsight"] = (0f, 0.055f), ["gunShotgunT4Scorcher"] = (0.02f, 0.145f),
-            ["gunBowT4VolleyCrossbow"] = (0f, 0.11f),
+            ["gunBowT4VolleyCrossbow"] = (0f, 0.11f), ["gunExplosivesT4Hailstorm"] = (-0.1f, 0f),
+            ["gunExplosivesT4Tankbuster"] = (-0.09f, 0f),
         };
 
         // Sights you look through, with the inside radius of the tube. The model marks the spot with a Lens anchor.
         static readonly Dictionary<string, float> Lenses = new Dictionary<string, float>
         {
             ["gunHandgunT4FlechetteSMG"] = 0.017f, ["gunMGT4BurstCarbine"] = 0.018f,
+            ["gunRifleT4Farsight"] = 0.0385f, ["gunExplosivesT4Tankbuster"] = 0.022f,
         };
 
         // Bench slots, in the order of the block's ToolNames and the tool window's required_tools.

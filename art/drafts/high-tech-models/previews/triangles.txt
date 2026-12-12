@@ -9,8 +9,8 @@ resourcePowerCore	1472
 resourcePrototypeComponents	5536
 meleeWpnBladeT4LaserSword	12130
 meleeWpnBladeT4PowerScythe	10366
-gunRifleT4Farsight	18556
-gunRifleT4Judgement	31162
+gunRifleT4Farsight	19328
+gunRifleT4Judgement	31906
 gunBowT4VolleyCrossbow	25630
 thrownGrenadeT4Siren	4770
 ammoTrinititeSlug	1292
@@ -27,12 +27,12 @@ meleeWpnBatonT4OverloadRod	7036
 gunBowT4TorsionBow	12062
 gunHandgunT4CoilPistol	11734
 gunHandgunT4FlechetteSMG	20686
-gunMGT4SpoolGun	16830
+gunMGT4SpoolGun	17574
 gunMGT4BurstCarbine	19534
 gunShotgunT4Scorcher	15160
-gunShotgunT4FBITacticalShotgun	17914
-gunExplosivesT4Hailstorm	19796
-gunExplosivesT4Tankbuster	12840
+gunShotgunT4FBITacticalShotgun	16866
+gunExplosivesT4Hailstorm	20976
+gunExplosivesT4Tankbuster	15720
 ammoRocketT4Hailstorm	1048
 ammoRocketT4Tankbuster	1908
 thrownGrenadeT4Stasis	3804

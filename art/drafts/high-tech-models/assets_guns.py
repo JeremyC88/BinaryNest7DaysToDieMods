@@ -15,7 +15,7 @@ from ht_kit import (ALLOY, ANODISED, BLACK_TAPE, BLUE, BLUED, BRASS, CERAMIC, CH
                     bolt, box, cable, cut, cylinder, hose_clamp, line, rail, rect_section, rings, rivet,
                     round_section, screw, slab, spin, stadium, sweep, tape, torus, tube, turned, zip_tie)
 from assets_melee import dial, lamps
-from assets_weapons import HOSE, core_chamber, ribbed_grip
+from assets_weapons import HOSE, OPTIC_GLASS, core_chamber, iron_sights, ribbed_grip
 
 X = (1, 0, 0)
 Z = (0, 0, 1)
@@ -26,7 +26,6 @@ BLACK_POLYMER = k.weathered('Matte black polymer', ('070707', '0e0e0e', '1a1a19'
 NITRIDE = k.weathered('Black nitride steel', ('090a0b', '121416', '23262a'), 30, .45, .8, fine=.2,
                       edge='5a5c5e', edge_amount=.6, dust=.08, scratches=.2)
 STRING = k.weathered('Waxed bowstring', ('2a251d', '4a4232', '6a604a'), 80, .8, edge_amount=0)
-OPTIC_GLASS = k.grimy_glass('Sight glass', '24506a', None, 0, .12)
 
 
 def pistol_grip(x, z, mat=GRIP, depth=.04, guard=PARKERIZED):
@@ -66,15 +65,15 @@ def fins(p, axis, at, count, size, mat, offset=0.0):
 
 # ---------------------------------------------------------------- rockets (shared by launchers and ammo)
 
-def optic(x0, x1, z, outer, inner, lens_x):
+def optic(x0, x1, z, outer, inner, lens_x, y=0.0):
     """A see-through sight tube. The game adds the glass and its red dot at the Lens socket; the glass made here
     is only for Blender previews, and the exporter skips it. `z` has to be on the gun's aim line."""
-    k.pipe('Sight tube', (x0, 0, z), (x1, 0, z), outer, inner, GUNMETAL, 32)
+    k.pipe('Sight tube', (x0, y, z), (x1, y, z), outer, inner, GUNMETAL, 32)
     for x in (x0 + .004, x1 - .004):
         k.hoop('Sight tube band', [(outer - .0005, -.003), (outer + .0015, -.003), (outer + .0015, .003),
-                                   (outer - .0005, .003)], PARKERIZED, (x, 0, z), 32, rot=(0, HALF, 0))
-    cylinder('Lens glass', (lens_x, 0, z), (lens_x + .001, 0, z), inner, OPTIC_GLASS, 32, rim=0)
-    k.socket('Lens', (lens_x, 0, z))
+                                   (outer - .0005, .003)], PARKERIZED, (x, y, z), 32, rot=(0, HALF, 0))
+    cylinder('Lens glass', (lens_x, y, z), (lens_x + .001, y, z), inner, OPTIC_GLASS, 32, rim=0)
+    k.socket('Lens', (lens_x, y, z))
 
 
 def hail_rocket(p, axis='Z', warhead_only=False):
@@ -283,12 +282,13 @@ def spool_gun():
         cut(clamp, *[('cyl', spin((x - .01, 0, .03), a, 'X') + Vector((0, 0, .02)),
                       spin((x + .03, 0, .03), a, 'X') + Vector((0, 0, .02)), .005, 10)
                      for a in [math.tau * (i + .5) / 6 for i in range(6)]])
-    # Carry handle, rear sight, forward grip and power lead
+    # Carry handle folded down to the side, out of the way when aiming, and iron sights on the M60's aim line
     for x in (-.12, .08):
-        box('Handle post', (x, 0, .082), (.022, .026, .026), PARKERIZED, .003)
-    sweep('Carry handle', [(-.12, 0, .09), (-.11, 0, .125), (-.07, 0, .135), (.04, 0, .135), (.07, 0, .125),
-                           (.08, 0, .09)], rect_section(.016, .012, .004), PARKERIZED)
-    tape('Handle tape', (-.06, 0, .135), (.03, 0, .135), .0095, CLOTH, turns=5, seed=82)
+        box('Handle post', (x, -.006, .078), (.022, .026, .02), PARKERIZED, .003)
+    sweep('Carry handle', [(-.12, -.012, .084), (-.11, -.044, .088), (-.07, -.054, .09), (.04, -.054, .09),
+                           (.07, -.044, .088), (.08, -.012, .084)], rect_section(.016, .012, .004), PARKERIZED)
+    tape('Handle tape', (-.06, -.054, .09), (.03, -.054, .09), .0095, CLOTH, turns=5, seed=82)
+    iron_sights((.13, .071, .1189), (.458, .058, .1189))
     foregrip(.24, -.036, .09, GRIP)
     cable('Motor lead', [(.17, .03, .06), (.2, .05, .085), (.24, .05, .08), (.27, .03, .07)], .005, HOSE)
 
@@ -413,6 +413,7 @@ def fbi_tactical_shotgun():
     Built like a real tactical pump shotgun, from round parts: a receiver with a rounded top, round
     barrels held by a front clamp, a round neck into a buffer tube, and an M4-style skeleton stock.
     Laid out like the vanilla pump shotgun, whose origin sits ahead of the trigger: trigger at x -0.155,
+    the grip high up behind the receiver, where the pose's hand is,
     pump around the grenade barrel at x 0.13 to 0.3, top barrel muzzle at (0.445, 0.044), butt at x -0.6.
     """
     k.begin('gunShotgunT4FBITacticalShotgun', 'FBI Tactical Shotgun', (-.08, 0, -.02), 1.15, 'Weapons',
@@ -422,27 +423,27 @@ def fbi_tactical_shotgun():
     state = k.RNG.getstate()
     top, low, tube_z = .044, -.008, .026  # bore heights of the two barrels, and the buffer tube's axis
     # Receiver: flat sides and a fully rounded top, like a real pump shotgun's
-    arc = [(.026 * math.cos(a), .038 + .026 * math.sin(a)) for a in [i * math.pi / 10 for i in range(11)]]
-    section = k.fillet([(.026, -.038), (.026, .038)] + arc[1:-1] + [(-.026, .038), (-.026, -.038)], .008, 3)
+    arc = [(.026 * math.cos(a), .03 + .026 * math.sin(a)) for a in [i * math.pi / 10 for i in range(11)]]
+    section = k.fillet([(.026, -.038), (.026, .03)] + arc[1:-1] + [(-.026, .03), (-.026, -.038)], .008, 3)
     receiver = sweep('Receiver', [(-.215, 0, 0), (.035, 0, 0)], section, BLACK_POLYMER)
     k.bevel(receiver, .003)
-    cut(receiver, *stadium(-.115, -.055, .036, .008, -.026, .006))
-    box('Bolt face', (-.085, -.0235, .036), (.06, .004, .014), NITRIDE, .002)
-    rail(-.205, .025, .062, mat=NITRIDE)
+    cut(receiver, *stadium(-.115, -.055, .026, .008, -.026, .006))
+    box('Bolt face', (-.085, -.0235, .026), (.06, .004, .014), NITRIDE, .002)
+    rail(-.1, .025, .054, mat=NITRIDE)
     for x in (-.2, .015):
         screw((x, -.0262, -.02), (0, -1, 0), .003)
     # Round neck from the back of the receiver into the buffer tube, with a castle nut
-    turned('Receiver neck', [(.0, 0), (.019, 0), (.02, .012), (.025, .03), (.033, .046), (.036, .056), (.0, .056)],
+    turned('Receiver neck', [(.0, 0), (.019, 0), (.02, .012), (.025, .03), (.03, .046), (.0325, .056), (.0, .056)],
            BLACK_POLYMER, (-.265, 0, tube_z - .004), X, 28)
     k.hoop('Castle nut', [(.0165, -.004), (.0205, -.004), (.0205, .004), (.0165, .004)], NITRIDE,
            (-.269, 0, tube_z), 16, rot=(0, HALF, 0))
     cylinder('Buffer tube', (-.273, 0, tube_z), (-.5, 0, tube_z), .0165, NITRIDE, 24)
-    # Ghost-ring rear sight on the rail, and the Power Core window
-    box('Rear sight base', (-.17, 0, .08), (.03, .02, .008), NITRIDE, .002)
-    k.hoop('Ghost ring', [(.006, -.002), (.009, -.002), (.009, .002), (.006, .002)], NITRIDE, (-.17, 0, .094), 20,
-           rot=(HALF, 0, 0))
-    for y in (-.009, .009):
-        box('Sight ear', (-.17, y, .09), (.012, .003, .02), NITRIDE, .001)
+    # Ghost-ring rear sight on the rail, and the Power Core window. The pump shotgun's aim line rises 42 mm per metre,
+    # so the front post is taller than the ring.
+    box('Rear sight base', (-.085, 0, .0665), (.026, .032, .006), NITRIDE, .0015)
+    k.torus('Ghost ring', (-.085, 0, .0727), X, .008, .0014, NITRIDE, 24, 8)
+    for y in (-.0135, .0135):
+        box('Sight ear', (-.085, y, .0745), (.012, .003, .018), NITRIDE, .001)
     core_chamber((-.13, -.028, .006), (-.04, -.028, .006), .0065)
     # Side saddle with the four normal shells
     slab('Side saddle', [(-.195, -.022), (-.135, -.022), (-.135, .03), (-.195, .03)], .006, NITRIDE, -.0285,
@@ -452,9 +453,9 @@ def fbi_tactical_shotgun():
         cylinder('Shell', (x, -.037, -.018), (x, -.037, .024), .0062, OXBLOOD, 14)
         cylinder('Shell head', (x, -.037, -.024), (x, -.037, -.018), .0066, BRASS, 14)
     # Raked pistol grip with finger grooves, a round trigger guard and the trigger at x -0.152
-    grip = slab('Pistol grip', [(-.175, -.036), (-.2, -.06), (-.232, -.15), (-.27, -.152), (-.268, -.13),
-                                (-.235, -.036)], .036, GRIP, edge=.009, seg=3, round_corners=.01)
-    cut(grip, *[('cyl', (-.209 - i * .007, -.03, -.08 - i * .022), (-.209 - i * .007, .03, -.08 - i * .022), .0035, 10)
+    grip = slab('Pistol grip', [(-.214, .0), (-.221, -.03), (-.246, -.112), (-.252, -.126), (-.286, -.126), (-.29, -.11),
+                                (-.272, -.03), (-.268, .004)], .036, GRIP, edge=.009, seg=3, round_corners=.01)
+    cut(grip, *[('cyl', (-.224 - i * .0067, -.03, -.044 - i * .022), (-.224 - i * .0067, .03, -.044 - i * .022), .0035, 10)
                 for i in range(3)])
     sweep('Trigger guard', [(-.19, 0, -.038), (-.188, 0, -.06), (-.165, 0, -.07), (-.135, 0, -.064),
                             (-.122, 0, -.038)], round_section(.003, 8), NITRIDE)
@@ -478,9 +479,9 @@ def fbi_tactical_shotgun():
     # Narrow shotgun barrel on top, with a choke and a front sight
     tube('Shotgun barrel', (.03, 0, top), (.445, 0, top), .0115, .0075, NITRIDE, 24)
     turned('Choke', [(.0, 0), (.013, 0), (.013, .018), (.012, .022), (.0, .022)], NITRIDE, (.423, 0, top), X, 24)
-    box('Front sight base', (.41, 0, top + .013), (.016, .01, .006), NITRIDE, .0015)
-    box('Front sight post', (.412, 0, top + .022), (.005, .004, .016), NITRIDE, .001)
-    cylinder('Sight dot', (.412, -.0024, top + .027), (.412, -.0018, top + .027), .0016, CORE_DIM, 8, rim=0)
+    slab('Front sight base', [(.396, top + .009), (.426, top + .009), (.418, .08), (.406, .08)], .009, NITRIDE, edge=.001)
+    box('Front sight post', (.412, 0, .085), (.005, .0034, .017), NITRIDE, .0006)
+    cylinder('Sight dot', (.4092, 0, .0912), (.4098, 0, .0912), .0015, CORE_DIM, 10, rim=0)
     # Wide grenade barrel underneath, with a breech latch and a crowned muzzle
     k.pipe('Grenade barrel', (.035, 0, low), (.375, 0, low), .026, .021, NITRIDE, 32)
     k.hoop('Grenade muzzle crown', [(.021, -.008), (.0285, -.008), (.0295, -.004), (.0295, .006), (.0275, .008),
@@ -526,7 +527,10 @@ def grenade_shell(back, front, radius):
 # ---------------------------------------------------------------- launchers
 
 def hailstorm():
-    """Groups: a four-tube rocket pod with a grip, foregrip and a frame sight."""
+    """Groups: a four-tube rocket pod with a trigger grip, a hand wrap and a ring sight.
+
+    Laid out like the vanilla rocket launcher: the trigger grip is well forward, the other hand rests on a wrap
+    around the tubes behind it, and the sight is up on the left corner, where the pose puts the eye."""
     k.begin('gunExplosivesT4Hailstorm', 'Hailstorm', (.08, 0, .06), 1.35, 'Weapons', side_view=True)
     cz = .1
     centres = [Vector((0, y, cz + z)) for y in (-.034, .034) for z in (-.034, .034)]
@@ -541,7 +545,7 @@ def hailstorm():
             for z in (-.065, .065):
                 if y < 0:
                     bolt((x, -.0725, cz + z), (0, -1, 0), .004)
-    for x in (-.17, .32):
+    for x in (-.24, .32):
         box('Pod strap', (x, 0, cz), (.024, .148, .148), BLACK_TAPE, .004)
         box('Strap buckle', (x, -.075, cz + .045), (.03, .006, .02), STEEL, .002)
     for c in centres:
@@ -558,24 +562,32 @@ def hailstorm():
     for c in centres:
         k.hoop('Venturi', [(.026, 0), (.031, 0), (.036, .02), (.032, .02), (.026, .008)], BLUED,
                c + Vector((-.4, 0, 0)), 24, rot=(0, -HALF, 0))
-    # Grip block, pistol grip, foregrip and shoulder pad
-    box('Grip mount', (-.03, 0, .02), (.12, .05, .028), GUNMETAL, .005)
-    pistol_grip(-.01, .006, GRIP, .04)
-    foregrip(.27, .028, .085, GRIP)
+    # Trigger grip on a block under the tubes, and the wrap for the rear hand
+    box('Grip mount', (.165, 0, cz - .08), (.12, .05, .036), GUNMETAL, .005)
+    pistol_grip(.19, cz - .088, GRIP, .04)
+    wrap = sweep('Hand wrap', [(-.2, 0, cz), (-.035, 0, cz)], rect_section(.146, .146, .03), RUBBER)
+    k.bevel(wrap, .004)
+    for i in range(7):
+        sweep('Wrap rib', [(-.194 + i * .024, 0, cz), (-.183 + i * .024, 0, cz)], rect_section(.152, .152, .032), LEATHER)
     pad = slab('Shoulder pad', [(-.36, .03), (-.2, .03), (-.2, .05), (-.36, .05)], .06, RUBBER, edge=.008, seg=3)
     cut(pad, *[('box', (-.34 + i * .025, 0, .028), (.008, .08, .008)) for i in range(7)])
-    cable('Firing lead', [(.0, .03, .03), (.04, .05, .045), (.09, .06, .06)], .004, HOSE)
-    # Frame sight on top
-    box('Sight base', (.0, 0, cz + .07), (.06, .03, .012), PARKERIZED, .002)
-    sweep('Frame sight', [(-.015, 0, cz + .076), (-.015, 0, cz + .12), (.015, 0, cz + .12), (.015, 0, cz + .076)],
-          rect_section(.004, .006, .001), PARKERIZED)
-    line('Sight wire', [(-.015, 0, cz + .1), (.015, 0, cz + .1)], .001, HAZARD_BLACK)
-    box('Front post', (.5, 0, cz + .08), (.01, .008, .02), PARKERIZED, .002)
-    lamps([(-.06, -.026, .02), (-.045, -.026, .02), (-.03, -.026, .02), (-.015, -.026, .02)], 4, (0, -1, 0), .0035)
+    cable('Firing lead', [(.13, .02, cz - .09), (.1, .045, cz - .08), (.07, .055, cz - .07), (.04, .06, cz - .05)], .004,
+          HOSE)
+    # Ring sight on an arm from the left corner
+    sight = Vector((.3, .0944, cz + .1115))
+    cylinder('Sight arm', (.3, .05, cz + .058), (.3, .081, cz + .0955), .006, PARKERIZED, 14)
+    box('Sight foot', (.3, .056, cz + .066), (.04, .03, .012), GUNMETAL, .002)
+    k.torus('Sight ring', sight, X, .022, .0022, PARKERIZED, 32, 8)
+    for a in (math.pi / 4, 3 * math.pi / 4):
+        arm = Vector((0, math.cos(a), math.sin(a)))
+        for side in (-1, 1):
+            line('Sight wire', [tuple(sight + arm * side * .0055), tuple(sight + arm * side * .022)], .0007, HAZARD_BLACK)
+    k.torus('Sight centre', sight, X, .0055, .0006, ORANGE, 20, 6)
+    lamps([(.14 + i * .015, -.026, cz - .084) for i in range(4)], 4, (0, -1, 0), .0035)
 
 
 def tankbuster():
-    """Elites: one big tube with an anti-armour rocket, a thermal sight and a blast cone."""
+    """Elites: one big tube with an anti-armour rocket, a thermal sight and a blast cone. Laid out like the Hailstorm."""
     k.begin('gunExplosivesT4Tankbuster', 'Tankbuster', (.12, 0, .06), 1.55, 'Weapons', side_view=True)
     cz = .09
     k.pipe('Launch tube', (-.45, 0, cz), (.55, 0, cz), .056, .05, HAZARD_BLACK, 36)
@@ -590,27 +602,31 @@ def tankbuster():
            (-.45, 0, cz), 36, rot=(0, -HALF, 0))
     tank_rocket((.35, 0, cz), 'X', warhead_only=True)
     k.stencil('TANKBUSTER', (.1, -.0565, cz + .006), .017, k.STENCIL_WHITE)
-    k.label((-.18, -.057, cz), .12, .022, 'BACKBLAST AREA', k.STENCIL_RED)
-    # Grip, foregrip, shoulder rest and carry handle
-    box('Grip mount', (-.02, 0, cz - .062), (.13, .05, .02), GUNMETAL, .005)
-    pistol_grip(.0, cz - .072, GRIP, .04)
-    foregrip(.24, cz - .056, .09, GRIP)
+    k.label((.31, -.057, cz), .12, .022, 'BACKBLAST AREA', k.STENCIL_RED)
+    # Trigger grip, the wrap for the rear hand, shoulder rest and carry handle
+    box('Grip mount', (.165, 0, cz - .071), (.13, .05, .036), GUNMETAL, .005)
+    pistol_grip(.19, cz - .088, GRIP, .04)
+    k.pipe('Hand wrap', (-.2, 0, cz), (-.035, 0, cz), .0625, .055, RUBBER, 36)
+    for i in range(7):
+        k.hoop('Wrap rib', [(.062, -.006), (.066, -.004), (.066, .004), (.062, .006)], LEATHER, (-.189 + i * .024, 0, cz),
+               36, rot=(0, HALF, 0))
     pad = slab('Shoulder rest', [(-.34, cz - .085), (-.18, cz - .085), (-.17, cz - .055), (-.35, cz - .055)], .07,
                RUBBER, edge=.01, seg=3, round_corners=.01)
     cut(pad, *[('box', (-.32 + i * .025, 0, cz - .088), (.008, .09, .008)) for i in range(6)])
-    for x in (-.12, .14):
+    for x in (.24, .39):
         box('Handle post', (x, 0, cz + .062), (.024, .03, .02), PARKERIZED, .003)
-    sweep('Carry handle', [(-.12, 0, cz + .068), (-.1, 0, cz + .1), (.12, 0, cz + .1), (.14, 0, cz + .068)],
+    sweep('Carry handle', [(.24, 0, cz + .068), (.255, 0, cz + .095), (.375, 0, cz + .095), (.39, 0, cz + .068)],
           rect_section(.018, .012, .004), PARKERIZED)
-    # Boxy thermal sight on the left, with a hood and a cable
-    box('Sight bracket', (.04, -.058, cz + .04), (.05, .02, .03), PARKERIZED, .003)
-    sight = box('Thermal sight', (.04, -.085, cz + .06), (.13, .045, .06), GUNMETAL, .008, seg=3)
-    cut(sight, *[('box', (.0 + i * .014, -.108, cz + .075), (.006, .006, .02)) for i in range(4)])
-    k.pipe('Sight hood', (.105, -.085, cz + .06), (.135, -.085, cz + .06), .024, .02, RUBBER, 24)
-    cylinder('Sight lens', (.106, -.085, cz + .06), (.108, -.085, cz + .06), .02, LENS_BLUE, 24, rim=0)
-    k.pipe('Eyecup', (-.055, -.085, cz + .06), (-.025, -.085, cz + .06), .02, .014, RUBBER, 20)
-    lamps([(.06, -.108, cz + .045), (.075, -.108, cz + .045)], 1, (0, -1, 0), .0035)
-    cable('Sight lead', [(.0, -.06, cz + .03), (-.04, -.05, cz - .02), (-.04, -.03, cz - .06)], .004, HOSE)
+    # Thermal sight up on the left, where the pose puts the eye: a see-through tube with its electronics beside it
+    y, z = .0944, cz + .1115
+    optic(.24, .32, z, .025, .022, .31, y)
+    sight = box('Thermal sight', (.28, y + .034, z), (.085, .024, .05), GUNMETAL, .005, seg=3)
+    cut(sight, *[('box', (.255 + i * .014, y + .046, z), (.006, .006, .03)) for i in range(4)])
+    lamps([(.238, y + .034, z + .01), (.238, y + .034, z - .005)], 1, (-1, 0, 0), .003)
+    for x in (.262, .3):
+        cylinder('Sight arm', (x, .034, cz + .04), (x, .08, cz + .0945), .0075, PARKERIZED, 14)
+    cable('Sight lead', [(.25, y + .03, z - .022), (.22, .1, cz + .04), (.2, .065, cz - .03), (.19, .02, cz - .07)], .004,
+          HOSE)
 
 
 # ---------------------------------------------------------------- bow
