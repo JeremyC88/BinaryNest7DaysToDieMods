@@ -1,6 +1,6 @@
 # Expanded Cooking v0.2.1: Testing
 
-How to test v0.2.1 of [Expanded Cooking](../idea.md). The [spec](spec.md) has the exact values. The XML patches have been checked against the vanilla files. Nothing has been tested in game yet. The [v0.2 checklist](../v0.2/testing.md) still applies, except for its Forge Ahead levels and where the recipe book is found.
+How to test v0.2.1 of [Expanded Cooking](../idea.md). The [spec](spec.md) has the exact values. The XML patches have been checked against the vanilla files. Nothing has been tested in game yet. The [v0.2 checklist](../v0.2/testing.md) still applies, except for its unlock levels and where the recipe book is found.
 
 ## Setup
 
@@ -32,6 +32,8 @@ Missions are random, so a quick check of the files comes first:
 - [ ] The Oven unlocks at 30, the Baking Tray at 32 and the Pizza Stone at 34.
 - [ ] Every icon on the Workstations page is in level order, and its lock clears at the right level.
 - [ ] The vanilla unlocks haven't moved. Check the Nesting Box (24) and Gatherer (26) in particular.
+- [ ] Trail Mix, Coconut Water and the three juices unlock at Expanded Cooking 4.
+- [ ] Wheat Flour, Dough, Bread, Beans on Toast, Chicken Meat and Coconut Oil unlock at Expanded Cooking 8.
 - [ ] All six tools still turn up in kitchen loot and trader stock.
 
 **Trail Mix**

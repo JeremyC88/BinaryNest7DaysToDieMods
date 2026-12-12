@@ -50,6 +50,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 
 - **Fix:** the Food Preparation Station's icon is in the right place on the Workstations page
 - **Later stations:** the Food Preparation Station comes with the Brooding Lamp and the Oven with the Apiary. Each station's tools follow a couple of levels apart
+- **Early foods reordered:** juices first, then flour, dough and Chicken Meat
 - **Trail Mix by hand,** with no station
 - **Required station** in the description of every craftable food, drink and ingredient, including the vanilla ones
 - **Plant-Based Dairy book** only as a rare reward from tier 3 to 5 missions
@@ -57,6 +58,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 **Tasks:**
 
 - [x] Change the station and tool unlocks, and put the icons in level order
+- [x] Reorder the first Expanded Cooking unlocks
 - [x] Make Trail Mix craftable by hand
 - [x] Move the recipe book from loot and traders to mission rewards
 - [x] Write the description script and add the station lines

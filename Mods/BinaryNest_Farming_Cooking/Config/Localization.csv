@@ -102,8 +102,8 @@ drinkCoconutSmoothieDesc,items,Food,,,"Coconut and milk blended with snow. Cold,
 craftingExpandedCookingName,progression,Attribute,,,Expanded Cooking
 craftingExpandedCookingDesc,progression,Attribute,,,"Reading [DECEA3]Home Cooking Weekly[-] will unlock the Expanded Cooking foods, drinks and ingredients.\nBoost loot odds with [DECEA3]Master Chef[-]"
 craftingExpandedCookingLongDesc,progression,Attribute,,,"Reading [DECEA3]Home Cooking Weekly[-] will unlock the Expanded Cooking foods, drinks and ingredients.\nBoost loot odds with [DECEA3]Master Chef[-]"
-expandedCookingT1-1,progression,Attribute,,,Tier 1: Trail Mix & Dough
-expandedCookingT1-2,progression,Attribute,,,Tier 1: Bread & Juices
+expandedCookingT1-1,progression,Attribute,,,Tier 1: Trail Mix & Juices
+expandedCookingT1-2,progression,Attribute,,,Tier 1: Bread & Chicken
 expandedCookingT2-1,progression,Attribute,,,Tier 2: Sandwiches & Cheese
 expandedCookingT2-2,progression,Attribute,,,Tier 2: Burgers & Pastries
 expandedCookingT3-1,progression,Attribute,,,Tier 3: Pizza & Pasta

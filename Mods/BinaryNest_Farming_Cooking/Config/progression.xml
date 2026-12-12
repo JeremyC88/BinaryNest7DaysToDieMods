@@ -1,7 +1,7 @@
 <configs>
 	<!--
 		Two crafting skills unlock our recipes. Levels come from the Unlocks table in
-		docs/mods/expanded-cooking/v0.2/spec.md (foods) and v0.2.1/spec.md (stations and tools).
+		docs/mods/expanded-cooking/v0.2/spec.md (foods) and v0.2.1/spec.md (levels 4 and 8, stations and tools).
 		  craftingExpandedCooking (our skill, Home Cooking Weekly): foods, drinks and ingredients
 		  craftingWorkstations (vanilla, Forge Ahead): the two stations and their tool add-ons
 
@@ -20,11 +20,11 @@
 	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']">
 		<crafting_skill name="craftingExpandedCooking" max_level="51" parent="attCrafting" name_key="craftingExpandedCookingName" desc_key="craftingExpandedCookingDesc" long_desc_key="craftingExpandedCookingLongDesc" icon="ui_game_symbol_cookware">
 			<display_entry icon="foodTrailMix,foodBread" name_key="expandedCookingT1-1,expandedCookingT1-2" has_quality="false" unlock_level="4,8">
-				<unlock_entry item="foodTrailMix,drinkCoconutWater,foodWheatFlour,foodDough" unlock_tier="1"/>
-				<unlock_entry item="foodBread,foodBeansOnToast,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice,foodCoconutOil" unlock_tier="2"/>
+				<unlock_entry item="foodTrailMix,drinkCoconutWater,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice" unlock_tier="1"/>
+				<unlock_entry item="foodWheatFlour,foodDough,foodBread,foodBeansOnToast,foodChickenMeat,foodCoconutOil" unlock_tier="2"/>
 			</display_entry>
 			<display_entry icon="foodChickenMayoSandwich,foodMeatBurger" name_key="expandedCookingT2-1,expandedCookingT2-2" has_quality="false" unlock_level="12,18">
-				<unlock_entry item="foodChickenMayoSandwich,foodEggMayoSandwich,foodCheese,foodChickenMeat,foodTomatoSauce,foodMayonnaise,foodVinegar" unlock_tier="1"/>
+				<unlock_entry item="foodChickenMayoSandwich,foodEggMayoSandwich,foodCheese,foodTomatoSauce,foodMayonnaise,foodVinegar" unlock_tier="1"/>
 				<unlock_entry item="foodMeatBurger,foodVeggieBurger,foodMeatballSub,foodTunaMelt,foodSausageRoll,foodPasty,foodPastry" unlock_tier="2"/>
 			</display_entry>
 			<display_entry icon="foodMargheritaPizza" name_key="expandedCookingT3-1" has_quality="false" unlock_level="26">
@@ -37,9 +37,9 @@
 				<unlock_entry item="foodLasagne,foodAppleCrumble,foodCarrotCake,foodCoconutMacaroons" unlock_tier="1"/>
 			</display_entry>
 			<effect_group>
-				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,100" value="1" tags="foodWheatFlour,foodDough,foodTrailMix,drinkCoconutWater"/>
-				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="8,100" value="1" tags="foodBread,foodBeansOnToast,foodCoconutOil,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice"/>
-				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="foodVinegar,foodCheese,foodMayonnaise,foodTomatoSauce,foodChickenMeat,foodEggMayoSandwich,foodChickenMayoSandwich"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,100" value="1" tags="foodTrailMix,drinkCoconutWater,drinkJarAppleJuice,drinkJarCarrotJuice,drinkJarTomatoJuice"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="8,100" value="1" tags="foodWheatFlour,foodDough,foodBread,foodBeansOnToast,foodChickenMeat,foodCoconutOil"/>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="foodVinegar,foodCheese,foodMayonnaise,foodTomatoSauce,foodEggMayoSandwich,foodChickenMayoSandwich"/>
 				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="18,100" value="1" tags="foodMeatBurger,foodVeggieBurger,foodMeatballSub,foodTunaMelt,foodPastry,foodSausageRoll,foodPasty"/>
 				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="26,100" value="1" tags="foodPasta,foodMargheritaPizza,foodVeggiePizza,foodMacAndCheese,foodChickenMushroomPasta,foodPumpkinRavioli"/>
 				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="35,100" value="1" tags="foodMeatFeastPizza,foodCalzone,foodTunaPastaBake,foodApplePie,drinkCoconutSmoothie"/>

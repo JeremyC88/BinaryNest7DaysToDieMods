@@ -1,6 +1,6 @@
 # Expanded Cooking v0.2.1: Spec
 
-Exact requirements for v0.2.1 of [Expanded Cooking](../idea.md), a patch on [v0.2](../v0.2/spec.md) with one bug fix, three balance changes and one quality of life change. The [roadmap](../roadmap.md) has the version's status and task checklist, and the [testing doc](testing.md) has the tests.
+Exact requirements for v0.2.1 of [Expanded Cooking](../idea.md), a patch on [v0.2](../v0.2/spec.md) with one bug fix, four balance changes and one quality of life change. The [roadmap](../roadmap.md) has the version's status and task checklist, and the [testing doc](testing.md) has the tests.
 
 **Status:** testing. Everything is built, and every XML patch applies to the vanilla files. It hasn't been tested in game yet.
 
@@ -23,7 +23,7 @@ Anything not listed here stays as it is in v0.2. It still needs Adapting Farming
 | 32 | Baking Tray | 12 | Tarp |
 | 34 | Pizza Stone | 20 | Cement Mixer |
 
-The tools are in the order that Expanded Cooking needs them: flour (level 4), then juices and Coconut Oil (8), then Vinegar and Cheese (12), then Pasta (26).
+The Mortar and Pestle comes first because flour is the start of most recipes. The rest follow the order their foods unlock: juices (Expanded Cooking level 4), then Vinegar and Cheese (12), then Pasta (26).
 
 ### Workstations page
 
@@ -45,6 +45,18 @@ Vanilla uses all five rows, so the icons stay in the vanilla rows:
 - **The Pasta Maker and Fruit Press are no longer "find it first" tools.** They were craftable only from level 40 in v0.2. All six tools can still be found in kitchen loot and bought from traders, with the same chances, so a lucky find still gets a player ahead.
 - **Baked food now waits for the Oven at level 30.** Bread unlocks at Expanded Cooking level 8, but it's baked. Everything made with Bread waits too: both burgers, the Meatball Sub, Beans on Toast, both sandwiches and the Tuna Melt. See [Open questions](#open-questions).
 - **Existing saves:** stations and tools already built keep working. A player between the old and new levels can't craft another until they reach the new one.
+
+### Expanded Cooking levels
+
+Some early foods swap places, so the skill starts with simple snacks and drinks, and baking comes after. Levels 12 and up are the same as v0.2, apart from Chicken Meat leaving level 12.
+
+| Expanded Cooking level | Unlocks | Change from v0.2 |
+| --- | --- | --- |
+| 4 | Trail Mix, Coconut Water, Apple / Carrot / Tomato Juice | Juices down from 8 |
+| 8 | Wheat Flour, Dough, Bread, Beans on Toast, Chicken Meat, Coconut Oil | Flour and Dough up from 4, Chicken Meat down from 12 |
+
+- The first two labels on the skill's page become "Tier 1: Trail Mix & Juices" and "Tier 1: Bread & Chicken".
+- The juices still need the Food Preparation Station (Forge Ahead 14) and a Fruit Press (18, or found earlier).
 
 ## 2. Trail Mix by hand
 
@@ -101,11 +113,11 @@ The recipe book becomes a rare mission reward and nothing else.
 | File | Changes |
 | --- | --- |
 | `ModInfo.xml` | Version `0.2.1` |
-| `Config/progression.xml` | Station and tool levels, icon order, the new level 22 |
+| `Config/progression.xml` | Station and tool levels, icon order, the new level 22, the first two Expanded Cooking levels |
 | `Config/recipes.xml` | Trail Mix |
 | `Config/loot.xml`, `Config/traders.xml` | Book removed, new reward group |
 | `Config/quests.xml` (new) | Tier 3 to 5 reward rows |
-| `Config/Localization.csv` | Station lines, the level 22 label, the book's description |
+| `Config/Localization.csv` | Station lines, the level 22 label, two Expanded Cooking labels, the book's description |
 | `tools/gen-cooking-descriptions.ps1` (new) | Writes the station lines |
 | `README.md` in the mod folder | Version, unlock levels and the book |
 
