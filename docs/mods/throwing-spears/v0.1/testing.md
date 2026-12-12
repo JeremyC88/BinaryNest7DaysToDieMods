@@ -2,7 +2,10 @@
 
 How to test [Return of the Throwing Spears](../idea.md) v0.1, and the results so far. The [spec](spec.md) has the exact values, and the [roadmap](../roadmap.md) has the task checklist. The mod is in [`Mods/BinaryNest_ThrowingSpears`](../../../../Mods/BinaryNest_ThrowingSpears/README.md). What we know from the game code is in the spec's [technical findings](spec.md#technical-findings).
 
-**Results so far:** the first throw (12 December 2026) hit a bug: the spear never landed, and the console filled with `NullReferenceException` from `ItemAction.GetDismemberChance`. It's fixed in the DLL but not retested yet. Start with A2, A7 and A8 with the console open. There should be no red errors when the spear lands in a zombie, a block or the ground, and a landed spear should look the same as it does in your hand (not pink).
+**Results so far (12 December 2026):** throwing (A2), damage to a zombie (A7) and picking the spear up from a block and a body (B2, B5) work in game. Two bugs were found:
+
+- **Fixed and retested:** the spear never landed, and the console filled with `NullReferenceException` from `ItemAction.GetDismemberChance`.
+- **Fixed, needs retesting:** the first throw after picking a spear up did nothing and showed no power bar. Check B9 to B11.
 
 ## Setup
 
@@ -55,6 +58,9 @@ Do A to C with the Stone Throwing Spear first. If the throw itself doesn't work,
 6. Loot or harvest the body until it disappears. **Expected:** the spear drops on the ground next to where the body was, and can be picked up.
 7. Fill your inventory, then try to pick a spear up. **Expected:** an "inventory full" message, and the spear stays.
 8. Throw a spear into the sky, or somewhere it won't hit anything, and note what happens.
+9. Throw a spear, pick it up and hold the power attack straight away. **Expected:** the power bar shows on the first press, and it throws.
+10. Switch to another weapon and back, then hold the power attack. Do the same after pressing reload with the spear out. **Expected:** the same.
+11. Start charging a throw, switch weapon while still holding the button, let go, then switch back and throw. **Expected:** the first press works, and the spear isn't thrown by itself.
 
 ## C. Quality, durability and mods
 

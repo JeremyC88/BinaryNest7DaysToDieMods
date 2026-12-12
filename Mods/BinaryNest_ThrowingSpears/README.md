@@ -27,12 +27,14 @@ Nothing is in loot or traders.
 
 ## The code
 
-The game still has the old thrown-spear action (`ThrownWeapon`), but it has a bug: the thrown spear loses its item data the moment it leaves your hand, so it does no damage and gives back an empty item. The DLL fixes that with two small Harmony patches. The source is in [src/BinaryNest.ThrowingSpears](../../src/BinaryNest.ThrowingSpears/).
+The game still has the old thrown-spear action (`ThrownWeapon`), but it has a bug: the thrown spear loses its item data the moment it leaves your hand, so it does no damage and gives back an empty item. The DLL fixes that with four small Harmony patches, which also fix throws that don't start. The source is in [src/BinaryNest.ThrowingSpears](../../src/BinaryNest.ThrowingSpears/).
 
 | Patch | What it does |
 | --- | --- |
 | `ItemActionThrownWeapon.instantiateProjectile` | Gives the thrown spear its own copy of the item, so it keeps its damage, quality, durability and mods |
 | `ItemActionThrownWeapon.ExecuteAction` | Makes a quick tap throw at the minimum strength instead of dropping the spear at your feet |
+| `ItemActionThrownWeapon.CancelAction` | Makes the first throw work after you pick the spear up or switch back to it |
+| `ItemActionThrownWeapon.StartHolding` | Makes the next throw work after you switch weapon while charging one |
 
 To rebuild it: `dotnet build src/BinaryNest.ThrowingSpears -c Release`. The build copies the DLL here. It finds the game from `tools/deploy-mods.local.txt`, the `BINARYNEST_7D2D_DIR` environment variable or `-p:GameDir=...`.
 

@@ -30,7 +30,7 @@ What each version of [Return of the Throwing Spears](idea.md) adds, at a high le
 - **Pickup:** from blocks and the ground, and from bodies once they're gone
 - **Quality, durability and mods** kept through a throw
 - **3 recipes and unlocks** in the vanilla Spears crafting skill
-- **A small DLL** with two Harmony patches, because the game's thrown weapon code loses the item in flight
+- **A small DLL** with four Harmony patches, because the game's thrown weapon code loses the item in flight and can ignore the next throw
 
 **Tasks:**
 

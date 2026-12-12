@@ -17,7 +17,7 @@ All damage, stamina and durability values are **starting values for playtesting*
 - Pickup from blocks, the ground and bodies
 - Quality, durability and mods kept through a throw
 - Recipes and unlocks, the same as the vanilla spears
-- A small DLL with two Harmony patches
+- A small DLL with four Harmony patches
 
 ### Out of scope for v0.1
 
@@ -113,8 +113,10 @@ The mod has a small DLL, `BinaryNest.ThrowingSpears.dll`, built from [src/Binary
 | --- | --- | --- |
 | `ItemActionThrownWeapon.instantiateProjectile` | Postfix | The thrown spear keeps a reference to the item in your hand, and the game clears that item straight after the throw. The patch gives the spear its own copy (`ItemValue.Clone()`). Without it, the thrown spear does no damage from the item's effects, and gives back an empty item when picked up. The patch also gives the spear its own action data holding that copy. Without it, the game looks for the item in the empty hand slot when the spear lands, and logs an error every physics tick instead of hitting |
 | `ItemActionThrownWeapon.ExecuteAction` | Postfix | The throw strength comes only from how long you held the button, so a quick tap drops the spear at your feet. The patch raises it to at least `Throw_strength_default` when you let go |
+| `ItemActionThrownWeapon.CancelAction` | Postfix | Putting the spear away or throwing it marks the throw as cancelled, and the next power attack then does nothing. A spear picked up into the same slot keeps that mark, so its first throw was lost. The patch clears it |
+| `ItemActionThrownWeapon.StartHolding` | Postfix | Switching weapon while charging a throw leaves the spear waiting for a button release it never gets, so the next power attack does nothing. The patch resets that when you take the spear out |
 
-Both patches only affect items that use the `ThrownWeapon` action. No vanilla item does.
+All four patches only affect items that use the `ThrownWeapon` action. No vanilla item does.
 
 Splitting the code into its own modlet wouldn't help: without the fix, throwing doesn't work at all. So the whole mod needs EAC off.
 
