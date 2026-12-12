@@ -6,7 +6,7 @@ gunRifleT4JudgementDesc,items,Gun,,,"A High Tech rifle that fires one massive sh
 ammoTrinititeSlug,items,Ammo,,,Trinitite Slug
 ammoTrinititeSlugDesc,items,Ammo,,,"Judgement's only ammo. Ignores half of the target's armour.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 ammoTrinititeGrenadeShell,items,Ammo,,,Trinitite Grenade Shell
-ammoTrinititeGrenadeShellDesc,items,Ammo,,,"The FBI Tactical Shotgun's grenade round. It bursts like a contact grenade on the zombie it hits, doing about 300 damage within 3 m, so keep your distance. Shells that miss don't explode. Only one fits at a time, and each one wears the shotgun out twice as fast.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+ammoTrinititeGrenadeShellDesc,items,Ammo,,,"The FBI Tactical Shotgun's grenade round. It arcs through the air and explodes on whatever it hits, doing about 300 damage within 3 m, so keep your distance. Aim high for long shots. Only one fits at a time, and each one wears the shotgun out twice as fast.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 meleeWpnBladeT4PowerScythe,items,Melee,,,Power Scythe
 meleeWpnBladeT4PowerScytheDesc,items,Melee,,,"A High Tech blade with a salvaged motor. Wide swings hit several enemies at once.\n\nIt's slow and uses a lot of stamina, so it's a poor choice against a single target.\n\nRepair with Trinitite."
 meleeWpnBladeT4LaserSword,items,Melee,,,Laser Sword
@@ -18,19 +18,19 @@ thrownGrenadeT4SirenDesc,items,Ammo,,,"Ambushes: draws in nearby zombies, then e
 mineT4Arc,blocks,Trap,,,Arc Mine
 mineT4ArcDesc,blocks,Trap,,,"Choke points: shocks, slows and Disrupts everything nearby.\n\nIt does little damage, so finish the zombies off while they're slowed. It can shock you too."
 mineT4Punch,blocks,Trap,,,Punch Mine
-mineT4PunchDesc,blocks,Trap,,,"Tough enemies: does about 2000 damage in a tiny 1.5 m area.\n\nA weak enemy can waste it, and it's poor against groups."
+mineT4PunchDesc,blocks,Trap,,,"Tough enemies: goes off the moment it's stepped on, for about 2000 damage in a tiny 2 m area.\n\nA weak enemy can waste it, and it's poor against groups."
 thrownGrenadeT4Nova,items,Ammo,,,Nova Grenade
 thrownGrenadeT4NovaDesc,items,Ammo,,,"A large blast on impact: about 700 damage in 6 m, twice a Contact Grenade's.\n\nIt does little damage to blocks, and the large blast can hurt you."
 thrownGrenadeT4Stasis,items,Ammo,,,Stasis Grenade
-thrownGrenadeT4StasisDesc,items,Ammo,,,"Escapes: on impact, slows everything within 6 m by 70% for 6 seconds, and Anchors enemies.\n\nIt does almost no damage, and it can slow you too."
+thrownGrenadeT4StasisDesc,items,Ammo,,,"Escapes: on impact, makes a 6 m dome for 6 seconds. Everything inside is slowed by 70%, and enemies are Anchored.\n\nIt does almost no damage, and it can slow you too."
 thrownChargeT4Caustic,items,Ammo,,,Caustic Charge
-thrownChargeT4CausticDesc,items,Ammo,,,"Doorways: sticks in place, then poisons everything within 4 m for 10 seconds and stops radiated enemies healing.\n\nThe damage is slow, it can poison you too, and enemies that arrive after it goes off aren't affected."
+thrownChargeT4CausticDesc,items,Ammo,,,"Doorways: sticks in place, then fills 4 m with gas for 10 seconds. Anything that enters is poisoned for 10 seconds, and radiated enemies stop healing.\n\nThe damage is slow, and it can poison you too."
 thrownChargeT4Breaching,items,Ammo,,,Breaching Charge
 thrownChargeT4BreachingDesc,items,Ammo,,,"Walls and doors: very high block damage in a small area.\n\nIt's a poor weapon, and dangerous near your base."
 ammoRocketT4Hailstorm,items,Ammo,,,Hailstorm Rocket
 ammoRocketT4HailstormDesc,items,Ammo,,,"Ammo for the Hailstorm launcher only. A small blast of about 250 damage in 3 m.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 ammoRocketT4Tankbuster,items,Ammo,,,Tankbuster Rocket
-ammoRocketT4TankbusterDesc,items,Ammo,,,"Ammo for the Tankbuster launcher only. About 2000 damage in a tiny 1.5 m area.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+ammoRocketT4TankbusterDesc,items,Ammo,,,"Ammo for the Tankbuster launcher only. About 2000 damage in a tiny 2 m area.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 highTechExplosivesT1-1,progression,Crafting Skill,,,Nova Grenade and Punch Mine
 highTechExplosivesT1-2,progression,Crafting Skill,,,Stasis Grenade and Arc Mine
 highTechExplosivesT1-3,progression,Crafting Skill,,,Siren Grenade
@@ -109,13 +109,13 @@ gunHandgunT4CoilPistolDesc,items,Gun,,,"A High Tech handgun. Stealth: 70% quiete
 gunHandgunT4FlechetteSMG,items,Gun,,,Flechette SMG
 gunHandgunT4FlechetteSMGDesc,items,Gun,,,"A High Tech handgun. Wearing down tough targets: every hit adds bleeding, which builds up with sustained fire. Drawbacks: low damage upfront, so targets keep coming, and it uses a lot of ammo.\n\nRepair with Trinitite."
 gunMGT4SpoolGun,items,Gun,,,Spool Gun
-gunMGT4SpoolGunDesc,items,Gun,,,"A High Tech machine gun. Horde defence: sustained fire builds up to 60% extra damage over 10 shots, which resets when you stop firing. Drawbacks: a weak start, it slows you by 15% while held, and a long reload.\n\nRepair with Trinitite."
+gunMGT4SpoolGunDesc,items,Gun,,,"A High Tech machine gun. Horde defence: sustained fire builds up to 60% extra damage over 10 shots, which resets when you stop firing. Drawbacks: it takes a second to spin up, a weak start, poor accuracy from the hip, it slows you by 15% while held, and a long reload.\n\nRepair with Trinitite."
 gunMGT4BurstCarbine,items,Gun,,,Burst Carbine
 gunMGT4BurstCarbineDesc,items,Gun,,,"A High Tech machine gun. POIs: accurate while moving, and the third shot of each burst does double damage. Drawbacks: holds 24 rounds, and lower sustained damage.\n\nRepair with Trinitite."
 gunShotgunT4Scorcher,items,Gun,,,Scorcher
 gunShotgunT4ScorcherDesc,items,Gun,,,"A High Tech shotgun. Groups: each pellet has a 20% chance to set the target on fire for 6 seconds, and hits Cauterise radiated enemies. Drawback: low impact damage, so burning enemies can still reach you.\n\nRepair with Trinitite."
 gunShotgunT4FBITacticalShotgun,items,Gun,,,FBI Tactical Shotgun
-gunShotgunT4FBITacticalShotgunDesc,items,Gun,,,"A High Tech pump-action shotgun with a grenade barrel. Emergencies: holds 4 shells that knock down enemies within 8 m, and fires Trinitite Grenade Shells that burst on the zombie they hit. Drawbacks: damage drops off after about 8 m, a slow reload, and grenade shells load one at a time and wear it out twice as fast.\n\nRepair with Trinitite."
+gunShotgunT4FBITacticalShotgunDesc,items,Gun,,,"A High Tech pump-action shotgun with a grenade barrel. Emergencies: holds 4 shells that knock down enemies within 8 m, and lobs Trinitite Grenade Shells that explode on whatever they hit. Drawbacks: damage drops off after about 8 m, a slow reload, and grenade shells load one at a time and wear it out twice as fast.\n\nRepair with Trinitite."
 gunExplosivesT4Hailstorm,items,Gun,,,Hailstorm
 gunExplosivesT4HailstormDesc,items,Gun,,,"A High Tech launcher. Groups: holds four small Hailstorm Rockets (about 250 damage each in 3 m). Drawbacks: weak single hits, it uses a lot of ammo, and reloading takes longer.\n\nRepair with Trinitite."
 gunExplosivesT4Tankbuster,items,Gun,,,Tankbuster

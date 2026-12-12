@@ -5,7 +5,7 @@
 **Version:** 0.1.0 (Phases 2–7, not yet tested in game)
 **Requires:** nothing
 **Built against:** V3.4.0 (b10)
-**Code:** XML only, so it doesn't need EAC turned off
+**Code:** includes a C# DLL, so EAC must be turned off. With EAC on, the game skips the whole mod. The source is in `src/BinaryNest.Weapons`
 **Multiplayer:** the models are in an asset bundle, so every client needs the mod installed, not just the server
 
 Use a **new test world**, not a save you want to keep:
@@ -53,12 +53,12 @@ Nothing is in traders or quests.
 | Crossbow | **Volley Crossbow** | `gunBowT4VolleyCrossbow` | Fires three bolts in a spread | Uses three bolts, poor at range |
 | Pistol | **Coil Pistol** ⚡ | `gunHandgunT4CoilPistol` | 70% quieter, +150% headshot damage | Slow, 6 rounds, weak body shots |
 | SMG | **Flechette SMG** | `gunHandgunT4FlechetteSMG` | Every hit adds bleeding | Low damage upfront, uses lots of ammo |
-| Machine gun | **Spool Gun** ⚡ | `gunMGT4SpoolGun` | Up to 60% more damage during sustained fire | Weak start, slows you, long reload |
+| Machine gun | **Spool Gun** ⚡ | `gunMGT4SpoolGun` | Up to 60% more damage during sustained fire | Takes a second to spin up, inaccurate from the hip, slows you, long reload |
 | Machine gun | **Burst Carbine** | `gunMGT4BurstCarbine` | Accurate while moving, and the third shot of each burst does double damage | 24 rounds, lower sustained damage |
 | Rifle | **Judgement** ⚡ | `gunRifleT4Judgement` | One shot of about 450 damage | One round, 4-second reload, Trinitite Slugs only |
 | Rifle | **Farsight** | `gunRifleT4Farsight` | Damage rises with distance | Weak up close |
 | Shotgun | **Scorcher** | `gunShotgunT4Scorcher` | Sets enemies on fire and stops radiated healing | Low impact damage |
-| Shotgun | **FBI Tactical Shotgun** ⚡ | `gunShotgunT4FBITacticalShotgun` | A pump-action shotgun: 4 shells that knock down enemies within 8 m, plus Trinitite Grenade Shells that burst like a contact grenade on the zombie they hit | Short range, slow reload. Grenade shells load one at a time, wear it out twice as fast, and don't explode when they miss |
+| Shotgun | **FBI Tactical Shotgun** ⚡ | `gunShotgunT4FBITacticalShotgun` | A pump-action shotgun: 4 shells that knock down enemies within 8 m, plus Trinitite Grenade Shells that arc through the air and explode on whatever they hit | Short range, slow reload. Grenade shells load one at a time, wear it out twice as fast, and don't explode when they miss |
 | Launcher | **Hailstorm** ⚡ | `gunExplosivesT4Hailstorm` | Holds four small rockets for groups | Weak single hits, uses lots of ammo |
 | Launcher | **Tankbuster** ⚡ | `gunExplosivesT4Tankbuster` | One rocket of about 2,000 damage | Tiny blast, poor against groups |
 
@@ -71,11 +71,11 @@ High Tech Explosives unlocks these between its launcher quality levels. They're 
 | Level | Explosive | Internal name | What it does |
 | --- | --- | --- | --- |
 | 4 | **Nova Grenade** | `thrownGrenadeT4Nova` | About 700 damage in 6 m, twice a Contact Grenade's |
-| 4 | **Punch Mine** | `mineT4Punch` | About 2,000 damage in 1.5 m |
-| 12 | **Stasis Grenade** | `thrownGrenadeT4Stasis` | Slows everything in 6 m by 70% for 6 seconds, and Anchors enemies |
+| 4 | **Punch Mine** | `mineT4Punch` | About 2,000 damage in 2 m, as soon as it's stepped on |
+| 12 | **Stasis Grenade** | `thrownGrenadeT4Stasis` | A 6 m dome for 6 seconds. Slows everything inside by 70%, and Anchors enemies |
 | 12 | **Arc Mine** | `mineT4Arc` | Shocks, slows and Disrupts everything in 5 m |
 | 20 | **Siren Grenade** | `thrownGrenadeT4Siren` | Lures zombies that haven't noticed you, then explodes |
-| 28 | **Caustic Charge** | `thrownChargeT4Caustic` | Poisons everything in 4 m for 10 seconds, and stops radiated healing |
+| 28 | **Caustic Charge** | `thrownChargeT4Caustic` | Fills 4 m with gas for 10 seconds. Anything that enters is poisoned for 10 seconds, and stops radiated healing |
 | 36 | **Breaching Charge** | `thrownChargeT4Breaching` | 1,500 block damage in 1.5 m |
 
 **Crack, Disrupt and Anchor** don't do anything on their own yet. They're for the special zombies in [New Zombie Types](../../docs/mods/new-zombies/idea.md), which will check for them by name.
@@ -94,6 +94,7 @@ High Tech Explosives unlocks these between its launcher quality levels. They're 
 | `Config/XUi_InGame/` | The Prototype Bench's window and tool slots |
 | `Config/Localization.csv` | Names and descriptions |
 | `Resources/binarynesthightech.unity3d` | The custom models: weapons, explosives, ammo, materials, add-ons, mines, the Trinitite boulder and the Prototype Bench, which shows each add-on in its slot. Built by `HighTechBundleBuilder.cs` in the Unity project |
+| `BinaryNest.Weapons.dll` | The C# code: the Spool Gun's spin-up, the FBI Tactical Shotgun's grenades, and the Stasis and Caustic bubbles |
 | `UIAtlases/ItemIconAtlas/` | Custom 160×160 PNG inventory icons |
 
 ## Testing

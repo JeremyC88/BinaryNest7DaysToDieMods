@@ -53,10 +53,10 @@
 				<passive_effect name="RunSpeed" operation="perc_add" value="-.4"/>
 			</effect_group>
 		</buff>
-		<!-- Stasis Grenade: slows everything in the blast by 70% for 6 seconds, and Anchors it. Not hidden, because it can hit players. -->
+		<!-- Stasis Grenade: slows everything in the dome by 70%, and Anchors it. The dome keeps adding it for 6 seconds, so it ends about a second after you leave. Not hidden, because it can hit players. -->
 		<buff name="buffBNStasis" name_key="buffBNStasisName" description_key="buffBNStasisDesc" icon="ui_game_symbol_run" icon_color="160,120,255">
 			<stack_type value="replace"/>
-			<duration value="6"/>
+			<duration value="1"/>
 			<effect_group>
 				<passive_effect name="WalkSpeed" operation="perc_add" value="-.7"/>
 				<passive_effect name="RunSpeed" operation="perc_add" value="-.7"/>

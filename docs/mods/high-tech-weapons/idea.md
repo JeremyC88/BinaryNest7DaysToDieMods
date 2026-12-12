@@ -96,7 +96,7 @@ Judgement and the launchers are always found empty, and special ammo has its own
 
 - High Tech weapons use vanilla ammo of the matching type, except Judgement and the launchers.
 - **Trinitite Slug:** Judgement's only ammo.
-- **Trinitite Grenade Shell:** the FBI Tactical Shotgun's special round. It bursts like a contact grenade on the zombie it hits, but only one fits at a time, and it wears the gun out twice as fast.
+- **Trinitite Grenade Shell:** the FBI Tactical Shotgun's special round. It's fired in an arc and explodes on whatever it hits, but only one fits at a time, and it wears the gun out twice as fast.
 - **Hailstorm Rocket and Tankbuster Rocket:** each launcher only uses its own rocket, so the launchers keep their separate roles.
 - There's no energy ammo system.
 
@@ -129,7 +129,7 @@ Judgement and the launchers are always found empty, and special ammo has its own
 | **Crossbow** (Agility) | **Volley Crossbow** | Close ambushes: fires three bolts in a spread | Uses three bolts per shot, poor at range, long reload. With only one or two loaded, it fires one at a time |
 | **Pistol** (Agility) | **Coil Pistol** | Stealth: quiet, with strong headshots | Slow, small magazine, weak body shots |
 | | **Flechette SMG** | Wearing down tough targets: rapid fire builds up bleeding | Low damage upfront, so targets keep coming; uses lots of ammo |
-| **Machine gun** (Fortitude) | **Spool Gun** | Horde defence: damage builds during sustained fire | Weak start, slows you, long reload |
+| **Machine gun** (Fortitude) | **Spool Gun** | Horde defence: damage builds during sustained fire | Takes a second to spin up, inaccurate from the hip, slows you, long reload |
 | | **Burst Carbine** | POIs: accurate on the move, and the third shot of each burst hits harder | Small magazine, lower sustained damage |
 | **Rifle** (Perception) | **Judgement** | Tough targets at medium range: one massive shot | One round, about a 4-second reload, special ammo |
 | | **Farsight** | Open ground and towers: damage rises with distance | Worse than T3 up close |
@@ -204,7 +204,7 @@ The first three rules are for weapons. Grenades, mines and charges are balanced 
 
 ## How it's built
 
-- **XML first.** Only use C# where XML can't do something, and keep it in a small optional modlet so the main mod doesn't need EAC turned off. Follow the [C# modding guide](../../guides/csharp-modding.md).
+- **XML first.** Only use C# where XML can't do something, and keep it small. High Tech Weapons now has its own DLL, because the combined mod already needs EAC turned off for other parts. Follow the [C# modding guide](../../guides/csharp-modding.md).
 - **Placeholders first.** Models, animations and sounds will probably take more work than the XML, so start with tinted vanilla models, icons and effects. Custom art follows the [art guide](../../guides/art-guide.md).
 
 ## Out of scope for now

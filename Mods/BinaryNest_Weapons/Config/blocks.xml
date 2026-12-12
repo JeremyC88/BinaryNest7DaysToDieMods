@@ -41,10 +41,11 @@
 			<property name="CustomIcon" value="mineAirFilter"/>
 			<property name="CustomIconTint" value="255,110,90"/>
 			<property name="Tags" value="T4,Mine,Mine4"/>
+			<property name="TriggerDelay" value="0"/> <!-- other mines wait half a second, and start again when something else steps on -->
 			<property class="Explosion">
 				<property name="RadiusBlocks" value="1"/>
 				<property name="BlockDamage" value="10"/>
-				<property name="RadiusEntities" value="1.5"/>
+				<property name="RadiusEntities" value="2"/> <!-- whole metres: the game rounds this down -->
 				<property name="EntityDamage" value="2000"/> <!-- the Air Filter Mine does 690 in about 5 m -->
 			</property>
 		</block>

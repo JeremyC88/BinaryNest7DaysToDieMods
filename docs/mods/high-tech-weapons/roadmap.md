@@ -72,9 +72,9 @@ The backlog: work for after v0.1, in no particular order. Nothing here has a ver
 - **Sounds:** custom sounds for the weapons and explosives.
 - **Trinitite ore texture:** the ore uses oil shale's texture. Either choose a vanilla terrain texture that no ore uses, which works in XML, or make a glassy green Trinitite texture. Custom terrain textures probably need C#, so check what's possible in the current game version first.
 - **Tech container:** a custom container, such as a computer or server, that gives Prototype Components. There's no vanilla loot list for tech containers.
-- **Caustic Charge cloud:** a real lingering cloud, instead of poisoning everything in its blast. Vanilla's lingering area only damages players, so this needs more work.
+- **Spool Gun barrels:** spin the barrels during the spin-up and while firing. They need to be a separate part of the model.
 - **Grounded:** the Reactive Gauntlets' protection against shocks. It reacts to the shock buff in [New Zombie Types](../new-zombies/idea.md), so build it with that mod.
 - **Knockdown limits:** shorter knockdowns on Infernal, Fused and Bulwark zombies, once `Ragdoll` has been tested against Infernals.
-- **Siren Grenade upgrade:** lure zombies that are already chasing the player, and decide whether it should lure sleeping zombies too. The game's lure AI won't start if a zombie already has a target, so this needs C#, and EAC turned off. Put it in a small optional modlet, so the main mod stays XML-only and the ambush version still works without it. Follow the [C# modding guide](../../guides/csharp-modding.md).
+- **Siren Grenade upgrade:** lure zombies that are already chasing the player, and decide whether it should lure sleeping zombies too. The game's lure AI won't start if a zombie already has a target, so this needs C#. The mod already has a DLL, so it can go there. Follow the [C# modding guide](../../guides/csharp-modding.md).
   - **Balance:** limit how many zombies it lures, for how long and how often. Decide whether it works on blood moons, bosses and special zombies. Players mustn't be able to keep pulling a horde away from their base.
   - **Testing:** check that zombies go back to chasing the player afterwards. Test performance with large groups, multiplayer and dedicated servers.

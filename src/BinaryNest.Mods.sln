@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinaryNest.ThrowingSpears", "BinaryNest.ThrowingSpears\BinaryNest.ThrowingSpears.csproj", "{181E178A-8DC7-4B94-B242-AFC7F709A023}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BinaryNest.Weapons", "BinaryNest.Weapons\BinaryNest.Weapons.csproj", "{BFA6F6F7-4F12-449D-92C4-EF104A31097B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{181E178A-8DC7-4B94-B242-AFC7F709A023}.Release|x64.Build.0 = Release|Any CPU
 		{181E178A-8DC7-4B94-B242-AFC7F709A023}.Release|x86.ActiveCfg = Release|Any CPU
 		{181E178A-8DC7-4B94-B242-AFC7F709A023}.Release|x86.Build.0 = Release|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Debug|x64.Build.0 = Debug|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Debug|x86.Build.0 = Debug|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Release|x64.ActiveCfg = Release|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Release|x64.Build.0 = Release|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Release|x86.ActiveCfg = Release|Any CPU
+		{BFA6F6F7-4F12-449D-92C4-EF104A31097B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

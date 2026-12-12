@@ -692,6 +692,11 @@ def tankbuster_rocket_ammo():
     tank_rocket((0, 0, .012))
 
 
+def grenade_shell_ammo():
+    k.begin('ammoTrinititeGrenadeShell', 'Trinitite Grenade Shell', (.03, 0, 0), .12, 'Ammo')
+    grenade_shell((0, 0, 0), (.075, 0, 0), .019)
+
+
 def build_all():
     torsion_bow()
     coil_pistol()
@@ -702,5 +707,6 @@ def build_all():
     fbi_tactical_shotgun()
     hailstorm()
     tankbuster()
+    grenade_shell_ammo()
     hailstorm_rocket_ammo()
     tankbuster_rocket_ammo()

@@ -2,8 +2,9 @@
 <xml>
 	<Name value="BinaryNest_Weapons" />
 	<DisplayName value="High Tech Weapons" />
-	<Description value="FOR TESTING: the full High Tech weapon set. Trinitite, the Prototype Bench, Prototype Engineering, 12 High Tech weapon skills, 24 weapons, special ammo, grenades, mines and charges." />
+	<Description value="FOR TESTING: the full High Tech weapon set. Trinitite, the Prototype Bench, Prototype Engineering, 12 High Tech weapon skills, 24 weapons, special ammo, grenades, mines and charges. Needs EAC turned off." />
 	<Author value="BinaryNest" />
 	<Version value="0.1.0" />
 	<Website value="" />
+	<SkipWithAntiCheat value="true" />
 </xml>

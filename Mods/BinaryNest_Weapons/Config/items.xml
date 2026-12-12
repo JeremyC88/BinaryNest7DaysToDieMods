@@ -548,6 +548,24 @@
 			<property name="Stacknumber" value="20"/>
 			<property name="EconomicValue" value="90"/>
 			<property name="SellableToTrader" value="false"/>
+			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?ammoTrinititeGrenadeShell"/> <!-- the fired shell -->
+			<property name="HandMeshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property class="Action1">
+				<property name="Class" value="Projectile"/>
+				<property class="Explosion">
+					<property name="BlockDamage" value="10"/>
+					<property name="EntityDamage" value="300"/>
+					<property name="ParticleIndex" value="21"/>
+					<property name="RadiusBlocks" value="2"/>
+					<property name="RadiusEntities" value="3"/>
+					<property name="BlastPower" value="75"/>
+				</property>
+				<property name="Velocity" value="30"/>
+				<property name="Gravity" value="-9.81"/>
+				<property name="FlyTime" value="0"/> <!-- falls from the start -->
+				<property name="LifeTime" value="8"/>
+				<property name="DeadTime" value=".3"/>
+			</property>
 
 			<effect_group name="ammoTrinititeGrenadeShell" tiered="false">
 				<passive_effect name="EntityDamage" operation="base_set" value="30"/>
@@ -556,11 +574,8 @@
 				<passive_effect name="EntityPenetrationCount" operation="base_set" value="0"/>
 				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="1.5"/>
 				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="1.5"/>
-				<passive_effect name="MaxRange" operation="perc_add" value="1"/>
-				<passive_effect name="DamageFalloffRange" operation="perc_add" value="4"/>
 				<passive_effect name="MagazineSize" operation="perc_add" value="-.75"/>
 				<passive_effect name="DegradationPerUse" operation="perc_add" value="1"/>
-				<triggered_effect trigger="onSelfDamagedOther" action="Explode" target="other" entity_damage="300" entity_radius="3" block_damage="10" block_radius="2" blast_power="75"/>
 			</effect_group>
 		</item>
 
@@ -1742,6 +1757,13 @@
 			<property name="RepairTools" value="resourceTrinitite" />
 			<property name="SellableToTrader" value="false" />
 			<property name="TintColor" value="255,255,255" />
+			<!-- C#: hold fire to spin up, shown on the throw power bar, then it shoots. No new wait within SpinDownTime of the last shot. -->
+			<property class="Action0">
+				<property name="Class" value="BinaryNest.Weapons.SpoolGun, BinaryNest.Weapons" />
+				<property name="SpinUpTime" value="1" />
+				<property name="SpinDownTime" value=".6" />
+				<property name="Sound_spin_up" value="turret_windup" />
+			</property>
 			<effect_group name="gunMGT3M60">
 				<passive_effect name="MaxRange" operation="base_set" value="90" tags="perkMachineGunner" />
 				<passive_effect name="DamageFalloffRange" operation="base_set" value="58" tags="perkMachineGunner" />
@@ -1758,9 +1780,10 @@
 				<passive_effect name="MagazineSize" operation="base_set" value="60" tags="perkMachineGunner" />
 				<passive_effect name="ReloadSpeedMultiplier" operation="base_set" value=".7" tags="perkMachineGunner" />
 				<!-- High Tech: ReloadSpeedMultiplier was 1 -->
-				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="2.8" tags="perkMachineGunner" />
-				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="2.8" tags="perkMachineGunner" />
-				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".33" tags="perkMachineGunner" />
+				<passive_effect name="SpreadDegreesVertical" operation="base_set" value="5" tags="perkMachineGunner" />
+				<passive_effect name="SpreadDegreesHorizontal" operation="base_set" value="5" tags="perkMachineGunner" />
+				<!-- High Tech: SpreadDegrees were 2.8 and SpreadMultiplierAiming .33. Hip fire is wider, aiming is the same -->
+				<passive_effect name="SpreadMultiplierAiming" operation="base_set" value=".185" tags="perkMachineGunner" />
 				<passive_effect name="SpreadMultiplierCrouching" operation="base_set" value=".8" tags="perkMachineGunner" />
 				<passive_effect name="SpreadMultiplierWalking" operation="base_set" value="1.5" tags="perkMachineGunner" />
 				<passive_effect name="SpreadMultiplierRunning" operation="base_set" value="2.2" tags="perkMachineGunner" />
@@ -1911,6 +1934,8 @@
 			<property name="SellableToTrader" value="false" />
 			<property name="TintColor" value="255,255,255" />
 			<property class="Action0">
+				<!-- C#: shells with a Projectile action are fired as real projectiles. Other shells work as normal -->
+				<property name="Class" value="BinaryNest.Weapons.GrenadeShotgun, BinaryNest.Weapons" />
 				<property name="Magazine_items" value="ammoShotgunShell,ammoShotgunSlug,ammoShotgunBreachingSlug,ammoTrinititeGrenadeShell" />
 			</property>
 			<effect_group name="gunShotgunT2PumpShotgun">
@@ -1975,7 +2000,7 @@
 				<passive_effect name="ExplosionBlockDamage" operation="perc_add" value=".15,.75" tier="2,6" tags="perkDemolitionsExpert" />
 				<passive_effect name="ProjectileVelocity" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
 				<passive_effect name="WeaponHandling" operation="perc_add" value="-.08,.08" tags="perkDemolitionsExpert" />
-				<passive_effect name="RoundsPerMinute" operation="base_set" value="150" tags="perkDemolitionsExpert" />
+				<passive_effect name="RoundsPerMinute" operation="base_set" value="60" tags="perkDemolitionsExpert" />
 				<!-- High Tech: RoundsPerMinute was 75 -->
 				<passive_effect name="BurstRoundCount" operation="base_set" value="1" tags="perkDemolitionsExpert" />
 				<passive_effect name="MagazineSize" operation="base_set" value="4" tags="perkDemolitionsExpert" />
@@ -2076,6 +2101,7 @@
 					<property name="EntityDamage" value="250"/>
 					<property name="RadiusBlocks" value="1"/>
 					<property name="RadiusEntities" value="3"/>
+					<property name="ParticleIndex" value="21"/> <!-- the timed charge's small blast, to match the 3 m damage -->
 				</property>
 			</property>
 			<effect_group name="ammoRocketT4Hailstorm" tiered="false">
@@ -2103,14 +2129,14 @@
 					<property name="BlockDamage" value="50"/>
 					<property name="EntityDamage" value="2000"/>
 					<property name="RadiusBlocks" value="1"/>
-					<property name="RadiusEntities" value="1.5"/>
+					<property name="RadiusEntities" value="2"/> <!-- whole metres: the game rounds this down -->
 				</property>
 			</property>
 			<effect_group name="ammoRocketT4Tankbuster" tiered="false">
 				<passive_effect name="BlockDamage" operation="base_set" value="50"/>
 				<passive_effect name="EntityDamage" operation="base_set" value="50"/>
 				<passive_effect name="ProjectileVelocity" operation="base_set" value="35" tags="perkDemolitionsExpert"/>
-				<display_value name="dExRadius" value="1.5"/>
+				<display_value name="dExRadius" value="2"/>
 				<display_value name="dExBlockDamage" value="50"/>
 				<display_value name="dExEntityDamage" value="2000"/>
 			</effect_group>
@@ -2160,7 +2186,7 @@
 				<property name="EntityDamage" value="5"/>
 				<property name="RadiusEntities" value="6"/>
 				<property name="BlastPower" value="0"/>
-				<property name="Buff" value="buffBNStasis"/> <!-- slows by 70% for 6 seconds and Anchors. It can slow you too -->
+				<property name="ParticleIndex" value="90"/> <!-- C#: the dome, which slows everything inside for 6 seconds (Bubble.cs) -->
 			</property>
 			<effect_group tiered="false">
 				<display_value name="dExRadius" value="6"/>
@@ -2182,7 +2208,7 @@
 			land claims before keeping it.
 		-->
 		<item name="thrownChargeT4Caustic">
-			<property name="Extends" value="thrownTimedCharge" param1="UnlockedBy"/>
+			<property name="Extends" value="thrownTimedCharge" param1="UnlockedBy,SoundTick,ActivationTransformToHide"/>
 			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?thrownChargeT4Caustic"/>
 			<property name="Tags" value="T4,ammo,weapon,attPerception,perkDemolitionsExpert,explosivesSkill"/>
 			<property name="CreativeMode" value="Player"/>
@@ -2193,13 +2219,25 @@
 			<property name="TintColor" value="255,255,255"/>
 			<property name="SellableToTrader" value="false"/>
 			<property name="FuseTime" value="3"/>
+			<!-- held and thrown like a grenade, not like the two-handed timed charge -->
+			<property name="HoldType" value="57"/>
+			<property name="DropScale" value="1.3"/>
+			<property name="SoundUnholster" value="grenade_unholster"/>
+			<property class="Action0">
+				<property name="Throw_strength_default" value="8"/>
+				<property name="Throw_strength_max" value="50"/>
+				<property name="Max_strain_time" value="1.25"/>
+				<property name="Sound_start" value="grenade_throw"/>
+				<property name="Gravity" value="-5"/>
+			</property>
 			<property class="Explosion">
 				<property name="BlockDamage" value="1"/>
 				<property name="BlockTags" value=""/>
 				<property name="EntityDamage" value="60"/>
 				<property name="RadiusBlocks" value=".5"/>
 				<property name="RadiusEntities" value="4"/>
-				<property name="Buff" value="buffBNCaustic"/>
+				<property name="BlastPower" value="0"/>
+				<property name="ParticleIndex" value="91"/> <!-- C#: the gas cloud, which poisons everything inside for 10 seconds (Bubble.cs) -->
 			</property>
 			<effect_group tiered="false">
 				<display_value name="dExRadius" value="4"/>

@@ -25,7 +25,7 @@ All quantities, chances and weapon stats are **starting values for playtesting**
 
 - Relic building. Prototype Engineering stops at 25, but its unlocks must still work once the [Wasteland Relics](../../wasteland-relics/idea.md) add-on raises it to 35.
 - Custom effects and sounds. Use vanilla ones for now. They're in the [backlog](../roadmap.md#later-versions).
-- C#. Everything in this version is planned as XML only. Stage 1 checks the parts we're least sure about.
+- Anything that would need a lot of C#. This version was planned as XML only, but playtesting led to a few changes XML can't make. See [C# in this version](#c-in-this-version).
 
 ## Materials
 
@@ -268,8 +268,8 @@ Each weapon needs its own full `effect_group` and `stats`, because `Extends` doe
 | Explosive | Enemy damage | Enemy blast radius |
 | --- | --- | --- |
 | **Hailstorm Rocket** | About 250 each | 3 m |
-| **Tankbuster Rocket** | About 2,000 | 1.5 m |
-| **Punch Mine** | About 2,000 | 1.5 m |
+| **Tankbuster Rocket** | About 2,000 | 2 m |
+| **Punch Mine** | About 2,000 | 2 m, with no delay |
 | **Nova Grenade** | About 700 | 6 m |
 
 ### First four weapons and Slugs
@@ -350,7 +350,7 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 - **Name:** FBI Tactical Shotgun, with the internal name `gunShotgunT4FBITacticalShotgun`.
 - **Look:** an all-black tactical pump-action shotgun, with a narrow shotgun barrel on top and a wider grenade barrel below it, like a rifle with a grenade attachment. It still uses a Power Core, so it keeps a small Power Core window.
 - **Normal shells:** it loads vanilla shotgun shells, slugs and breaching slugs, but holds only 4, half as many as a vanilla pump shotgun, to limit how many knockdowns it can do in a row. Hits within 8 m knock zombies down, as before.
-- **Trinitite Grenade Shell:** a special round that bursts like a contact grenade on the zombie it hits. It holds only one at a time, and each one wears the shotgun out at twice the normal rate.
+- **Trinitite Grenade Shell:** a special round, fired as a real grenade. It falls as it flies, and explodes on the first block, zombie or player it hits. It holds only one at a time, and each one wears the shotgun out at twice the normal rate.
 
 | Stat | Normal shells | Trinitite Grenade Shell |
 | --- | --- | --- |
@@ -358,30 +358,28 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 | Damage | The pump shotgun's, with the High Tech changes | About 300 in a 3 m blast, plus a small hit from the shell itself. The vanilla Contact Grenade does 341 in 5 m |
 | Block damage | The pump shotgun's | 10 in 2 m, so it doesn't dig into bases |
 | Knockdown | Every hit within 8 m (`Ragdoll`, 1.5 seconds) | The blast knocks zombies down |
-| Range | Full damage to 8 m, maximum 20 m | About 40 m |
+| Range | Full damage to 8 m, maximum 20 m | Fired at 30 m/s. Held level it lands about 17 m away, and aimed about 12° up it reaches about 40 m |
 | Wear | Normal | Twice the normal rate |
 | Ammo | `ammoShotgunShell`, `ammoShotgunSlug`, `ammoShotgunBreachingSlug` | `ammoTrinititeGrenadeShell` |
 
-**How it's built, in XML only:**
+**How it's built:**
 
 - **Base weapon:** `Extends` `gunShotgunT2PumpShotgun`, with its effect groups copied, as for the other weapons. It keeps the knockdown effect, short range, slow reload and Power Core recipe. Its damage offset goes from the pump shotgun's 5 to 10, like the other shotguns' High Tech bonus. The recipe still uses double barrel parts, because the vanilla pump shotgun is made from them too.
 - **Magazine:** `MagazineSize` is 4, and `ammoTrinititeGrenadeShell` is added to the end of the pump shotgun's `Magazine_items`. It has no stats block, and it drops the pump shotgun's `modGunShotgunTubeExtenderMagazine` tag, so neither random stats nor magazine mods can change the magazine.
 - **The shell's own effect group:** the game applies a loaded round's effects to the gun and sends it the gun's events. We checked this in `ItemValue.ModifyValue` and `ItemValue.FireEvent`. The round's effects are applied first and the gun's after, so the gun's `base_set` values win over the round's. The shell changes the gun's values with `perc_add` instead:
   - `MagazineSize` `perc_add` -0.75, so the gun's 4 becomes 1. This depends on the magazine staying at 4
   - `RoundRayCount` `base_set` 1, like a slug, so it makes one blast instead of one per pellet. The gun doesn't set this
-  - `MaxRange` `perc_add` 1 and `DamageFalloffRange` `perc_add` 4, so the gun's 20 m and 8 m become 40 m
   - `DegradationPerUse` `perc_add` 1, so it wears the gun twice as fast. Normal shells still wear it at the normal rate
   - `EntityPenetrationCount` `base_set` 0, so it only hits one zombie
-  - `<triggered_effect trigger="onSelfDamagedOther" action="Explode" target="other" entity_damage="300" entity_radius="3" block_damage="10" block_radius="2" blast_power="75"/>`, which sets off the blast at the zombie that was hit. `onSelfPrimaryActionRayHit` doesn't work for this: when a shot hits a block, its "other" can still be a zombie from an earlier hit
+- **Firing the grenade:** this part is [C#](#c-in-this-version), because in XML one gun action can fire bullets or projectiles, but not both.
 - **Switching ammo:** vanilla unloads the current shells when the player switches ammo type, so firing a grenade shell takes a reload each way. That's part of the cost.
 - **Knockdown:** it stays on the gun, so it also triggers when a grenade shell hits within 8 m. The blast would knock the zombie down anyway.
 - **Model:** built from round parts like a real tactical pump shotgun, in `assets_guns.py`. It copies the vanilla pump shotgun's layout, whose origin is ahead of the trigger: the trigger is at -0.155 m, the pump at 0.13 to 0.3 m and the muzzle at 0.444 m, against vanilla's 0.442 m.
 
 **Limits and checks:**
 
-- **Misses don't explode.** The `Explode` action only goes off on an entity, so a shell that hits the ground or a wall just does its small hit. Exploding on blocks too would need the shotgun to fire projectiles, a launcher as its second action, or C#.
-- **The blast** is centred on the zombie's head, and uses the Contact Grenade's explosion effect (particle 13), which can't be changed. It's credited to the zombie that was hit, so check kill credit, XP and the zombie's own damage in game.
-- **It hurts the player** within 3 m of the zombie it hits.
+- **The blast** uses the timed charge's explosion effect (particle 21), which is about as big as the 3 m damage radius. It's credited to the player, like a rocket.
+- **It hurts the player** within 3 m of where it lands.
 - **Magazine size:** check that a grenade shell loads one at a time and normal shells load 4. If anything else ever changes the gun's magazine, change the shell's `perc_add` to match.
 - **One muzzle:** the game uses one `Muzzle` per gun, so both kinds of shot flash from the top barrel.
 - **Balance:** four knockdown shots in a row is still twice the old two. Watch the [knockdown limits](#special-zombie-effects), and add a chance or cooldown if zombies can be kept down too easily.
@@ -803,13 +801,27 @@ The checklist is in the [testing doc](testing.md#acceptance-checklist). v0.1 is 
 | **Power Cores:** one weapon of each pair uses them: Gyro Bat, Rocket Hammer, Rail Lance, Reactive Gauntlets, Overload Rod, Coil Pistol, Spool Gun and FBI Tactical Shotgun. Both launchers use them. The bow and crossbow don't | Follows recommendation 1. Launchers are "powered weapons and launchers" in the design |
 | **Crack, Disrupt and Anchor** are marker buffs that don't do anything yet | New Zombie Types will check for them by name. Grounded isn't built, because it reacts to that mod's shock buff |
 | **Knockdowns** use the vanilla `Ragdoll` action, like the Stun Baton's Repulsor mod. They don't treat Infernal, Fused or Bulwark zombies differently yet | Needs testing against Infernals before adding limits |
-| **Caustic Charge** poisons everything caught in its blast for 10 seconds, instead of leaving a lingering cloud | Vanilla's lingering area only damages players. A real cloud would need more work |
+| **Caustic Charge** leaves a 4 m gas bubble for 10 seconds. Anything that enters is poisoned once, for 10 seconds | Vanilla's lingering area only damages players, so this is C#. Poisoning once keeps the total damage the same as before |
 | **Breaching Charge** is included, with 1,500 block damage in 1.5 m and no extra damage against doors and safes | Decide whether to keep it after testing it against land claims |
 | **Bows** start after Bows 75, like the design says | Checked: Bows is full at 75 in V3.4 |
 | **Coil Pistol's quietness** uses `NoiseMultiplier` | The silencer mod is commented out in V3.4 |
 | **Torsion Bow** draws twice as slowly. It doesn't need extra rules for partial draws | Vanilla already scales arrow damage by how far the bow is drawn |
 | **Random stats and mod restrictions** aren't set yet for Phases 3–7 | Part of Stage 6 (balance) |
 | **The Concussion Cannon becomes the FBI Tactical Shotgun:** a pump-action shotgun with a single Trinitite Grenade Shell, keeping the knockdown on normal shells | Ekalb's idea. It gives the shotgun a clearer emergency role, and the grenade shell's double wear and one-at-a-time loading stop it replacing grenades. See [FBI Tactical Shotgun](#fbi-tactical-shotgun) |
+
+## C# in this version
+
+The DLL is in the main mod, because other parts of the combined mod already need EAC turned off. The source is in `src/BinaryNest.Weapons`.
+
+- **Spool Gun spin-up** (`ItemActionSpoolGun`): hold fire for 1 second, shown on the throw power bar, and then it shoots. Letting go early cancels it. Within .6 seconds of the last shot it fires again straight away. Both times are set in `items.xml`.
+- **FBI Tactical Shotgun grenades** (`ItemActionGrenadeShotgun`): a shell whose `Action1` is a `Projectile` is launched with the game's own rocket code. Its speed, gravity and blast are set on the shell in `items.xml`.
+- **Bubbles** (`Bubble`): the Stasis Grenade and Caustic Charge use explosion numbers 90 and 91, which vanilla leaves empty. The game already sends that number to every client, so everyone sees the bubble. The server gives the buff to anything inside, twice a second. The size comes from `RadiusEntities`.
+
+**Found while making these:**
+
+- **`RadiusEntities` is rounded down** to a whole number, so 1.5 m was really 1 m. The Punch Mine and Tankbuster are now 2 m.
+- **Weak blasts don't give their buff.** The game ignores blast damage below 3, and the buff with it. The Stasis Grenade only did 5, so it slowed things within about 2.4 m, not 6 m.
+- **Mines wait half a second,** and the wait starts again when something else steps on. The Punch Mine now has no `TriggerDelay`. The Arc Mine still does.
 
 ## Open questions
 

@@ -151,12 +151,12 @@ None of these have been tested in game yet. Use `adminSkillMagazine` to max ever
 | **Spool Gun** | Damage rises during sustained fire, and resets when you stop. You move more slowly while holding it | |
 | **Burst Carbine** | The third shot of each burst does double damage | |
 | **Scorcher** | It often sets zombies on fire | |
-| **FBI Tactical Shotgun** | Normal shells hold 4 and knock down zombies within 8 m, with damage falling off quickly beyond that. A Trinitite Grenade Shell loads one at a time, explodes on the zombie it hits, hurts you if you're within 3 m, and doesn't explode on the ground or walls. Note who gets the kill and XP. Each grenade shell takes about twice as much durability as a normal shell. Magazine mods can't load a second grenade shell | |
+| **FBI Tactical Shotgun** | Normal shells hold 4 and knock down zombies within 8 m, with damage falling off quickly beyond that. A Trinitite Grenade Shell loads one at a time, arcs, explodes on zombies, the ground and walls, and hurts you if you're within 3 m. Note who gets the kill and XP. Each grenade shell takes about twice as much durability as a normal shell. Magazine mods can't load a second grenade shell | |
 | **Hailstorm** | It loads four rockets, fires them one at a time and reloads properly | |
 | **Tankbuster** | One rocket does about 2,000 damage in a tiny area | |
-| **Stasis Grenade** | It slows everything nearby, including you if you're close | |
+| **Stasis Grenade** | It makes a purple dome that slows everything inside for 6 seconds, including you | |
 | **Punch Mine** | It does huge damage to the zombie that sets it off, and little to others | |
-| **Caustic Charge** | It sticks, then poisons everything in the blast for 10 seconds | |
+| **Caustic Charge** | It sticks, then makes a green bubble for 10 seconds that poisons anything that enters, including you | |
 | **Breaching Charge** | It breaks blocks in a small area. Note what it does inside a land claim | |
 
 **For every weapon:**
@@ -455,12 +455,25 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **FBI Tactical Shotgun grip:** it's now behind the receiver, in the right hand.
 - [ ] **Hailstorm and Tankbuster:** rebuilt to match how the vanilla rocket launcher is held. One hand is on the trigger grip, the other on the ribbed wrap, and the sight is up on the left. Check both views, aiming and reloading, and that rockets leave from the front.
 
+**Weapon changes from playtesting (12 December 2026)**
+
+The C# was checked in a headless copy of the game: both guns load it, the Spool Gun fires after 1 second, the grenade arcs and kills, and the Stasis dome slows zombies right out to its edge, including one that arrives late. It couldn't check how things look, sound or feel, or grenades hitting the ground. Turn EAC off first.
+
+- [ ] **Hailstorm:** one rocket a second, with a much smaller explosion effect that fits the 3 m damage.
+- [ ] **Spool Gun spin-up:** hold fire. The bar fills over 1 second with a wind-up sound, then it shoots. Let go early, switch weapon, or reload part way, and the bar disappears. Tap again soon after firing, and there's no wait.
+- [ ] **Spool Gun accuracy:** hip fire spreads noticeably wider. Aiming is as accurate as before.
+- [ ] **FBI Tactical Shotgun:** the grenade shell flies in an arc with a short trail, and explodes on the ground, walls and zombies. There's no power bar. Normal shells and slugs still work, and so does switching between them.
+- [ ] **Stasis Grenade:** the dome appears on impact, can be seen from inside and outside, by day and at night, and lasts 6 seconds. Zombies that walk in late are slowed too. The hum stops with the dome.
+- [ ] **Caustic Charge:** it's held in one hand and thrown like a grenade, and still sticks. There's no beep, red lamp or fiery blast, only a green bubble for 10 seconds.
+- [ ] **Punch Mine:** it goes off as soon as a zombie steps on it. A group crossing it can't hold it off.
+- [ ] **Multiplayer:** other players see the grenade and both bubbles.
+
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.
 - [ ] Muzzle flashes and shots come from each gun's barrel, and from the FBI Tactical Shotgun's top barrel for both kinds of shell. Arrows and bolts leave the bows, and rockets leave the launchers, from the front.
 - [ ] Scopes, lights and other weapon mods still fit and work on the custom guns. The models have attachment points but no mod models of their own.
 - [ ] Melee weapons strike with their head, blade or tip facing forward. The sledgehammers are held part way up the shaft, like the vanilla one.
-- [ ] Grenades and charges show in the hand, fly and land correctly. Charges light their armed lamp.
+- [ ] Grenades and charges show in the hand, fly and land correctly. The Breaching Charge lights its armed lamp.
 - [ ] The Trinitite boulder fits its block without hiding neighbouring blocks, and the mines sit flat on the ground.
 - [ ] Glowing parts, such as Power Cores and the Laser Sword's blade, glow without looking blown out.
 - [ ] The bench shows each add-on when it's in its slot, and hides it when it's removed.
