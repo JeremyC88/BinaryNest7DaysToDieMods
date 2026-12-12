@@ -449,6 +449,7 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **Aiming view:** the gun itself blocked the view when aiming these four. Aim with each one, and check the sight is on the crosshair and the shots land there.
   - **Spool Gun and Judgement:** the carry handle is folded to the side, and there's a rear ring and a front post.
   - **Farsight:** the scope is hollow, with a red dot. It doesn't magnify, like the T3 sniper rifle without a scope mod.
+  - **Farsight flicker:** the inside of the scope flickered behind the eyepiece, where two walls overlapped. Hold it without aiming, move about, and check the inside of the scope stays steady.
   - **FBI Tactical Shotgun:** the receiver and rail are lower, with a new ghost ring and front post.
 - [ ] **FBI Tactical Shotgun grip:** it's now behind the receiver, in the right hand.
 - [ ] **Hailstorm and Tankbuster:** rebuilt to match how the vanilla rocket launcher is held. One hand is on the trigger grip, the other on the ribbed wrap, and the sight is up on the left. Check both views, aiming and reloading, and that rockets leave from the front.

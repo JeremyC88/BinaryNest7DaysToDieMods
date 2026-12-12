@@ -274,11 +274,12 @@ def farsight():
     k.hoop('Objective bell', [(.0235, 0), (.0265, 0), (.039, .045), (.042, .06), (.042, .085), (.0385, .085), (.0385, .06),
                               (.0235, .004)], OLIVE, at(.17), 32, rot=(0, math.pi / 2 + tilt, 0))
     k.pipe('Sunshade', at(.25), at(.275), .043, .039, PARKERIZED, 32)
-    k.pipe('Eyepiece', at(-.1), at(-.065), .03, .0235, RUBBER, 32)
+    # Wider inside than the tube: at the same width the two inner walls flicker where they overlap
+    k.pipe('Eyepiece', at(-.1), at(-.065), .03, .0247, RUBBER, 32)
     cylinder('Lens glass', at(.235), at(.236), .0385, OPTIC_GLASS, 32, rim=0)
     k.socket('Lens', at(.235))
     for x in (-.055, .055, .21):
-        r = .0268 if x < .2 else .041
+        r = .0268 if x < .2 else .0385
         k.hoop('Brass band', [(r - .001, -.004), (r + .002, -.003), (r + .002, .003), (r - .001, .004)], BRASS, at(x), 32,
                rot=(0, math.pi / 2 + tilt, 0))
     turret = [(.0, 0), (.012, 0), (.012, .004)]
