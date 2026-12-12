@@ -5,7 +5,7 @@ How to test [Return of the Throwing Spears](../idea.md) v0.1, and the results so
 **Results so far (12 December 2026):** throwing (A2), damage to a zombie (A7) and picking the spear up from a block and a body (B2, B5) work in game. Two bugs were found:
 
 - **Fixed and retested:** the spear never landed, and the console filled with `NullReferenceException` from `ItemAction.GetDismemberChance`.
-- **Fixed, needs retesting:** the first throw after picking a spear up did nothing and showed no power bar. Check B9 to B11.
+- **Fixed and retested:** the first throw after picking a spear up did nothing and showed no power bar (B9). The same fix covers switching weapons and reload, which still need checking (B10, B11).
 
 ## Setup
 
