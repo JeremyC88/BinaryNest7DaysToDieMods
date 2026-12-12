@@ -428,6 +428,8 @@ def arc_baton():
     k.helix('Centre coil', (.42, 0, 0), .007, .07, 9, .0012, COPPER, axis=X)
     line('Arc', [(.484, 0, .014), (.488, -.002, .006), (.483, .001, .001), (.49, -.001, -.006), (.484, 0, -.014)],
          .0012, ARC)
+    # The stun baton's animations hold it at the origin, so put the middle of the grip there.
+    k.refit(1, (.065, 0, 0))
 
 
 def overload_rod():
@@ -455,6 +457,8 @@ def overload_rod():
     cut(head, *[('box', spin((.5, 0, .036), a), (.03, .008, .012), (a, 0, 0)) for a in [math.tau * i / 6 for i in range(6)]])
     turned('Strike cap', [(.0, 0), (.02, 0), (.022, .004), (.016, .012), (.0, .014)], COPPER, (.534, 0, 0), X, 20)
     cable('Feed lead', [(.07, .0, -.022), (.05, .0, -.035), (.0, .0, -.032), (-.04, .0, -.021)], .003, HOSE)
+    # The stun baton's animations hold it at the origin, so put the middle of the grip there.
+    k.refit(1, (.065, 0, 0))
 
 
 def build_all():
