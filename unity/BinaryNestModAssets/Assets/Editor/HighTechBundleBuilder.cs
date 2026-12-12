@@ -66,6 +66,13 @@ namespace BinaryNest.Editor
 
         // The vanilla steel sledgehammer is held mid-shaft, with the top of its head 0.46 m above the hand.
         const float SledgeHeadTop = 0.5f;
+        // Where the player's hand bones sit in the space of the weapon bones, read from the game's knuckle poses
+        // (the same in first and third person): the middle of the knuckles, the punch direction from the wrist, and
+        // the direction from the little finger to the index finger.
+        static readonly (Vector3 knuckles, Vector3 punch, Vector3 index) RightFist =
+            (new Vector3(0.033f, -0.014f, 0.02f), new Vector3(-0.075f, 0.053f, -0.006f), new Vector3(0.031f, 0.052f, -0.017f));
+        static readonly (Vector3 knuckles, Vector3 punch, Vector3 index) LeftFist =
+            (new Vector3(-0.036f, -0.026f, 0.009f), new Vector3(0.067f, 0.064f, 0f), new Vector3(-0.033f, 0.046f, -0.028f));
         // Vanilla ore boulders are about 1.1 m across, so one block's worth of rock doesn't swallow its neighbours.
         const float BoulderWidth = 1.1f;
 
@@ -100,6 +107,11 @@ namespace BinaryNest.Editor
             {
                 names.Add(id);
                 paths.Add(BuildPrefab(id, kind, infos));
+                if (kind == Kind.Knuckles)
+                {
+                    names.Add(id + "Left");
+                    paths.Add(BuildLeftGauntlet(id));
+                }
             }
             AssetDatabase.SaveAssets();
 
@@ -220,7 +232,6 @@ namespace BinaryNest.Editor
                 // Blender +X (muzzle, fist or blade) to +Z, Blender up to +Y.
                 case Kind.Gun:
                 case Kind.Bow:
-                case Kind.Knuckles:
                 case Kind.Pole:
                     return Quaternion.Euler(0f, 90f, 0f);
                 // Blender +X (tip) to +Y, and Blender -Z (striking face) to +Z, like the vanilla clubs and sledgehammer.
@@ -246,6 +257,9 @@ namespace BinaryNest.Editor
                 var bounds = GetBounds(model);
                 switch (kind)
                 {
+                    case Kind.Knuckles:
+                        PlaceOnFist(model.transform, RightFist, false);
+                        break;
                     case Kind.Sledge:
                         model.transform.localPosition = Vector3.up * (SledgeHeadTop - bounds.max.y);
                         break;
@@ -346,6 +360,31 @@ namespace BinaryNest.Editor
             finally { Object.DestroyImmediate(root); }
         }
 
+        // Gauntlets are modelled punching along Blender +X, with the back of the hand at +Z, the index finger at +Y
+        // and the middle of the knuckles at the origin.
+        static void PlaceOnFist(Transform model, (Vector3 knuckles, Vector3 punch, Vector3 index) fist, bool left)
+        {
+            var back = left ? Vector3.Cross(fist.punch, fist.index) : Vector3.Cross(fist.index, fist.punch);
+            var side = Vector3.Cross(-fist.punch, back);
+            model.localRotation = Quaternion.LookRotation(side, back);
+            // The left hand is a mirror image, so its thumb side stays on the thumb side.
+            model.localScale = new Vector3(1f, 1f, left ? -1f : 1f);
+            model.localPosition = fist.knuckles;
+        }
+
+        // The game adds this to the LeftWeapon bone with AddPart, as it does for the vanilla knuckles. It's only for
+        // looks, so it has no collider.
+        static string BuildLeftGauntlet(string id)
+        {
+            var root = new GameObject(id + "Left");
+            try
+            {
+                PlaceOnFist(AddModel(id, root.transform).transform, LeftFist, true);
+                return SavePrefab(root, id + "Left");
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         static Transform Child(Transform parent, string name, Vector3 rootPosition, bool reuse = false)
         {
             if (reuse && parent.Find(name) is Transform existing)
@@ -421,6 +460,13 @@ namespace BinaryNest.Editor
                         if (!material || !material.shader || material.shader.name != ShaderName || !material.mainTexture ||
                             !material.GetTexture("_MetallicGlossMap") || !material.GetTexture("_BumpMap") || !material.GetTexture("_EmissionMap"))
                             throw new InvalidOperationException($"Missing bundled High Tech material or maps for {id}.");
+                    }
+
+                    if (kind == Kind.Knuckles)
+                    {
+                        var left = bundle.LoadAsset<GameObject>(id + "Left");
+                        if (!left || !left.GetComponentInChildren<MeshRenderer>() || left.GetComponentInChildren<Collider>())
+                            throw new InvalidOperationException($"{id} needs a left-hand prefab with a mesh and no collider.");
                     }
 
                     var size = prefab.GetComponent<Collider>().bounds.size;

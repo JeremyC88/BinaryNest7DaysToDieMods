@@ -274,7 +274,7 @@ The game holds a weapon by its prefab's origin, so a custom weapon must copy the
 | Clubs, batons, blades and spears | Plain meshes with no `Animator`, along +Y from the grip, with the striking side towards +Z |
 | Machete | The middle of the grip is at the origin, and the tip is 0.42 m above the hand |
 | Sledgehammers | Held mid-shaft: the top of the head is about 0.46 m above the hand |
-| Knuckles | A plate across the fist, punching along +Z |
+| Knuckles | The fist sits at an angle to the weapon bone, so nothing lines up with an axis. `HighTechBundleBuilder.cs` has the knuckle position and punch direction for each hand, read from the game's animations. The wrist bends up to 25°, so keep cuffs short and wide. The left hand is a separate prefab with no collider, added to the `LeftWeapon` bone with an `AddPart` effect |
 | Grenades and timed charges | Tagged `GameTag0`. A `Handle` holds `Pin` and `Release` (grenades) or an `Armed` light (charges) |
 | Blocks (mines, boulders, stations) | Root tagged `T_Block` on layer 16, with the model's floor at y −0.5. Ore boulders are about 1.1 m across |
 

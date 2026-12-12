@@ -438,6 +438,7 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **Power Scythe:** the hand held the foot of the pole, and the scythe was a little tall. The hand should be on the cloth grip above the lower handle, and the bottom of the pole should not clip the body or the ground.
 - [ ] **Gyro Bat:** it was too short. It should be about 20% longer, with all the extra length above the gyro.
 - [ ] **Arc Baton, Overload Rod and Skullbreaker:** the hand was at the top of the grip. It should be in the middle.
+- [ ] **Hydraulic and Reactive Gauntlets:** they were on back to front, blocked the view in first person, and the left hand wore vanilla steel knuckles. There should be one on each hand, covering the fist, with the forearm coming out of the cuff. Check both views, punches, power attacks, switching weapon and switching between first and third person. The left one should disappear when another weapon is held.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.

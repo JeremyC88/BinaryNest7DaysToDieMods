@@ -699,7 +699,7 @@
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="stone" />
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
 				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
-				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" /></effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
@@ -760,7 +760,7 @@
 				<passive_effect name="BlockDamage" operation="base_set" value="85" tags="perkSkullCrusher" />
 				<passive_effect name="BlockDamage" operation="perc_add" value=".1,.5" tier="2,6" tags="perkSkullCrusher" />
 				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
-				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" /></effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1.25" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1.25" tags="secondary" />
@@ -963,10 +963,10 @@
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
 				<passive_effect name="DamageModifier" operation="perc_add" value="1.7" tags="organic" />
 				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
-				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
+				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
 				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
 				<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
-				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" /></effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
@@ -1012,10 +1012,10 @@
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.5" tags="metal" />
 				<passive_effect name="DamageModifier" operation="perc_add" value="1.7" tags="organic" />
 				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
-				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
+				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
 				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
 				<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
-				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="@:Other/Items/Weapons/Melee/Knuckles/knucklesSpikedLeft_Prefab.prefab" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" /></effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
@@ -1339,7 +1339,7 @@
 				<passive_effect name="DamageModifier" operation="perc_add" value="-.9" tags="metal" />
 				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
 				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="allToolsHarvest" />
-				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="HarvestCount" operation="base_add" value="-.75" tags="oreWoodHarvest" /></effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
@@ -1723,7 +1723,7 @@
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="1.6" tags="perkGunslinger,9mmGun" />
 				<passive_effect name="WeaponHandling" operation="base_set" value=".8" tags="perkGunslinger" />
 				<passive_effect name="DegradationMax" operation="base_set" value="500,700" tier="1,6" tags="perkGunslinger,9mmGun" />
-				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkGunslinger,9mmGun" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkGunslinger,9mmGun" /></effect_group>
 			<effect_group name="Flechette SMG: bleeding" tiered="false">
 		<triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" target="other" cvar="bleedCounter" operation="add" value="1">
 			<requirement name="CVarCompare" cvar="bleedCounter" operation="LT" value="@$maxBleedCounter" target="other" />
@@ -1839,7 +1839,7 @@
 				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkMachineGunner,perkBookAutoWeapons" />
 				<passive_effect name="ModSlots" operation="base_set" value="3,3,3,4,4,4" tier="1,2,3,4,5,6" />
 				<passive_effect name="ModPowerBonus" operation="perc_add" value=".10" tags="EntityDamage,BlockDamage" />
-				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="ModPowerBonus" operation="base_add" value="300" tags="EconomicValue" /></effect_group>
 			<effect_group name="Burst Carbine: third shot" tiered="false">
 		<triggered_effect trigger="onSelfRangedBurstShotStart" action="ModifyCVar" cvar=".bnBurst" operation="add" value="1" />
 		<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="perkMachineGunner"><requirement name="CVarCompare" cvar=".bnBurst" operation="GTE" value="3" /></passive_effect>
@@ -2000,7 +2000,7 @@
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2.2" tags="perkDemolitionsExpert" />
 				<passive_effect name="WeaponHandling" operation="base_set" value=".4" tags="perkDemolitionsExpert" />
 				<passive_effect name="DegradationMax" operation="base_set" value="100,200" tier="1,6" tags="perkDemolitionsExpert" />
-				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDemolitionsExpert" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDemolitionsExpert" /></effect_group>
 		</item>
 		<!-- ========================= gunExplosivesT4Tankbuster ========================= -->
 		<!-- Based on gunExplosivesT3RocketLauncher. Elites: one Tankbuster Rocket does about 2,000 damage in a tiny 1.5 m area. Drawbacks: a miss wastes the shot, and it's poor against groups. -->
@@ -2052,7 +2052,7 @@
 				<passive_effect name="IncrementalSpreadMultiplier" operation="base_set" value="2.2" tags="perkDemolitionsExpert" />
 				<passive_effect name="WeaponHandling" operation="base_set" value=".4" tags="perkDemolitionsExpert" />
 				<passive_effect name="DegradationMax" operation="base_set" value="100,200" tier="1,6" tags="perkDemolitionsExpert" />
-				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDemolitionsExpert" />void Add(System.Object key, System.Object value), void IDictionary.Add(System.Object key, System.Object value)</effect_group>
+				<passive_effect name="DegradationPerUse" operation="base_set" value="1" tags="perkDemolitionsExpert" /></effect_group>
 		</item>
 
 		<!-- ========================= ROCKETS ========================= -->
