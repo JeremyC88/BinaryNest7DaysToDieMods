@@ -785,10 +785,12 @@ def _boolean_solver(modifier):
             continue
 
 
-def cut(obj, *shapes):
+def cut(obj, *shapes, split=False):
     """Cut holes, slots, vents and grooves out of `obj`. Shapes:
     ('box', centre, dims[, rot]) or ('cyl', a, b, radius[, sides]).
-    The cut happens before the bevel, so cut edges get rounded too."""
+    The cut happens before the bevel, so cut edges get rounded too.
+    `split` triangulates the cut faces first. Use it when the rounding folds a face with several holes
+    over itself, which flickers in game."""
     global TARGET
     keep = TARGET
     TARGET = bpy.data.collections.new('Cuts in ' + obj.name)
@@ -807,6 +809,9 @@ def cut(obj, *shapes):
     modifier.collection = holes
     _boolean_solver(modifier)
     obj.modifiers.move(len(obj.modifiers) - 1, 0)
+    if split:
+        obj.modifiers.new('Split cut faces', 'TRIANGULATE')
+        obj.modifiers.move(len(obj.modifiers) - 1, 1)
     # Cut faces need face-weighted normals, or smooth shading smears across them.
     if not any(m.type == 'WEIGHTED_NORMAL' for m in obj.modifiers):
         normal = obj.modifiers.new('Face-weighted normals', 'WEIGHTED_NORMAL')

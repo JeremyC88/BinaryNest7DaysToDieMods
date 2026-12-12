@@ -154,7 +154,7 @@ def flechette_smg():
                                  (-.14, .04)], .042, OLIVE, edge=.008, seg=3, round_corners=.01)
     cut(receiver, ('box', (.07, -.021, .036), (.07, .008, .016)),
         *stadium(-.11, -.03, .018, .007, -.021, .006), *stadium(-.11, -.03, .018, .007, .021, .006))
-    box('Bolt face', (.07, -.014, .036), (.066, .006, .012), STEEL, .002)
+    box('Bolt face', (.07, -.0147, .036), (.066, .006, .012), STEEL, .002)
     box('Charging handle', (.15, -.026, .04), (.02, .014, .01), PARKERIZED, .002)
     k.stencil('FLECHETTE', (.08, -.0212, .008), .011, k.STENCIL_WHITE)
     pistol_grip(-.02, -.012, GRIP, .036)
@@ -271,7 +271,7 @@ def spool_gun():
                    for a in [math.tau * (i + .5) / 8 for i in range(8)]])
     k.hoop('Housing band', [(.0555, -.006), (.059, -.006), (.059, .006), (.0555, .006)], YELLOW, (.2, 0, .02), 32,
            rot=(0, HALF, 0))
-    cylinder('Spindle', (.28, 0, .02), (.8, 0, .02), .011, STEEL, 16)
+    cylinder('Spindle', (.28, 0, .02), (.802, 0, .02), .011, STEEL, 16)
     for i in range(6):
         a = math.tau * i / 6
         c = spin((0, 0, .025), a, 'X') + Vector((0, 0, .02))
@@ -363,7 +363,7 @@ def scorcher():
     receiver = slab('Receiver', [(-.06, -.035), (.17, -.035), (.17, .04), (-.04, .046), (-.06, .03)], .052,
                     GUNMETAL, edge=.007, seg=3, round_corners=.01)
     cut(receiver, ('box', (.06, -.026, .015), (.07, .008, .024)))
-    box('Bolt', (.06, -.019, .015), (.066, .006, .02), STEEL, .002)
+    box('Bolt', (.06, -.0197, .015), (.066, .006, .02), STEEL, .002)
     for x in (-.04, .15):
         screw((x, -.0265, .025), (0, -1, 0), .0032)
     sweep('Trigger guard', [(-.08, 0, -.035), (-.075, 0, -.065), (-.045, 0, -.07), (-.015, 0, -.062),
@@ -478,14 +478,14 @@ def fbi_tactical_shotgun():
     k.stencil('FBI', (-.5, -.0225, tube_z - .02), .014, k.STENCIL_WHITE)
     # Narrow shotgun barrel on top, with a choke and a front sight
     tube('Shotgun barrel', (.03, 0, top), (.445, 0, top), .0115, .0075, NITRIDE, 24)
-    turned('Choke', [(.0, 0), (.013, 0), (.013, .018), (.012, .022), (.0, .022)], NITRIDE, (.423, 0, top), X, 24)
+    turned('Choke', [(.0, 0), (.013, 0), (.013, .018), (.012, .022), (.0, .022)], NITRIDE, (.4222, 0, top), X, 24)
     slab('Front sight base', [(.396, top + .009), (.426, top + .009), (.418, .08), (.406, .08)], .009, NITRIDE, edge=.001)
     box('Front sight post', (.412, 0, .085), (.005, .0034, .017), NITRIDE, .0006)
     cylinder('Sight dot', (.4092, 0, .0912), (.4098, 0, .0912), .0015, CORE_DIM, 10, rim=0)
     # Wide grenade barrel underneath, with a breech latch and a crowned muzzle
     k.pipe('Grenade barrel', (.035, 0, low), (.375, 0, low), .026, .021, NITRIDE, 32)
-    k.hoop('Grenade muzzle crown', [(.021, -.008), (.0285, -.008), (.0295, -.004), (.0295, .006), (.0275, .008),
-                                    (.021, .008)], BLACK_POLYMER, (.367, 0, low), 32, rot=(0, HALF, 0))
+    k.hoop('Grenade muzzle crown', [(.0203, -.008), (.0285, -.008), (.0295, -.004), (.0295, .006), (.0275, .008),
+                                    (.0203, .008)], BLACK_POLYMER, (.368, 0, low), 32, rot=(0, HALF, 0))
     k.hoop('Trinitite bore ring', [(.0195, -.003), (.021, -.003), (.021, .003), (.0195, .003)], CORE_DIM,
            (.357, 0, low), 32, rot=(0, HALF, 0))
     box('Breech latch', (.06, -.028, low - .006), (.03, .006, .01), NITRIDE, .002, rot=(0, .25, 0))
@@ -495,7 +495,8 @@ def fbi_tactical_shotgun():
     for x0, x1 in ((.31, .36), (.093, .107)):
         for z, inner, outer in ((low, .026, .031), (top, .0115, .0155)):
             k.pipe('Barrel clamp ring', (x0, 0, z), (x1, 0, z), outer, inner, NITRIDE, 28)
-        web = slab('Barrel clamp web', [(x0, low + .02), (x1, low + .02), (x1, top - .008), (x0, top - .008)], .014,
+        web = slab('Barrel clamp web', [(x0 + .001, low + .02), (x1 - .001, low + .02), (x1 - .001, top - .008),
+                                          (x0 + .001, top - .008)], .014,
                    NITRIDE, edge=.002, round_corners=.003)
         if x1 - x0 > .03:
             cut(web, *stadium(x0 + .012, x1 - .012, (low + top) / 2 + .002, .0035, depth=.04))
@@ -596,7 +597,7 @@ def tankbuster():
         k.hoop('Hazard band', [(.0555, -.03), (.0585, -.03), (.0585, .03), (.0555, .03)], stripes, (x, 0, cz), 36,
                rot=(0, HALF, 0))
     for x in (-.4, .52):
-        k.hoop('Tube rim', [(.05, -.012), (.061, -.012), (.061, .012), (.05, .012)], GUNMETAL, (x, 0, cz), 36,
+        k.hoop('Tube rim', [(.0492, -.012), (.061, -.012), (.061, .012), (.0492, .012)], GUNMETAL, (x, 0, cz), 36,
                rot=(0, HALF, 0))
     k.hoop('Blast cone', [(.05, 0), (.06, 0), (.075, .05), (.08, .07), (.074, .07), (.05, .02)], BLUED,
            (-.45, 0, cz), 36, rot=(0, -HALF, 0))

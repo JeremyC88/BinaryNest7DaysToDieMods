@@ -325,7 +325,7 @@ def prototype_bench():
     box('Notebook cover', (.33, .3, .949), (.165, .225, .004), OXBLOOD, .001, rot=(0, 0, -.2))
     rings('Solder spool', [(.006, -.012), (.03, -.012), (.03, .012), (.006, .012)], STEEL, (-.25, .3, .965), 16,
           rot=(math.pi / 2, 0, 0))
-    cylinder('Solder wire', (-.25, .288, .965), (-.25, .312, .965), .026, k.weathered('Solder', ('5a5a58', '8a8a86', 'b0b0aa'), 60, .4, .9), 16)
+    cylinder('Solder wire', (-.25, .2892, .965), (-.25, .3108, .965), .026, k.weathered('Solder', ('5a5a58', '8a8a86', 'b0b0aa'), 60, .4, .9), 16)
     box('Multimeter', (.95, .25, .985), (.09, .16, .045), YELLOW, .01, seg=3)
     box('Multimeter screen', (.95, .2, 1.008), (.06, .04, .002), BLACK_GLASS, 0)
     # Vice at the left end, and power cables up the back

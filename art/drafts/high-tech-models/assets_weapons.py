@@ -186,7 +186,7 @@ def power_scythe():
     outline = spine + list(reversed(edge))
     blade = tapered_slab('Crescent blade', outline, .009, .0012, STEEL)
     cut(blade, ('cyl', (.2, -.02, 1.59), (.2, .02, 1.59), .009, 16), ('cyl', (.3, -.02, 1.6), (.3, .02, 1.6), .007, 16))
-    back = spine[:14]
+    back = [(x, z + .0015) for x, z in spine[:14]]  # just proud of the blade, or the two back edges flicker
     back = back + [(x, z - .024) for x, z in reversed(back)]
     slab('Alloy spine', back, .014, ALLOY, edge=.002)
     for x, z in back[1:13:2]:
@@ -387,7 +387,7 @@ def judgement():
     k.label((.088, -.0506, .072), .085, .024, 'DANGER HV', k.STENCIL_RED)
     k.stencil('POWER CORE - DO NOT OPEN', (.005, -.0537, -.0435), .0115, k.STENCIL_BLACK)
     for i, angle in enumerate((.5, -.4)):
-        box('Tape repair', (.43 + i * .012, -.02, .078), (.012, .06, .0015), DUCT_TAPE, 0, rot=(0, 0, angle))
+        box('Tape repair', (.43 + i * .012, -.02, .078 + i * .0005), (.012, .06, .0015), DUCT_TAPE, 0, rot=(0, 0, angle))
     tube('Heavy barrel', (.17, 0, .035), (.63, 0, .035), .026, .011, BLUED, 24)
     for i in range(6):
         rings('Barrel heat ring', [(.026, -.003), (.034, -.002), (.034, .002), (.026, .003)], ALLOY,
@@ -398,7 +398,7 @@ def judgement():
                    rot=(0, math.pi / 2, 0))
     k.bevel(muzzle, .0015)
     cut(muzzle, *[('box', (.64 + i * .017, 0, .035 + dz), (.008, .12, .014)) for i in range(3) for dz in (-.012, .012)],
-        *[('box', (.64 + i * .017, 0, .06), (.008, .02, .03)) for i in range(3)])
+        *[('box', (.64 + i * .017, 0, .06), (.008, .02, .03)) for i in range(3)], split=True)
     for x in (.628, .684):
         rings('Compensator clamp', [(.0405, -.003), (.043, -.002), (.043, .002), (.0405, .003)], PARKERIZED,
               (x, 0, .035), 24, rot=(0, math.pi / 2, 0))
@@ -454,7 +454,7 @@ def volley_crossbow():
         screw((-.002 + i * .075, -.0502, .022), (0, -1, 0), .0028)
     rail(-.01, .14, .03, 0, .02)
     k.stencil('HT-VOLLEY 3-SHOT', (.197, -.0502, .005), .0098, k.STENCIL_WHITE)
-    hopper = slab('Bolt hopper', [(.0, .03), (.13, .03), (.13, .085), (.01, .085)], .1, YELLOW, edge=.006, seg=3,
+    hopper = slab('Bolt hopper', [(.0, .031), (.13, .031), (.13, .085), (.01, .085)], .1, YELLOW, edge=.006, seg=3,
                   round_corners=.008)
     cut(hopper, *[('box', (.065, -.05, .057), (.1, .012, .006))])
     for x in (.015, .115):
@@ -474,7 +474,7 @@ def volley_crossbow():
                  round_corners=.012)
     cut(riser, ('box', (.34, 0, .005), (.08, .07, .04)),
         *[('cyl', (.34, y, -.05), (.34, y, .06), .011, 14) for y in (-.085, .085)],
-        *[('box', (.34, y, .005), (.035, .02, .085)) for y in (-.06, .06)])
+        *[('box', (.34, y, .005), (.035, .02, .085)) for y in (-.0606, .0606)], split=True)
     k.stencil('90', (.34, -.111, .024), .013, k.STENCIL_WHITE, rot=(math.pi / 2, 0, 0))
     for side in (-1, 1):
         for dz in (-.014, .014):

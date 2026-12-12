@@ -451,6 +451,7 @@ Found in the first model playtest, fixed and waiting for a retest:
   - **Farsight:** the scope is hollow, with a red dot. It doesn't magnify, like the T3 sniper rifle without a scope mod.
   - **Farsight flicker:** the inside of the scope flickered behind the eyepiece, where two walls overlapped. Hold it without aiming, move about, and check the inside of the scope stays steady.
   - **FBI Tactical Shotgun:** the receiver and rail are lower, with a new ghost ring and front post.
+- [ ] **Flickering surfaces:** a scan found overlapping surfaces on nine more models, now separated. Turn slowly and check these stay steady: Power Scythe blade spine, Tankbuster tube ends, FBI Tactical Shotgun lower muzzle, Scorcher and Flechette SMG bolts, Volley Crossbow riser, Spool Gun front clamp, Judgement muzzle and tape, Prototype Bench solder spool.
 - [ ] **FBI Tactical Shotgun grip:** it's now behind the receiver, in the right hand.
 - [ ] **Hailstorm and Tankbuster:** rebuilt to match how the vanilla rocket launcher is held. One hand is on the trigger grip, the other on the ribbed wrap, and the sight is up on the left. Check both views, aiming and reloading, and that rockets leave from the front.
 
