@@ -6,8 +6,8 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 
 | Mod | Status | Docs |
 | --- | --- | --- |
-| Adapting Farming | v0.2 released | [idea](adapting-farming/idea.md), [roadmap](adapting-farming/roadmap.md), v0.1 [spec](adapting-farming/v0.1/spec.md) and [testing](adapting-farming/v0.1/testing.md), v0.2 [spec](adapting-farming/v0.2/spec.md) and [testing](adapting-farming/v0.2/testing.md) |
-| Expanded Cooking (requires Adapting Farming) | v0.2 testing | [idea](expanded-cooking/idea.md), [roadmap](expanded-cooking/roadmap.md), v0.2 [spec](expanded-cooking/v0.2/spec.md) and [testing](expanded-cooking/v0.2/testing.md) |
+| Adapting Farming | v0.2 released, v0.2.1 spec ready | [idea](adapting-farming/idea.md), [roadmap](adapting-farming/roadmap.md), v0.1 [spec](adapting-farming/v0.1/spec.md) and [testing](adapting-farming/v0.1/testing.md), v0.2 [spec](adapting-farming/v0.2/spec.md) and [testing](adapting-farming/v0.2/testing.md), v0.2.1 [spec](adapting-farming/v0.2.1/spec.md) and [testing](adapting-farming/v0.2.1/testing.md) |
+| Expanded Cooking (requires Adapting Farming) | v0.2 testing, v0.2.1 spec ready | [idea](expanded-cooking/idea.md), [roadmap](expanded-cooking/roadmap.md), v0.2 [spec](expanded-cooking/v0.2/spec.md) and [testing](expanded-cooking/v0.2/testing.md), v0.2.1 [spec](expanded-cooking/v0.2.1/spec.md) and [testing](expanded-cooking/v0.2.1/testing.md) |
 | High Tech Weapons | v0.1 implementing | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), v0.1 [spec](high-tech-weapons/v0.1/spec.md) and [testing](high-tech-weapons/v0.1/testing.md) |
 | Wasteland Relics (requires High Tech Weapons) | Designing | [idea](wasteland-relics/idea.md) |
 | Return of the Throwing Spears | v0.1 implementing | [idea](throwing-spears/idea.md), [roadmap](throwing-spears/roadmap.md), v0.1 [spec](throwing-spears/v0.1/spec.md) and [testing](throwing-spears/v0.1/testing.md) |
@@ -66,6 +66,7 @@ The mod's own README in `Mods/<ModFolder>/` ships with the mod. It says what's i
 | **Completed** | Every task is done and the version is released |
 
 - **Adding to the roadmap:** new work goes in the **Later versions** backlog as a short item, without a version number. It moves into a version when that version is planned.
+- **Patch versions:** fixes and balance changes to a version that's already built get a patch number, such as v0.2.1, with their own folder, spec and testing doc. The spec only covers what changes.
 - **High level:** if the idea says "5 new weapons", the roadmap says which version adds which ones, such as 2 in v0.1 and 3 in v0.2.
 - **Task checklist:** every version at **Spec ready** or later has one. Tick tasks off as they're done.
 

@@ -7,6 +7,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.2](#v02-stations-and-recipes) | Stations and recipes | Testing |
+| [v0.2.1](#v021-unlocks-and-descriptions) | Unlocks and descriptions | Spec ready |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
@@ -38,6 +39,30 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 - [ ] Playtest on a client and pass the acceptance checklist
 - [ ] Settle the coconut and milk ratios, and the recipe book's name
 - [ ] Release v0.2.0
+
+---
+
+## v0.2.1: Unlocks and descriptions
+
+**Status:** Spec ready. **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
+
+**What it changes:** a patch from playtesting v0.2.
+
+- **Fix:** the Food Preparation Station's icon is in the right place on the Workstations page
+- **Later stations:** the Food Preparation Station comes with the Brooding Lamp and the Oven with the Apiary. Each station's tools follow a couple of levels apart
+- **Trail Mix by hand,** with no station
+- **Required station** in the description of every craftable food, drink and ingredient, including the vanilla ones
+- **Plant-Based Dairy book** only as a rare reward from tier 3 to 5 missions
+
+**Tasks:**
+
+- [ ] Change the station and tool unlocks, and put the icons in level order
+- [ ] Make Trail Mix craftable by hand
+- [ ] Move the recipe book from loot and traders to mission rewards
+- [ ] Write the description script and add the station lines
+- [ ] Update the mod version and README
+- [ ] Pass the acceptance checklist
+- [ ] Release v0.2.1
 
 ---
 
