@@ -2,7 +2,7 @@
 
 Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its crops into ingredients, meals and drinks. See the [v0.2 spec](../../docs/mods/expanded-cooking/v0.2/spec.md), the [v0.2.1 spec](../../docs/mods/expanded-cooking/v0.2.1/spec.md) and the [roadmap](../../docs/mods/expanded-cooking/roadmap.md).
 
-**Version:** 0.2.1 (in testing)
+**Version:** 0.2.1 ([released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/cooking-v0.2.1))
 **Requires:** Adapting Farming (`BinaryNest_Farming`) 0.2 or later. The folder name sorts after `BinaryNest_Farming`, so it loads second, as it must.
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
 

@@ -1,6 +1,6 @@
 # Expanded Cooking v0.2.1: Testing
 
-How to test v0.2.1 of [Expanded Cooking](../idea.md). The [spec](spec.md) has the exact values. The XML patches have been checked against the vanilla files. Nothing has been tested in game yet. The [v0.2 checklist](../v0.2/testing.md) still applies, except for its unlock levels and where the recipe book is found.
+How to test v0.2.1 of [Expanded Cooking](../idea.md). The [spec](spec.md) has the exact values. The XML patches have been checked against the vanilla files. v0.2.1 is released, and loads in game without XML errors. The checks below haven't been done yet. The [v0.2 checklist](../v0.2/testing.md) still applies, except for its unlock levels and where the recipe book is found.
 
 ## Setup
 

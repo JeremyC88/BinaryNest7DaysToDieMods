@@ -15,14 +15,14 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 
 | Version | Theme | Status |
 | --- | --- | --- |
-| [v0.1](#v01-the-full-high-tech-weapon-set) | The full High Tech weapon set, with custom models and icons | Implementing |
+| [v0.1](#v01-the-full-high-tech-weapon-set) | The full High Tech weapon set, with custom models and icons | Implementing (test release v0.1.0) |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
 
 ## v0.1: The full High Tech weapon set
 
-**Status:** Implementing. **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md)
+**Status:** Implementing (test release v0.1.0). **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md)
 
 **What it adds:** a complete path from the wasteland to every High Tech weapon, with custom models and icons. Effects and sounds stay vanilla.
 
@@ -60,7 +60,8 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 - [x] Make custom inventory icons, based on the models, including a cover for the Prototype Engineering magazine. The weapons, ammo, components, bench add-ons, Nova Grenade, Breaching Charge and Punch Mine were made with Krea 2 from the [icon prompts](../../../art/drafts/high-tech-models/icon-prompts.md)
 - [ ] Check every model and icon in game
 - [ ] Pass the acceptance checklist
-- [ ] Release v0.1.0
+- [x] Publish a v0.1.0 test release
+- [ ] Publish the finished release
 
 ---
 

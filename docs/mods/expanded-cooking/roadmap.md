@@ -7,7 +7,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.2](#v02-stations-and-recipes) | Stations and recipes | Testing |
-| [v0.2.1](#v021-unlocks-and-descriptions) | Unlocks and descriptions | Testing |
+| [v0.2.1](#v021-unlocks-and-descriptions) | Unlocks and descriptions | Testing (released as v0.2.1) |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
@@ -38,13 +38,13 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 - [ ] Check the station windows in game
 - [ ] Playtest on a client and pass the acceptance checklist
 - [ ] Settle the coconut and milk ratios, and the recipe book's name
-- [ ] Release v0.2.0
+- [x] Release: v0.2 wasn't released on its own. It's included in v0.2.1
 
 ---
 
 ## v0.2.1: Unlocks and descriptions
 
-**Status:** Testing. **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
+**Status:** Testing (released as v0.2.1). **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
 
 **What it changes:** a patch from playtesting v0.2.
 
@@ -64,7 +64,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 - [x] Write the description script and add the station lines
 - [x] Update the mod version and README
 - [ ] Pass the acceptance checklist
-- [ ] Release v0.2.1
+- [x] Release v0.2.1
 
 ---
 

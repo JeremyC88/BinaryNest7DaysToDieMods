@@ -2,7 +2,7 @@
 
 Exact requirements for v0.2.1 of [Expanded Cooking](../idea.md), a patch on [v0.2](../v0.2/spec.md) with one bug fix, four balance changes and one quality of life change. The [roadmap](../roadmap.md) has the version's status and task checklist, and the [testing doc](testing.md) has the tests.
 
-**Status:** testing. Everything is built, and every XML patch applies to the vanilla files. It hasn't been tested in game yet.
+**Status:** testing. Everything is built, and every XML patch applies to the vanilla files. It's released and loads in game, but the test checklist isn't finished.
 
 Anything not listed here stays as it is in v0.2. It still needs Adapting Farming 0.2 or later, and doesn't need [Adapting Farming v0.2.1](../../adapting-farming/v0.2.1/spec.md).
 

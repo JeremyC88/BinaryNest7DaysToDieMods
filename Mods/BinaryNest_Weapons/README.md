@@ -2,7 +2,7 @@
 
 **The full High Tech weapon set, for testing only.** This is v0.1 on the [roadmap](../../docs/mods/high-tech-weapons/roadmap.md), and builds Phases 2–7 of the [High Tech Weapons idea](../../docs/mods/high-tech-weapons/idea.md): find materials in the wasteland, unlock and build the Prototype Bench, then craft or find 24 weapons, plus grenades, mines and charges. The [v0.1 spec](../../docs/mods/high-tech-weapons/v0.1/spec.md) has the plan and starting values. Nothing is balanced yet. Every item has a custom inventory icon.
 
-**Version:** 0.1.0 (Phases 2–7, not yet tested in game)
+**Version:** 0.1.0 ([test release](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/weapons-v0.1.0)). Playtested in part, with most of the test checklist still to do
 **Requires:** nothing
 **Built against:** V3.4.0 (b10)
 **Code:** includes a C# DLL, so EAC must be turned off. With EAC on, the game skips the whole mod. The source is in `src/BinaryNest.Weapons`
