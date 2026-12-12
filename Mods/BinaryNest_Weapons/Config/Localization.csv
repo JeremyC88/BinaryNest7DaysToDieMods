@@ -6,7 +6,7 @@ gunRifleT4JudgementDesc,items,Gun,,,"A High Tech rifle that fires one massive sh
 ammoTrinititeSlug,items,Ammo,,,Trinitite Slug
 ammoTrinititeSlugDesc,items,Ammo,,,"Judgement's only ammo. Ignores half of the target's armour.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 ammoTrinititeGrenadeShell,items,Ammo,,,Trinitite Grenade Shell
-ammoTrinititeGrenadeShellDesc,items,Ammo,,,"The FBI Tactical Shotgun's grenade round. It arcs through the air and explodes on whatever it hits, doing about 300 damage within 3 m, so keep your distance. Aim high for long shots. Only one fits at a time, and each one wears the shotgun out twice as fast.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
+ammoTrinititeGrenadeShellDesc,items,Ammo,,,"The FBI Tactical Shotgun's grenade round. It arcs through the air and explodes on whatever it hits, doing about 700 damage to a zombie it hits directly and up to 300 to others within 3 m, so keep your distance. Aim high for long shots. Only one fits at a time, and each one wears the shotgun out twice as fast.\n\nFound in the wasteland once you've reached Prototype Engineering 10. Crafted at the Prototype Bench with the Precision Lathe from Prototype Engineering 20."
 meleeWpnBladeT4PowerScythe,items,Melee,,,Power Scythe
 meleeWpnBladeT4PowerScytheDesc,items,Melee,,,"A High Tech blade with a salvaged motor. Wide swings hit several enemies at once.\n\nIt's slow and uses a lot of stamina, so it's a poor choice against a single target.\n\nRepair with Trinitite."
 meleeWpnBladeT4LaserSword,items,Melee,,,Laser Sword

@@ -355,7 +355,7 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
 | Stat | Normal shells | Trinitite Grenade Shell |
 | --- | --- | --- |
 | Magazine | 4, half the pump shotgun's 8 | 1 |
-| Damage | The pump shotgun's, with the High Tech changes | About 300 in a 3 m blast, plus a small hit from the shell itself. The vanilla Contact Grenade does 341 in 5 m |
+| Damage | The pump shotgun's, with the High Tech changes | About 700 to a zombie it hits directly: 380 or more from the shell, which rises with quality and Boomstick, and about 270 from the blast. Others within 3 m take up to 300, less further out. The vanilla Contact Grenade does 341 in 5 m |
 | Block damage | The pump shotgun's | 10 in 2 m, so it doesn't dig into bases |
 | Knockdown | Every hit within 8 m (`Ragdoll`, 1.5 seconds) | The blast knocks zombies down |
 | Range | Full damage to 8 m, maximum 20 m | Fired at 30 m/s. Held level it lands about 17 m away, and aimed about 12° up it reaches about 40 m |
@@ -373,12 +373,13 @@ The FBI Tactical Shotgun replaces the Concussion Cannon, based on Ekalb's idea. 
   - `EntityPenetrationCount` `base_set` 0, so it only hits one zombie
 - **Firing the grenade:** this part is [C#](#c-in-this-version), because in XML one gun action can fire bullets or projectiles, but not both.
 - **Switching ammo:** vanilla unloads the current shells when the player switches ammo type, so firing a grenade shell takes a reload each way. That's part of the cost.
+- **No headshot bonus:** the shell cancels it with `HeadshotDamageModifier` `perc_add` -1.5. Otherwise a direct hit on the head would do about 4 times the shell's damage.
 - **Knockdown:** it stays on the gun, so it also triggers when a grenade shell hits within 8 m. The blast would knock the zombie down anyway.
 - **Model:** built from round parts like a real tactical pump shotgun, in `assets_guns.py`. It copies the vanilla pump shotgun's layout, whose origin is ahead of the trigger: the trigger is at -0.155 m, the pump at 0.13 to 0.3 m and the muzzle at 0.444 m, against vanilla's 0.442 m.
 
 **Limits and checks:**
 
-- **The blast** uses the timed charge's explosion effect (particle 21), which is about as big as the 3 m damage radius. It's credited to the player, like a rocket.
+- **The blast** uses the timed charge's explosion effect (particle 21). It's credited to the player, like a rocket.
 - **It hurts the player** within 3 m of where it lands.
 - **Magazine size:** check that a grenade shell loads one at a time and normal shells load 4. If anything else ever changes the gun's magazine, change the shell's `perc_add` to match.
 - **One muzzle:** the game uses one `Muzzle` per gun, so both kinds of shot flash from the top barrel.

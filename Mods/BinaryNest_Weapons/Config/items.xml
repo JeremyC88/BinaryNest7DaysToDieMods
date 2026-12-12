@@ -568,7 +568,10 @@
 			</property>
 
 			<effect_group name="ammoTrinititeGrenadeShell" tiered="false">
-				<passive_effect name="EntityDamage" operation="base_set" value="30"/>
+				<!-- A direct hit does this, plus about 270 from the blast: about 700 in all. Zombies nearby only take the blast -->
+				<passive_effect name="EntityDamage" operation="base_set" value="370"/>
+				<!-- Cancels the usual headshot bonus (4x), so a direct hit does about the same anywhere -->
+				<passive_effect name="HeadshotDamageModifier" operation="perc_add" value="-1.5" tags="head"/>
 				<passive_effect name="BlockDamage" operation="base_set" value="10"/>
 				<passive_effect name="RoundRayCount" operation="base_set" value="1"/>
 				<passive_effect name="EntityPenetrationCount" operation="base_set" value="0"/>
@@ -2101,7 +2104,7 @@
 					<property name="EntityDamage" value="250"/>
 					<property name="RadiusBlocks" value="1"/>
 					<property name="RadiusEntities" value="3"/>
-					<property name="ParticleIndex" value="21"/> <!-- the timed charge's small blast, to match the 3 m damage -->
+					<property name="ParticleIndex" value="13"/> <!-- the contact grenade's blast: smaller than a rocket's, bigger than a timed charge's -->
 				</property>
 			</property>
 			<effect_group name="ammoRocketT4Hailstorm" tiered="false">

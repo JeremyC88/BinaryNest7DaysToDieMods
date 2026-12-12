@@ -459,10 +459,10 @@ Found in the first model playtest, fixed and waiting for a retest:
 
 The C# was checked in a headless copy of the game: both guns load it, the Spool Gun fires after 1 second, the grenade arcs and kills, and the Stasis dome slows zombies right out to its edge, including one that arrives late. It couldn't check how things look, sound or feel, or grenades hitting the ground. Turn EAC off first.
 
-- [ ] **Hailstorm:** one rocket a second, with a much smaller explosion effect that fits the 3 m damage.
+- [ ] **Hailstorm:** one rocket a second, with the contact grenade's explosion effect. The rocket's was too big and the timed charge's was too small.
 - [ ] **Spool Gun spin-up:** hold fire. The bar fills over 1 second with a wind-up sound, then it shoots. Let go early, switch weapon, or reload part way, and the bar disappears. Tap again soon after firing, and there's no wait.
 - [ ] **Spool Gun accuracy:** hip fire spreads noticeably wider. Aiming is as accurate as before.
-- [ ] **FBI Tactical Shotgun:** the grenade shell flies in an arc with a short trail, and explodes on the ground, walls and zombies. There's no power bar. Normal shells and slugs still work, and so does switching between them.
+- [ ] **FBI Tactical Shotgun:** the grenade shell flies in an arc with a short trail, and explodes on the ground, walls and zombies. A direct hit does about 700, so it takes off half to three quarters of a normal irradiated zombie's health. There's no power bar. Normal shells and slugs still work, and so does switching between them.
 - [ ] **Stasis Grenade:** the dome appears on impact, can be seen from inside and outside, by day and at night, and lasts 6 seconds. Zombies that walk in late are slowed too. The hum stops with the dome.
 - [ ] **Caustic Charge:** it's held in one hand and thrown like a grenade, and still sticks. There's no beep, red lamp or fiery blast, only a green bubble for 10 seconds.
 - [ ] **Punch Mine:** it goes off as soon as a zombie steps on it. A group crossing it can't hold it off.
