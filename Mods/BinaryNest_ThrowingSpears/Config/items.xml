@@ -15,7 +15,8 @@
 		- IsSticky lets a spear that hits a block stay there to be picked up (look at it and press
 		  the interact key). A spear stuck in a zombie or animal drops to the ground when the body
 		  goes. The whole item travels with it, so quality, durability and mods are kept.
-		- StickyMaterial is left out on purpose: the old materials may no longer be in the game.
+		- StickyMaterial must be set: the game puts it on a spear that has landed, and without it the
+		  spear turns bright pink. The old sticky materials are gone, so these are the normal ones.
 	-->
 	<append xpath="/items">
 
@@ -26,6 +27,7 @@
 			<property name="CustomIconTint" value="ffe0a0"/>
 			<property name="NavObject" value="spear"/>
 			<property name="IsSticky" value="true"/>
+			<property name="StickyMaterial" value="@:Other/Items/Weapons/Melee/Spear/Materials/spearStone.mat"/>
 			<property name="StickyOffset" value=".7"/>
 			<property name="StickyColliderUp" value="1"/>
 			<property name="StickyColliderRadius" value=".1"/>
@@ -137,6 +139,7 @@
 			<property name="CustomIconTint" value="ffe0a0"/>
 			<property name="NavObject" value="spear"/>
 			<property name="IsSticky" value="true"/>
+			<property name="StickyMaterial" value="@:Other/Items/Weapons/Melee/Spear/Materials/spearIron.mat"/>
 			<property name="StickyOffset" value=".7"/>
 			<property name="StickyColliderUp" value="1"/>
 			<property name="StickyColliderRadius" value=".1"/>
@@ -247,6 +250,7 @@
 			<property name="CustomIconTint" value="ffe0a0"/>
 			<property name="NavObject" value="spear"/>
 			<property name="IsSticky" value="true"/>
+			<property name="StickyMaterial" value="@:Other/Items/Weapons/Melee/Spear/Materials/spearIron.mat"/>
 			<property name="StickyOffset" value=".7"/>
 			<property name="StickyColliderUp" value="1"/>
 			<property name="StickyColliderRadius" value=".1"/>

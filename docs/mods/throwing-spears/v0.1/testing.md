@@ -2,7 +2,7 @@
 
 How to test [Return of the Throwing Spears](../idea.md) v0.1, and the results so far. The [spec](spec.md) has the exact values, and the [roadmap](../roadmap.md) has the task checklist. The mod is in [`Mods/BinaryNest_ThrowingSpears`](../../../../Mods/BinaryNest_ThrowingSpears/README.md). What we know from the game code is in the spec's [technical findings](spec.md#technical-findings).
 
-**Results so far:** nothing has been tested in game yet.
+**Results so far:** the first throw (12 December 2026) hit a bug: the spear never landed, and the console filled with `NullReferenceException` from `ItemAction.GetDismemberChance`. It's fixed in the DLL but not retested yet. Start with A2, A7 and A8 with the console open. There should be no red errors when the spear lands in a zombie, a block or the ground, and a landed spear should look the same as it does in your hand (not pink).
 
 ## Setup
 

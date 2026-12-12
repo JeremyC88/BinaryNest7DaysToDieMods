@@ -14,18 +14,29 @@ namespace BinaryNest.ThrowingSpears.Patches
     // Fix: give the thrown spear its own copy. Quality, durability, mods and cosmetics then
     // survive the throw, and the durability used on impact comes off that copy.
     //
+    // The spear also keeps the hand slot's action data. On impact, ItemAction.GetDismemberChance reads
+    // the item from that slot, which is empty by then, and throws a NullReferenceException. That
+    // happens before the spear is marked as landed, so it repeats every physics tick and the spear
+    // never hits anything. So the spear also gets its own action data, holding the copied item.
+    //
     // Runs once per throw, so it isn't a hot path.
     [HarmonyPatch(typeof(ItemActionThrownWeapon), nameof(ItemActionThrownWeapon.instantiateProjectile))]
     public static class ItemActionThrownWeapon_instantiateProjectile_Patch
     {
-        public static void Postfix(ThrownWeaponMoveScript __result)
+        public static void Postfix(ThrownWeaponMoveScript __result, ItemActionData _actionData)
         {
             if (__result == null || __result.itemValueWeapon == null)
             {
                 return;
             }
 
-            __result.itemValueWeapon = __result.itemValueWeapon.Clone();
+            var thrownItem = __result.itemValueWeapon.Clone();
+            __result.itemValueWeapon = thrownItem;
+
+            var thrownInvData = ItemInventoryData.Create(
+                _actionData.invData.holdingEntity, new ItemStack(thrownItem, 1), ItemInventoryData.NoSlot);
+            __result.actionData = new ItemActionThrowAway.MyInventoryData(
+                thrownInvData, _actionData.indexInEntityOfAction);
         }
     }
 }

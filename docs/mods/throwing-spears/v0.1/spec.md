@@ -72,7 +72,7 @@ Damage is at quality 1 with no perks or mods. Quality, the Spear Hunter perk and
 - **What comes back:** the same item, with its quality, durability, mods and cosmetics.
 - **Inventory full:** the game shows "inventory full" and the spear stays where it is.
 
-The sticky settings are the old vanilla values: `StickyOffset` 0.7, `StickyColliderUp` 1, `StickyColliderRadius` 0.1, `StickyColliderLength` 2. `StickyMaterial` is left out, because the old materials may not be in the game any more.
+The sticky settings are the old vanilla values: `StickyOffset` 0.7, `StickyColliderUp` 1, `StickyColliderRadius` 0.1, `StickyColliderLength` 2. `StickyMaterial` uses the spears' normal materials, because the old sticky ones are no longer in the game. It can't be left out: the game would give a landed spear an empty material, which shows as bright pink.
 
 ## Recipes
 
@@ -111,7 +111,7 @@ The mod has a small DLL, `BinaryNest.ThrowingSpears.dll`, built from [src/Binary
 
 | Patch | Type | Why |
 | --- | --- | --- |
-| `ItemActionThrownWeapon.instantiateProjectile` | Postfix | The thrown spear keeps a reference to the item in your hand, and the game clears that item straight after the throw. The patch gives the spear its own copy (`ItemValue.Clone()`). Without it, the thrown spear does no damage from the item's effects, and gives back an empty item when picked up |
+| `ItemActionThrownWeapon.instantiateProjectile` | Postfix | The thrown spear keeps a reference to the item in your hand, and the game clears that item straight after the throw. The patch gives the spear its own copy (`ItemValue.Clone()`). Without it, the thrown spear does no damage from the item's effects, and gives back an empty item when picked up. The patch also gives the spear its own action data holding that copy. Without it, the game looks for the item in the empty hand slot when the spear lands, and logs an error every physics tick instead of hitting |
 | `ItemActionThrownWeapon.ExecuteAction` | Postfix | The throw strength comes only from how long you held the button, so a quick tap drops the spear at your feet. The patch raises it to at least `Throw_strength_default` when you let go |
 
 Both patches only affect items that use the `ThrownWeapon` action. No vanilla item does.
