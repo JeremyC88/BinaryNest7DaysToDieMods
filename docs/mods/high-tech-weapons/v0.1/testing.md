@@ -442,6 +442,15 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **Gauntlet size:** made slimmer, because they filled too much of the screen in first person. Check the player's gloves don't poke through much with different armor on.
 - [ ] **Left gauntlet and camera view:** it vanished when switching to third person, and floated when switching back. Switch both ways with armor on and with none, as a male and a female character. There should always be exactly one on the left hand.
 - [ ] **Arc Baton:** 11 cm shorter, with a small dark red power button instead of a glowing red block. In first person the ceramic stack should be in view. Check it still looks right in third person.
+- [ ] **Flechette SMG and Burst Carbine sights:** the glass was solid blue and the sights were too low to aim through. Both should now be see-through with a small red dot on the crosshair. Check at night that the glass doesn't glow.
+- [ ] **Flechette SMG top:** it was plain. It should have spare flechettes beside the rail, three indicator lamps behind the sight, copper fins ahead of it, and a steel cover and orange band at the back.
+- [ ] **Scorcher:** the hands held the receiver and the bare barrel. The right hand should be on the grip and the left on the new wooden forend, with the fuel tank ahead of it.
+- [ ] **Grips on the other guns:** the Flechette SMG, Burst Carbine, Spool Gun, Judgement, Farsight and Volley Crossbow were moved so the right hand holds the grip. Check both views and reloading.
+
+Known problems, not fixed yet:
+
+- **Blocked view when aiming:** the carry handles on the Spool Gun and Judgement, the Farsight's solid scope and the FBI Tactical Shotgun's receiver all sit on the aim line. Seen in test renders, not checked in game.
+- **Grips:** the FBI Tactical Shotgun's grip is about 4 cm ahead of the hand, and the hands don't line up with the grips on the Hailstorm and Tankbuster.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.

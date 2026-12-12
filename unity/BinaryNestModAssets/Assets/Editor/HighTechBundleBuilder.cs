@@ -23,6 +23,9 @@ namespace BinaryNest.Editor
         const string BundleName = "binarynesthightech.unity3d";
         const string BuildFolder = "AssetBundles/HighTech";
         const string ShaderName = "BinaryNest/HighTechProp";
+        const string LensShaderName = "BinaryNest/OpticGlass";
+        const string LensName = "Lens";
+        const string LensPath = Root + "/Materials/OpticLens";
         const string BlockTag = "T_Block";
         const string ThrownTag = "GameTag0";
         const int BlockLayer = 16;
@@ -54,6 +57,22 @@ namespace BinaryNest.Editor
             ("mineT4Arc", Kind.Mine), ("mineT4Punch", Kind.Mine),
             ("oreTrinititeBoulder", Kind.Boulder),
             ("prototypeBench", Kind.Bench),
+        };
+
+        // How far to move a gun (up, forward) so its grip meets the right hand. Each gun uses the pose of the vanilla
+        // gun it extends, and each pose holds the grip in a different place, read from the first-person animations.
+        static readonly Dictionary<string, (float up, float forward)> GripShifts = new Dictionary<string, (float up, float forward)>
+        {
+            ["gunHandgunT4FlechetteSMG"] = (0f, -0.16f), ["gunMGT4SpoolGun"] = (0f, -0.02f),
+            ["gunMGT4BurstCarbine"] = (0f, -0.085f), ["gunRifleT4Judgement"] = (0f, 0.065f),
+            ["gunRifleT4Farsight"] = (0f, 0.055f), ["gunShotgunT4Scorcher"] = (0.02f, 0.145f),
+            ["gunBowT4VolleyCrossbow"] = (0f, 0.11f),
+        };
+
+        // Sights you look through, with the inside radius of the tube. The model marks the spot with a Lens anchor.
+        static readonly Dictionary<string, float> Lenses = new Dictionary<string, float>
+        {
+            ["gunHandgunT4FlechetteSMG"] = 0.017f, ["gunMGT4BurstCarbine"] = 0.018f,
         };
 
         // Bench slots, in the order of the block's ToolNames and the tool window's required_tools.
@@ -254,6 +273,8 @@ namespace BinaryNest.Editor
                 model.transform.localRotation = rotation;
                 Vector3 Place(Vector3 blender) => rotation * FromBlender(blender) + model.transform.localPosition;
 
+                if (GripShifts.TryGetValue(id, out var shift))
+                    model.transform.localPosition = new Vector3(0f, shift.up, shift.forward);
                 var bounds = GetBounds(model);
                 switch (kind)
                 {
@@ -296,6 +317,8 @@ namespace BinaryNest.Editor
                         Child(attachments, "Barrel", Vector3.zero);
                         Child(attachments, "Scope", new Vector3(0f, 0.13f, 0f));
                         AddBox(root, bounds);
+                        if (Lenses.TryGetValue(id, out var radius))
+                            AddLens(model.transform, Place(info.Anchors["Lens"]), radius);
                         break;
                     case Kind.Melee:
                     case Kind.Sledge:
@@ -358,6 +381,43 @@ namespace BinaryNest.Editor
                 return SavePrefab(root, id);
             }
             finally { Object.DestroyImmediate(root); }
+        }
+
+        // A disc of see-through glass facing the shooter.
+        static void AddLens(Transform model, Vector3 rootPosition, float radius)
+        {
+            var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(LensPath + ".asset");
+            if (!mesh)
+            {
+                const int sides = 48;
+                var vertices = new Vector3[sides + 1];
+                var normals = new Vector3[sides + 1];
+                var triangles = new int[sides * 3];
+                for (var i = 0; i <= sides; i++)
+                    normals[i] = Vector3.back;
+                for (var i = 0; i < sides; i++)
+                {
+                    var angle = Mathf.PI * 2f * i / sides;
+                    vertices[i + 1] = new Vector3(Mathf.Sin(angle), Mathf.Cos(angle), 0f);
+                    triangles[i * 3 + 1] = i + 1;
+                    triangles[i * 3 + 2] = (i + 1) % sides + 1;
+                }
+                mesh = new Mesh { name = "OpticLens", vertices = vertices, normals = normals, triangles = triangles };
+                AssetDatabase.CreateAsset(mesh, LensPath + ".asset");
+            }
+            var material = AssetDatabase.LoadAssetAtPath<Material>(LensPath + ".mat");
+            if (!material)
+            {
+                material = new Material(Shader.Find(LensShaderName));
+                AssetDatabase.CreateAsset(material, LensPath + ".mat");
+            }
+            var lens = Child(model, LensName, rootPosition);
+            lens.rotation = Quaternion.identity;
+            lens.localScale = Vector3.one * radius;
+            lens.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = lens.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         // Gauntlets are modelled punching along Blender +X, with the back of the hand at +Z, the index finger at +Y
@@ -454,8 +514,16 @@ namespace BinaryNest.Editor
                     var renderers = prefab.GetComponentsInChildren<Renderer>(true);
                     if (renderers.Length == 0)
                         throw new InvalidOperationException($"Missing bundled mesh for {id}.");
+                    if (Lenses.ContainsKey(id) != Array.Exists(renderers, r => r.name == LensName))
+                        throw new InvalidOperationException($"{id} is missing its sight glass.");
                     foreach (var renderer in renderers)
                     {
+                        if (renderer.name == LensName)
+                        {
+                            if (!renderer.sharedMaterial || renderer.sharedMaterial.shader.name != LensShaderName || !renderer.GetComponent<MeshFilter>().sharedMesh)
+                                throw new InvalidOperationException($"Missing bundled sight glass for {id}.");
+                            continue;
+                        }
                         var material = renderer.sharedMaterial;
                         if (!material || !material.shader || material.shader.name != ShaderName || !material.mainTexture ||
                             !material.GetTexture("_MetallicGlossMap") || !material.GetTexture("_BumpMap") || !material.GetTexture("_EmissionMap"))

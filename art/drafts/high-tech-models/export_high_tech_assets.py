@@ -34,6 +34,8 @@ for _name in ('gunBowT4TorsionBow', 'gunBowT4VolleyCrossbow', 'gunHandgunT4CoilP
               'meleeWpnKnucklesT4ReactiveGauntlets', 'meleeWpnBatonT4ArcBaton', 'meleeWpnBatonT4OverloadRod',
               'meleeWpnBladeT4PowerScythe', 'meleeWpnBladeT4LaserSword'):
     SIZES[_name] = 1024
+# The SMG's top fills the screen while aiming.
+SIZES['gunHandgunT4FlechetteSMG'] = 2048
 
 # Guns get muzzle markers at the front face of the barrel. A gun listed here gets two, one each side.
 TWIN_MUZZLES = set()
@@ -76,7 +78,8 @@ def isolate(scene, name):
 
 def combine_mesh(collection, name):
     models = [obj for obj in collection.all_objects
-              if obj.type in {'MESH', 'CURVE'} and not obj.hide_render and obj.visible_get()]
+              if obj.type in {'MESH', 'CURVE'} and not obj.hide_render and obj.visible_get()
+              and not obj.name.startswith('Lens glass')]  # the bundle builder makes its own see-through glass
     bpy.ops.object.select_all(action='DESELECT')
     for obj in models:
         obj.select_set(True)
@@ -241,7 +244,8 @@ def export_asset(directory, name):
     use_gpu(scene)
     scene.render.bake.normal_space = 'TANGENT'
     collection = bpy.data.collections[name]
-    anchors = {obj.name: list(obj.matrix_world.translation) for obj in collection.all_objects if obj.type == 'EMPTY'}
+    # Blender adds .001 and so on when two models use the same anchor name.
+    anchors = {obj.name.split('.')[0]: list(obj.matrix_world.translation) for obj in collection.all_objects if obj.type == 'EMPTY'}
 
     model = combine_mesh(collection, name)
     size = SIZES.get(name, 512)

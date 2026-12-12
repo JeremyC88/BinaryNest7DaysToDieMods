@@ -26,6 +26,7 @@ BLACK_POLYMER = k.weathered('Matte black polymer', ('070707', '0e0e0e', '1a1a19'
 NITRIDE = k.weathered('Black nitride steel', ('090a0b', '121416', '23262a'), 30, .45, .8, fine=.2,
                       edge='5a5c5e', edge_amount=.6, dust=.08, scratches=.2)
 STRING = k.weathered('Waxed bowstring', ('2a251d', '4a4232', '6a604a'), 80, .8, edge_amount=0)
+OPTIC_GLASS = k.grimy_glass('Sight glass', '24506a', None, 0, .12)
 
 
 def pistol_grip(x, z, mat=GRIP, depth=.04, guard=PARKERIZED):
@@ -65,363 +66,16 @@ def fins(p, axis, at, count, size, mat, offset=0.0):
 
 # ---------------------------------------------------------------- rockets (shared by launchers and ammo)
 
-def hail_rocket(p, axis='Z', warhead_only=False):
-    """Small rocket, about 30 cm: olive motor, orange warhead, four fins."""
-    p, a = Vector(p), AXES[axis]
-    if not warhead_only:
-        turned('Rocket nozzle', [(.0, .004), (.009, .004), (.012, -.004), (.011, -.008), (.0, -.002)], BLUED, p,
-               a, 16)
-        turned('Rocket motor', [(.0, 0), (.012, 0), (.015, .008), (.016, .014), (.016, .2), (.0, .2)], OLIVE, p, a,
-               20)
-        fins(p, axis, .03, 4, (.045, .002, .02), PARKERIZED, math.pi / 4)
-        k.hoop('Motor band', [(.0158, -.003), (.017, -.003), (.017, .003), (.0158, .003)], k.STENCIL_WHITE,
-               p + a * .17, 20).rotation_euler = a.to_track_quat('Z', 'Y').to_euler()
-    turned('Warhead', [(.0, 0), (.0165, 0), (.0165, .03), (.013, .056), (.007, .075), (.0, .08)], ORANGE,
-           p + a * .2, a, 20)
-    turned('Impact fuze', [(.0, 0), (.004, 0), (.004, .008), (.0, .01)], ALLOY, p + a * .278, a, 10)
+def optic(x0, x1, z, outer, inner, lens_x):
+    """A see-through sight tube. The game adds the glass and its red dot at the Lens socket; the glass made here
+    is only for Blender previews, and the exporter skips it. `z` has to be on the gun's aim line."""
+    k.pipe('Sight tube', (x0, 0, z), (x1, 0, z), outer, inner, GUNMETAL, 32)
+    for x in (x0 + .004, x1 - .004):
+        k.hoop('Sight tube band', [(outer - .0005, -.003), (outer + .0015, -.003), (outer + .0015, .003),
+                                   (outer - .0005, .003)], PARKERIZED, (x, 0, z), 32, rot=(0, HALF, 0))
+    cylinder('Lens glass', (lens_x, 0, z), (lens_x + .001, 0, z), inner, OPTIC_GLASS, 32, rim=0)
+    k.socket('Lens', (lens_x, 0, z))
 
-
-def tank_rocket(p, axis='Z', warhead_only=False):
-    """Big rocket, about 50 cm: an anti-armour warhead with a stand-off probe."""
-    p, a = Vector(p), AXES[axis]
-    if not warhead_only:
-        turned('Rocket nozzle', [(.0, .006), (.018, .006), (.024, -.008), (.022, -.012), (.0, -.004)], BLUED, p,
-               a, 20)
-        turned('Rocket motor', [(.0, 0), (.024, 0), (.028, .012), (.03, .02), (.03, .2), (.0, .2)], IVORY, p, a,
-               28)
-        fins(p, axis, .05, 6, (.08, .002, .033), PARKERIZED)
-        decal = k.decal_stripes('Rocket hazard stripes', 'c8a020', '141414', .008)
-        turned('Hazard band', [(.0, 0), (.0305, 0), (.0305, .03), (.0, .03)], decal, p + a * .12, a, 28)
-    turned('Warhead', [(.0, 0), (.03, 0), (.044, .025), (.046, .04), (.046, .1), (.036, .145), (.02, .175),
-                       (.0, .18)], ORANGE, p + a * .2, a, 32)
-    k.hoop('Warhead ring', [(.0455, -.004), (.048, -.004), (.048, .004), (.0455, .004)], ALLOY, p + a * .24, 32) \
-        .rotation_euler = a.to_track_quat('Z', 'Y').to_euler()
-    cylinder('Stand-off probe', p + a * .37, p + a * .47, .0065, STEEL, 12)
-    turned('Probe tip', [(.0, 0), (.009, 0), (.009, .008), (.004, .016), (.0, .018)], COPPER, p + a * .47, a, 12)
-
-
-# ---------------------------------------------------------------- pistols
-
-def coil_pistol():
-    """Stealth: coil-wound barrel seen through a slotted shroud, ending in a baffle can."""
-    k.begin('gunHandgunT4CoilPistol', 'Coil Pistol', (.12, 0, -.02), .6, 'Weapons', side_view=True)
-    frame = slab('Polymer frame', [(-.09, -.016), (.03, -.016), (.05, -.022), (.15, -.022), (.15, .004),
-                                   (-.09, .004)], .028, GUNMETAL, edge=.004, round_corners=.004)
-    cut(frame, ('box', (.1, -.014, -.009), (.08, .004, .0025)))
-    pistol_grip(-.02, -.016, GRIP, .032)
-    box('Magazine base', (-.05, 0, -.137), (.05, .034, .008), PARKERIZED, .003)
-    slide = slab('Slide', [(-.095, .004), (.152, .004), (.158, .012), (.152, .042), (-.085, .044), (-.095, .036)],
-                 .03, BLUED, edge=.005, seg=3, round_corners=.006)
-    cut(slide, *[('box', (-.08 + i * .008, y, .024), (.003, .006, .03)) for i in range(5) for y in (-.015, .015)],
-        ('box', (.06, -.015, .025), (.07, .008, .014)))
-    for i in range(4):
-        torus('Coil turn', (.032 + i * .019, 0, .025), X, .0105, .0035, COPPER, 20, 6)
-    k.stencil('COIL-9', (-.02, -.0152, .026), .0105, k.STENCIL_WHITE)
-    box('Rear sight', (-.075, 0, .048), (.012, .03, .01), PARKERIZED, .002)
-    box('Front sight', (.145, 0, .047), (.008, .006, .008), PARKERIZED, .0015)
-    turned('Capacitor cap', [(.0, 0), (.012, 0), (.013, .004), (.01, .01), (.0, .012)], ANODISED, (-.095, 0, .024),
-           (-1, 0, 0), 16)
-    lamps([(-.06, -.0155, .012), (-.048, -.0155, .012), (-.036, -.0155, .012)], 2, (0, -1, 0), .0032)
-    # Slotted coil shroud and baffle can
-    shroud = k.pipe('Coil shroud', (.15, 0, .024), (.27, 0, .024), .019, .015, GUNMETAL, 24)
-    cut(shroud, *[s for i in range(3) for s in stadium(.165 + i * .035, .185 + i * .035, .024, .006, depth=.05)])
-    cylinder('Inner barrel', (.14, 0, .024), (.28, 0, .024), .006, PARKERIZED, 12)
-    for i in range(9):
-        torus('Accelerator coil', (.16 + i * .012, 0, .024), X, .011, .0035, COPPER, 20, 6)
-    can = turned('Baffle can', [(.0, 0), (.021, 0), (.023, .004), (.023, .084), (.019, .09), (.006, .09),
-                                (.006, .086), (.0, .086)], ALLOY, (.27, 0, .024), X, 28)
-    cut(can, *[('box', (.29 + i * .016, 0, .024), (.003, .06, .06)) for i in range(4)])
-    cylinder('Capacitor', (.16, 0, -.008), (.26, 0, -.008), .009, TEAL, 16)
-    for x in (.175, .245):
-        box('Capacitor strap', (x, 0, .002), (.008, .022, .03), PARKERIZED, .002)
-
-
-def flechette_smg():
-    """Bleed damage: a dart magazine you can see into, perforated shroud, wire stock."""
-    k.begin('gunHandgunT4FlechetteSMG', 'Flechette SMG', (.0, 0, -.01), .85, 'Weapons', side_view=True)
-    receiver = slab('Receiver', [(-.14, -.012), (.22, -.012), (.24, .0), (.24, .05), (.2, .058), (-.1, .058),
-                                 (-.14, .04)], .042, OLIVE, edge=.008, seg=3, round_corners=.01)
-    cut(receiver, ('box', (.07, -.021, .036), (.07, .008, .016)),
-        *stadium(-.11, -.03, .018, .007, -.021, .006), *stadium(-.11, -.03, .018, .007, .021, .006))
-    box('Bolt face', (.07, -.014, .036), (.066, .006, .012), STEEL, .002)
-    box('Charging handle', (.15, -.026, .04), (.02, .014, .01), PARKERIZED, .002)
-    k.stencil('FLECHETTE', (.08, -.0212, .008), .011, k.STENCIL_WHITE)
-    pistol_grip(-.02, -.012, GRIP, .036)
-    # Magazine with a window onto the darts
-    mag = slab('Dart magazine', [(.06, -.012), (.108, -.012), (.118, -.165), (.074, -.165)], .028, PARKERIZED,
-               edge=.003, round_corners=.005)
-    cut(mag, ('box', (.09, -.014, -.088), (.024, .006, .11), (0, -.07, 0)))
-    for i in range(7):
-        z = -.042 - i * .015
-        x = .083 + (-z) * .07
-        cylinder('Flechette', (x - .012, -.0115, z), (x + .014, -.0115, z), .0014, STEEL, 6)
-        box('Flechette fins', (x - .01, -.0115, z), (.008, .001, .007), ORANGE, 0)
-    box('Magazine base', (.096, 0, -.168), (.05, .034, .008), GUNMETAL, .003)
-    # Barrel, perforated shroud and flash hider
-    tube('Barrel', (.22, 0, .03), (.37, 0, .03), .009, .003, PARKERIZED, 16)
-    shroud = k.pipe('Perforated shroud', (.235, 0, .03), (.33, 0, .03), .018, .0148, GUNMETAL, 24)
-    cut(shroud, *[('cyl', (.25 + i * .014, -.03, .03 + dz), (.25 + i * .014, .03, .03 + dz), .004, 10)
-                  for i in range(6) for dz in (-.008, .008)])
-    hider = turned('Flash hider', [(.0, 0), (.012, 0), (.013, .004), (.013, .04), (.0, .04)], PARKERIZED,
-                   (.33, 0, .03), X, 16)
-    cut(hider, *[('box', (.36, 0, .03), (.03, .004, .04), (a, 0, 0)) for a in (0, HALF / 2, HALF, 3 * HALF / 2)])
-    box('Hand stop', (.2, 0, -.02), (.025, .03, .022), GRIP, .005, rot=(0, -.3, 0))
-    # Folding wire stock
-    for y in (-.016, .016):
-        sweep('Wire stock', [(-.13, y, .04), (-.3, y, .034), (-.335, y, .024), (-.34, y, -.04), (-.325, y, -.06),
-                             (-.2, y, -.022), (-.135, y, -.004)], round_section(.0045, 10), BLUED)
-    box('Stock hinge', (-.145, 0, .035), (.025, .046, .03), GUNMETAL, .004)
-    slab('Butt plate', [(-.355, -.07), (-.34, -.07), (-.34, .03), (-.355, .03)], .045, RUBBER, edge=.004,
-         round_corners=.006)
-    tape('Stock tape', (-.3, -.016, .034), (-.23, -.016, .037), .005, BLACK_TAPE, turns=3, seed=71)
-    # Rail and reflex sight
-    rail(-.09, .2, .058)
-    box('Sight base', (.02, 0, .078), (.05, .03, .01), PARKERIZED, .002)
-    k.pipe('Reflex hood', (.0, 0, .097), (.045, 0, .097), .017, .014, GUNMETAL, 24)
-    cylinder('Reflex glass', (.04, 0, .097), (.042, 0, .097), .0142, LENS_BLUE, 24, rim=0)
-    k.label((-.075, -.0215, .04), .05, .014, 'BLEED')
-
-
-# ---------------------------------------------------------------- machine guns
-
-def spool_gun():
-    """Horde defence: six-barrel spool, motor housing, a drum and an RPM gauge."""
-    k.begin('gunMGT4SpoolGun', 'Spool Gun', (.18, 0, -.01), 1.4, 'Weapons', side_view=True)
-    receiver = slab('Receiver', [(-.22, -.03), (.16, -.03), (.18, -.015), (.18, .07), (-.19, .07), (-.22, .05)],
-                    .07, BLUE, edge=.01, seg=3, round_corners=.014)
-    cut(receiver, ('box', (-.02, -.035, .045), (.3, .004, .0025)), ('box', (-.02, -.035, -.005), (.3, .004, .0025)),
-        *[('box', (-.17 + i * .016, 0, .07), (.007, .05, .02)) for i in range(5)])
-    for x in (-.2, .16):
-        for z in (-.018, .058):
-            bolt((x, -.036, z), (0, -1, 0), .0045)
-    k.stencil('SPOOL GUN', (.0, -.0353, .02), .016, k.STENCIL_WHITE)
-    dial((.11, -.036, .02), .016)
-    lamps([(.06 + i * .013, -.036, .055) for i in range(5)], 3)
-    pistol_grip(-.1, -.03, GRIP, .044)
-    # Skeleton stock
-    cylinder('Upper stock tube', (-.21, 0, .045), (-.45, 0, .035), .012, BLUED, 18)
-    cylinder('Lower stock tube', (-.21, 0, -.02), (-.44, 0, -.06), .011, BLUED, 18)
-    slab('Butt plate', [(-.47, -.09), (-.44, -.09), (-.44, .06), (-.47, .055)], .06, RUBBER, edge=.005,
-         round_corners=.008)
-    tape('Stock tape', (-.36, 0, .037), (-.27, 0, .041), .0122, DUCT_TAPE, turns=4, seed=81)
-    # Drum magazine and feed neck
-    drum = cylinder('Drum magazine', (.02, -.034, -.12), (.02, .034, -.12), .08, ORANGE, 40)
-    k.bevel(drum, .006)
-    for y in (-.035, .035):
-        k.hoop('Drum rib', [(.05, y - .002), (.056, y - .002), (.056, y + .002), (.05, y + .002)], PARKERIZED,
-               (.02, 0, -.12), 36, rot=(HALF, 0, 0))
-    cylinder('Winding hub', (.02, -.034, -.12), (.02, -.044, -.12), .018, GUNMETAL, 20)
-    slab('Winding key', [(.0, -.123), (.04, -.123), (.04, -.117), (.0, -.117)], .006, BRASS, -.047, edge=.001)
-    box('Feed neck', (.02, 0, -.035), (.06, .05, .03), GUNMETAL, .004)
-    k.label((.02, -.0345, -.075), .05, .014, '600 RND')
-    # Motor housing, spindle, six barrels and two clamps
-    housing = turned('Motor housing', [(.0, 0), (.05, 0), (.056, .01), (.056, .1), (.05, .11), (.0, .11)],
-                     GUNMETAL, (.17, 0, .02), X, 32)
-    cut(housing, *[('box', spin((.225, 0, .076), a, 'X', (0, 0, .02)), (.07, .012, .02), (a, 0, 0))
-                   for a in [math.tau * (i + .5) / 8 for i in range(8)]])
-    k.hoop('Housing band', [(.0555, -.006), (.059, -.006), (.059, .006), (.0555, .006)], YELLOW, (.2, 0, .02), 32,
-           rot=(0, HALF, 0))
-    cylinder('Spindle', (.28, 0, .02), (.8, 0, .02), .011, STEEL, 16)
-    for i in range(6):
-        a = math.tau * i / 6
-        c = spin((0, 0, .025), a, 'X') + Vector((0, 0, .02))
-        k.pipe('Barrel', c + Vector((.28, 0, 0)), c + Vector((.82, 0, 0)), .008, .004, PARKERIZED, 14)
-    for x in (.45, .78):
-        clamp = turned('Barrel clamp', [(.0, 0), (.038, 0), (.04, .004), (.04, .016), (.038, .02), (.0, .02)], STEEL,
-                       (x, 0, .02), X, 32)
-        cut(clamp, *[('cyl', spin((x - .01, 0, .03), a, 'X') + Vector((0, 0, .02)),
-                      spin((x + .03, 0, .03), a, 'X') + Vector((0, 0, .02)), .005, 10)
-                     for a in [math.tau * (i + .5) / 6 for i in range(6)]])
-    # Carry handle, rear sight, forward grip and power lead
-    for x in (-.12, .08):
-        box('Handle post', (x, 0, .082), (.022, .026, .026), PARKERIZED, .003)
-    sweep('Carry handle', [(-.12, 0, .09), (-.11, 0, .125), (-.07, 0, .135), (.04, 0, .135), (.07, 0, .125),
-                           (.08, 0, .09)], rect_section(.016, .012, .004), PARKERIZED)
-    tape('Handle tape', (-.06, 0, .135), (.03, 0, .135), .0095, CLOTH, turns=5, seed=82)
-    foregrip(.24, -.036, .09, GRIP)
-    cable('Motor lead', [(.17, .03, .06), (.2, .05, .085), (.24, .05, .08), (.27, .03, .07)], .005, HOSE)
-
-
-def burst_carbine():
-    """POIs: a compact carbine with a red dot, short magazine and a burst selector."""
-    k.begin('gunMGT4BurstCarbine', 'Burst Carbine', (.08, 0, -.01), 1.05, 'Weapons', side_view=True)
-    lower = slab('Lower receiver', [(-.14, -.03), (.08, -.03), (.1, -.015), (.1, .0), (-.14, .0)], .05, TEAL,
-                 edge=.006, round_corners=.008)
-    cut(lower, ('box', (-.02, -.025, -.016), (.07, .006, .016)))
-    upper = slab('Upper receiver', [(-.15, .0), (.13, .0), (.13, .05), (-.13, .05), (-.15, .035)], .046,
-                 PARKERIZED, edge=.005, round_corners=.006)
-    cut(upper, ('box', (.04, -.023, .025), (.07, .008, .018)), ('box', (-.06, -.023, .012), (.12, .004, .0025)))
-    box('Bolt carrier', (.04, -.017, .025), (.066, .006, .014), BRASS, .002)
-    box('Charging handle', (-.155, 0, .042), (.02, .04, .01), PARKERIZED, .002)
-    pistol_grip(-.07, -.03, GRIP, .036)
-    # Burst selector
-    cylinder('Selector', (-.09, -.025, -.012), (-.09, -.029, -.012), .006, STEEL, 12)
-    box('Selector lever', (-.084, -.0295, -.006), (.012, .002, .004), ORANGE, 0, rot=(0, -.6, 0))
-    k.stencil('S  1  3', (-.105, -.0255, -.023), .0075, k.STENCIL_WHITE)
-    k.stencil('HT-B3', (.03, -.0255, -.016), .0105, k.STENCIL_WHITE)
-    # Short curved magazine
-    mag = sweep('Magazine', [(.035, 0, -.03), (.037, 0, -.07), (.046, 0, -.11), (.06, 0, -.145)],
-                rect_section(.024, .038, .004), PARKERIZED)
-    k.bevel(mag, .0015)
-    box('Magazine base', (.062, 0, -.15), (.05, .03, .008), GUNMETAL, .003, rot=(0, -.35, 0))
-    # Telescoping stock on a buffer tube
-    cylinder('Buffer tube', (-.15, 0, .022), (-.33, 0, .022), .014, BLUED, 20)
-    stock = slab('Stock', [(-.24, -.01), (-.36, -.075), (-.385, -.075), (-.385, .045), (-.36, .05), (-.24, .042)],
-                 .044, HAZARD_BLACK, edge=.008, seg=3, round_corners=.01)
-    cut(stock, ('cyl', (-.22, 0, .022), (-.4, 0, .022), .0145, 18), *stadium(-.36, -.3, -.03, .012))
-    slab('Butt pad', [(-.4, -.077), (-.385, -.077), (-.385, .047), (-.398, .045)], .05, RUBBER, edge=.004,
-         round_corners=.006)
-    box('Stock lever', (-.27, 0, -.012), (.05, .012, .008), PARKERIZED, .002, rot=(0, .3, 0))
-    # Handguard, barrel, muzzle device
-    guard = sweep('Handguard', [(.125, 0, .025), (.42, 0, .025)], rect_section(.05, .05, .014), TEAL)
-    k.bevel(guard, .003)
-    cut(guard, *[s for i in range(4) for s in stadium(.16 + i * .065, .2 + i * .065, .02, .007, depth=.08)])
-    rail(-.13, .42, .05)
-    tube('Barrel', (.42, 0, .025), (.53, 0, .025), .009, .003, PARKERIZED, 16)
-    brake = turned('Muzzle brake', [(.0, 0), (.014, 0), (.015, .004), (.015, .05), (.012, .055), (.0, .055)],
-                   ALLOY, (.5, 0, .025), X, 20)
-    cut(brake, *[('box', (.515 + i * .012, 0, .025 + dz), (.006, .05, .008)) for i in range(3) for dz in (-.008, .008)])
-    box('Front sight', (.4, 0, .078), (.014, .012, .03), PARKERIZED, .002)
-    # Red dot sight
-    box('Sight mount', (-.01, 0, .066), (.05, .03, .012), PARKERIZED, .002)
-    k.pipe('Red dot tube', (-.04, 0, .092), (.025, 0, .092), .018, .0155, GUNMETAL, 24)
-    cylinder('Red dot lens', (.022, 0, .092), (.024, 0, .092), .0155, LENS_BLUE, 24, rim=0)
-    cylinder('Red dot', (.015, 0, .092), (.016, 0, .092), .0015, LAMP_RED, 8, rim=0)
-    rings('Brightness knob', [(.0, 0), (.007, 0), (.007, .008), (.0, .009)], PARKERIZED, (-.01, -.018, .092), 12) \
-        .rotation_euler = (HALF, 0, 0)
-    foregrip(.3, .0, .07, GRIP)
-    k.label((.27, -.0255, .033), .07, .016, 'BURST')
-
-
-# ---------------------------------------------------------------- shotguns
-
-def scorcher():
-    """Groups: a fuel tank under the barrel, heat shield and a pilot light at the muzzle."""
-    k.begin('gunShotgunT4Scorcher', 'Scorcher', (.16, 0, -.02), 1.3, 'Weapons', side_view=True)
-    stock = slab('Wooden stock', [(-.47, -.1), (-.45, -.106), (-.3, -.062), (-.2, -.048), (-.16, -.052),
-                                  (-.13, -.135), (-.092, -.14), (-.082, -.042), (-.055, -.022), (-.055, .03),
-                                  (-.2, .036), (-.31, .046), (-.46, .042)], .044, WOOD, edge=.01, seg=3,
-                 round_corners=.012)
-    cut(stock, *stadium(-.4, -.3, -.02, .006, -.022, .008))
-    slab('Butt pad', [(-.49, -.104), (-.47, -.106), (-.46, .044), (-.48, .046)], .048, RUBBER, edge=.004,
-         round_corners=.006)
-    tape('Wrist wrap', (-.19, 0, -.02), (-.13, 0, -.04), .027, LEATHER, turns=4, seed=91)
-    receiver = slab('Receiver', [(-.06, -.035), (.17, -.035), (.17, .04), (-.04, .046), (-.06, .03)], .052,
-                    GUNMETAL, edge=.007, seg=3, round_corners=.01)
-    cut(receiver, ('box', (.06, -.026, .015), (.07, .008, .024)))
-    box('Bolt', (.06, -.019, .015), (.066, .006, .02), STEEL, .002)
-    for x in (-.04, .15):
-        screw((x, -.0265, .025), (0, -1, 0), .0032)
-    sweep('Trigger guard', [(-.08, 0, -.035), (-.075, 0, -.065), (-.045, 0, -.07), (-.015, 0, -.062),
-                            (-.005, 0, -.035)], rect_section(.008, .004, .0015), PARKERIZED)
-    slab('Trigger', [(-.05, -.036), (-.043, -.036), (-.045, -.056), (-.053, -.062)], .006, STEEL, edge=.001)
-    k.stencil('SCORCHER', (.1, -.0265, -.02), .011, k.STENCIL_WHITE)
-    # Shell carrier on the side
-    box('Shell carrier', (-.0, -.031, .0), (.06, .006, .05), PARKERIZED, .002)
-    for i in range(4):
-        x = -.021 + i * .014
-        cylinder('Shell', (x, -.04, -.02), (x, -.04, .02), .0065, OXBLOOD, 14)
-        cylinder('Shell head', (x, -.04, -.026), (x, -.04, -.02), .0068, BRASS, 14)
-    # Barrel, heat shield and the flame nozzle
-    tube('Barrel', (.17, 0, .02), (.78, 0, .02), .015, .01, BLUED, 20)
-    shield = k.pipe('Heat shield', (.22, 0, .02), (.7, 0, .02), .023, .0195, PARKERIZED, 28)
-    cut(shield, *[('cyl', (.24 + i * .03, -.04, .02 + dz), (.24 + i * .03, .04, .02 + dz), .0055, 10)
-                  for i in range(15) for dz in ((-.008, .008) if i % 2 else (0,))])
-    turned('Flame nozzle', [(.0, 0), (.019, 0), (.022, .02), (.03, .045), (.031, .05), (.026, .05), (.014, .036),
-                            (.0, .03)], BLUED, (.76, 0, .02), X, 28)
-    k.hoop('Heat-stained ring', [(.0222, -.004), (.024, -.004), (.024, .004), (.0222, .004)], k.RUST_STEEL,
-           (.785, 0, .02), 28, rot=(0, HALF, 0))
-    # Fuel tank under the barrel
-    cylinder('Fuel tank', (.2, 0, -.045), (.6, 0, -.045), .026, OXBLOOD, 28)
-    turned('Tank cap', [(.0, 0), (.02, 0), (.022, .006), (.014, .016), (.0, .018)], BRASS, (.6, 0, -.045), X, 16)
-    k.label((.4, -.0265, -.045), .13, .018, 'FLAMMABLE', k.STENCIL_RED)
-    for x in (.24, .56):
-        hose_clamp((x, 0, -.045), X, .026, STEEL)
-    cylinder('Gauge stem', (.27, 0, -.07), (.27, 0, -.085), .004, BRASS, 10)
-    dial((.27, -.008, -.093), .012)
-    box('Pump forend', (.4, 0, -.005), (.14, .052, .024), RUBBER, .006, seg=3)
-    cable('Fuel line', [(.618, 0, -.045), (.66, -.005, -.04), (.72, -.01, -.022), (.755, -.008, -.012)], .004, HOSE)
-    box('Igniter', (.765, 0, -.006), (.03, .02, .016), ALLOY, .003)
-    turned('Pilot nozzle', [(.0, 0), (.004, 0), (.004, .012), (.0, .013)], BRASS, (.78, 0, -.006), X, 10)
-    turned('Pilot flame', [(.0, 0), (.005, .002), (.004, .012), (.0, .022)], k.PILOT_FLAME, (.792, 0, -.006), X, 12)
-
-
-def fbi_tactical_shotgun():
-    """Emergencies: an all-black pump shotgun with a narrow top barrel and a wide grenade barrel under it.
-
-    Built like a real tactical pump shotgun, from round parts: a receiver with a rounded top, round
-    barrels held by a front clamp, a round neck into a buffer tube, and an M4-style skeleton stock.
-    Laid out like the vanilla pump shotgun, whose origin sits ahead of the trigger: trigger at x -0.155,
-    pump around the grenade barrel at x 0.13 to 0.3, top barrel muzzle at (0.445, 0.044), butt at x -0.6.
-    """
-    k.begin('gunShotgunT4FBITacticalShotgun', 'FBI Tactical Shotgun', (-.08, 0, -.02), 1.15, 'Weapons',
-            side_view=True)
-    # Screws use the shared random generator. Keep it where the old model left it, so the models built
-    # after this one come out exactly as before.
-    state = k.RNG.getstate()
-    top, low, tube_z = .044, -.008, .026  # bore heights of the two barrels, and the buffer tube's axis
-    # Receiver: flat sides and a fully rounded top, like a real pump shotgun's
-    arc = [(.026 * math.cos(a), .038 + .026 * math.sin(a)) for a in [i * math.pi / 10 for i in range(11)]]
-    section = k.fillet([(.026, -.038), (.026, .038)] + arc[1:-1] + [(-.026, .038), (-.026, -.038)], .008, 3)
-    receiver = sweep('Receiver', [(-.215, 0, 0), (.035, 0, 0)], section, BLACK_POLYMER)
-    k.bevel(receiver, .003)
-    cut(receiver, *stadium(-.115, -.055, .036, .008, -.026, .006))
-    box('Bolt face', (-.085, -.0235, .036), (.06, .004, .014), NITRIDE, .002)
-    rail(-.205, .025, .062, mat=NITRIDE)
-    for x in (-.2, .015):
-        screw((x, -.0262, -.02), (0, -1, 0), .003)
-    # Round neck from the back of the receiver into the buffer tube, with a castle nut
-    turned('Receiver neck', [(.0, 0), (.019, 0), (.02, .012), (.025, .03), (.033, .046), (.036, .056), (.0, .056)],
-           BLACK_POLYMER, (-.265, 0, tube_z - .004), X, 28)
-    k.hoop('Castle nut', [(.0165, -.004), (.0205, -.004), (.0205, .004), (.0165, .004)], NITRIDE,
-           (-.269, 0, tube_z), 16, rot=(0, HALF, 0))
-    cylinder('Buffer tube', (-.273, 0, tube_z), (-.5, 0, tube_z), .0165, NITRIDE, 24)
-    # Ghost-ring rear sight on the rail, and the Power Core window
-    box('Rear sight base', (-.17, 0, .08), (.03, .02, .008), NITRIDE, .002)
-    k.hoop('Ghost ring', [(.006, -.002), (.009, -.002), (.009, .002), (.006, .002)], NITRIDE, (-.17, 0, .094), 20,
-           rot=(HALF, 0, 0))
-    for y in (-.009, .009):
-        box('Sight ear', (-.17, y, .09), (.012, .003, .02), NITRIDE, .001)
-    core_chamber((-.13, -.028, .006), (-.04, -.028, .006), .0065)
-    # Side saddle with the four normal shells
-    slab('Side saddle', [(-.195, -.022), (-.135, -.022), (-.135, .03), (-.195, .03)], .006, NITRIDE, -.0285,
-         edge=.002, round_corners=.006)
-    for i in range(4):
-        x = -.186 + i * .014
-        cylinder('Shell', (x, -.037, -.018), (x, -.037, .024), .0062, OXBLOOD, 14)
-        cylinder('Shell head', (x, -.037, -.024), (x, -.037, -.018), .0066, BRASS, 14)
-    # Raked pistol grip with finger grooves, a round trigger guard and the trigger at x -0.152
-    grip = slab('Pistol grip', [(-.18, -.036), (-.186, -.07), (-.2, -.13), (-.204, -.15), (-.215, -.158),
-                                (-.248, -.156), (-.252, -.14), (-.236, -.07), (-.226, -.036)], .036, GRIP, edge=.011,
-                seg=4, round_corners=.012)
-    cut(grip, *[('cyl', (-.186 - i * .006, -.03, -.08 - i * .019), (-.186 - i * .006, .03, -.08 - i * .019), .0042, 12)
-                for i in range(3)])
-    sweep('Trigger guard', [(x + .002, 0, z - .036), (x + .01, 0, z - .05), (x + .04, 0, z - .052),
-                            (x + .058, 0, z - .04), (x + .062, 0, z - .003)], rect_section(.008, .004, .0015), guard)
-
-
-def foregrip(x, z, length=.085, mat=GRIP):
-    """A vertical foregrip hanging from (x, z)."""
-    box('Foregrip clamp', (x, 0, z - .006), (.04, .04, .014), PARKERIZED, .003)
-    rings('Foregrip', [(.0, 0), (.016, 0), (.018, .01), (.017, length * .65), (.019, length * .88), (.016, length),
-                       (.0, length + .002)], mat, (x, 0, z - .012 - length), 16)
-
-
-def fins(p, axis, at, count, size, mat, offset=0.0):
-    """Radial fins around a rocket or nozzle: `size` = (length, thickness, height)."""
-    p, a = Vector(p), AXES[axis]
-    length, thick, height = size
-    for i in range(count):
-        ang = math.tau * i / count + offset
-        radial = Vector((1, 0, 0)) if axis == 'Z' else Vector((0, 0, 1))
-        centre = p + a * at + spin(radial * height, ang, axis)
-        if axis == 'Z':
-            box('Fin', centre, (height, thick, length), mat, .0008, rot=(0, 0, ang))
-        else:
-            box('Fin', centre, (length, thick, height), mat, .0008, rot=(ang, 0, 0))
-
-
-# ---------------------------------------------------------------- rockets (shared by launchers and ammo)
 
 def hail_rocket(p, axis='Z', warhead_only=False):
     """Small rocket, about 30 cm: olive motor, orange warhead, four fins."""
@@ -532,11 +186,50 @@ def flechette_smg():
     slab('Butt plate', [(-.355, -.07), (-.34, -.07), (-.34, .03), (-.355, .03)], .045, RUBBER, edge=.004,
          round_corners=.006)
     tape('Stock tape', (-.3, -.016, .034), (-.23, -.016, .037), .005, BLACK_TAPE, turns=3, seed=71)
-    # Rail and reflex sight
-    rail(-.09, .2, .058)
-    box('Sight base', (.02, 0, .078), (.05, .03, .01), PARKERIZED, .002)
-    k.pipe('Reflex hood', (.0, 0, .097), (.045, 0, .097), .017, .014, GUNMETAL, 24)
-    cylinder('Reflex glass', (.04, 0, .097), (.042, 0, .097), .0142, LENS_BLUE, 24, rim=0)
+    # Reflex sight. The SMG's aim line is .111 above the grip.
+    rail(-.075, .2, .058)
+    slab('Sight riser', [(.106, .07), (.16, .07), (.156, .094), (.11, .094)], .02, PARKERIZED, edge=.002,
+         round_corners=.002)
+    box('Sight clamp', (.133, 0, .075), (.044, .032, .01), GUNMETAL, .002)
+    for x in (.12, .146):
+        bolt((x, -.016, .075), (0, -1, 0), .0035)
+    optic(.11, .156, .111, .0195, .017, .15)
+    for side in (-1, 1):
+        cylinder('Sight adjuster', (.133, side * .0185, .111), (.133, side * .0265, .111), .0065, PARKERIZED, 16)
+        cylinder('Adjuster cap', (.133, side * .0265, .111), (.133, side * .028, .111), .0045, BRASS, 12)
+    # A bolted steel cover over the back of the receiver, with a cooling grille, and
+    # a worn orange band.
+    cover = slab('Receiver cover', [(-.1335, .041), (-.097, .0565), (-.079, .0565), (-.079, .0615), (-.1, .0615),
+                                    (-.136, .046)], .034, GUNMETAL, edge=.0015)
+    cut(cover, *[('box', (-.0885, dy, .0615), (.013, .003, .004)) for dy in (-.0105, -.0053, 0, .0053, .0105)])
+    slope = Vector((-.01575, 0, .036)).normalized()
+    for y in (-.0125, .0125):
+        for x, z in ((-.129, .0488), (-.1035, .0598)):
+            bolt((x, y, z), slope, .0026, BRASS)
+    slab('Orange band', [(-.07, .002), (-.058, .002), (-.058, .0588), (-.07, .0588)], .0428, ORANGE, edge=.0006)
+    # Bleed indicator on the rail, behind the sight: lamps facing the shooter
+    slab('Indicator box', [(.052, .071), (.082, .071), (.082, .084), (.06, .0865), (.052, .081)], .03, GUNMETAL,
+         edge=.0015, round_corners=.001)
+    lamps([(.0515, y, .0763) for y in (-.009, 0, .009)], 2, (-1, 0, 0), .0028)
+    for y in (-.0105, .0105):
+        bolt((.072, y, .0852), (0, 0, 1), .0022, BRASS)
+    cable('Indicator wire', [(.08, .012, .078), (.095, .0185, .0785), (.11, .019, .08), (.12, .0165, .083)], .0013,
+          HOSE)
+    # Spare flechettes clipped along both sides of the rail
+    for side in (-1, 1):
+        y = side * .0163
+        box('Dart clip', (.0, y, .0595), (.1, .0075, .003), GUNMETAL, .0008)
+        for i in range(4):
+            x = -.045 + i * .026
+            cylinder('Spare flechette', (x, y, .0636), (x + .019, y, .0636), .0016, STEEL, 8)
+            cylinder('Spare flechette tip', (x + .019, y, .0636), (x + .0215, y, .0636), .0009, STEEL, 8)
+            box('Spare flechette fins', (x + .002, y, .0636), (.006, .0065, .0008), ORANGE, 0)
+            box('Spare flechette fins', (x + .002, y, .0636), (.006, .0008, .0065), ORANGE, 0)
+            box('Clip tab', (x + .012, y, .0625), (.003, .0072, .0052), BRASS, .0006)
+    # Copper heat sink fins beside the rail, ahead of the sight
+    for i in range(6):
+        for side in (-1, 1):
+            box('Heat sink fin', (.165 + i * .007, side * .0155, .0625), (.0028, .009, .014), COPPER, .0008)
     k.label((-.075, -.0215, .04), .05, .014, 'BLEED')
 
 
@@ -640,13 +333,16 @@ def burst_carbine():
                    ALLOY, (.5, 0, .025), X, 20)
     cut(brake, *[('box', (.515 + i * .012, 0, .025 + dz), (.006, .05, .008)) for i in range(3) for dz in (-.008, .008)])
     box('Front sight', (.4, 0, .078), (.014, .012, .03), PARKERIZED, .002)
-    # Red dot sight
-    box('Sight mount', (-.01, 0, .066), (.05, .03, .012), PARKERIZED, .002)
-    k.pipe('Red dot tube', (-.04, 0, .092), (.025, 0, .092), .018, .0155, GUNMETAL, 24)
-    cylinder('Red dot lens', (.022, 0, .092), (.024, 0, .092), .0155, LENS_BLUE, 24, rim=0)
-    cylinder('Red dot', (.015, 0, .092), (.016, 0, .092), .0015, LAMP_RED, 8, rim=0)
-    rings('Brightness knob', [(.0, 0), (.007, 0), (.007, .008), (.0, .009)], PARKERIZED, (-.01, -.018, .092), 12) \
-        .rotation_euler = (HALF, 0, 0)
+    # Red dot sight on a tall skeleton riser. The carbine's aim line is .14 above the grip.
+    riser = slab('Sight riser', [(.01, .062), (.095, .062), (.082, .124), (.023, .124)], .02, PARKERIZED, edge=.003,
+                 round_corners=.004)
+    cut(riser, ('box', (.0525, 0, .087), (.036, .05, .022)))
+    box('Sight mount', (.0525, 0, .066), (.08, .032, .012), GUNMETAL, .002)
+    for x in (.025, .08):
+        bolt((x, -.016, .067), (0, -1, 0), .004)
+    optic(.02, .085, .14, .0205, .018, .079)
+    cylinder('Sight adjuster', (.052, -.019, .14), (.052, -.029, .14), .0075, PARKERIZED, 16)
+    cylinder('Brightness knob', (.052, .019, .14), (.052, .029, .14), .0075, PARKERIZED, 16)
     foregrip(.3, .0, .07, GRIP)
     k.label((.27, -.0255, .033), .07, .016, 'BURST')
 
@@ -682,23 +378,30 @@ def scorcher():
         cylinder('Shell head', (x, -.04, -.026), (x, -.04, -.02), .0068, BRASS, 14)
     # Barrel, heat shield and the flame nozzle
     tube('Barrel', (.17, 0, .02), (.78, 0, .02), .015, .01, BLUED, 20)
-    shield = k.pipe('Heat shield', (.22, 0, .02), (.7, 0, .02), .023, .0195, PARKERIZED, 28)
-    cut(shield, *[('cyl', (.24 + i * .03, -.04, .02 + dz), (.24 + i * .03, .04, .02 + dz), .0055, 10)
-                  for i in range(15) for dz in ((-.008, .008) if i % 2 else (0,))])
+    shield = k.pipe('Heat shield', (.3, 0, .02), (.7, 0, .02), .023, .0195, PARKERIZED, 28)
+    cut(shield, *[('cyl', (.345 + i * .03, -.04, .02 + dz), (.345 + i * .03, .04, .02 + dz), .0055, 10)
+                  for i in range(12) for dz in ((-.008, .008) if i % 2 else (0,))])
     turned('Flame nozzle', [(.0, 0), (.019, 0), (.022, .02), (.03, .045), (.031, .05), (.026, .05), (.014, .036),
                             (.0, .03)], BLUED, (.76, 0, .02), X, 28)
     k.hoop('Heat-stained ring', [(.0222, -.004), (.024, -.004), (.024, .004), (.0222, .004)], k.RUST_STEEL,
            (.785, 0, .02), 28, rot=(0, HALF, 0))
-    # Fuel tank under the barrel
-    cylinder('Fuel tank', (.2, 0, -.045), (.6, 0, -.045), .026, OXBLOOD, 28)
-    turned('Tank cap', [(.0, 0), (.02, 0), (.022, .006), (.014, .016), (.0, .018)], BRASS, (.6, 0, -.045), X, 16)
-    k.label((.4, -.0265, -.045), .13, .018, 'FLAMMABLE', k.STENCIL_RED)
-    for x in (.24, .56):
+    # Wooden forend, where the game's pose puts the left hand
+    forend = sweep('Forend', [(.168, 0, .02), (.325, 0, .02)], rect_section(.056, .05, .016), WOOD)
+    k.bevel(forend, .004)
+    cut(forend, *[('box', (.2 + i * .016, side * .029, .016), (.005, .006, .03)) for i in range(7) for side in (-1, 1)])
+    for x in (.171, .322):
+        box('Forend band', (x, 0, .02), (.008, .059, .053), PARKERIZED, .003)
+    # Fuel tank under the barrel, ahead of the hand
+    for x in (.38, .6):
+        box('Tank bracket', (x, 0, -.012), (.02, .016, .024), PARKERIZED, .002)
+    cylinder('Fuel tank', (.335, 0, -.045), (.655, 0, -.045), .026, OXBLOOD, 28)
+    turned('Tank cap', [(.0, 0), (.02, 0), (.022, .006), (.014, .016), (.0, .018)], BRASS, (.655, 0, -.045), X, 16)
+    k.label((.49, -.0265, -.045), .13, .018, 'FLAMMABLE', k.STENCIL_RED)
+    for x in (.38, .6):
         hose_clamp((x, 0, -.045), X, .026, STEEL)
-    cylinder('Gauge stem', (.27, 0, -.07), (.27, 0, -.085), .004, BRASS, 10)
-    dial((.27, -.008, -.093), .012)
-    box('Pump forend', (.4, 0, -.005), (.14, .052, .024), RUBBER, .006, seg=3)
-    cable('Fuel line', [(.618, 0, -.045), (.66, -.005, -.04), (.72, -.01, -.022), (.755, -.008, -.012)], .004, HOSE)
+    cylinder('Gauge stem', (.42, 0, -.07), (.42, 0, -.085), .004, BRASS, 10)
+    dial((.42, -.008, -.093), .012)
+    cable('Fuel line', [(.672, 0, -.045), (.695, -.005, -.042), (.725, -.01, -.022), (.755, -.008, -.012)], .004, HOSE)
     box('Igniter', (.765, 0, -.006), (.03, .02, .016), ALLOY, .003)
     turned('Pilot nozzle', [(.0, 0), (.004, 0), (.004, .012), (.0, .013)], BRASS, (.78, 0, -.006), X, 10)
     turned('Pilot flame', [(.0, 0), (.005, .002), (.004, .012), (.0, .022)], k.PILOT_FLAME, (.792, 0, -.006), X, 12)
