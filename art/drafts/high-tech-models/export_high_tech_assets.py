@@ -16,6 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -98,7 +99,29 @@ def combine_mesh(collection, name):
     bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.006)
     bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=.004)
     bpy.ops.object.mode_set(mode='OBJECT')
+    triangulate(model)
     return model
+
+
+def triangulate(model):
+    """Split every face into triangles, keeping its shading.
+
+    Cut-outs leave large faces with many corners. Unity splits those itself, and gets some wrong: it
+    covers holes or drops whole faces. Splitting them here leaves it nothing to guess."""
+    data = model.data
+    # New corners copy the attributes of the corner they came from, so this carries the normals across.
+    normals = np.empty(len(data.loops) * 3, dtype=np.float32)
+    data.corner_normals.foreach_get('vector', normals)
+    data.attributes.new('ExportNormal', 'FLOAT_VECTOR', 'CORNER').data.foreach_set('vector', normals)
+    bm = bmesh.new()
+    bm.from_mesh(data)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(data)
+    bm.free()
+    normals = np.empty(len(data.loops) * 3, dtype=np.float32)
+    data.attributes['ExportNormal'].data.foreach_get('vector', normals)
+    data.normals_split_custom_set(normals.reshape(-1, 3).tolist())
+    data.attributes.remove(data.attributes['ExportNormal'])
 
 
 def keep_part_coordinates(material):

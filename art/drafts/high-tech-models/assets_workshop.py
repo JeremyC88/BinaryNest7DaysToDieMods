@@ -267,7 +267,8 @@ def prototype_bench():
     osc = box('Oscilloscope case', (.5, .36, 1.8), (.34, .2, .22), IVORY, .012, seg=3)
     cut(osc, ('box', (.45, .26, 1.81), (.18, .02, .14)), *[('box', (.5 + i * .025 - .1, .36, 1.91), (.01, .14, .02))
                                                           for i in range(9)])
-    box('Oscilloscope screen', (.45, .262, 1.81), (.17, .004, .13), SCREEN, .002)
+    # Set back from the case front, so the two surfaces don't fight for the same spot.
+    box('Oscilloscope screen', (.45, .267, 1.81), (.17, .004, .13), SCREEN, .002)
     for z in (1.85, 1.77):
         knob((.6, .258, z), .012)
     toggle((.6, .258, 1.72))

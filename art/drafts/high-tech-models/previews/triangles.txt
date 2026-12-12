@@ -7,7 +7,7 @@ resourceTrinitite	584
 resourceTrinititeAlloy	608
 resourcePowerCore	1472
 resourcePrototypeComponents	5536
-meleeWpnBladeT4LaserSword	12566
+meleeWpnBladeT4LaserSword	12130
 meleeWpnBladeT4PowerScythe	10366
 gunRifleT4Farsight	18556
 gunRifleT4Judgement	31162

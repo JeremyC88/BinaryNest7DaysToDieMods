@@ -306,7 +306,7 @@ Each weapon needs its own full `effect_group` and `stats`, because `Extends` doe
 
 #### Laser Sword
 
-Use `meleeWpnBladeT4LaserSword`. It looks like a converted industrial cutter with a short, flat beam, not a lightsaber. Until we have custom models, use a tinted machete.
+Use `meleeWpnBladeT4LaserSword`. It looks like a converted industrial cutter with a short, flat beam, not a lightsaber. The middle of its grip is in the hand, and its tip is about 0.63 m above it (machete: 0.42 m).
 
 | Stat | Starting value |
 | --- | --- |
@@ -600,10 +600,10 @@ These replace the placeholders above:
 The approved drafts are built into `Resources/binarynesthightech.unity3d`, with one prefab per item or block, named after it.
 
 - **Pipeline:** [export_high_tech_assets.py](../../../../art/drafts/high-tech-models/export_high_tech_assets.py) joins each model, bakes base colour, metallic and smoothness, normal and glow maps, and writes an FBX to `unity/BinaryNestModAssets/Assets/HighTech/Source`. Then `HighTechBundleBuilder.cs` makes the prefabs, builds the bundle, checks it and copies it into the mod.
-- **Weapons and explosives** use `Meshfile`, so the model is used in the hand and when dropped. Each prefab copies its vanilla base's layout, as described in the [art guide](../../../guides/art-guide.md#held-weapons-in-unity).
+- **Weapons and explosives** use `Meshfile`, so the model is used in the hand and when dropped. Each prefab copies its vanilla base's layout, as described in the [art guide](../../../guides/art-guide.md#held-weapons-in-unity). Their `TintColor` is white, because any other tint colours the model's own textures.
 - **Materials, add-ons, Slugs and rockets** use `DropMeshfile`. They keep the vanilla held sack, like vanilla resources, and the rockets keep the vanilla projectile with its smoke trail.
 - **Blocks:** both mines, the Trinitite boulder and the Prototype Bench use `Model`. The bench has hidden slots `1`, `2` and `3`, holding the Induction Coil, Precision Lathe and Core Calibrator in `ToolNames` order. The bench and boulder lose their `TintColor`, which only tinted the vanilla models.
-- **Fitting changes:** the sledgehammers' grip moves up the shaft to match the vanilla sledgehammer, and the boulder is scaled down to 1.1 m across, like the vanilla ore boulders.
+- **Fitting changes:** after the first playtest, the Laser Sword is 30% shorter overall and its grip moved into the hand. The sledgehammers' grip moves up the shaft to match the vanilla sledgehammer, and the boulder is scaled down to 1.1 m across, like the vanilla ore boulders.
 - **Not done yet:** stencil lettering is left out of the game models, because text geometry doubles the triangle count, and should be baked into the textures. There are no LODs and no weapon animators, so magazines and bolts don't move. Glow is capped at 3, because the game's emission is much brighter than Blender's previews.
 
 ### Effects

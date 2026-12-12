@@ -20,8 +20,8 @@ from ht_kit import (ALLOY, ANODISED, BLACK_GLASS, BLUED, BLACK_TAPE, BRASS, CERA
                     round_section, rect_section, screw, slab, sweep, tape, tapered_slab, tube,
                     wire_wrap, zip_tie)
 
-LASER = k.glowing('Laser blade core', 'ffe2b8', 'ff9e48', 7, .2)
-LASER_HALO = k.glowing('Laser blade halo', 'ff7a20', 'ff5a10', 3, .4, alpha=.15)
+LASER = k.glowing('Laser blade core', 'ffe2b8', 'ffd2a0', 7, .2)
+LASER_HALO = k.glowing('Laser blade edge', 'ff7a20', 'ff5a10', 3, .4)
 CORE_TUBE = k.grimy_glass('Power Core chamber glass', '3f5a44', '7aff68', 1.2, .3)
 HOSE = k.weathered('Braided black hose', ('0d0d0d', '1c1c1b', '3a3a36'), 120, .7, grain=(1, 1, 1),
                    fine=.6, edge_amount=.5, dust=.4)
@@ -57,10 +57,10 @@ def core_chamber(a, b, radius):
 # ---------------------------------------------------------------- Laser Sword
 
 def laser_sword():
-    k.begin('meleeWpnBladeT4LaserSword', 'Laser Sword', (.27, 0, .0), 1.15, 'Weapons', side_view=True)
+    k.begin('meleeWpnBladeT4LaserSword', 'Laser Sword', (.25, 0, .0), .86, 'Weapons', side_view=True)
     # Grip: ribbed polymer core, leather wrap, flared steel pommel with lanyard ring
-    ribbed_grip('Grip core', (-.215, 0, 0), (-.03, 0, 0), .016)
-    tape('Leather grip wrap', (-.19, 0, 0), (-.06, 0, 0), .0168, LEATHER, turns=7, seed=3)
+    ribbed_grip('Grip core', (-.215, 0, 0), (-.03, 0, 0), .0185)
+    tape('Leather grip wrap', (-.19, 0, 0), (-.06, 0, 0), .0194, LEATHER, turns=7, seed=3)
     rings('Pommel', [(.0, 0), (.013, 0), (.019, .004), (.022, .012), (.02, .019), (.014, .024), (.0, .026)],
           PARKERIZED, (-.212, 0, 0), 20, rot=(0, -math.pi / 2, 0))
     rings('Lanyard ring', [(.006, -.0025), (.011, -.0025), (.011, .0025), (.006, .0025)], STEEL,
@@ -104,15 +104,18 @@ def laser_sword():
     rings('Copper contact ring', [(.016, 0), (.024, 0), (.024, .004), (.016, .004)], COPPER,
           (.24, 0, .016), 24, rot=(0, math.pi / 2, 0))
     # Blade spine: a slotted steel guide rail along the top of the beam
-    spine = slab('Blade guide spine', [(.236, .03), (.78, .036), (.8, .044), (.79, .05), (.236, .05)], .011,
+    spine = slab('Blade guide spine', [(.236, .03), (.62, .036), (.64, .044), (.63, .05), (.236, .05)], .011,
                  PARKERIZED, edge=.002, round_corners=.004)
-    cut(spine, *[s for i in range(6) for s in stadium(.29 + i * .085, .33 + i * .085, .041, .0035)])
+    cut(spine, *[s for i in range(4) for s in stadium(.29 + i * .085, .33 + i * .085, .041, .0035)])
     rings('Tip insulator', [(.0, 0), (.009, 0), (.009, .012), (.006, .016), (.0, .017)], CERAMIC,
-          (.79, 0, .04), 12, rot=(0, math.pi / 2, 0))
-    # The light itself: a flat ribbon, tapering to the tip
-    slab('Light blade', [(.244, -.014), (.74, -.011), (.795, .02), (.795, .03), (.244, .03)], .004, LASER, edge=.001)
-    slab('Light blade halo', [(.244, -.022), (.75, -.018), (.81, .02), (.81, .034), (.244, .036)], .016,
-         LASER_HALO, edge=.004, round_corners=.006)
+          (.63, 0, .04), 12, rot=(0, math.pi / 2, 0))
+    # The light itself: a pale flat ribbon with an orange edge, tapering to the tip. The game draws it
+    # solid, so the core is thicker than the edge and stands proud of it on both sides.
+    slab('Light blade', [(.244, -.014), (.58, -.011), (.635, .02), (.635, .03), (.244, .03)], .009, LASER, edge=.001)
+    slab('Light blade halo', [(.244, -.022), (.59, -.018), (.65, .02), (.65, .034), (.244, .036)], .006,
+         LASER_HALO, edge=.0015, round_corners=.006)
+    # The machete's animations hold the weapon at its origin, so put the middle of the grip there.
+    k.refit(.82, (.1, 0, 0))
 
 
 # ---------------------------------------------------------------- Power Scythe

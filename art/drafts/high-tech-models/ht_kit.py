@@ -18,7 +18,7 @@ import random
 
 import bmesh
 import bpy
-from mathutils import Quaternion, Vector, noise
+from mathutils import Matrix, Quaternion, Vector, noise
 
 TAU = math.tau
 RNG = random.Random(4417)
@@ -813,6 +813,19 @@ def cut(obj, *shapes):
         normal.keep_sharp = True
         normal.weight = 100
     return obj
+
+
+def refit(scale, offset):
+    """Scale the current asset about its origin, then move it, to fit the hand. Takes its cutters along."""
+    fit = Matrix.Translation(offset) @ Matrix.Scale(scale, 4)
+    objects = set(TARGET.all_objects)
+    for obj in TARGET.all_objects:
+        for modifier in obj.modifiers:
+            if modifier.type == 'BOOLEAN' and modifier.collection:
+                objects.update(modifier.collection.all_objects)
+    for obj in objects:
+        if not obj.parent:
+            obj.matrix_basis = fit @ obj.matrix_basis
 
 
 def vents(x0, x1, count, z, y, width, height, depth=.05, axis='Y'):
