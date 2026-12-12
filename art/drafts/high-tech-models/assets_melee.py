@@ -103,13 +103,13 @@ def skullbreaker():
 
 def gyro_bat():
     """Long fights: an alloy bat with a spinning flywheel cage and a spool-up gauge."""
-    k.begin('meleeWpnClubT4GyroBat', 'Gyro Bat', (.22, 0, 0), .95, 'Weapons', side_view=True)
+    k.begin('meleeWpnClubT4GyroBat', 'Gyro Bat', (.3, 0, 0), 1.12, 'Weapons', side_view=True)
     profile = [(.0, -.006), (.023, -.004), (.027, .004), (.023, .013), (.0145, .022), (.0145, .3), (.02, .38),
-               (.03, .46), (.034, .52), (.0345, .74), (.031, .775), (.02, .79), (.0, .795)]
+               (.03, .5), (.034, .58), (.0345, .9), (.031, .935), (.02, .95), (.0, .955)]
     bat = turned('Alloy bat', profile, ANODISED, (-.17, 0, 0), X, 24)
-    k.faces_to(bat, TEAL, lambda c, n: c.z > .52 and c.z < .74)
+    k.faces_to(bat, TEAL, lambda c, n: c.z > .58 and c.z < .9)
     tape('Grip tape', (-.15, 0, 0), (.1, 0, 0), .0145, BLACK_TAPE, turns=8, seed=21)
-    k.stencil('GYRO', (.47, -.0345, .0), .018, k.STENCIL_WHITE)
+    k.stencil('GYRO', (.58, -.0345, .0), .018, k.STENCIL_WHITE)
     # Flywheel: a drilled brass disc spinning on the bat, inside a guard cage
     x0 = .2
     for dx in (-.026, .026):
