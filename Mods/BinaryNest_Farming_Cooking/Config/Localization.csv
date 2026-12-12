@@ -16,89 +16,89 @@ toolBakingTrayDesc,items,Tool,,,"Oven add-on. Bakes bread, pies, cakes, pastries
 toolPizzaStone,items,Tool,,,Pizza Stone
 toolPizzaStoneDesc,items,Tool,,,"Oven add-on. Bakes pizzas and calzones."
 cookPlantBasedDairyBook,items,Book,,,Plant-Based Dairy
-cookPlantBasedDairyBookDesc,items,Book,,,"A well-thumbed guide to dairy without the cow. Reading it teaches you to make Milk from Coconut Oil at the Food Preparation Station."
+cookPlantBasedDairyBookDesc,items,Book,,,"A well-thumbed guide to dairy without the cow. Reading it teaches you to make Milk from Coconut Oil at the Food Preparation Station. Only traders have copies, as a rare reward for tier 3 to 5 missions."
 foodWheatFlour,items,Food,,,Wheat Flour
-foodWheatFlourDesc,items,Food,,,"Ground wheat. The start of bread, dough, pastry and pasta."
+foodWheatFlourDesc,items,Food,,,"Ground wheat. The start of bread, dough, pastry and pasta.\n\nRequired Station: Food Preparation Station"
 foodDough,items,Food,,,Dough
-foodDoughDesc,items,Food,,,"Flour and water, kneaded. Bake it into bread, or use it as a pizza base."
+foodDoughDesc,items,Food,,,"Flour and water, kneaded. Bake it into bread, or use it as a pizza base.\n\nRequired Station: Food Preparation Station"
 foodPastry,items,Food,,,Pastry
-foodPastryDesc,items,Food,,,"Shortcrust pastry made with animal fat. Used for pies, pasties and sausage rolls."
+foodPastryDesc,items,Food,,,"Shortcrust pastry made with animal fat. Used for pies, pasties and sausage rolls.\n\nRequired Station: Food Preparation Station"
 foodPasta,items,Food,,,Pasta
-foodPastaDesc,items,Food,,,"Fresh pasta, ready to cook."
+foodPastaDesc,items,Food,,,"Fresh pasta, ready to cook.\n\nRequired Station: Food Preparation Station"
 foodTomatoSauce,items,Food,,,Tomato Sauce
-foodTomatoSauceDesc,items,Food,,,"Tomatoes cooked down into a rich sauce. Used on pizzas, subs and lasagne."
+foodTomatoSauceDesc,items,Food,,,"Tomatoes cooked down into a rich sauce. Used on pizzas, subs and lasagne.\n\nRequired Station: Campfire"
 foodVinegar,items,Food,,,Apple Cider Vinegar
-foodVinegarDesc,items,Food,,,"Fermented apples. Sharp, sour and essential for mayonnaise."
+foodVinegarDesc,items,Food,,,"Fermented apples. Sharp, sour and essential for mayonnaise.\n\nRequired Station: Food Preparation Station"
 foodMayonnaise,items,Food,,,Mayonnaise
-foodMayonnaiseDesc,items,Food,,,"Eggs and vinegar whisked together. Makes any sandwich better."
+foodMayonnaiseDesc,items,Food,,,"Eggs and vinegar whisked together. Makes any sandwich better.\n\nRequired Station: Food Preparation Station"
 foodCoconutOil,items,Food,,,Coconut Oil
-foodCoconutOilDesc,items,Food,,,"Pressed from coconuts. With the right know-how, it can be turned into milk."
+foodCoconutOilDesc,items,Food,,,"Pressed from coconuts. With the right know-how, it can be turned into milk.\n\nRequired Station: Food Preparation Station"
 foodBread,items,Food,,,Bread
-foodBreadDesc,items,Food,,,"A fresh loaf. Used for sandwiches, burgers and toast, or eat it plain."
+foodBreadDesc,items,Food,,,"A fresh loaf. Used for sandwiches, burgers and toast, or eat it plain.\n\nRequired Station: Oven"
 foodCheese,items,Food,,,Cheese
-foodCheeseDesc,items,Food,,,"A wedge of cheese, cultured from milk. Goes in burgers, pizzas and pasta."
+foodCheeseDesc,items,Food,,,"A wedge of cheese, cultured from milk. Goes in burgers, pizzas and pasta.\n\nRequired Station: Food Preparation Station"
 foodChickenMeat,items,Food,,,Chicken Meat
-foodChickenMeatDesc,items,Food,,,"Roast chicken from a coop chicken. Ready to eat or to use in sandwiches and pizzas."
+foodChickenMeatDesc,items,Food,,,"Roast chicken from a coop chicken. Ready to eat or to use in sandwiches and pizzas.\n\nRequired Station: Campfire"
 foodMilk,items,Food,,,Milk
-foodMilkDesc,items,Food,,,"A carton of milk. Found in kitchens and sold by traders, or made from Coconut Oil once you've read Plant-Based Dairy."
+foodMilkDesc,items,Food,,,"A carton of milk. Found in kitchens and sold by traders, or made from Coconut Oil once you've read Plant-Based Dairy.\n\nRequired Station: Food Preparation Station"
 foodCanBakedBeans,items,Food,,,Can of Baked Beans
 foodCanBakedBeansDesc,items,Food,,,"Beans in tomato sauce. Good cold, better on toast."
 foodTrailMix,items,Food,,,Trail Mix
-foodTrailMixDesc,items,Food,,,"A handful of mixed seeds. A light, dry snack with a little health and stamina boost, but it leaves you thirsty."
+foodTrailMixDesc,items,Food,,,"A handful of mixed seeds. A light, dry snack with a little health and stamina boost, but it leaves you thirsty.\n\nRequired Station: None"
 foodBeansOnToast,items,Food,,,Beans on Toast
-foodBeansOnToastDesc,items,Food,,,"A classic. Warm beans on crisp toast."
+foodBeansOnToastDesc,items,Food,,,"A classic. Warm beans on crisp toast.\n\nRequired Station: Campfire"
 foodMeatBurger,items,Food,,,Meat Burger
-foodMeatBurgerDesc,items,Food,,,"A grilled patty with tomato and cheese in a bread bun."
+foodMeatBurgerDesc,items,Food,,,"A grilled patty with tomato and cheese in a bread bun.\n\nRequired Station: Campfire"
 foodVeggieBurger,items,Food,,,Veggie Burger
-foodVeggieBurgerDesc,items,Food,,,"Grilled mushrooms with tomato and cheese in a bread bun."
+foodVeggieBurgerDesc,items,Food,,,"Grilled mushrooms with tomato and cheese in a bread bun.\n\nRequired Station: Campfire"
 foodMeatballSub,items,Food,,,Meatball Sub
-foodMeatballSubDesc,items,Food,,,"Meatballs in tomato sauce with melted cheese."
+foodMeatballSubDesc,items,Food,,,"Meatballs in tomato sauce with melted cheese.\n\nRequired Station: Campfire"
 foodEggMayoSandwich,items,Food,,,Egg Mayo Sandwich
-foodEggMayoSandwichDesc,items,Food,,,"Boiled eggs and mayonnaise between two slices of bread."
+foodEggMayoSandwichDesc,items,Food,,,"Boiled eggs and mayonnaise between two slices of bread.\n\nRequired Station: Food Preparation Station"
 foodChickenMayoSandwich,items,Food,,,Chicken Mayo Sandwich
-foodChickenMayoSandwichDesc,items,Food,,,"Roast chicken and mayonnaise between two slices of bread."
+foodChickenMayoSandwichDesc,items,Food,,,"Roast chicken and mayonnaise between two slices of bread.\n\nRequired Station: Food Preparation Station"
 foodTunaMelt,items,Food,,,Tuna Melt
-foodTunaMeltDesc,items,Food,,,"Tuna and melted cheese on toasted bread."
+foodTunaMeltDesc,items,Food,,,"Tuna and melted cheese on toasted bread.\n\nRequired Station: Oven"
 foodMargheritaPizza,items,Food,,,Margherita Pizza
-foodMargheritaPizzaDesc,items,Food,,,"Tomato sauce and cheese on a stone-baked base."
+foodMargheritaPizzaDesc,items,Food,,,"Tomato sauce and cheese on a stone-baked base.\n\nRequired Station: Oven"
 foodMeatFeastPizza,items,Food,,,Meat Feast Pizza
-foodMeatFeastPizzaDesc,items,Food,,,"Loaded with meat and chicken. A proper feast."
+foodMeatFeastPizzaDesc,items,Food,,,"Loaded with meat and chicken. A proper feast.\n\nRequired Station: Oven"
 foodVeggiePizza,items,Food,,,Veggie Pizza
-foodVeggiePizzaDesc,items,Food,,,"Mushrooms and pumpkin on tomato and cheese."
+foodVeggiePizzaDesc,items,Food,,,"Mushrooms and pumpkin on tomato and cheese.\n\nRequired Station: Oven"
 foodCalzone,items,Food,,,Calzone
-foodCalzoneDesc,items,Food,,,"A folded pizza stuffed with meat, sauce and cheese."
+foodCalzoneDesc,items,Food,,,"A folded pizza stuffed with meat, sauce and cheese.\n\nRequired Station: Oven"
 foodTunaPastaBake,items,Food,,,Tuna Pasta Bake
-foodTunaPastaBakeDesc,items,Food,,,"Pasta and tuna baked in a creamy sauce."
+foodTunaPastaBakeDesc,items,Food,,,"Pasta and tuna baked in a creamy sauce.\n\nRequired Station: Oven"
 foodChickenMushroomPasta,items,Food,,,Chicken and Mushroom Pasta
-foodChickenMushroomPastaDesc,items,Food,,,"Pasta with chicken and mushrooms in a creamy sauce."
+foodChickenMushroomPastaDesc,items,Food,,,"Pasta with chicken and mushrooms in a creamy sauce.\n\nRequired Station: Campfire"
 foodMacAndCheese,items,Food,,,Mac and Cheese
-foodMacAndCheeseDesc,items,Food,,,"Pasta in a thick cheese sauce. Pure comfort."
+foodMacAndCheeseDesc,items,Food,,,"Pasta in a thick cheese sauce. Pure comfort.\n\nRequired Station: Campfire"
 foodLasagne,items,Food,,,Lasagne
-foodLasagneDesc,items,Food,,,"Layers of pasta, meat, tomato and cheese sauce. Keeps you going for hours."
+foodLasagneDesc,items,Food,,,"Layers of pasta, meat, tomato and cheese sauce. Keeps you going for hours.\n\nRequired Station: Oven"
 foodPumpkinRavioli,items,Food,,,Pumpkin Ravioli
-foodPumpkinRavioliDesc,items,Food,,,"Pasta parcels filled with pumpkin and cheese."
+foodPumpkinRavioliDesc,items,Food,,,"Pasta parcels filled with pumpkin and cheese.\n\nRequired Station: Campfire"
 foodSausageRoll,items,Food,,,Sausage Roll
-foodSausageRollDesc,items,Food,,,"Seasoned meat wrapped in flaky pastry."
+foodSausageRollDesc,items,Food,,,"Seasoned meat wrapped in flaky pastry.\n\nRequired Station: Oven"
 foodPasty,items,Food,,,Pasty
-foodPastyDesc,items,Food,,,"Meat, carrot and potato in a crimped pastry case."
+foodPastyDesc,items,Food,,,"Meat, carrot and potato in a crimped pastry case.\n\nRequired Station: Oven"
 foodApplePie,items,Food,,,Apple Pie
-foodApplePieDesc,items,Food,,,"Sweet baked apples in a pastry case."
+foodApplePieDesc,items,Food,,,"Sweet baked apples in a pastry case.\n\nRequired Station: Oven"
 foodAppleCrumble,items,Food,,,Apple Crumble
-foodAppleCrumbleDesc,items,Food,,,"Baked apples under a golden crumble topping."
+foodAppleCrumbleDesc,items,Food,,,"Baked apples under a golden crumble topping.\n\nRequired Station: Oven"
 foodCarrotCake,items,Food,,,Carrot Cake
-foodCarrotCakeDesc,items,Food,,,"A moist cake sweetened with honey."
+foodCarrotCakeDesc,items,Food,,,"A moist cake sweetened with honey.\n\nRequired Station: Oven"
 foodCoconutMacaroons,items,Food,,,Coconut Macaroons
-foodCoconutMacaroonsDesc,items,Food,,,"Chewy coconut biscuits sweetened with honey."
+foodCoconutMacaroonsDesc,items,Food,,,"Chewy coconut biscuits sweetened with honey.\n\nRequired Station: Oven"
 drinkJarAppleJuice,items,Food,,,Apple Juice
-drinkJarAppleJuiceDesc,items,Food,,,"Freshly pressed apple juice."
+drinkJarAppleJuiceDesc,items,Food,,,"Freshly pressed apple juice.\n\nRequired Station: Food Preparation Station"
 drinkJarCarrotJuice,items,Food,,,Carrot Juice
-drinkJarCarrotJuiceDesc,items,Food,,,"Freshly pressed carrot juice."
+drinkJarCarrotJuiceDesc,items,Food,,,"Freshly pressed carrot juice.\n\nRequired Station: Food Preparation Station"
 drinkJarTomatoJuice,items,Food,,,Tomato Juice
-drinkJarTomatoJuiceDesc,items,Food,,,"Freshly pressed tomato juice."
+drinkJarTomatoJuiceDesc,items,Food,,,"Freshly pressed tomato juice.\n\nRequired Station: Food Preparation Station"
 drinkCoconutWater,items,Food,,,Coconut Water
-drinkCoconutWaterDesc,items,Food,,,"Drunk straight from the shell. Very refreshing."
+drinkCoconutWaterDesc,items,Food,,,"Drunk straight from the shell. Very refreshing.\n\nRequired Station: Food Preparation Station"
 drinkCoconutSmoothie,items,Food,,,Coconut Smoothie
-drinkCoconutSmoothieDesc,items,Food,,,"Coconut and milk blended with snow. Cold, creamy and filling."
+drinkCoconutSmoothieDesc,items,Food,,,"Coconut and milk blended with snow. Cold, creamy and filling.\n\nRequired Station: Food Preparation Station"
 craftingExpandedCookingName,progression,Attribute,,,Expanded Cooking
 craftingExpandedCookingDesc,progression,Attribute,,,"Reading [DECEA3]Home Cooking Weekly[-] will unlock the Expanded Cooking foods, drinks and ingredients.\nBoost loot odds with [DECEA3]Master Chef[-]"
 craftingExpandedCookingLongDesc,progression,Attribute,,,"Reading [DECEA3]Home Cooking Weekly[-] will unlock the Expanded Cooking foods, drinks and ingredients.\nBoost loot odds with [DECEA3]Master Chef[-]"
@@ -109,3 +109,52 @@ expandedCookingT2-2,progression,Attribute,,,Tier 2: Burgers & Pastries
 expandedCookingT3-1,progression,Attribute,,,Tier 3: Pizza & Pasta
 expandedCookingT4-1,progression,Attribute,,,Tier 4: Calzone & Apple Pie
 expandedCookingT5-1,progression,Attribute,,,Tier 5: Lasagne & Desserts
+workstationsT2PastaMaker,progression,Attribute,,,Tier 2: Pasta Maker
+drinkJarBeerDesc,items,Food,,,"300% Fist Melee Damage\n50% Stamina Gain\n\nGain stamina, bravado and stun immunity all in one bottle of this tasty home brewed beer. Just like grandpa used to make.\n\nRequired Station: Chemistry Station"
+drinkJarBoiledWaterDesc,items,Food,,,"Fresh bottled water. Well as fresh as you can get in the apocalypse.\n\nRequired Station: Campfire"
+drinkJarPureMineralWaterDesc,items,Food,,,"Pure mineral water is good for your digestion and hydrates you for days!\nExertion will not make you hungry and thirsty as quickly.\n\nRequired Station: Campfire"
+drinkJarCoffeeDesc,items,Food,,,"Coffee keeps your stamina up and helps you stay warm for a limited time.\n\nRequired Station: Campfire"
+drinkJarBlackStrapCoffeeDesc,items,Food,,,"Blackstrap Coffee. This 2 century old favorite coffee was a staple among miners in the 1800's. Otherwise known as 'Muckmen Blackstrap' this strong blended roast will give you long lasting energy and keep you warm for hours.\n\nRequired Station: Campfire"
+drinkJarGoldenRodTeaDesc,items,Food,,,"Greatly speeds up recovering from dysentery.\n\nRequired Station: Campfire"
+drinkJarHoneyTeaDesc,items,Food,,,"Greatly speeds up recovering from dysentery and helps fight off the early stages of infection.\n\nRequired Station: Campfire"
+drinkJarGrandpasAwesomeSauceDesc,items,Food,,,"Tired of getting bent by those pesky traders?\nTake a shot of Grandpa's Awesome Sauce\nand get a better deal!\n\nRequired Station: Campfire"
+drinkJarGrandpasLearningElixirDesc,items,Food,,,"Learn twice as much, twice as fast, or sumthin like that.\n\nRequired Station: Campfire"
+drinkJarGrandpasMoonshineDesc,items,Food,,,"Nuthin' makes settling it the old way easier than a bottle of grandpa's moonshine.\nGives all melee damage a punch that will make 'em quake in their boots.\n\nRequired Station: Campfire"
+drinkJarRedTeaDesc,items,Food,,,"An ancient Chinese secret, red tea is known for being an antioxidant, providing excellent rehydration and reducing food drain so that exertion does not make you hungry and thirsty as quickly.\n\nRequired Station: Campfire"
+drinkJarYuccaJuiceDesc,items,Food,,,"Yucca juice provides excellent hydration.\n\nRequired Station: Campfire"
+drinkYuccaJuiceSmoothieDesc,items,Food,,,"This smoothie helps you boost stamina regeneration.\n\nRequired Station: None"
+foodBaconAndEggsDesc,items,Food,,,"Bacon and eggs will really fill you up and boost your Maximum Stamina. Cholesterol is the least of your worries now.\n\nRequired Station: Campfire"
+foodBakedPotatoDesc,items,Food,,,"A nutritious baked potato full of carbohydrates. Great for couch potatoes too.\n\nRequired Station: Campfire"
+foodBlueberryPieDesc,items,Food,,,"This homemade blueberry pie is just like Grandma used to make.\n\nRequired Station: Campfire"
+foodPumpkinPieDesc,items,Food,,,"If there is one thing to be thankful for in the apocalypse, it's pumpkin pie.\n\nRequired Station: Campfire"
+foodPumpkinCheesecakeDesc,items,Food,,,"This pumpkin cheesecake tastes delicious and grants you a 5% discount when bartering.\n\nRequired Station: Campfire"
+foodPumpkinBreadDesc,items,Food,,,"Pumpkin bread is more filling than corn bread and tastes amazing.\n\nRequired Station: Campfire"
+foodBoiledMeatDesc,items,Food,,,"While not as yummy as grilled meat, boiling is an efficient way to prepare a meal.\n\nRequired Station: Campfire"
+foodCanShamDesc,items,Food,,,"A can of high quality Shamway Ham.\nShamway, the #1 maker of meat-like products. The lunch of champions.\n\nNow 100% acid free!!!\n\nRequired Station: Campfire"
+foodCharredMeatDesc,items,Food,,,"Charring meat isn't the best way to cook it but it's much better than eating it raw.\n\nRequired Station: Campfire"
+foodChiliDogDesc,items,Food,,,"Tasty!\n\nRequired Station: Campfire"
+foodCornBreadDesc,items,Food,,,"A tasty piece of corn bread lifts your spirits with its home-cooked charm.\n\nRequired Station: Campfire"
+foodCornMealDesc,items,Food,,,"Cornmeal is used in several recipes at the campfire but you can just eat it. \nCrafted in lots of 2.\n\nRequired Station: None"
+foodCornOnTheCobDesc,items,Food,,,"A grilled ear of corn isn't the most filling or nutritious meal but it sure is satisfying.\n\nRequired Station: Campfire"
+foodEggBoiledDesc,items,Food,,,"A boiled egg offers up a tasty and enjoyable snack.\n\nRequired Station: Campfire"
+foodFishTacosDesc,items,Food,,,"Who wants to live off the land when it's taco Tuesday? Or is this Thursday?\n\nRequired Station: Campfire"
+foodGrilledMeatDesc,items,Food,,,"Meat! Meat on fire! Good! Meat fresh off the grill is nutritious, delicious, and filling.\n\nRequired Station: Campfire"
+foodChickenWingsDesc,items,Food,,,"Grandpa swore these ass kickin' wings could put hair on your chest and knock a zombie flat. One bite lights a fire in your gut and makes you feel ready to punch the apocalypse in the mouth.\nIncreases Melee Damage.\nTemporary Infection Immunity.\n\nRequired Station: Campfire"
+foodChickenNuggetsDesc,items,Food,,,"Light, lean, and perfect for life on the road. This simple chicken meal won't weigh you down and keeps you moving like a true wasteland wanderer.\n\nTemporarily removes encumbrance.\n\nRequired Station: Campfire"
+foodAshChickenStewDesc,items,Food,,,"Sure, it tastes like someone dumped a campfire in your bowl, but the zombies will never know you're eating it.\n\nHas no smell when eaten.\n\nRequired Station: Campfire"
+foodRoadrunnerChickenJerkyDesc,items,Food,,,"Earthy chicken notes layered with yucca, hops, and a faint chemical bite on the back end. Warning: sudden urge to sprint away from everything.\n\nIncreases run speed.\n\nRequired Station: Campfire"
+foodBurntSmoothieDesc,items,Food,,,"Temporarily reduces biome hazard effects and grants faster movement while in the Burnt Forest.\n\nRequired Station: None"
+foodOasisSmoothieDesc,items,Food,,,"Temporarily reduces biome hazard effects and grants faster movement while in the Desert.\n\nRequired Station: None"
+foodFrostbiteSmoothieDesc,items,Food,,,"Temporarily reduces biome hazard effects and grants faster movement while in the Snow.\n\nRequired Station: None"
+foodAtomicSmoothieDesc,items,Food,,,"Temporarily reduces biome hazard effects and grants faster movement while in the Wasteland.\n\nRequired Station: None"
+foodHoboStewDesc,items,Food,,,"Nutritious and deli... it's edible, okay?\n\nRequired Station: Campfire"
+foodMeatStewDesc,items,Food,,,"A survivor isn't worth his salt if he can't make a meat stew.\n\nRequired Station: Campfire"
+foodHoneyGlazedShamDesc,items,Food,,,"A premium can of Shamway's finest meat-adjacent product, now with a sticky honey glaze!\n\nStill 100% acid free!\n\nCan help fight off the early stages of infection.\n\nRequired Station: Campfire"
+foodHoneyBrisketDesc,items,Food,,,"It's sweet, it's smoky, and it makes antibiotics look like baby food.\n\nCan help fight off the early stages of infection.\n\nRequired Station: Campfire"
+foodGumboStewDesc,items,Food,,,"Vomiting is for the peasants! Eat like an apocalyptic king with this super filling, delicious gumbo stew.\n\nRequired Station: Campfire"
+foodShepardsPieDesc,items,Food,,,"Shepherd's Pie sure is tasty and super filling.\n\nRequired Station: Campfire"
+foodSpaghettiDesc,items,Food,,,"It's not a classy Italian dish, but it is very filling and has a full no money back guarantee that you won't vomit.\n\nRequired Station: Campfire"
+foodTunaFishGravyToastDesc,items,Food,,,"Some call it shit on a shingle, but it's actually pretty tasty and filling.\n\nRequired Station: Campfire"
+foodShamChowderDesc,items,Food,,,"Sham Chowder increases your Fortitude and grows chest hair!\n\nRequired Station: Campfire"
+foodSteakAndPotatoDesc,items,Food,,,"A filling meal fit for a king!\n\nRequired Station: Campfire"
+foodVegetableStewDesc,items,Food,,,"Your mom always said eat your vegetables. Now's your chance to make her happy and guess what? They're good for you.\n\nRequired Station: Campfire"

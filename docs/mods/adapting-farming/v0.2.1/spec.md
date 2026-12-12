@@ -2,7 +2,7 @@
 
 Exact requirements for v0.2.1 of [Adapting Farming](../idea.md), a balance patch on [v0.2](../v0.2/spec.md). The [roadmap](../roadmap.md) has the version's status and task checklist, and the [testing doc](testing.md) has the tests.
 
-**Status:** spec ready. Nothing is built yet.
+**Status:** testing. Everything is built, and every XML patch applies to the vanilla files. It hasn't been tested in game yet.
 
 **Goal:** make fruit trees a later reward. A sapling keeps producing for good, so it shouldn't turn up in a kitchen cupboard on day one. Anything not listed here stays as it is in v0.2.
 

@@ -128,7 +128,8 @@
 		</recipe>
 
 		<!-- ============================== SNACKS ============================ -->
-		<recipe name="foodTrailMix" count="1" craft_area="foodPrepStation" craft_time="5" tags="learnable">
+		<!-- Trail Mix is crafted by hand, so it has no craft_area. -->
+		<recipe name="foodTrailMix" count="1" craft_time="5" tags="learnable">
 			<ingredient name="plantedPumpkin1" count="1"/>
 			<ingredient name="resourceSunflowerSeeds" count="2"/>
 			<ingredient name="resourceFlaxSeeds" count="2"/>

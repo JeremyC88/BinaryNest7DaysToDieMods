@@ -56,3 +56,6 @@ plantedCocoaTree2,blocks,Farming,,,Cocoa Tree (Growing)
 plantedCocoaTree3Harvest,blocks,Farming,,,Wild Cocoa Tree
 plantedCocoaTree3HarvestPlayer,blocks,Farming,,,Cocoa Tree
 plantedCocoaTree3HarvestDesc,blocks,Farming,,,"A cocoa tree hung with ripe pods. Hit it to pick the beans."
+seedsT3-1,progression,Attribute,,,Tier 3: Apple Sapling
+seedsT3-2,progression,Attribute,,,Tier 3: Coconut Sapling
+seedsT3-3,progression,Attribute,,,Tier 3: Cocoa Sapling

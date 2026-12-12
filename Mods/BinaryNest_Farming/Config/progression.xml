@@ -1,8 +1,12 @@
 <configs>
 	<!--
 		Seed recipe unlocks, using the vanilla seed crafting skill (craftingSeeds):
-		  Carrot Seed: same level as Yucca (level 8)
-		  Wheat Seed:  same level as Corn  (level 18)
+		  Carrot Seeds:    same level as Yucca (level 8)
+		  Tomato Seeds:    same level as Blueberry (level 12)
+		  Wheat Seeds:     same level as Corn (level 18)
+		  Apple Sapling:   level 22
+		  Coconut Sapling: level 26
+		  Cocoa Sapling:   level 30
 	-->
 
 	<!-- Carrot alongside Yucca -->
@@ -13,7 +17,28 @@
 	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/display_entry/unlock_entry[@item='plantedCorn1']/@item">,plantedWheat1</append>
 	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/effect_group/passive_effect[@name='RecipeTagUnlocked'][@tags='plantedCorn1']/@tags">,plantedWheat1</append>
 
-	<!-- v0.2: Tomato Seed and the Apple, Coconut and Cocoa Saplings alongside Blueberry (level 12) -->
-	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/display_entry/unlock_entry[@item='plantedBlueberry1,plantedHop1']/@item">,plantedTomato1,plantedAppleTree1,plantedCoconutTree1,plantedCocoaTree1</append>
-	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/effect_group/passive_effect[@name='RecipeTagUnlocked'][@tags='plantedBlueberry1,plantedHop1']/@tags">,plantedTomato1,plantedAppleTree1,plantedCoconutTree1,plantedCocoaTree1</append>
+	<!-- Tomato alongside Blueberry -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/display_entry/unlock_entry[@item='plantedBlueberry1,plantedHop1']/@item">,plantedTomato1</append>
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/effect_group/passive_effect[@name='RecipeTagUnlocked'][@tags='plantedBlueberry1,plantedHop1']/@tags">,plantedTomato1</append>
+
+	<!-- Vanilla stops the skill at 20. Raise it to 30, and give the saplings their own row on the page. -->
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/@max_level">30</set>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/display_entry[unlock_entry/@item='plantedPotato1']">
+		<display_entry icon="plantedAppleTree1,plantedCoconutTree1,plantedCocoaTree1" name_key="seedsT3-1,seedsT3-2,seedsT3-3" has_quality="false" unlock_level="22,26,30">
+			<unlock_entry item="plantedAppleTree1" unlock_tier="1"/>
+			<unlock_entry item="plantedCoconutTree1" unlock_tier="2"/>
+			<unlock_entry item="plantedCocoaTree1" unlock_tier="3"/>
+		</display_entry>
+	</insertAfter>
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']/effect_group">
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="22,100" value="1" tags="plantedAppleTree1"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="26,100" value="1" tags="plantedCoconutTree1"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="30,100" value="1" tags="plantedCocoaTree1"/>
+	</append>
+
+	<!--
+		Living Off the Land makes Southern Farming magazines easier to find until the Seeds
+		skill is full. Both checks use the vanilla maximum of 20, so move them to ours.
+	-->
+	<set xpath="/progression/perks/perk[@name='perkLivingOffTheLand']//requirement[@progression_name='craftingSeeds'][@value='20']/@value">30</set>
 </configs>

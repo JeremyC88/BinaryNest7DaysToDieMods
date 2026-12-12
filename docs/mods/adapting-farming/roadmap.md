@@ -6,7 +6,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 | --- | --- | --- |
 | [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | Completed (released as v0.1.0) |
 | [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Completed (released as v0.2.0) |
-| [v0.2.1](#v021-sapling-balance) | Sapling balance | Spec ready |
+| [v0.2.1](#v021-sapling-balance) | Sapling balance | Testing |
 | [v0.3](#v03-more-farm-plot-crops) | More farm plot crops | Proposed |
 | [v0.4](#v04-balance-and-polish) | Balance and polish | Proposed |
 | [v1.0](#v10-first-public-release) | First public release | Proposed |
@@ -62,7 +62,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 
 ## v0.2.1: Sapling balance
 
-**Status:** Spec ready. **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
+**Status:** Testing. **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
 
 **What it changes:** a balance patch that makes fruit trees a later reward.
 
@@ -71,9 +71,9 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 
 **Tasks:**
 
-- [ ] Move saplings out of the seed loot and into Shamway crates
-- [ ] Raise the Seeds skill's maximum level, and add the sapling unlocks and their row on the page
-- [ ] Update the mod version and README
+- [x] Move saplings out of the seed loot and into Shamway crates
+- [x] Raise the Seeds skill's maximum level, and add the sapling unlocks and their row on the page
+- [x] Update the mod version and README
 - [ ] Pass the acceptance checklist
 - [ ] Release v0.2.1
 

@@ -2,8 +2,15 @@
 
 Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farming/roadmap.md) and the [idea](../../docs/mods/adapting-farming/idea.md).
 
-**Version:** 0.2.0 ([released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.0)). 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.1.0).
+**Version:** 0.2.1 (in testing). 0.2.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.0) and 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.1.0).
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
+
+## What's new in v0.2.1
+
+- Saplings are only found in Shamway crates, with a 10% chance of one per crate. Traders still sell them.
+- Saplings unlock after the vanilla seeds: Apple at seed skill level 22, Coconut at 26 and Cocoa at 30. The seed skill now goes up to 30.
+
+See the [v0.2.1 spec](../../docs/mods/adapting-farming/v0.2.1/spec.md).
 
 ## What's new in v0.2
 
@@ -12,11 +19,11 @@ Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farm
 | Tomato | `foodCropTomato` | Edible, same as Potato |
 | Tomato Seeds | `plantedTomato1` | 5 Tomatoes, unlocks with Blueberry seeds (seed skill level 12) |
 | Apple | `foodCropApple` | Edible, same as Blueberries |
-| Apple Sapling | `plantedAppleTree1` | 5 Apples, unlocks with Blueberry seeds |
+| Apple Sapling | `plantedAppleTree1` | 5 Apples, unlocks at seed skill level 22 |
 | Coconut | `foodCropCoconut` | Edible, but only 1 food |
-| Coconut Sapling | `plantedCoconutTree1` | 3 Coconuts, unlocks with Blueberry seeds |
+| Coconut Sapling | `plantedCoconutTree1` | 3 Coconuts, unlocks at seed skill level 26 |
 | Cocoa Beans | `resourceCocoaBeans` | Resource, not edible raw. No cooking recipes yet |
-| Cocoa Sapling | `plantedCocoaTree1` | 5 Cocoa Beans, unlocks with Blueberry seeds |
+| Cocoa Sapling | `plantedCocoaTree1` | 5 Cocoa Beans, unlocks at seed skill level 30 |
 | Sunflower / Flax / Sesame Seeds | `resourceSunflowerSeeds`, `resourceFlaxSeeds`, `resourceSesameSeeds` | Resources, from wild forest plants only |
 
 **Fruit trees:** `planted<Tree>1` (sapling) → `planted<Tree>2` (young) → `planted<Tree>3HarvestPlayer` (fruiting). Hitting a fruiting tree gives fruit, and when its health runs out it turns back into the young tree (`DowngradeBlock`) and fruits again. Harvesting it doesn't give a sapling. Chop the young tree for wood. Wild trees (`planted<Tree>3Harvest`) fruit once, then become a plain vanilla tree. Saplings are meant for soil, but they can also be planted in farm plots, because the game has no XML setting to stop it.
@@ -69,4 +76,4 @@ Because the mod ships an asset bundle, multiplayer clients need the mod installe
 
 ## Testing
 
-Setup, tests and the acceptance checklist are in the testing docs: [v0.1](../../docs/mods/adapting-farming/v0.1/testing.md) and [v0.2](../../docs/mods/adapting-farming/v0.2/testing.md), including the quick fruit tree test.
+Setup, tests and the acceptance checklist are in the testing docs: [v0.1](../../docs/mods/adapting-farming/v0.1/testing.md), [v0.2](../../docs/mods/adapting-farming/v0.2/testing.md), including the quick fruit tree test, and [v0.2.1](../../docs/mods/adapting-farming/v0.2.1/testing.md).

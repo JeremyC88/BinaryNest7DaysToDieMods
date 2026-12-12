@@ -1,0 +1,12 @@
+<configs>
+	<!--
+		The Plant-Based Dairy book is a rare reward from tier 3, 4 and 5 trader missions only.
+		These swap groupQuestSchematics for groupQuestSchematicsDairy (loot.xml) in their reward
+		rows. There are four different reward lists, so there's one patch for each.
+		The next trader and test missions aren't included.
+	-->
+	<set xpath="/quests/quest[starts-with(@id,'tier3_') or starts-with(@id,'tier4_') or starts-with(@id,'tier5_')][not(contains(@id,'test'))]/reward[@id='groupQuestMedical,groupQuestAmmo,groupQuestSchematics']/@id">groupQuestMedical,groupQuestAmmo,groupQuestSchematicsDairy</set>
+	<set xpath="/quests/quest[starts-with(@id,'tier3_') or starts-with(@id,'tier4_') or starts-with(@id,'tier5_')][not(contains(@id,'test'))]/reward[@id='groupQuestMedical,groupQuestAmmo,groupQuestSchematics,groupQuestMods']/@id">groupQuestMedical,groupQuestAmmo,groupQuestSchematicsDairy,groupQuestMods</set>
+	<set xpath="/quests/quest[starts-with(@id,'tier3_') or starts-with(@id,'tier4_') or starts-with(@id,'tier5_')][not(contains(@id,'test'))]/reward[@id='groupQuestFood,groupQuestAmmo,groupQuestSchematics']/@id">groupQuestFood,groupQuestAmmo,groupQuestSchematicsDairy</set>
+	<set xpath="/quests/quest[starts-with(@id,'tier3_') or starts-with(@id,'tier4_') or starts-with(@id,'tier5_')][not(contains(@id,'test'))]/reward[@id='groupQuestFood,groupQuestAmmo,groupQuestSchematics,groupQuestMods']/@id">groupQuestFood,groupQuestAmmo,groupQuestSchematicsDairy,groupQuestMods</set>
+</configs>

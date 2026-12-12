@@ -3,10 +3,10 @@
 		Where the new things turn up in loot:
 		  Tool add-ons   with the vanilla Cooking Pot and Grill (cooking tools group and
 		                 oven loot). The Pasta Maker and Fruit Press are a bit more
-		                 common, since loot is the only early way to get them.
+		                 common, so there's a fair chance to find them early.
 		  Baked Beans    with the other tins.
 		  Milk           with uncommon food, so dairy recipes work before the book.
-		  Recipe book    with the mid-tier general schematics.
+		  Recipe book    not in loot. Only tier 3 to 5 missions give it (quests.xml).
 	-->
 	<append xpath="/lootcontainers/lootgroup[@name='groupCookingTools']">
 		<item name="toolMortarAndPestle"/>
@@ -30,7 +30,15 @@
 		<item name="foodMilk" count="1,2"/>
 	</append>
 
-	<append xpath="/lootcontainers/lootgroup[@name='schematicsModsAndGeneralT1']">
-		<item name="cookPlantBasedDairyBook"/>
-	</append>
+	<!--
+		Mission reward group for tier 3 to 5 missions: the vanilla schematic rewards, plus the
+		recipe book at the same odds as vanilla's Shamway Secret Recipe (.05 out of 1.93, or 2.6%).
+		Adding the book to groupQuestSchematics itself would give it to every tier.
+	-->
+	<insertAfter xpath="/lootcontainers/lootgroup[@name='groupQuestSchematics']">
+		<lootgroup name="groupQuestSchematicsDairy">
+			<item group="groupQuestSchematics" prob=".974"/>
+			<item name="cookPlantBasedDairyBook" prob=".026"/>
+		</lootgroup>
+	</insertAfter>
 </configs>

@@ -1,8 +1,8 @@
 # Expanded Cooking (BinaryNest_Farming_Cooking)
 
-Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its crops into ingredients, meals and drinks. See the [v0.2 spec](../../docs/mods/expanded-cooking/v0.2/spec.md) and the [roadmap](../../docs/mods/expanded-cooking/roadmap.md).
+Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its crops into ingredients, meals and drinks. See the [v0.2 spec](../../docs/mods/expanded-cooking/v0.2/spec.md), the [v0.2.1 spec](../../docs/mods/expanded-cooking/v0.2.1/spec.md) and the [roadmap](../../docs/mods/expanded-cooking/roadmap.md).
 
-**Version:** 0.2.0 (in progress)
+**Version:** 0.2.1 (in testing)
 **Requires:** Adapting Farming (`BinaryNest_Farming`) 0.2 or later. The folder name sorts after `BinaryNest_Farming`, so it loads second, as it must.
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
 
@@ -14,10 +14,10 @@ Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its cro
 | Tool add-ons | `toolMortarAndPestle`, `toolPastaMaker`, `toolFruitPress`, `toolFermentingCrock` (prep station); `toolBakingTray`, `toolPizzaStone` (oven) |
 | Ingredients | `foodWheatFlour`, `foodDough`, `foodPastry`, `foodBread`, `foodPasta`, `foodTomatoSauce`, `foodVinegar`, `foodMayonnaise`, `foodChickenMeat`, `foodCoconutOil`, `foodMilk`, `foodCheese` |
 | Loot and trader only | `foodCanBakedBeans`, plus `foodMilk` |
-| Recipe book | `cookPlantBasedDairyBook`: unlocks Milk from Coconut Oil |
+| Recipe book | `cookPlantBasedDairyBook`: unlocks Milk from Coconut Oil. Only a rare reward from tier 3 to 5 missions |
 | Meals and drinks | 28 foods and drinks, see the spec |
 
-Foods and ingredients unlock with a new **Expanded Cooking** skill (levels 4 to 51). Each Home Cooking Weekly raises both it and the vanilla Food skill. It starts at 0, even in existing saves. The stations and their tools unlock with the vanilla **Workstations skill** (Forge Ahead, levels 6 to 40). See `Config/progression.xml`.
+Foods and ingredients unlock with a new **Expanded Cooking** skill (levels 4 to 51). Each Home Cooking Weekly raises both it and the vanilla Food skill. It starts at 0, even in existing saves. The stations and their tools unlock with the vanilla **Workstations skill** (Forge Ahead): the Food Preparation Station at 14 and its tools from 16 to 22, then the Oven at 30 and its tools at 32 and 34. See `Config/progression.xml`.
 
 ## Files
 
@@ -28,8 +28,9 @@ Foods and ingredients unlock with a new **Expanded Cooking** skill (levels 4 to 
 | `Config/items.xml` | **Generated** by `tools/gen-cooking-items.ps1`. Edit the tables in that script, then run it from the repo root: `powershell -NoProfile -File tools/gen-cooking-items.ps1` |
 | `Config/recipes.xml` | Every recipe |
 | `Config/progression.xml` | The Expanded Cooking skill, and the Workstations skill unlock levels |
-| `Config/loot.xml`, `Config/traders.xml` | Tools, Baked Beans, Milk and the book |
-| `Config/Localization.csv` | Names and descriptions |
+| `Config/loot.xml`, `Config/traders.xml` | Tools, Baked Beans and Milk, and the mission reward group with the book |
+| `Config/quests.xml` | Adds the book to tier 3 to 5 mission rewards |
+| `Config/Localization.csv` | Names and descriptions. The "Required Station" lines, and the vanilla descriptions at the end, are **generated** by `tools/gen-cooking-descriptions.ps1`. Run it after changing a recipe or updating the game: `powershell -NoProfile -File tools/gen-cooking-descriptions.ps1` |
 | `UIAtlases/ItemIconAtlas/` | Inventory PNGs named after each item or station ID |
 | `Resources/binarynestcooking.unity3d` | Station prefabs and the six tool models |
 
@@ -41,4 +42,4 @@ To rebuild the bundle, open the [cooking Blender file](../../art/drafts/cooking-
 
 ## Testing
 
-Setup, tests and the acceptance checklist are in the [v0.2 testing doc](../../docs/mods/expanded-cooking/v0.2/testing.md).
+Setup, tests and the acceptance checklist are in the [v0.2](../../docs/mods/expanded-cooking/v0.2/testing.md) and [v0.2.1](../../docs/mods/expanded-cooking/v0.2.1/testing.md) testing docs.

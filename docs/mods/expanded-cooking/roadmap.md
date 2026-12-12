@@ -7,7 +7,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 | Version | Theme | Status |
 | --- | --- | --- |
 | [v0.2](#v02-stations-and-recipes) | Stations and recipes | Testing |
-| [v0.2.1](#v021-unlocks-and-descriptions) | Unlocks and descriptions | Spec ready |
+| [v0.2.1](#v021-unlocks-and-descriptions) | Unlocks and descriptions | Testing |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
@@ -44,7 +44,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 
 ## v0.2.1: Unlocks and descriptions
 
-**Status:** Spec ready. **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
+**Status:** Testing. **Spec:** [v0.2.1 spec](v0.2.1/spec.md). **Tests:** [v0.2.1 testing](v0.2.1/testing.md)
 
 **What it changes:** a patch from playtesting v0.2.
 
@@ -56,11 +56,11 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 
 **Tasks:**
 
-- [ ] Change the station and tool unlocks, and put the icons in level order
-- [ ] Make Trail Mix craftable by hand
-- [ ] Move the recipe book from loot and traders to mission rewards
-- [ ] Write the description script and add the station lines
-- [ ] Update the mod version and README
+- [x] Change the station and tool unlocks, and put the icons in level order
+- [x] Make Trail Mix craftable by hand
+- [x] Move the recipe book from loot and traders to mission rewards
+- [x] Write the description script and add the station lines
+- [x] Update the mod version and README
 - [ ] Pass the acceptance checklist
 - [ ] Release v0.2.1
 

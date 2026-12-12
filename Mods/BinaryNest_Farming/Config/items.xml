@@ -88,4 +88,7 @@
 		</item>
 
 	</append>
+
+	<!-- The developer magazine that maxes every skill: our Seeds skill goes to 30. -->
+	<set xpath="/items/item[@name='adminSkillMagazine']//triggered_effect[@progression_name='craftingSeeds']/@level">30</set>
 </configs>

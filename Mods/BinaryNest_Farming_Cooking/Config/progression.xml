@@ -1,7 +1,7 @@
 <configs>
 	<!--
 		Two crafting skills unlock our recipes. Levels come from the Unlocks table in
-		docs/mods/expanded-cooking/v0.2/spec.md.
+		docs/mods/expanded-cooking/v0.2/spec.md (foods) and v0.2.1/spec.md (stations and tools).
 		  craftingExpandedCooking (our skill, Home Cooking Weekly): foods, drinks and ingredients
 		  craftingWorkstations (vanilla, Forge Ahead): the two stations and their tool add-ons
 
@@ -50,28 +50,49 @@
 
 	<!-- =========================== FORGE AHEAD =========================== -->
 	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/effect_group">
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6,100" value="1" tags="foodPrepStation"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="10,100" value="1" tags="toolMortarAndPestle"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="12,100" value="1" tags="cookingOven,toolBakingTray"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="16,100" value="1" tags="toolFermentingCrock"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,100" value="1" tags="toolPizzaStone"/>
-		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="40,100" value="1" tags="toolPastaMaker,toolFruitPress"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="14,100" value="1" tags="foodPrepStation"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="16,100" value="1" tags="toolMortarAndPestle"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="18,100" value="1" tags="toolFruitPress"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="20,100" value="1" tags="toolFermentingCrock"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="22,100" value="1" tags="toolPastaMaker"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="30,100" value="1" tags="cookingOven"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="32,100" value="1" tags="toolBakingTray"/>
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="34,100" value="1" tags="toolPizzaStone"/>
 	</append>
 
 	<!--
 		Vanilla already uses all five rows on this page, so a new row wouldn't show. Ours go in
 		the vanilla rows instead. unlock_tier is the position of our level in that row's unlock_level.
+		Each one goes in after a vanilla icon of the same or lower level, to keep them in level order.
 	-->
-	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='forge']">
-		<unlock_entry item="foodPrepStation" unlock_tier="2"/>
-		<unlock_entry item="toolMortarAndPestle" unlock_tier="4"/>
-		<unlock_entry item="cookingOven,toolBakingTray" unlock_tier="5"/>
-	</append>
-	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']">
-		<unlock_entry item="toolFermentingCrock" unlock_tier="1"/>
+
+	<!-- The second row has no level 22, so add it for the Pasta Maker, and move the two after it up one. -->
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']/@unlock_level">16,18,20,22,24,26</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']/@icon">cntDewCollector,toolChickenCoopRun,toolAnvil,toolPastaMaker,toolChickenCoopNestingBox,toolDewGatherer</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']/@name_key">workstationsT2-1,workstationsT2-2,workstationsT2-3,workstationsT2PastaMaker,workstationsT2-5,workstationsT2-6</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']/unlock_entry[@item='toolChickenCoopNestingBox']/@unlock_tier">5</set>
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='cntDewCollector']/unlock_entry[@item='toolDewGatherer']/@unlock_tier">6</set>
+
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='toolChickenCoopLamp']">
+		<unlock_entry item="foodPrepStation" unlock_tier="6"/>
+	</insertAfter>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='cntDewCollector']">
+		<unlock_entry item="toolMortarAndPestle" unlock_tier="1"/>
+	</insertAfter>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='toolChickenCoopRun']">
+		<unlock_entry item="toolFruitPress" unlock_tier="2"/>
+	</insertAfter>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='toolAnvil']">
+		<unlock_entry item="toolFermentingCrock" unlock_tier="3"/>
+		<unlock_entry item="toolPastaMaker" unlock_tier="4"/>
+	</insertAfter>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='cntApiary']">
+		<unlock_entry item="cookingOven" unlock_tier="1"/>
+	</insertAfter>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='toolDewTarp']">
+		<unlock_entry item="toolBakingTray" unlock_tier="2"/>
+	</insertAfter>
+	<insertAfter xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='cementMixer']">
 		<unlock_entry item="toolPizzaStone" unlock_tier="3"/>
-	</append>
-	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[unlock_entry/@item='toolApiaryExtractor']">
-		<unlock_entry item="toolPastaMaker,toolFruitPress" unlock_tier="1"/>
-	</append>
+	</insertAfter>
 </configs>

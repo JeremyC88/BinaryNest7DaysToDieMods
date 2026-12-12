@@ -1,6 +1,6 @@
 # Adapting Farming v0.2.1: Testing
 
-How to test v0.2.1 of [Adapting Farming](../idea.md). The [spec](spec.md) has the exact values. Nothing has been tested yet.
+How to test v0.2.1 of [Adapting Farming](../idea.md). The [spec](spec.md) has the exact values. The XML patches have been checked against the vanilla files. Nothing has been tested in game yet.
 
 ## Setup
 
