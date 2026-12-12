@@ -99,6 +99,8 @@ def skullbreaker():
         a = math.tau * (i + .5) / 6
         screw(spin((.6, 0, .046), a), spin((0, 0, 1), a), .003)
     k.stencil('KO', (.53, -.0465, .0), .02, k.STENCIL_WHITE)
+    # The steel club's animations hold it at the origin, so put the middle of the handle there.
+    k.refit(1, (.075, 0, 0))
 
 
 def gyro_bat():

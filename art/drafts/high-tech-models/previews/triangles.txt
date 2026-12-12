@@ -14,7 +14,7 @@ gunRifleT4Judgement	31162
 gunBowT4VolleyCrossbow	25630
 thrownGrenadeT4Siren	4770
 ammoTrinititeSlug	1292
-meleeWpnClubT4Skullbreaker	10564
+meleeWpnClubT4Skullbreaker	10596
 meleeWpnClubT4GyroBat	8566
 meleeWpnSledgeT4SeismicHammer	14148
 meleeWpnSledgeT4RocketHammer	9222
