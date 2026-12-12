@@ -121,11 +121,11 @@ def laser_sword():
 # ---------------------------------------------------------------- Power Scythe
 
 def power_scythe():
-    k.begin('meleeWpnBladeT4PowerScythe', 'Power Scythe', (.38, 0, .85), 2.0, 'Weapons', side_view=True)
+    k.begin('meleeWpnBladeT4PowerScythe', 'Power Scythe', (.34, 0, .35), 1.8, 'Weapons', side_view=True)
     tube('Steel pipe snath', (0, 0, -.08), (0, 0, 1.56), .016, .011, PARKERIZED, 18)
     rings('Rubber foot cap', [(.0, -.03), (.016, -.03), (.019, -.024), (.019, 0), (.017, .004), (.0, .004)],
           RUBBER, (0, 0, -.08), 16)
-    tape('Cloth grip wrap', (0, 0, -.04), (0, 0, .2), .0172, CLOTH, turns=9, seed=11)
+    tape('Cloth grip wrap', (0, 0, .34), (0, 0, .58), .0172, CLOTH, turns=9, seed=11)
     tape('Duct tape repair', (0, 0, .62), (0, 0, .74), .0172, DUCT_TAPE, turns=4, seed=5)
     for z, length in ((.28, .14), (.98, .13)):
         nib = sweep('Wooden handle', [(-.006, -.004, z), (-length * .5, -.012, z + .02), (-length, -.022, z + .045)],
@@ -180,6 +180,8 @@ def power_scythe():
     glow = [(x, z - .03) for x, z in spine[2:12]]
     glow = glow + [(x, z - .004) for x, z in reversed(glow)]
     slab('Energised channel', glow, .0105, CORE_DIM, edge=.0008)
+    # Held one-handed like the machete, so put the middle of the cloth grip at the origin.
+    k.refit(.9, (0, 0, -.46 * .9))
 
 
 # ---------------------------------------------------------------- Farsight

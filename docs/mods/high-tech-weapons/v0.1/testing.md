@@ -435,6 +435,7 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **Missing faces:** 21 models had faces missing or covering holes, most of all the Torsion Bow, both gauntlets and the Skullbreaker. Nothing should have gaps you can see through.
 - [ ] **Wrong colours:** the weapons, grenades and charges were still tinted like the old placeholders. Each one should match its icon.
 - [ ] **Laser Sword:** the hand held the guard, the sword was too tall in first person, and the blade was solid orange. The hand should be on the leather grip, and the blade should be pale with an orange edge.
+- [ ] **Power Scythe:** the hand held the foot of the pole, and the scythe was a little tall. The hand should be on the cloth grip above the lower handle, and the bottom of the pole should not clip the body or the ground.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.
