@@ -317,132 +317,129 @@ def stasis_pike():
 # ---------------------------------------------------------------- knuckles
 
 def gauntlet_shell(shell_mat, plate_mat, cuff_mat):
-    """The shared gauntlet: an armoured shell over the whole fist, a striking plate and a
-    short flared cuff. The fist punches along +X, with the back of the hand at +Z and the
-    index finger at +Y. The origin is the middle of the knuckles; the wrist is at x -0.092.
+    """The shared gauntlet: a slim shell over the back of the hand, a striking plate and a
+    short cuff. The fist punches along +X, with the back of the hand at +Z and the index
+    finger at +Y. The origin is the middle of the knuckles; the wrist is at x -0.092.
 
-    The cuff is short and wide because the hand bends up to 25 degrees at the wrist."""
-    shell = slab('Fist shell', [(-.1, .05), (-.015, .05), (.034, .032), (.034, -.07), (.012, -.084), (-.1, -.084)],
-                 .126, shell_mat, 0, edge=.006, seg=3, round_corners=.014)
-    cut(shell, ('box', (-.046, 0, -.018), (.14, .108, .112)),
-        ('box', (-.036, 0, -.08), (.088, .084, .04)),
-        *[('box', (-.035 - i * .02, side * .063, -.02), (.009, .03, .05)) for i in range(3) for side in (-1, 1)])
-    # The palm is open, because that's the side the wearer sees in first person. Two straps cross it.
-    for x in (-.062, -.02):
-        box('Palm strap', (x, 0, -.089), (.02, .1, .004), LEATHER, .0015)
-        for side in (-1, 1):
-            rivet((x, side * .046, -.091), (0, 0, -1), .004)
-    box('Palm buckle', (-.02, -.018, -.092), (.026, .02, .004), STEEL, .0015)
-    # Overlapping finger plates down the front of the shell, under the striking plate
-    for z in (-.047, -.018, .011):
-        box('Finger plate', (.038, 0, z), (.012, .118, .026), shell_mat, .003)
-    plate = box('Striking plate', (.053, 0, -.018), (.022, .106, .074), plate_mat, .006, seg=3)
-    cut(plate, *[('box', (.064, 0, z), (.008, .12, .005)) for z in (-.037, .001)])
-    for y in (-.046, .046):
-        for z in (-.047, .011):
-            screw((.0642, y, z), (1, 0, 0), .003)
+    The player's bare fist fills x -0.09 to 0.02, y -0.046 to 0.05 and z -0.08 to 0.021.
+    First person looks at the palm from 30 cm away, so the palm side is open and everything
+    stays close to the hand."""
+    shell = slab('Fist shell', [(-.086, .035), (-.004, .035), (.03, .022), (.03, -.05), (-.05, -.05), (-.086, -.03)],
+                 .112, shell_mat, 0, edge=.004, seg=3, round_corners=.008)
+    cut(shell, ('box', (-.04, 0, -.0365), (.128, .102, .129)),
+        *[('box', (-.024 - i * .015, side * .054, -.014), (.007, .02, .03)) for i in range(3) for side in (-1, 1)])
+    plate = box('Striking plate', (.034, 0, -.016), (.012, .098, .056), plate_mat, .004, seg=3)
+    cut(plate, *[('box', (.04, 0, z), (.004, .11, .004)) for z in (-.031, -.001)])
+    for y in (-.043, .043):
+        for z in (-.038, .006):
+            screw((.0402, y, z), (1, 0, 0), .0024)
     # Knuckle guard: a raised ridge across the back of the hand
-    slab('Knuckle guard', [(-.03, .046), (-.02, .06), (.0, .057), (.028, .038), (.024, .03), (-.03, .042)], .112,
-         PARKERIZED, 0, edge=.003)
-    # Flared cuff
-    cuff = k.hoop('Wrist cuff', [(.053, .0), (.066, -.1), (.072, -.1), (.072, -.094), (.059, .0)], cuff_mat,
-                  (-.088, 0, -.016), 36, rot=(0, HALF, 0))
+    slab('Knuckle guard', [(-.026, .033), (-.02, .041), (-.004, .04), (.02, .03), (.016, .025), (-.026, .03)], .1,
+         PARKERIZED, 0, edge=.002)
+    # One strap round the fingers
+    for side in (-1, 1):
+        strap = box('Finger strap side', (-.014, side * .0535, -.064), (.016, .003, .055), LEATHER, .001)
+        strap.rotation_euler.x = -side * .13  # leans in towards the fingers
+        rivet((-.014, side * .0575, -.044), (0, side, 0), .0035)
+    box('Finger strap', (-.014, 0, -.0905), (.016, .103, .003), LEATHER, .001)
+    box('Finger buckle', (-.014, -.02, -.0925), (.021, .017, .003), STEEL, .001)
+    # Short cuff
+    cuff = k.hoop('Wrist cuff', [(.043, .0), (.05, -.056), (.054, -.056), (.054, -.052), (.047, .0)], cuff_mat,
+                  (-.08, 0, -.008), 32, rot=(0, HALF, 0))
     k.bevel(cuff, .001)
-    for x, radius in ((-.094, .062), (-.186, .0725)):
-        torus('Cuff rim', (x, 0, -.016), X, radius, .0045, PARKERIZED, 36)
-    k.hoop('Cuff strap', [(.0655, -.011), (.0705, -.011), (.073, .011), (.068, .011)], LEATHER, (-.142, 0, -.016), 36,
+    torus('Cuff rim', (-.135, 0, -.008), X, .0535, .0032, PARKERIZED, 32)
+    k.hoop('Cuff strap', [(.0515, -.007), (.0545, -.007), (.0555, .007), (.0525, .007)], LEATHER, (-.119, 0, -.008), 32,
            rot=(0, -HALF, 0))
-    box('Strap buckle', (-.142, -.073, -.016), (.03, .006, .03), STEEL, .002)
+    box('Strap buckle', (-.119, -.0555, -.008), (.02, .004, .02), STEEL, .0015)
 
 
 def hydraulic_gauntlets():
     """One-on-one: hydraulic rams behind four steel striking studs, and a pump."""
-    k.begin('meleeWpnKnucklesT4HydraulicGauntlets', 'Hydraulic Gauntlets', (-.06, 0, -.01), .4, 'Weapons',
+    k.begin('meleeWpnKnucklesT4HydraulicGauntlets', 'Hydraulic Gauntlets', (-.045, 0, -.02), .3, 'Weapons',
             side_view=True)
     gauntlet_shell(YELLOW, GUNMETAL, GUNMETAL)
-    for y in (-.036, -.012, .012, .036):
-        turned('Striking stud', [(.0, 0), (.0105, 0), (.0115, .008), (.0095, .018), (.0, .02)], STEEL, (.063, y, -.018),
+    for y in (-.033, -.011, .011, .033):
+        turned('Striking stud', [(.0, 0), (.0085, 0), (.009, .005), (.0075, .011), (.0, .0125)], STEEL, (.039, y, -.016),
                X, 16)
     # A ram along each side, from the cuff to the striking plate
     for side in (-1, 1):
-        y = side * .074
-        cylinder('Ram cylinder', (-.15, y, .012), (-.04, y, .012), .011, BLUED, 16)
-        cylinder('Ram rod', (-.04, y, .012), (.046, y, .012), .0055, CHROME, 12)
-        cylinder('Ram gland', (-.046, y, .012), (-.034, y, .012), .0125, STEEL, 16)
-        box('Ram clevis', (.05, side * .064, .012), (.016, .032, .016), STEEL, .002)
-        box('Ram bracket', (-.11, side * .066, .012), (.02, .016, .03), PARKERIZED, .002)
+        y = side * .063
+        cylinder('Ram cylinder', (-.108, y, .012), (-.034, y, .012), .0072, BLUED, 16)
+        cylinder('Ram rod', (-.034, y, .012), (.03, y, .012), .0036, CHROME, 12)
+        cylinder('Ram gland', (-.039, y, .012), (-.03, y, .012), .0083, STEEL, 16)
+        box('Ram clevis', (.032, side * .056, .012), (.01, .022, .01), STEEL, .0015)
+        box('Ram bracket', (-.074, side * .057, .012), (.014, .008, .02), PARKERIZED, .0015)
     # Pump and pressure gauge on the back of the hand, with hoses to the rams
-    pump = box('Pump block', (-.066, 0, .062), (.058, .06, .026), GUNMETAL, .005, seg=3)
-    cut(pump, *[('box', (-.085 + i * .012, 0, .075), (.005, .04, .006)) for i in range(2)])
-    dial((-.05, 0, .077), .012, (0, 0, 1))
+    pump = box('Pump block', (-.056, 0, .042), (.044, .05, .016), GUNMETAL, .003, seg=3)
+    cut(pump, *[('box', (-.072 + i * .009, 0, .05), (.004, .034, .004)) for i in range(2)])
+    dial((-.045, 0, .051), .0095, (0, 0, 1))
     for side in (-1, 1):
-        cable('Hydraulic hose', [(-.07, side * .028, .064), (-.085, side * .055, .066), (-.1, side * .074, .045),
-                                 (-.1, side * .074, .02)], .0042, HOSE)
-    k.refit(.92, (0, 0, 0))
+        cable('Hydraulic hose', [(-.062, side * .023, .043), (-.074, side * .044, .046), (-.088, side * .06, .034),
+                                 (-.09, side * .063, .018)], .003, HOSE)
 
 
 def reactive_gauntlets():
     """Being surrounded: capacitor stack, charge meter, copper contacts and a ground strap."""
-    k.begin('meleeWpnKnucklesT4ReactiveGauntlets', 'Reactive Gauntlets', (-.06, 0, -.02), .42, 'Weapons',
+    k.begin('meleeWpnKnucklesT4ReactiveGauntlets', 'Reactive Gauntlets', (-.045, 0, -.02), .3, 'Weapons',
             side_view=True)
     gauntlet_shell(HAZARD_BLACK, COPPER, HAZARD_BLACK)
-    for y in (-.034, 0, .034):
-        turned('Contact dome', [(.0, 0), (.0145, 0), (.0145, .004), (.01, .012), (.0, .014)], COPPER, (.063, y, -.018),
+    for y in (-.031, 0, .031):
+        turned('Contact dome', [(.0, 0), (.011, 0), (.011, .003), (.0075, .0085), (.0, .01)], COPPER, (.039, y, -.016),
                X, 16)
     # Pickup coil round the cuff
-    for i in range(5):
-        torus('Pickup coil', (-.101 - i * .0065, 0, -.016), X, .0635 + i * .0009, .003, COPPER, 36, 6)
+    for i in range(4):
+        torus('Pickup coil', (-.092 - i * .005, 0, -.008), X, .0502 + i * .0006, .0023, COPPER, 32, 6)
     # Capacitor stack across the back of the hand
     for i in range(4):
-        y = -.036 + i * .024
-        cylinder('Capacitor disc', (-.075, y - .007, .066), (-.075, y + .007, .066), .016,
+        y = -.03 + i * .02
+        cylinder('Capacitor disc', (-.068, y - .006, .044), (-.068, y + .006, .044), .0105,
                  CERAMIC if i % 2 else BLUE, 20)
-    cylinder('Stack rod', (-.075, -.052, .066), (-.075, .052, .066), .005, BRASS, 10)
+    cylinder('Stack rod', (-.068, -.043, .044), (-.068, .043, .044), .0035, BRASS, 10)
     for side in (-1, 1):
-        box('Stack mount', (-.075, side * .05, .057), (.016, .006, .03), PARKERIZED, .0015)
-    # Charge meter: five glowing cells where the wearer can see them
-    box('Meter housing', (-.04, 0, .058), (.024, .098, .012), GUNMETAL, .002)
+        box('Stack mount', (-.068, side * .042, .039), (.011, .004, .018), PARKERIZED, .001)
+    # Charge meter: five glowing cells across the back of the hand
+    box('Meter housing', (-.042, 0, .038), (.018, .084, .009), GUNMETAL, .0015)
     for i in range(5):
-        box('Charge cell', (-.04, -.036 + i * .018, .0645), (.014, .012, .003), k.ARC if i < 3 else LAMP_OFF, .001)
+        box('Charge cell', (-.042, -.031 + i * .0155, .043), (.011, .0105, .0024), k.ARC if i < 3 else LAMP_OFF, .0008)
     # Grounding strap: braided copper hanging from the cuff
-    cable('Ground strap', [(-.178, -.03, -.08), (-.19, -.03, -.105), (-.17, -.02, -.125), (-.14, -.01, -.115)], .0035,
-          COPPER)
-    box('Ground clip', (-.136, -.01, -.114), (.016, .01, .008), BRASS, .002)
-    k.refit(.92, (0, 0, 0))
+    cable('Ground strap', [(-.126, -.022, -.056), (-.134, -.022, -.074), (-.118, -.015, -.086), (-.096, -.008, -.078)],
+          .0025, COPPER)
+    box('Ground clip', (-.093, -.008, -.077), (.011, .007, .006), BRASS, .0015)
 
 
 # ---------------------------------------------------------------- batons
 
 def arc_baton():
     """Crowd control: a battery body, ceramic insulator stack and a forked arc head."""
-    k.begin('meleeWpnBatonT4ArcBaton', 'Arc Baton', (.17, 0, 0), .8, 'Weapons', side_view=True)
+    k.begin('meleeWpnBatonT4ArcBaton', 'Arc Baton', (.15, 0, 0), .7, 'Weapons', side_view=True)
     ribbed_grip('Grip', (-.17, 0, 0), (.07, 0, 0), .0175, GRIP, ribs=10)
     pommel(-.17, .022, RUBBER)
     rings('Lanyard loop', [(.005, -.002), (.009, -.002), (.009, .002), (.005, .002)], STEEL, (-.205, 0, 0), 12,
           rot=(HALF, 0, 0))
     turned('Hand guard', [(.0, 0), (.03, 0), (.032, .004), (.03, .008), (.0, .008)], RUBBER, (.07, 0, 0), X, 24)
-    body = turned('Battery body', [(.0, 0), (.022, 0), (.026, .01), (.026, .2), (.022, .23), (.0, .23)], ORANGE,
+    body = turned('Battery body', [(.0, 0), (.022, 0), (.026, .01), (.026, .115), (.022, .14), (.0, .14)], ORANGE,
                   (.078, 0, 0), X, 24)
-    cut(body, ('box', (.17, -.026, 0), (.1, .012, .026)))
-    box('Cell window', (.17, -.0205, 0), (.096, .004, .022), CORE_DIM, .002)
-    for x in (.124, .216):
+    cut(body, ('box', (.137, -.026, 0), (.06, .012, .026)))
+    box('Cell window', (.137, -.0205, 0), (.056, .004, .022), CORE_DIM, .002)
+    for x in (.102, .172):
         screw((x, -.0255, 0), (0, -1, 0), .0026)
-    for x in (.1, .27):
+    for x in (.092, .189):
         k.hoop('Body band', [(.0255, -.004), (.0275, -.004), (.0275, .004), (.0255, .004)], PARKERIZED, (x, 0, 0), 24,
                rot=(0, HALF, 0))
-    box('Charge button', (.06, 0, .021), (.02, .014, .008), LAMP_RED, .002)
-    k.stencil('ARC', (.245, -.0262, .0), .014, k.STENCIL_BLACK)
+    cylinder('Power button collar', (.052, 0, .016), (.052, 0, .02), .0075, PARKERIZED, 16)
+    cylinder('Power button', (.052, 0, .019), (.052, 0, .0225), .005, OXBLOOD, 16)
+    k.stencil('ARC', (.137, -.0262, .018), .009, k.STENCIL_BLACK)
     # Insulator stack and forked electrodes
     for i in range(4):
         turned('Insulator disc', [(.0, 0), (.02 - i * .0015, 0), (.021 - i * .0015, .004), (.016, .008), (.0, .008)],
-               CERAMIC, (.308 + i * .009, 0, 0), X, 20)
-    turned('Electrode base', [(.0, 0), (.014, 0), (.014, .02), (.0, .02)], BRASS, (.344, 0, 0), X, 16)
+               CERAMIC, (.218 + i * .009, 0, 0), X, 20)
+    turned('Electrode base', [(.0, 0), (.014, 0), (.014, .02), (.0, .02)], BRASS, (.254, 0, 0), X, 16)
     for z in (-1, 1):
-        sweep('Electrode prong', [(.36, 0, z * .006), (.39, 0, z * .022), (.46, 0, z * .024), (.48, 0, z * .016)],
+        sweep('Electrode prong', [(.27, 0, z * .006), (.298, 0, z * .022), (.35, 0, z * .024), (.37, 0, z * .016)],
               rect_section(.008, .005, .0018), STEEL)
-        turned('Prong tip', [(.0, 0), (.005, 0), (.004, .006), (.0, .008)], COPPER, (.48, 0, z * .016), X, 10)
-    k.helix('Centre coil', (.42, 0, 0), .007, .07, 9, .0012, COPPER, axis=X)
-    line('Arc', [(.484, 0, .014), (.488, -.002, .006), (.483, .001, .001), (.49, -.001, -.006), (.484, 0, -.014)],
+        turned('Prong tip', [(.0, 0), (.005, 0), (.004, .006), (.0, .008)], COPPER, (.37, 0, z * .016), X, 10)
+    k.helix('Centre coil', (.318, 0, 0), .007, .055, 8, .0012, COPPER, axis=X)
+    line('Arc', [(.374, 0, .014), (.378, -.002, .006), (.373, .001, .001), (.38, -.001, -.006), (.374, 0, -.014)],
          .0012, ARC)
     # The stun baton's animations hold it at the origin, so put the middle of the grip there.
     k.refit(1, (.065, 0, 0))

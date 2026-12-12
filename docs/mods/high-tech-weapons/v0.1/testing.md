@@ -439,6 +439,9 @@ Found in the first model playtest, fixed and waiting for a retest:
 - [ ] **Gyro Bat:** it was too short. It should be about 20% longer, with all the extra length above the gyro.
 - [ ] **Arc Baton, Overload Rod and Skullbreaker:** the hand was at the top of the grip. It should be in the middle.
 - [ ] **Hydraulic and Reactive Gauntlets:** they were on back to front, blocked the view in first person, and the left hand wore vanilla steel knuckles. There should be one on each hand, covering the fist, with the forearm coming out of the cuff. Check both views, punches, power attacks, switching weapon and switching between first and third person. The left one should disappear when another weapon is held.
+- [ ] **Gauntlet size:** made slimmer, because they filled too much of the screen in first person. Check the player's gloves don't poke through much with different armor on.
+- [ ] **Left gauntlet and camera view:** it vanished when switching to third person, and floated when switching back. Switch both ways with armor on and with none, as a male and a female character. There should always be exactly one on the left hand.
+- [ ] **Arc Baton:** 11 cm shorter, with a small dark red power button instead of a glowing red block. In first person the ceramic stack should be in view. Check it still looks right in third person.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.

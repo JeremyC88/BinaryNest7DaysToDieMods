@@ -1,0 +1,17 @@
+<configs>
+	<append xpath="/entity_classes/entity_class[@name='playerMale']">
+		<!-- Left gauntlets: put them on the other set of hands when the player switches between first and third person.
+		     Vanilla knuckles do this from the item, but with armor on the game sends the item's event to the armor instead.
+		     playerFemale extends playerMale and gets its effect groups. No colorTint: it would use the armor's color. -->
+		<effect_group name="meleeWpnKnucklesT4HydraulicGauntletsLeft">
+			<requirement name="HoldingItemHasTags" tags="hydraulicGauntlets" />
+			<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
+			<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" />
+		</effect_group>
+		<effect_group name="meleeWpnKnucklesT4ReactiveGauntletsLeft">
+			<requirement name="HoldingItemHasTags" tags="reactiveGauntlets" />
+			<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
+			<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" />
+		</effect_group>
+	</append>
+</configs>

@@ -20,9 +20,9 @@ meleeWpnSledgeT4SeismicHammer	14148
 meleeWpnSledgeT4RocketHammer	9222
 meleeWpnSpearT4RailLance	11480
 meleeWpnSpearT4StasisPike	7750
-meleeWpnKnucklesT4HydraulicGauntlets	10020
-meleeWpnKnucklesT4ReactiveGauntlets	11180
-meleeWpnBatonT4ArcBaton	7252
+meleeWpnKnucklesT4HydraulicGauntlets	8804
+meleeWpnKnucklesT4ReactiveGauntlets	9340
+meleeWpnBatonT4ArcBaton	7008
 meleeWpnBatonT4OverloadRod	7036
 gunBowT4TorsionBow	12062
 gunHandgunT4CoilPistol	11734

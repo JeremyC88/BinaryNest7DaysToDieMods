@@ -935,7 +935,7 @@
 		<item name="meleeWpnKnucklesT4HydraulicGauntlets">
 			<property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" param1="UnlockedBy" />
 			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntlets"/>
-			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
+			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval,hydraulicGauntlets" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnKnucklesT3SteelKnuckles" />
 			<property name="DescriptionKey" value="meleeWpnKnucklesT4HydraulicGauntletsDesc" />
@@ -965,8 +965,7 @@
 				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
 				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
 				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
-				<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
-				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4HydraulicGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" /></effect_group>
+			</effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
@@ -984,7 +983,7 @@
 		<item name="meleeWpnKnucklesT4ReactiveGauntlets">
 			<property name="Extends" value="meleeWpnKnucklesT3SteelKnuckles" param1="UnlockedBy" />
 			<property name="Meshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntlets"/>
-			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval" />
+			<property name="Tags" value="T4,blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval,reactiveGauntlets" />
 			<property name="CreativeMode" value="Player" />
 			<property name="PreviousTechItem" value="meleeWpnKnucklesT3SteelKnuckles" />
 			<property name="DescriptionKey" value="meleeWpnKnucklesT4ReactiveGauntletsDesc" />
@@ -1014,8 +1013,7 @@
 				<passive_effect name="HarvestCount" operation="base_set" value="1" tags="butcherHarvest" />
 				<triggered_effect trigger="onSelfEquipStart" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" />
 				<triggered_effect trigger="onSelfEquipStop" action="RemovePart" part="LeftKnuckles" />
-				<triggered_effect trigger="onSelfChangedView" action="RemovePart" part="LeftKnuckles" />
-				<triggered_effect trigger="onSelfChangedView" action="AddPart" part="LeftKnuckles" prefab="#@modfolder:Resources/binarynesthightech.unity3d?meleeWpnKnucklesT4ReactiveGauntletsLeft" parentTransform="LeftWeapon" localPos="0,0,0" localRot="0,0,0" colorTint="true" /></effect_group>
+			</effect_group>
 			<effect_group name="Power Attack">
 				<passive_effect name="EntityDamage" operation="perc_add" value="1" tags="secondary" />
 				<passive_effect name="BlockDamage" operation="perc_add" value="1" tags="secondary" />
