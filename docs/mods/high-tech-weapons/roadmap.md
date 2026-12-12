@@ -57,7 +57,7 @@ What each version of [High Tech Weapons](idea.md) adds, at a high level. Each ve
 - [ ] Finish the custom models, and fit each one to its vanilla base weapon's animations. The grips and directions match vanilla. Still to do: bake the stencils into the textures, add LODs and check the fit in game
 - [x] Show the bench's add-ons on its model
 - [x] Export the models through Unity to a `.unity3d` bundle, and point the XML at them
-- [ ] Make custom inventory icons, based on the models, including a cover for the Prototype Engineering magazine. Done: all 24 weapons, including the FBI Tactical Shotgun (made with Krea 2 from the [icon prompts](../../../art/drafts/high-tech-models/icon-prompts.md)), the bench, the magazine, Trinitite, the ore blocks, both grenades, the Arc Mine and the Caustic Charge. Still to do: the Punch Mine, ammo (including the Trinitite Grenade Shell), rockets, Components, Alloy, Power Cores and the bench add-ons
+- [x] Make custom inventory icons, based on the models, including a cover for the Prototype Engineering magazine. The weapons, ammo, components, bench add-ons, Nova Grenade, Breaching Charge and Punch Mine were made with Krea 2 from the [icon prompts](../../../art/drafts/high-tech-models/icon-prompts.md)
 - [ ] Check every model and icon in game
 - [ ] Pass the acceptance checklist
 - [ ] Release v0.1.0

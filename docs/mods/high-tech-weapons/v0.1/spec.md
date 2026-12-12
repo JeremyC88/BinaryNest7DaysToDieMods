@@ -524,7 +524,7 @@ This means Prototype Engineering 10 will probably unlock before loot stage 185. 
 
 ## Assets
 
-v0.1 replaces the placeholder models and icons below with custom ones. The models are now in the game, in the [model bundle](#model-bundle). The 24 weapons and some other items have custom icons, and the roadmap lists the rest. Effects and sounds stay vanilla, and custom ones are in the [roadmap's backlog](../roadmap.md#later-versions). Draft models of every item and block below, except the magazine and the terrain ore, are in [art/drafts/high-tech-models](../../../../art/drafts/high-tech-models/). Icons and models follow the [art guide](../../../guides/art-guide.md).
+v0.1 replaces the placeholder models and icons below with custom ones. The models are now in the game, in the [model bundle](#model-bundle). Every item has a custom icon. Most effects and all sounds stay vanilla, and custom ones are in the [roadmap's backlog](../roadmap.md#later-versions). Draft models of every item and block below, except the magazine and the terrain ore, are in [art/drafts/high-tech-models](../../../../art/drafts/high-tech-models/). Icons and models follow the [art guide](../../../guides/art-guide.md).
 
 ### Items
 
@@ -802,7 +802,7 @@ The checklist is in the [testing doc](testing.md#acceptance-checklist). v0.1 is 
 | **Power Cores:** one weapon of each pair uses them: Gyro Bat, Rocket Hammer, Rail Lance, Reactive Gauntlets, Overload Rod, Coil Pistol, Spool Gun and FBI Tactical Shotgun. Both launchers use them. The bow and crossbow don't | Follows recommendation 1. Launchers are "powered weapons and launchers" in the design |
 | **Crack, Disrupt and Anchor** are marker buffs that don't do anything yet | New Zombie Types will check for them by name. Grounded isn't built, because it reacts to that mod's shock buff |
 | **Knockdowns** use the vanilla `Ragdoll` action, like the Stun Baton's Repulsor mod. They don't treat Infernal, Fused or Bulwark zombies differently yet | Needs testing against Infernals before adding limits |
-| **Caustic Charge** leaves a 4 m gas bubble for 10 seconds. Anything that enters is poisoned once, for 10 seconds | Vanilla's lingering area only damages players, so this is C#. Poisoning once keeps the total damage the same as before |
+| **Caustic Charge** leaves a 4 m poison cloud for 10 seconds. Anything that enters is poisoned once, for 10 seconds | Vanilla's lingering area only damages players, so this is C#. Poisoning once keeps the total damage the same as before |
 | **Breaching Charge** is included, with 1,500 block damage in 1.5 m and no extra damage against doors and safes | Decide whether to keep it after testing it against land claims |
 | **Bows** start after Bows 75, like the design says | Checked: Bows is full at 75 in V3.4 |
 | **Coil Pistol's quietness** uses `NoiseMultiplier` | The silencer mod is commented out in V3.4 |
@@ -816,7 +816,7 @@ The DLL is in the main mod, because other parts of the combined mod already need
 
 - **Spool Gun spin-up** (`ItemActionSpoolGun`): hold fire for 1 second, shown on the throw power bar, and then it shoots. Letting go early cancels it. Within .6 seconds of the last shot it fires again straight away. Both times are set in `items.xml`.
 - **FBI Tactical Shotgun grenades** (`ItemActionGrenadeShotgun`): a shell whose `Action1` is a `Projectile` is launched with the game's own rocket code. Its speed, gravity and blast are set on the shell in `items.xml`.
-- **Bubbles** (`Bubble`): the Stasis Grenade and Caustic Charge use explosion numbers 90 and 91, which vanilla leaves empty. The game already sends that number to every client, so everyone sees the bubble. The server gives the buff to anything inside, twice a second. The size comes from `RadiusEntities`.
+- **The Stasis dome and Caustic cloud** (`Bubble`, with the dome's lightning in `Lightning`): the Stasis Grenade and Caustic Charge use explosion numbers 90 and 91, which vanilla leaves empty. The game already sends that number to every client, so everyone sees them. The server gives the buff to anything inside, twice a second. The size comes from `RadiusEntities`.
 
 **Found while making these:**
 

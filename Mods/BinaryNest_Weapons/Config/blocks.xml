@@ -38,8 +38,7 @@
 			<property name="DescriptionKey" value="mineT4PunchDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
 			<property name="SellableToTrader" value="false"/>
-			<property name="CustomIcon" value="mineAirFilter"/>
-			<property name="CustomIconTint" value="255,110,90"/>
+			<property name="CustomIcon" value="mineT4Punch"/>
 			<property name="Tags" value="T4,Mine,Mine4"/>
 			<property name="TriggerDelay" value="0"/> <!-- other mines wait half a second, and start again when something else steps on -->
 			<property class="Explosion">

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BinaryNest.Weapons
 {
-    // A see-through bubble left by an explosion, such as the Stasis Grenade's dome and the Caustic Charge's gas.
+    // An area left by an explosion: the Stasis Grenade's dome and the Caustic Charge's poison cloud.
     //
     // The game already shows explosions on every client by number (ParticleIndex in XML), so the bubbles use two
     // numbers the game leaves empty. GameManager_ExplosionClient_Patch adds this script to them. The size comes from the
@@ -56,7 +56,8 @@ namespace BinaryNest.Weapons
         private float nextBuffTime;
         private bool isServer;
         private HashSet<int> alreadyBuffed;
-        private Transform dome;
+        private Transform dome; // the Stasis Grenade only
+        private Lightning lightning; // the Stasis Grenade only
         private MeshRenderer domeRenderer;
         private MaterialPropertyBlock domeProperties;
         private Light glow;
@@ -97,8 +98,18 @@ namespace BinaryNest.Weapons
             transform.localScale = Vector3.one * radius;
             transform.rotation = Quaternion.identity;
             dome = transform.Find("Dome");
-            domeRenderer = dome.GetComponent<MeshRenderer>();
-            domeProperties = new MaterialPropertyBlock();
+            if (dome != null)
+            {
+                domeRenderer = dome.GetComponent<MeshRenderer>();
+                domeProperties = new MaterialPropertyBlock();
+            }
+
+            var bolts = transform.Find("Lightning");
+            if (bolts != null && !GameManager.IsDedicatedServer)
+            {
+                lightning = new Lightning(bolts);
+            }
+
             glow = GetComponentInChildren<Light>();
             glowIntensity = glow.intensity;
             glow.range = radius * 1.8f;
@@ -133,10 +144,15 @@ namespace BinaryNest.Weapons
 
             var grown = Mathf.Clamp01(age / GrowTime);
             var fade = Mathf.Clamp01((kind.Duration - age) / FadeTime);
-            dome.localScale = Vector3.one * Mathf.Lerp(0.15f, 1f, 1f - (1f - grown) * (1f - grown));
-            domeProperties.SetFloat(FadeId, fade);
-            domeRenderer.SetPropertyBlock(domeProperties);
-            glow.intensity = glowIntensity * fade;
+            if (dome != null)
+            {
+                dome.localScale = Vector3.one * Mathf.Lerp(0.15f, 1f, 1f - (1f - grown) * (1f - grown));
+                domeProperties.SetFloat(FadeId, fade);
+                domeRenderer.SetPropertyBlock(domeProperties);
+            }
+
+            var flash = lightning != null && grown >= 1f ? lightning.Update(Time.time, fade) : 0f;
+            glow.intensity = glowIntensity * fade * (1f + flash * 0.35f);
 
             if (isServer && Time.time >= nextBuffTime)
             {

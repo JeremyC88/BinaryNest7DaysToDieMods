@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: bubbleCausticParticles
-  m_Shader: {fileID: 4800000, guid: b060e75881632d04bba34fa159f38743, type: 3}
+  m_Name: bubbleCausticGas
+  m_Shader: {fileID: 4800000, guid: f7e409dbbd4a0294ca6a77631103b95f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -22,11 +22,18 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Noise:
+        m_Texture: {fileID: 2800000, guid: 03b7658e9f59528499912c6817ec6a8e, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DstBlend: 10
-    - _Softness: 1.3
-    - _Trail: 0
-    m_Colors: []
+    - _MinLight: 0.14
+    - _NearFade: 2.2
+    - _Ragged: 1.7
+    - _SoftDepth: 0.9
+    m_Colors:
+    - _Dark: {r: 0.19999996, g: 0.25999996, b: 0.04, a: 1}
+    - _Light: {r: 0.54999995, g: 0.65, b: 0.15999997, a: 1}
   m_BuildTextureStacks: []

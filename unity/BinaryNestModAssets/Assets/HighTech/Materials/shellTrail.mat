@@ -26,6 +26,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _Core: 0
     - _DstBlend: 10
     - _Softness: 1.2
     - _Trail: 1

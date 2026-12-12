@@ -1,6 +1,6 @@
-# High Tech weapon icon prompts (Krea 2)
+# High Tech icon prompts (Krea 2)
 
-These prompts make the inventory icons for the 24 High Tech weapons in ComfyUI with **Krea 2**. ChatGPT won't generate weapon images, so use these instead. Each prompt describes the weapon as it looks in its model render in [previews](previews/): its colours, parts and stencilled labels. That way the icon matches the model the player holds.
+These prompts make the inventory icons for the 24 High Tech weapons, and for the ammo, parts, bench add-ons and explosives that ChatGPT didn't make, in ComfyUI with **Krea 2**. ChatGPT won't generate weapon images, so use these instead. Each prompt describes the weapon as it looks in its model render in [previews](previews/): its colours, parts and stencilled labels. That way the icon matches the model the player holds.
 
 The finished icons should sit with the ones already in `Mods/BinaryNest_Weapons/UIAtlases/ItemIconAtlas/`, such as the Stasis grenade, Caustic charge and Arc mine. They have the same worn cream and steel finish, coloured glow glass and small stencilled labels.
 
@@ -28,7 +28,9 @@ python cutout_icons.py <icon dir> <out dir>/gunRifleT4Judgement_1001.png ...
 python cutout_icons.py --sheet sheet.png <icon dir>/*.png
 ```
 
-On a laptop RTX 4080, each image takes about 35 seconds. The current icons came from seeds 1001 to 1004, and the best of the four was kept for each weapon. If an image misses something, such as the two pistols one seed drew, rerun that weapon with `--names` and `--first-seed`.
+If ComfyUI Desktop is open but its server is not, start `main.py` from its install with `--extra-model-paths-config` pointing at the shared models folder.
+
+On a laptop RTX 4080, each image takes about 35 seconds. The current icons came from seeds 1001 to 1004, and the best of the four was kept for each one. The Trinitite Alloy, Trinitite Slug and Tankbuster Rocket came from later seeds, after their prompts were reworded. If an image misses something, such as the two pistols one seed drew, rerun that weapon with `--names` and `--first-seed`.
 
 ## After generating
 
@@ -49,6 +51,12 @@ Photo-realistic 3D render of a single weapon as a video game inventory icon for 
 For the gauntlets, change the second sentence to: `One single gauntlet is shown in three-quarter view, with the forearm end at the lower left and the knuckle plate at the upper right.`
 
 For the Torsion Bow, change it to: `The bow stands on a diagonal, with the bottom limb at the lower left and the top limb at the upper right, seen from the side.`
+
+For parts, add-ons and explosives, change it to: `The whole object stands in the middle of a square frame.`
+
+For ammo, change it to: `The whole round lies on a diagonal across a square frame, with its base at the lower left and its nose at the upper right.`
+
+In those two, "a single weapon" also becomes "a single object". The Trinitite Slug's plain version is the ammo one without the "It looks like a salvaged ..." sentence, which painted its brass case.
 
 ---
 
@@ -198,4 +206,90 @@ For the Torsion Bow, change it to: `The bow stands on a diagonal, with the botto
 
 ```text
 [shared style] A sword built from an industrial laser cutter. A leather-wrapped grip with a round pommel and a curved steel crossguard. The hilt is a boxy mustard-tan housing with black cooling fins on top, vent slots, a small glowing green window and a looping cable. The blade is a flat, straight slab of glowing pale salmon-white light, with a thin dark steel spine along one edge and an angled, squared-off tip.
+```
+
+## Components and materials
+
+### Prototype Components: `resourcePrototypeComponents`
+
+```text
+[shared style, object version] A small electronic circuit board assembly: a worn green circuit board with copper tracks, bolted on a dark steel base plate. On it stand one tall glass vacuum tube with a warm orange glow, a fat little coil of copper wire in the middle, a dull red capacitor, a blue-grey capacitor, a cream ceramic block and a small glowing green indicator. Two short loose wires stick out at the ends.
+```
+
+### Trinitite Alloy: `resourceTrinititeAlloy`
+
+```text
+[shared style, object version] One single cast metal ingot, a smooth trapezoid bar with sloped sides. It is solid polished deep emerald-green metal with a glassy sheen, lighter bright green along its worn edges, with glowing green crystal veins running through the surface and a shallow rectangular recess in its top. Bare metal only: no paint, no labels, no stickers, no tape, no text.
+```
+
+### Power Core: `resourcePowerCore`
+
+```text
+[shared style, object version] One upright cylindrical energy cell. A thick glass tube filled with brightly glowing green light stands between two heavy ribbed grey steel end caps, held by thin steel rods down the sides. A round copper contact knob sits on top, and a small brass label plate is on the bottom cap.
+```
+
+## Bench add-ons
+
+### Induction Coil: `toolInductionCoil`
+
+```text
+[shared style, object version] A heavy laboratory induction coil. A thick horizontal coil of shiny copper tubing is wound around a white ceramic core, held up at both ends by white ribbed ceramic insulators on a black steel base plate. A small cream-coloured switch box with a black knob, a short black cable, two brass terminals and a small glowing green lamp.
+```
+
+### Precision Lathe: `toolPrecisionLathe`
+
+```text
+[shared style, object version] A small benchtop metalworking lathe, seen from the side. A chipped cream enamel motor housing with vent slots and a small glowing green screen on the left, a steel chuck holding a dark green metal rod, a cream tool carriage with a hand wheel in the middle and a cream tailstock with a hand wheel on the right, all on a long black cast-iron bed with two feet.
+```
+
+### Core Calibrator: `toolCoreCalibrator`
+
+```text
+[shared style, object version] A piece of bench test equipment. A worn olive-green steel box with a black front panel, two round white dial gauges, small knobs and three green lamps, standing on a black ribbed base. On top, a glass tube glowing bright green stands upright between two thin copper rods under a round copper disc, with a cable looping down to the box.
+```
+
+## Ammo
+
+### Trinitite Slug: `ammoTrinititeSlug`
+
+```text
+[shared style, plain version] One single large rifle cartridge with a bullet made of green crystal. The whole bullet, from the case mouth to the point, is one solid piece of translucent emerald-green glass that glows faintly from inside. There is no copper anywhere on the bullet. The whole case is bare, unpainted, shiny golden brass from the rim to the mouth, only lightly scuffed. Nothing on this cartridge is painted, and it has no enamel, rust, labels, stickers or tape.
+```
+
+### Trinitite Grenade Shell: `ammoTrinititeGrenadeShell`
+
+```text
+[shared style, round version] One single short, fat 40 mm grenade round. A wide brass base rim, a stubby grey steel body and a blunt, rounded, glossy dark green nose. It is only about twice as long as it is wide.
+```
+
+### Hailstorm Rocket: `ammoRocketT4Hailstorm`
+
+```text
+[shared style, round version] One single slim unguided rocket. A long, narrow olive-green tube with a white painted band, a pointed salmon-orange nose cone with a small green tip, and four small square black steel fins at the tail.
+```
+
+### Tankbuster Rocket: `ammoRocketT4Tankbuster`
+
+```text
+[shared style, round version] One single anti-tank rocket flying up towards the upper right corner. In the lower left corner is the tail, with four square black steel fins on a narrow cream-white tube with a yellow-and-black hazard stripe band. In the upper right is the very fat, bulbous salmon-orange warhead, joined to the tube by a dark green ring, with a long thin steel probe on its nose pointing at the upper right corner.
+```
+
+## Explosives and mines
+
+### Nova Grenade: `thrownGrenadeT4Nova`
+
+```text
+[shared style, object version] One single heavy, round hand grenade shaped like a spinning top. The upper half is a grey steel dome with raised steel ribs, the middle is a thick band of dark green glassy metal glowing faintly green, and the narrow base has yellow-and-black hazard stripes. A brass fuse on top with a red button and a round steel pull ring.
+```
+
+### Breaching Charge: `thrownChargeT4Breaching`
+
+```text
+[shared style, object version] One single demolition charge. A long block of mustard-yellow explosive with two black straps, sitting in a dark green steel tray. A cream label stencilled "BREACH" on the front, and yellow-and-black hazard stripes at one end. On top is a small black radio detonator with a keypad, a glowing green display and a thin antenna with a red tip.
+```
+
+### Punch Mine: `mineT4Punch`
+
+```text
+[shared style, object version] One single round, flat anti-tank mine. A wide, low disc of worn olive-green steel with a ring of bolts, a yellow-and-black hazard stripe band around its edge and "PUNCH" stencilled on the side. In the middle of the top stands a thick steel plunger with a dark green cap, with two bent steel arms reaching out to the rim.
 ```

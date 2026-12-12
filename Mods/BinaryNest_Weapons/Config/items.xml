@@ -297,8 +297,6 @@
 			<property name="CreativeMode" value="Player"/>
 			<property name="Tags" value=""/>
 			<property name="DescriptionKey" value="resourcePrototypeComponentsDesc"/>
-			<property name="CustomIcon" value="resourceElectricParts"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="Stacknumber" value="50"/>
 			<property name="EconomicValue" value="200"/>
 			<property name="NoScrapping" value="true"/>
@@ -310,8 +308,6 @@
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="resourceTrinititeAlloyDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
-			<property name="CustomIcon" value="resourceForgedSteel"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="Stacknumber" value="100"/>
 			<property name="EconomicValue" value="150"/>
 			<property name="CraftingIngredientTime" value="5"/>
@@ -325,8 +321,6 @@
 			<property name="Tags" value=""/>
 			<property name="DescriptionKey" value="resourcePowerCoreDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
-			<property name="CustomIcon" value="carBattery"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="Stacknumber" value="10"/>
 			<property name="EconomicValue" value="1000"/>
 			<property name="CraftingIngredientTime" value="30"/>
@@ -351,8 +345,6 @@
 			<property name="DisplayType" value=""/>
 			<property name="ItemTypeIcon" value=""/>
 			<property name="ShowQuality" value="false"/>
-			<property name="CustomIcon" value="resourceElectricParts"/>
-			<property name="CustomIconTint" value="255,170,60"/>
 			<property name="EconomicValue" value="2000"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
 			<property name="SellableToTrader" value="false"/>
@@ -362,16 +354,12 @@
 			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?toolPrecisionLathe"/>
 			<property name="Tags" value="toolPrecisionLathe"/>
 			<property name="DescriptionKey" value="toolPrecisionLatheDesc"/>
-			<property name="CustomIcon" value="toolAnvil"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 		</item>
 		<item name="toolCoreCalibrator">
 			<property name="Extends" value="toolInductionCoil"/>
 			<property name="DropMeshfile" value="#@modfolder:Resources/binarynesthightech.unity3d?toolCoreCalibrator"/>
 			<property name="Tags" value="toolCoreCalibrator"/>
 			<property name="DescriptionKey" value="toolCoreCalibratorDesc"/>
-			<property name="CustomIcon" value="carBattery"/>
-			<property name="CustomIconTint" value="80,160,255"/>
 		</item>
 
 		<!-- ========================= PROTOTYPE ENGINEERING MAGAZINE ========================= -->
@@ -507,8 +495,6 @@
 			<property name="Tags" value="ammo,ammoTrinititeSlug"/>
 			<property name="DescriptionKey" value="ammoTrinititeSlugDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
-			<property name="CustomIcon" value="ammo762mmBulletAP"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="Stacknumber" value="50"/>
 			<property name="EconomicValue" value="60"/>
 			<property name="DisplayType" value="ammoBulletAP"/>
@@ -543,8 +529,6 @@
 			<property name="Tags" value="ammo,shotgun,ammoShells,ammoTrinititeGrenadeShell"/>
 			<property name="DescriptionKey" value="ammoTrinititeGrenadeShellDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
-			<property name="CustomIcon" value="ammoShotgunSlug"/>
-			<property name="CustomIconTint" value="110,220,160"/>
 			<property name="Stacknumber" value="20"/>
 			<property name="EconomicValue" value="90"/>
 			<property name="SellableToTrader" value="false"/>
@@ -2094,8 +2078,6 @@
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="ammoRocketT4HailstormDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
-			<property name="CustomIcon" value="ammoRocketHE"/>
-			<property name="CustomIconTint" value="255,170,60"/>
 			<property name="Stacknumber" value="40"/>
 			<property name="SellableToTrader" value="false"/>
 			<property class="Action1">
@@ -2123,8 +2105,6 @@
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="ammoRocketT4TankbusterDesc"/>
 			<property name="UnlockedBy" value="craftingPrototype"/>
-			<property name="CustomIcon" value="ammoRocketHE"/>
-			<property name="CustomIconTint" value="255,110,90"/>
 			<property name="Stacknumber" value="10"/>
 			<property name="SellableToTrader" value="false"/>
 			<property class="Action1">
@@ -2159,8 +2139,6 @@
 			<property name="PreviousTechItem" value="thrownGrenadeContact"/>
 			<property name="DescriptionKey" value="thrownGrenadeT4NovaDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
-			<property name="CustomIcon" value="thrownGrenadeContact"/>
-			<property name="CustomIconTint" value="255,170,60"/>
 			<property name="TintColor" value="255,255,255"/>
 			<property name="SellableToTrader" value="false"/>
 			<property class="Explosion">
@@ -2257,8 +2235,6 @@
 			<property name="PreviousTechItem" value="thrownTimedCharge"/>
 			<property name="DescriptionKey" value="thrownChargeT4BreachingDesc"/>
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
-			<property name="CustomIcon" value="thrownTimedCharge"/>
-			<property name="CustomIconTint" value="255,110,90"/>
 			<property name="TintColor" value="255,255,255"/>
 			<property name="SellableToTrader" value="false"/>
 			<property class="Explosion">

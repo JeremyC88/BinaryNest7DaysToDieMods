@@ -1,4 +1,4 @@
-"""Generate High Tech weapon icon candidates with Krea 2 Turbo through a running ComfyUI server.
+"""Generate High Tech icon candidates with Krea 2 Turbo through a running ComfyUI server.
 
 Reads the prompts from icon-prompts.md, queues one image per weapon per seed, and saves them as
 <out>/<itemName>_<seed>.png. Run with ComfyUI's own Python (it needs no extra packages):
@@ -23,16 +23,21 @@ def load_prompts(path):
     sentences = shared.split(". ")
     # The second sentence holds the framing; the gauntlet and bow versions replace it.
     variants = {}
-    for key in ("gauntlets", "Torsion Bow"):
-        m = re.search(r"For the %s, change (?:the second sentence|it) to: `(.*?)`" % key, text)
+    for key in ("the gauntlets", "the Torsion Bow", "parts, add-ons and explosives", "ammo"):
+        m = re.search(r"For %s, change (?:the second sentence|it) to: `(.*?)`" % key, text)
         variants[key] = m.group(1).rstrip(".")
     framing = sentences[1]
 
     def style(version):
         if version == "gauntlet":
-            return shared.replace(framing, variants["gauntlets"])
+            return shared.replace(framing, variants["the gauntlets"])
         if version == "bow":
-            return shared.replace(framing, variants["Torsion Bow"])
+            return shared.replace(framing, variants["the Torsion Bow"])
+        if version == "plain":  # a round without the paint and labels
+            return re.sub(r"It looks like a salvaged .*?labels\. ", "", style("round"))
+        if version in ("object", "round"):
+            key = "parts, add-ons and explosives" if version == "object" else "ammo"
+            return shared.replace(framing, variants[key]).replace("a single weapon", "a single object")
         return shared
 
     prompts = {}

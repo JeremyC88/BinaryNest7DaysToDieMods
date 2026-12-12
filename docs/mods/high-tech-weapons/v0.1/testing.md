@@ -156,7 +156,7 @@ None of these have been tested in game yet. Use `adminSkillMagazine` to max ever
 | **Tankbuster** | One rocket does about 2,000 damage in a tiny area | |
 | **Stasis Grenade** | It makes a purple dome that slows everything inside for 6 seconds, including you | |
 | **Punch Mine** | It does huge damage to the zombie that sets it off, and little to others | |
-| **Caustic Charge** | It sticks, then makes a green bubble for 10 seconds that poisons anything that enters, including you | |
+| **Caustic Charge** | It sticks, then makes a poison cloud for 10 seconds that poisons anything that enters, including you | |
 | **Breaching Charge** | It breaks blocks in a small area. Note what it does inside a land claim | |
 
 **For every weapon:**
@@ -463,10 +463,10 @@ The C# was checked in a headless copy of the game: both guns load it, the Spool 
 - [ ] **Spool Gun spin-up:** hold fire. The bar fills over 1 second with a wind-up sound, then it shoots. Let go early, switch weapon, or reload part way, and the bar disappears. Tap again soon after firing, and there's no wait.
 - [ ] **Spool Gun accuracy:** hip fire spreads noticeably wider. Aiming is as accurate as before.
 - [ ] **FBI Tactical Shotgun:** the grenade shell flies in an arc with a short trail, and explodes on the ground, walls and zombies. A direct hit does about 700, so it takes off half to three quarters of a normal irradiated zombie's health. There's no power bar. Normal shells and slugs still work, and so does switching between them.
-- [ ] **Stasis Grenade:** the dome appears on impact, can be seen from inside and outside, by day and at night, and lasts 6 seconds. Zombies that walk in late are slowed too. The hum stops with the dome.
-- [ ] **Caustic Charge:** it's held in one hand and thrown like a grenade, and still sticks. There's no beep, red lamp or fiery blast, only a green bubble for 10 seconds.
+- [ ] **Stasis Grenade:** the dome appears on impact, can be seen from inside and outside, by day and at night, and lasts 6 seconds. Lightning crackles inside it, between the dome and the ground, without hurting anyone. Zombies that walk in late are slowed too. The hum stops with the dome.
+- [ ] **Caustic Charge:** it's held in one hand and thrown like a grenade, and still sticks. There's no beep, red lamp or fiery blast, only a rolling yellow-green cloud for 10 seconds that thins out at the end. Check it by day, at night and from inside, where you should still be able to see. Check the game stays smooth with a few clouds at once.
 - [ ] **Punch Mine:** it goes off as soon as a zombie steps on it. A group crossing it can't hold it off.
-- [ ] **Multiplayer:** other players see the grenade and both bubbles.
+- [ ] **Multiplayer:** other players see the grenade, the dome and the cloud.
 
 - [ ] Every item and block shows its custom model in the world, in first and third person, and when dropped. Nothing still uses a tinted vanilla model, except the Trinitite ore.
 - [ ] Weapons line up with the vanilla animations for attacking, reloading, aiming and inspecting, with no floating or clipping hands.

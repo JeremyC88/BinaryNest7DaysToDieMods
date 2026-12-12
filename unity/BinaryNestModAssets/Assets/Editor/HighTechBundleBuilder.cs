@@ -27,6 +27,7 @@ namespace BinaryNest.Editor
         const string LensName = "Lens";
         const string LensPath = Root + "/Materials/OpticLens";
         const string BubbleShaderName = "BinaryNest/Bubble";
+        const string GasShaderName = "BinaryNest/GasCloud";
         const string ParticleShaderName = "BinaryNest/SoftParticle";
         const string BlockTag = "T_Block";
         const string ThrownTag = "GameTag0";
@@ -466,9 +467,11 @@ namespace BinaryNest.Editor
         {
             public string Name;
             public float Duration; // the same as in src/BinaryNest.Weapons/Bubble.cs
-            public Color Fill, Rim, Glow, Particles;
+            public bool Gas; // a ragged cloud, instead of a dome with sparks and lightning
+            public Color Glow;
+            public float GlowIntensity;
+            public Color Fill, Rim, Particles; // the rest are for the dome only
             public float FillAlpha, RimAlpha, RimPower, BandAlpha, BandScale, BandSpeed;
-            public bool Gas; // drifting puffs, instead of sparks
         }
 
         static readonly BubbleLook[] Bubbles =
@@ -476,24 +479,32 @@ namespace BinaryNest.Editor
             new BubbleLook
             {
                 Name = "bubbleStasis", Duration = 6f, Fill = new Color(0.36f, 0.2f, 0.85f), Rim = new Color(0.75f, 0.6f, 1f),
-                Glow = new Color(0.6f, 0.4f, 1f), Particles = new Color(0.8f, 0.7f, 1f, 0.8f),
+                Glow = new Color(0.6f, 0.4f, 1f), GlowIntensity = 1.6f, Particles = new Color(0.8f, 0.7f, 1f, 0.8f),
                 FillAlpha = 0.07f, RimAlpha = 0.5f, RimPower = 3f, BandAlpha = 0.14f, BandScale = 6f, BandSpeed = 0.8f,
             },
             new BubbleLook
             {
-                Name = "bubbleCaustic", Duration = 10f, Fill = new Color(0.3f, 0.5f, 0.06f), Rim = new Color(0.65f, 0.9f, 0.2f),
-                Glow = new Color(0.6f, 1f, 0.2f), Particles = new Color(0.42f, 0.62f, 0.1f, 0.16f),
-                FillAlpha = 0.07f, RimAlpha = 0.32f, RimPower = 2.2f, BandAlpha = 0.1f, BandScale = 4f, BandSpeed = 0.5f, Gas = true,
+                Name = "bubbleCaustic", Duration = 10f, Gas = true, Glow = new Color(0.6f, 0.85f, 0.2f), GlowIntensity = 0.35f,
             },
         };
 
         // The area left by a Stasis Grenade or Caustic Charge. It's 1 m in radius here. The mod's C# scales it to the
-        // explosion's radius, grows and fades the dome, and removes it.
+        // explosion's radius, grows and fades the dome, moves the lightning, and removes it.
         static string BuildBubble(BubbleLook look)
         {
             var root = new GameObject(look.Name);
             try
             {
+                var glow = Child(root.transform, "Glow", Vector3.up * 0.45f).gameObject.AddComponent<Light>();
+                glow.type = LightType.Point;
+                glow.color = look.Glow;
+                glow.intensity = look.GlowIntensity;
+                if (look.Gas)
+                {
+                    AddGas(root.transform, look);
+                    return SavePrefab(root, look.Name);
+                }
+
                 var dome = Child(root.transform, "Dome", Vector3.zero);
                 dome.gameObject.AddComponent<MeshFilter>().sharedMesh = SphereMesh();
                 var material = NewMaterial(look.Name, BubbleShaderName);
@@ -507,53 +518,195 @@ namespace BinaryNest.Editor
                 material.SetFloat("_BandSpeed", look.BandSpeed);
                 AddRenderer(dome.gameObject, material);
 
-                var glow = Child(root.transform, "Glow", Vector3.up * 0.45f).gameObject.AddComponent<Light>();
-                glow.type = LightType.Point;
-                glow.color = look.Glow;
-                glow.intensity = look.Gas ? 0.9f : 1.6f;
-
-                AddBubbleParticles(root.transform, look);
+                AddSparks(root.transform, look);
+                AddLightning(root.transform);
                 return SavePrefab(root, look.Name);
             }
             finally { Object.DestroyImmediate(root); }
         }
 
-        static void AddBubbleParticles(Transform root, BubbleLook look)
+        static void AddSparks(Transform root, BubbleLook look)
         {
-            var particles = Child(root, "Particles", Vector3.zero).gameObject.AddComponent<ParticleSystem>();
-            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var life = look.Gas ? 3f : 1.6f;
+            const float life = 1.6f;
+            var particles = AddParticles(root, "Particles", look.Duration, life);
             var main = particles.main;
-            main.loop = false;
-            main.duration = look.Duration - life; // the last ones fade as the bubble does
-            main.startLifetime = new ParticleSystem.MinMaxCurve(life * 0.6f, life);
-            main.startSpeed = look.Gas ? 0.06f : 0.02f;
-            main.startSize = look.Gas ? new ParticleSystem.MinMaxCurve(0.45f, 0.85f) : new ParticleSystem.MinMaxCurve(0.012f, 0.03f);
-            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.startSpeed = 0.02f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.03f);
             main.startColor = look.Particles;
-            main.simulationSpace = ParticleSystemSimulationSpace.Local;
-            main.scalingMode = ParticleSystemScalingMode.Hierarchy; // grows with the bubble
             main.maxParticles = 160;
             var emission = particles.emission;
-            emission.rateOverTime = look.Gas ? 14f : 45f;
-            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)(look.Gas ? 24 : 50)) });
+            emission.rateOverTime = 45f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 50) });
             var shape = particles.shape;
-            shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = look.Gas ? 0.55f : 0.9f; // keeps the puffs inside the bubble
+            shape.radius = 0.9f;
             var rise = particles.velocityOverLifetime;
-            rise.enabled = !look.Gas;
+            rise.enabled = true;
             rise.x = rise.z = new ParticleSystem.MinMaxCurve(0f);
             rise.y = new ParticleSystem.MinMaxCurve(0.06f);
+            var material = NewMaterial(look.Name + "Particles", ParticleShaderName);
+            material.SetFloat("_Softness", 2f);
+            material.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            particles.GetComponent<ParticleSystemRenderer>().sharedMaterial = material;
+        }
+
+        // Bolts for the mod's C# (Lightning.cs) to shape. Each one is a main bolt with a thinner branch.
+        static void AddLightning(Transform root)
+        {
+            const int bolts = 6;
+            var parent = Child(root, "Lightning", Vector3.zero);
+            var material = NewMaterial("lightning", ParticleShaderName);
+            material.SetFloat("_Softness", 1.6f);
+            material.SetFloat("_Trail", 1f);
+            material.SetFloat("_Core", 1f);
+            for (var i = 0; i < bolts * 2; i++)
+            {
+                var branch = i % 2 == 1;
+                var line = Child(parent, (branch ? "Branch" : "Bolt") + i / 2, Vector3.zero).gameObject.AddComponent<LineRenderer>();
+                line.sharedMaterial = material;
+                line.useWorldSpace = false;
+                line.positionCount = 0;
+                line.widthCurve = branch
+                    ? AnimationCurve.Linear(0f, 1f, 1f, 0.2f)
+                    : new AnimationCurve(new Keyframe(0f, 0.5f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0.4f));
+                line.widthMultiplier = branch ? 0.11f : 0.22f;
+                line.startColor = line.endColor = new Color(0.5f, 0.28f, 1f, 1f);
+                line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows = false;
+                line.enabled = false;
+            }
+        }
+
+        static void AddGas(Transform root, BubbleLook look)
+        {
+            var material = NewMaterial(look.Name + "Gas", GasShaderName);
+            material.SetTexture("_Noise", NoiseTexture());
+
+            // The body of the cloud: big puffs that swell out from the charge, then slowly roll.
+            var cloud = AddParticles(root, "Particles", look.Duration, 3f);
+            var main = cloud.main;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.65f, 1.05f);
+            main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.85f, 1f, 0.75f, 0.34f), new Color(1f, 0.92f, 0.75f, 0.5f));
+            main.maxParticles = 150;
+            var emission = cloud.emission;
+            emission.rateOverTime = 21f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 46), new ParticleSystem.Burst(look.Duration - 3.05f, 20) });
+            var shape = cloud.shape;
+            shape.radius = 0.68f;
+            shape.scale = new Vector3(1f, 0.75f, 1f);
+            Churn(cloud, 0.1f);
+            SetGasMaterial(cloud, material);
+
+            // Thin fog that creeps along the ground to the edge of the poisoned area.
+            var fog = AddParticles(root, "GroundFog", look.Duration, 3.2f);
+            main = fog.main;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.4f, 0.65f);
+            main.startColor = new Color(1f, 1f, 0.85f, 0.4f);
+            main.maxParticles = 150;
+            emission = fog.emission;
+            emission.rateOverTime = 16f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 30), new ParticleSystem.Burst(look.Duration - 3.25f, 14) });
+            shape = fog.shape;
+            shape.position = Vector3.up * 0.06f;
+            shape.radius = 0.85f;
+            shape.scale = new Vector3(1f, 0.12f, 1f);
+            Churn(fog, 0.07f);
+            SetGasMaterial(fog, material);
+        }
+
+        static void Churn(ParticleSystem particles, float strength)
+        {
+            var spin = particles.rotationOverLifetime;
+            spin.enabled = true;
+            spin.z = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+            var noise = particles.noise;
+            noise.enabled = true;
+            noise.strength = strength;
+            noise.frequency = 0.8f;
+            noise.scrollSpeed = 0.25f;
+            noise.quality = ParticleSystemNoiseQuality.Medium;
+            var size = particles.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.35f, 0f, 3f), new Keyframe(0.3f, 0.85f), new Keyframe(1f, 1.1f)));
+        }
+
+        static void SetGasMaterial(ParticleSystem particles, Material material)
+        {
+            var renderer = particles.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.sortMode = ParticleSystemSortMode.Distance;
+            renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream>
+            {
+                ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV, ParticleSystemVertexStream.StableRandomXY,
+            });
+        }
+
+        // Particles that start anywhere in a sphere, fade in and out, and are all gone by the end.
+        static ParticleSystem AddParticles(Transform root, string name, float duration, float life)
+        {
+            var particles = Child(root, name, Vector3.zero).gameObject.AddComponent<ParticleSystem>();
+            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = particles.main;
+            main.loop = false;
+            main.duration = duration - life;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(life * 0.6f, life);
+            main.startSpeed = 0f;
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy; // grows with the bubble
+            var shape = particles.shape;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
             var fade = particles.colorOverLifetime;
             fade.enabled = true;
             fade.color = new ParticleSystem.MinMaxGradient(Fade(0f, 1f, 1f, 0f));
             var renderer = particles.GetComponent<ParticleSystemRenderer>();
-            var material = NewMaterial(look.Name + "Particles", ParticleShaderName);
-            material.SetFloat("_Softness", look.Gas ? 1.3f : 2f);
-            material.SetFloat("_DstBlend", (float)(look.Gas ? UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha : UnityEngine.Rendering.BlendMode.One));
-            renderer.sharedMaterial = material;
             renderer.maxParticleSize = 4f;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return particles;
+        }
+
+        // Cloudy noise that repeats without a seam. Red and green are two different patterns.
+        static Texture2D NoiseTexture()
+        {
+            const string path = Root + "/Materials/gasNoise.asset";
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (texture)
+                return texture;
+            const int size = 256;
+            var pixels = new Color[size * size];
+            for (var i = 0; i < pixels.Length; i++)
+            {
+                float x = i % size / (float)size, y = i / size / (float)size;
+                pixels[i] = new Color(CloudNoise(x, y, 1), CloudNoise(x, y, 2), 0f, 1f);
+            }
+            texture = new Texture2D(size, size, TextureFormat.RGBA32, true, true) { name = "gasNoise", wrapMode = TextureWrapMode.Repeat };
+            texture.SetPixels(pixels);
+            texture.Apply(true);
+            AssetDatabase.CreateAsset(texture, path);
+            return texture;
+        }
+
+        static float CloudNoise(float x, float y, int seed)
+        {
+            float total = 0f, weight = 0.5f;
+            for (var cells = 4; cells <= 64; cells *= 2, weight *= 0.55f)
+            {
+                var count = cells;
+                int x0 = (int)(x * count), y0 = (int)(y * count);
+                float fx = Mathf.SmoothStep(0f, 1f, x * count - x0), fy = Mathf.SmoothStep(0f, 1f, y * count - y0);
+                float Corner(int cx, int cy)
+                {
+                    unchecked
+                    {
+                        var hash = (uint)(cx % count * 374761393 + cy % count * 668265263 + count * 1274126177 + seed * 69069);
+                        hash = (hash ^ (hash >> 13)) * 1274126177u;
+                        return ((hash ^ (hash >> 16)) & 0xFFFF) / 65535f;
+                    }
+                }
+                var bottom = Mathf.Lerp(Corner(x0, y0), Corner(x0 + 1, y0), fx);
+                var top = Mathf.Lerp(Corner(x0, y0 + 1), Corner(x0 + 1, y0 + 1), fx);
+                total += weight * (Mathf.Lerp(bottom, top, fy) - 0.5f);
+            }
+            return Mathf.Clamp01(0.5f + total * 1.15f);
         }
 
         static void AddTrail(Transform root, float back)
@@ -757,7 +910,15 @@ namespace BinaryNest.Editor
                 foreach (var bubble in Bubbles)
                 {
                     var prefab = bundle.LoadAsset<GameObject>(bubble.Name);
-                    if (!prefab || !prefab.GetComponentInChildren<Light>() || !prefab.transform.Find("Dome").GetComponent<MeshFilter>().sharedMesh)
+                    if (!prefab || !prefab.GetComponentInChildren<Light>())
+                        throw new InvalidOperationException($"The High Tech bundle has no complete {bubble.Name}.");
+                    if (bubble.Gas)
+                    {
+                        CheckShader(prefab.transform.Find("Particles").GetComponent<Renderer>(), GasShaderName, bubble.Name);
+                        CheckShader(prefab.transform.Find("GroundFog").GetComponent<Renderer>(), GasShaderName, bubble.Name);
+                        continue;
+                    }
+                    if (!prefab.transform.Find("Dome").GetComponent<MeshFilter>().sharedMesh || prefab.transform.Find("Lightning").childCount == 0)
                         throw new InvalidOperationException($"The High Tech bundle has no complete {bubble.Name}.");
                     CheckShader(prefab.transform.Find("Dome").GetComponent<Renderer>(), BubbleShaderName, bubble.Name);
                     CheckShader(prefab.transform.Find("Particles").GetComponent<Renderer>(), ParticleShaderName, bubble.Name);

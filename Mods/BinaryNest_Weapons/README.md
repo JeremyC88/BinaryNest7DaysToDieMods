@@ -94,7 +94,7 @@ High Tech Explosives unlocks these between its launcher quality levels. They're 
 | `Config/XUi_InGame/` | The Prototype Bench's window and tool slots |
 | `Config/Localization.csv` | Names and descriptions |
 | `Resources/binarynesthightech.unity3d` | The custom models: weapons, explosives, ammo, materials, add-ons, mines, the Trinitite boulder and the Prototype Bench, which shows each add-on in its slot. Built by `HighTechBundleBuilder.cs` in the Unity project |
-| `BinaryNest.Weapons.dll` | The C# code: the Spool Gun's spin-up, the FBI Tactical Shotgun's grenades, and the Stasis and Caustic bubbles |
+| `BinaryNest.Weapons.dll` | The C# code: the Spool Gun's spin-up, the FBI Tactical Shotgun's grenades, and the Stasis dome and Caustic cloud |
 | `UIAtlases/ItemIconAtlas/` | Custom 160×160 PNG inventory icons |
 
 ## Testing
