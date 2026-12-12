@@ -10,7 +10,7 @@ resourcePrototypeComponents	5536
 meleeWpnBladeT4LaserSword	12130
 meleeWpnBladeT4PowerScythe	10366
 gunRifleT4Farsight	19328
-gunRifleT4Judgement	31906
+gunRifleT4Judgement	41692
 gunBowT4VolleyCrossbow	25630
 thrownGrenadeT4Siren	4770
 ammoTrinititeSlug	1292
@@ -27,7 +27,7 @@ meleeWpnBatonT4OverloadRod	7036
 gunBowT4TorsionBow	12062
 gunHandgunT4CoilPistol	11734
 gunHandgunT4FlechetteSMG	20686
-gunMGT4SpoolGun	17574
+gunMGT4SpoolGun	30764
 gunMGT4BurstCarbine	19534
 gunShotgunT4Scorcher	15160
 gunShotgunT4FBITacticalShotgun	16866

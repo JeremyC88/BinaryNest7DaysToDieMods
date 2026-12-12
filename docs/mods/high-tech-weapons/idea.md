@@ -129,7 +129,7 @@ Judgement and the launchers are always found empty, and special ammo has its own
 | **Crossbow** (Agility) | **Volley Crossbow** | Close ambushes: fires three bolts in a spread | Uses three bolts per shot, poor at range, long reload. With only one or two loaded, it fires one at a time |
 | **Pistol** (Agility) | **Coil Pistol** | Stealth: quiet, with strong headshots | Slow, small magazine, weak body shots |
 | | **Flechette SMG** | Wearing down tough targets: rapid fire builds up bleeding | Low damage upfront, so targets keep coming; uses lots of ammo |
-| **Machine gun** (Fortitude) | **Spool Gun** | Horde defence: damage builds during sustained fire | Takes a second to spin up, inaccurate from the hip, slows you, long reload |
+| **Machine gun** (Fortitude) | **Spool Gun** | Horde defence: damage builds during sustained fire | Takes 1.5 seconds to spin up, inaccurate from the hip, slows you, long reload |
 | | **Burst Carbine** | POIs: accurate on the move, and the third shot of each burst hits harder | Small magazine, lower sustained damage |
 | **Rifle** (Perception) | **Judgement** | Tough targets at medium range: one massive shot | One round, about a 4-second reload, special ammo |
 | | **Farsight** | Open ground and towers: damage rises with distance | Worse than T3 up close |

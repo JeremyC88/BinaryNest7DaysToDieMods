@@ -291,6 +291,69 @@ def spool_gun():
     iron_sights((.13, .071, .1189), (.458, .058, .1189))
     foregrip(.24, -.036, .09, GRIP)
     cable('Motor lead', [(.17, .03, .06), (.2, .05, .085), (.24, .05, .08), (.27, .03, .07)], .005, HOSE)
+    spool_gun_top()
+
+
+def spool_gun_top():
+    """What the player sees when holding the Spool Gun. Everything stays well below the aim line at z .1189."""
+    # Copper windings behind the cooling slots and the motor housing's vents
+    box('Windings', (-.138, 0, .0615), (.074, .047, .004), COPPER, .001)
+    for i in range(8):
+        a = math.tau * (i + .5) / 8
+        for j in range(5):
+            box('Motor winding', spin((.199 + j * .013, 0, .0675), a, 'X', (0, 0, .02)), (.009, .0112, .005), COPPER,
+                .0015, rot=(a, 0, 0))
+    # Steel cap bolted over the back edge
+    slab('Rear cap', [(-.2245, .03), (-.2245, .0515), (-.1915, .0735), (-.181, .0735), (-.181, .068), (-.2, .06),
+                      (-.215, .045), (-.215, .03)], .056, GUNMETAL, edge=.0012)
+    slope = Vector((-.022, 0, .033)).normalized()
+    for y in (-.02, 0, .02):
+        bolt((-.208, y, .0625), slope, .0036, BRASS)
+    # Hinged feed cover with stiffening ribs and a latch
+    slab('Feed cover', [(-.094, .068), (.064, .068), (.064, .0745), (-.09, .0745), (-.094, .0725)], .06, GUNMETAL,
+         edge=.0012)
+    for y in (-.0255, .0255):
+        box('Cover rib', (-.017, y, .0755), (.138, .004, .005), PARKERIZED, .0012)
+    for y in (-.02, 0, .02):
+        cylinder('Cover hinge', (.066, y - .0085, .0745), (.066, y + .0085, .0745), .0042, STEEL, 14)
+    cylinder('Hinge pin', (.066, -.033, .0745), (.066, .033, .0745), .002, BRASS, 10)
+    box('Latch plate', (-.083, .004, .0757), (.016, .03, .003), STEEL, .0008)
+    box('Cover latch', (-.083, .004, .0785), (.008, .022, .005), ORANGE, .0015)
+    for x in (-.066, .05):
+        for y in (-.017, .017):
+            screw((x, y, .0744), (0, 0, 1), .0032)
+    # Spin-up panel facing the player: an RPM gauge and five lamps
+    slab('Gauge pod', [(-.044, .073), (-.027, .0965), (-.002, .0975), (.012, .086), (.012, .073)], .05, PARKERIZED,
+         edge=.0016, round_corners=.002)
+    face = Vector((-.0235, 0, .017)).normalized()
+    up = Vector((.017, 0, .0235)).normalized()
+    centre = Vector((-.0355, 0, .08475))
+    dial(centre + Vector((0, .0108, 0)) + face * .0015, .0098, face, glass=False)
+    lamps([centre + Vector((0, -.0045 - i * .0042, 0)) + up * (-.0042 + i * .0021) + face * .0005 for i in range(5)],
+          3, face, .0017)
+    for y in (-.0205, .0205):
+        screw((-.013, y, .0968), (0, 0, 1), .0022)
+    box('Pod stripe', (-.013, 0, .0971), (.007, .03, .0012), YELLOW, .0004)
+    # Wiring from the panel to the motor
+    for y, mat in ((.0145, HOSE), (.0205, COPPER)):
+        cable('Pod lead', [(.009, y, .083), (.045, y + .002, .0835), (.1, y + .004, .0775), (.15, y + .005, .0785),
+                           (.178, y + .006, .073)], .0026, mat)
+    box('Lead clip', (.104, .0215, .0745), (.008, .022, .012), STEEL, .0015)
+    bolt((.104, .0315, .071), (0, 0, 1), .0026)
+    # Orange band, and a copper heat sink beside the rear sight
+    slab('Orange band', [(.094, -.0285), (.112, -.0285), (.112, .0709), (.094, .0709)], .0716, ORANGE, edge=.0008)
+    for i in range(6):
+        box('Heat sink fin', (.121 + i * .0085, -.0225, .075), (.003, .019, .014), COPPER, .0008)
+    # The left side, which faces the player
+    plate = slab('Left side plate', [(-.15, -.012), (.078, -.012), (.078, .052), (-.14, .052), (-.15, .042)], .005,
+                 GUNMETAL, .0365, edge=.0012, round_corners=.003)
+    cut(plate, *[('box', (-.085 + i * .014, .039, .032), (.0055, .012, .022)) for i in range(6)])
+    box('Plate windings', (-.05, .0357, .032), (.078, .0025, .019), COPPER, 0)
+    for x in (-.138, .068):
+        for z in (-.003, .042):
+            bolt((x, .0388, z), (0, 1, 0), .0038, BRASS)
+    lamps([(.018 + i * .0105, .0392, .04) for i in range(4)], 2, (0, 1, 0), .003)
+    k.label((.033, .0396, .012), .046, .016)
 
 
 def burst_carbine():

@@ -32,14 +32,30 @@ def pommel(x, radius, mat=GUNMETAL):
                       (radius * .65, radius * 1.05), (.0, radius * 1.15)], mat, (x, 0, 0), (-1, 0, 0), 20)
 
 
-def dial(p, radius, normal=(0, -1, 0), face=k.DIAL_FACE):
-    """A small round gauge with a bezel, glass and needle, facing `normal`."""
+def dial(p, radius, normal=(0, -1, 0), face=k.DIAL_FACE, glass=True):
+    """A small round gauge with a bezel, glass and needle, facing `normal`.
+
+    The game's version of the glass is solid and hides the needle. For a gauge the player sees up close, use
+    glass=False: it has tick marks, a red zone and a raised rim instead."""
     p, n = Vector(p), Vector(normal).normalized()
     cylinder('Gauge bezel', p - n * .006, p + n * .002, radius * 1.18, PARKERIZED, 20)
     cylinder('Gauge face', p + n * .002, p + n * .0026, radius, face, 20, rim=0)
     needle = box('Gauge needle', p + n * .003, (radius * .9, .0008, .0012), LAMP_RED, 0)
     needle.rotation_euler = n.to_track_quat('Y', 'Z').to_euler()
     needle.rotation_euler.rotate_axis('Y', .7)
+    if not glass:
+        turn = n.to_track_quat('Z', 'Y')
+        for i in range(9):
+            a = math.radians(-120 + i * 30)
+            out = turn @ Vector((math.sin(a), math.cos(a), 0))
+            tick = box('Gauge tick', p + n * .0028 + out * radius * .8, (radius * .09, radius * .26, .0006),
+                       LAMP_RED if i > 6 else k.STENCIL_BLACK, 0)
+            tick.rotation_euler = turn.to_euler()
+            tick.rotation_euler.rotate_axis('Z', -a)
+        cylinder('Gauge hub', p + n * .0026, p + n * .0042, radius * .16, k.STENCIL_BLACK, 12)
+        k.hoop('Gauge rim', [(radius, .001), (radius * 1.18, .001), (radius * 1.14, .0045), (radius, .0045)],
+               k.BRASS, p, 24).rotation_euler = turn.to_euler()
+        return
     cylinder('Gauge glass', p + n * .0028, p + n * .0042, radius * 1.02, k.grimy_glass('Gauge glass'), 20, rim=0)
 
 

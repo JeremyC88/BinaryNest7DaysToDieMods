@@ -814,9 +814,10 @@ The checklist is in the [testing doc](testing.md#acceptance-checklist). v0.1 is 
 
 The DLL is in the main mod, because other parts of the combined mod already need EAC turned off. The source is in `src/BinaryNest.Weapons`.
 
-- **Spool Gun spin-up** (`ItemActionSpoolGun`): hold fire for 1 second, shown on the throw power bar, and then it shoots. Letting go early cancels it. Within .6 seconds of the last shot it fires again straight away. Both times are set in `items.xml`.
+- **Spool Gun spin-up** (`ItemActionSpoolGun`): hold fire for 1.5 seconds, shown on the throw power bar, and then it shoots. Letting go early cancels it. Within .6 seconds of the last shot it fires again straight away. Both times are set in `items.xml`.
 - **FBI Tactical Shotgun grenades** (`ItemActionGrenadeShotgun`): a shell whose `Action1` is a `Projectile` is launched with the game's own rocket code. Its speed, gravity and blast are set on the shell in `items.xml`.
 - **The Stasis dome and Caustic cloud** (`Bubble`, with the dome's lightning in `Lightning`): the Stasis Grenade and Caustic Charge use explosion numbers 90 and 91, which vanilla leaves empty. The game already sends that number to every client, so everyone sees them. The server gives the buff to anything inside, twice a second. The size comes from `RadiusEntities`.
+- **Mines in the hand** (`HeldBlock`): the game never shows a placeable block in the hand, vanilla mines included. Blocks with `ShowInHand` set in `blocks.xml` now get a model, with separate grips for first and third person. Both mines use it.
 
 **Found while making these:**
 

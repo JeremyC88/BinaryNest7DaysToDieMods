@@ -22,6 +22,7 @@
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
 			<property name="SellableToTrader" value="false"/>
 			<property name="CustomIcon" value="mineT4Arc"/>
+			<property name="ShowInHand" value="true"/> <!-- C#: the game never shows blocks in the hand -->
 			<property name="Tags" value="T4,Mine,Mine4"/>
 			<property class="Explosion">
 				<property name="RadiusBlocks" value="1"/>
@@ -39,6 +40,7 @@
 			<property name="UnlockedBy" value="craftingHighTechExplosives"/>
 			<property name="SellableToTrader" value="false"/>
 			<property name="CustomIcon" value="mineT4Punch"/>
+			<property name="ShowInHand" value="true"/> <!-- C#: the game never shows blocks in the hand -->
 			<property name="Tags" value="T4,Mine,Mine4"/>
 			<property name="TriggerDelay" value="0"/> <!-- other mines wait half a second, and start again when something else steps on -->
 			<property class="Explosion">

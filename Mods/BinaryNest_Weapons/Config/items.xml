@@ -1747,7 +1747,7 @@
 			<!-- C#: hold fire to spin up, shown on the throw power bar, then it shoots. No new wait within SpinDownTime of the last shot. -->
 			<property class="Action0">
 				<property name="Class" value="BinaryNest.Weapons.SpoolGun, BinaryNest.Weapons" />
-				<property name="SpinUpTime" value="1" />
+				<property name="SpinUpTime" value="1.5" />
 				<property name="SpinDownTime" value=".6" />
 				<property name="Sound_spin_up" value="turret_windup" />
 			</property>

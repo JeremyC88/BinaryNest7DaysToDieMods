@@ -408,6 +408,83 @@ def judgement():
           (.34, 0, -.112), 16)
     cable('Feed cable', [(.17, -.02, .085), (.22, -.05, .1), (.3, -.048, .085), (.36, -.044, .077)], .005, HOSE)
     hose_clamp((.36, -.044, .077), (1, 0, 0), .005)
+    judgement_top()
+
+
+def judgement_top():
+    """What the player sees when holding the Judgement. The strip between the sights stays low and clear."""
+    from assets_melee import dial  # here, because assets_melee imports this file
+
+    # Rear slope: an enamel plate with a charge gauge and two windows onto the core, facing the player
+    normal = Vector((-.035, 0, .04)).normalized()
+    up = Vector((.04, 0, .035)).normalized()
+    tilt = (0, -math.atan2(.035, .04), 0)
+    centre = Vector((-.14, 0, .0775))
+
+    def on_slope(y, along, out):
+        return centre + Vector((0, y, 0)) + up * along + normal * out
+
+    box('Slope plate', on_slope(0, 0, .0005), (.037, .08, .005), IVORY, .0012, rot=tilt)
+    for y in (-.0355, .0355):
+        for along in (-.0135, .0135):
+            bolt(on_slope(y, along, .003), normal, .0026, BRASS)
+    dial(on_slope(.0165, 0, .005), .0118, normal, glass=False)
+    box('Core window frame', on_slope(-.0145, 0, .0035), (.028, .027, .005), PARKERIZED, .0012, rot=tilt)
+    for y in (-.0205, -.0085):
+        box('Core window', on_slope(y, 0, .0058), (.02, .0075, .0012), CORE_DIM, .0003, rot=tilt)
+    # Core light under the cooling slots
+    box('Slot glow', (-.096, 0, .0895), (.054, .066, .002), CORE_DIM, 0)
+    # A low steel channel leading the eye from the rear sight to the front one
+    for y in (-.0122, .0122):
+        box('Sight channel', (.074, y, .0962), (.176, .0018, .0044), STEEL, .0005)
+    # Bolted enamel armour on the left, and copper cooling fins between the handle blocks
+    armour = slab('Top armour', [(-.054, .094), (.158, .094), (.158, .0982), (.154, .0995), (-.05, .0995),
+                                 (-.054, .0982)], .0265, IVORY, .0285, edge=.0008)
+    cut(armour, *[('box', (.012 + i * .012, .0285, .098), (.005, .015, .0045)) for i in range(6)])
+    for x in (-.045, .148):
+        for y in (.0195, .0375):
+            bolt((x, y, .0994), (0, 0, 1), .0026, BRASS)
+    for x in (-.03, -.02):
+        box('Red stripe', (x, .0285, .0995), (.005, .0262, .0008), k.STENCIL_RED, .0002)
+    k.label((.112, .0285, .0997), .034, .017, rot=(math.pi / 2, 0, 0))
+    for i in range(11):
+        box('Cooling fin', (-.043 + i * .0115, -.0315, .0975), (.0035, .026, .0105), COPPER, .0008)
+    for y in (-.041, -.022):
+        cylinder('Fin rod', (-.05, y, .0985), (.08, y, .0985), .0016, STEEL, 8)
+    # Core lead from the armour to the barrel shroud
+    cable('Core lead', [(.15, .029, .0965), (.185, .031, .0965), (.235, .03, .0865), (.29, .0285, .079)], .0042, HOSE)
+    hose_clamp((.215, .0305, .0905), (.96, 0, -.28), .0042)
+    box('Lead socket', (.292, .0285, .077), (.026, .014, .01), BRASS, .002)
+    # Hazard band round the stock mount
+    band = k.decal_stripes('Mount hazard stripes', 'c8a020', '141414', .007)
+    slab('Mount band', [(-.192, -.0506), (-.166, -.0506), (-.166, .0708), (-.192, .0708)], .0716, band, edge=.005,
+         seg=3)
+    # Left side, which faces the player: matching enamel panel and a rack of four spare slugs
+    slab('Left ivory panel', [(-.155, -.056), (.165, -.056), (.165, -.03), (-.155, -.03)], .004, IVORY, .0515,
+         edge=.0012, round_corners=.004)
+    for x, z in ((-.14, .045), (.15, .075), (-.14, -.018), (.15, -.018)):
+        bolt((x, .051, z), (0, 1, 0), .0065)
+    box('Slug rack', (.035, .0525, .038), (.142, .007, .07), PARKERIZED, .002)
+    for x in (-.0285, .0985):
+        for z in (.011, .065):
+            screw((x, .0558, z), (0, 1, 0), .003)
+    box('Rack shelf', (.035, .0665, .006), (.112, .028, .005), STEEL, .0012)
+    for i in range(4):
+        spare_slug((-.004 + i * .026, .0672, .0087))
+    strap = sweep('Rack strap', [(-.021, .0555, .047), (-.018, .0795, .047), (.088, .0795, .047), (.091, .0555, .047)],
+                  rect_section(.0022, .013, .0005), LEATHER)
+    k.bevel(strap, .0004)
+    for x in (-.0105, .035, .0805):
+        rivet((x, .0806, .047), (0, 1, 0), .0024, BRASS)
+
+
+def spare_slug(p):
+    """A simpler Trinitite Slug standing at `p`, for the Judgement's rack."""
+    rings('Spare case', [(.0, 0), (.0112, 0), (.0114, .003), (.0096, .0045), (.0106, .007), (.0108, .046),
+                         (.0104, .058), (.0, .058)], BRASS, p, 18)
+    rings('Spare band', [(.0, 0), (.0099, 0), (.0099, .006), (.0, .006)], ALLOY, (p[0], p[1], p[2] + .0575), 18)
+    rings('Spare tip', [(.0, 0), (.0093, 0), (.0091, .01), (.0066, .021), (.0033, .027), (.0, .0285)], TRINITITE,
+          (p[0], p[1], p[2] + .0632), 18)
 
 
 # ---------------------------------------------------------------- Volley Crossbow

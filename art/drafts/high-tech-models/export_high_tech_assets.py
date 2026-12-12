@@ -34,8 +34,9 @@ for _name in ('gunBowT4TorsionBow', 'gunBowT4VolleyCrossbow', 'gunHandgunT4CoilP
               'meleeWpnKnucklesT4ReactiveGauntlets', 'meleeWpnBatonT4ArcBaton', 'meleeWpnBatonT4OverloadRod',
               'meleeWpnBladeT4PowerScythe', 'meleeWpnBladeT4LaserSword'):
     SIZES[_name] = 1024
-# The SMG's top fills the screen while aiming.
-SIZES['gunHandgunT4FlechetteSMG'] = 2048
+# The tops of these fill a lot of the screen in first person.
+for _name in ('gunHandgunT4FlechetteSMG', 'gunMGT4SpoolGun', 'gunRifleT4Judgement'):
+    SIZES[_name] = 2048
 
 # Guns get muzzle markers at the front face of the barrel. A gun listed here gets two, one each side.
 TWIN_MUZZLES = set()
