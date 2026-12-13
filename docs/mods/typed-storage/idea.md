@@ -23,6 +23,14 @@ Storage boxes that the player can set to a type of item, such as Ingredients, Fo
 - **Seeing the type:** show the box's type in the container window title. Later, maybe show it on the box itself when you look at it, or use it as the box's label.
 - **Multiplayer:** the type is saved with the box, so everyone sees the same type and the same highlights.
 
+## Mockups
+
+[Typed Storage Boxes mockups](https://claude.ai/artifact/JT3M2R2XxMVRzRirK6VEL7) (a design canvas, private until shared):
+
+- **Container window** (interactive): the wood / iron / steel storage crate with a Type dropdown in the header, highlighted mismatched items, the warning message and a "Deposit Similar" button. Its tweaks switch between the warning styles, strict mode, and a separate button vs a changed vanilla quick move.
+- **Window titles and box labels:** a crate with a label, a crate with no label (the type becomes the title), other storage shapes such as the gun safe, and the prompt shown when looking at a box.
+- **Custom type editor:** a later version where players name their own types and choose the allowed items.
+
 ## Quick move: "Deposit Similar"
 
 Vanilla's quick-move buttons in the container window (such as moving everything across, or only topping up stacks the box already has) don't know about the box's type. Typed boxes could use the type here too, in one of two ways:
