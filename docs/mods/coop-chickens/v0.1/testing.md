@@ -2,7 +2,11 @@
 
 How to test [Visible Coop Chickens](../idea.md) v0.1, and the results so far. The [spec](spec.md) has the details, and the [roadmap](../roadmap.md) has the task checklist. The mod is in [`Mods/BinaryNest_CoopChickens`](../../../../Mods/BinaryNest_CoopChickens/README.md).
 
-**Results so far (13 December 2026):** built, not yet run in game. Checked outside the game:
+**Results so far (13 December 2026):**
+
+- **First run in game:** the wide run showed, but no chickens. The distance check compared the player's game position with the coop's Unity position, which the game shifts by `Origin.position`, so the chickens counted as more than 60 m away. Fixed (squawks had the same bug), not yet rerun.
+
+Checked outside the game:
 
 - The DLL builds against V3.4.0 (b10) with no errors or warnings.
 - The `blocks.xml` XPath finds `ModTransformEnableNames` on `cntChickenCoop` (vanilla value `2,3,1`), and the `sounds.xml` append targets `/Sounds`.
