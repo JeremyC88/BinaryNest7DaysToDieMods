@@ -16,6 +16,8 @@ Storage boxes that the player can set to a type of item, such as Ingredients, Fo
 ## How it should work
 
 - **Setting a type:** open the box and pick a type from a list in the container window. A box with no type set works like a normal box.
+- **No type by default:** "No type" is the first option in the list, and every box starts with it: new boxes, and boxes that were already placed before the mod was added. Installing the mod changes nothing until a player picks a type.
+- **Player-placed storage only:** only storage the player has placed gets a type. Loot containers in POIs keep the vanilla window with no type picker.
 - **Putting items in:** any item can still be placed in any box.
 - **Mismatched items:**
   - Highlight the slot (for example a red or amber border or tint) for any item that doesn't match the box's type.
@@ -28,7 +30,7 @@ Storage boxes that the player can set to a type of item, such as Ingredients, Fo
 [Typed Storage Boxes mockups](https://claude.ai/artifact/JT3M2R2XxMVRzRirK6VEL7) (a design canvas, private until shared):
 
 - **Container window** (interactive): the wood / iron / steel storage crate with a Type dropdown in the header, highlighted mismatched items, the warning message and a "Deposit Similar" button. Its tweaks switch between the warning styles, strict mode, and a separate button vs a changed vanilla quick move.
-- **Window titles and box labels:** a crate with a label, a crate with no label (the type becomes the title), other storage shapes such as the gun safe, and the prompt shown when looking at a box.
+- **Window titles and box labels:** a box with no type (the default), a crate with a label, a crate with no label (the type becomes the title), other storage shapes such as the gun safe, and the prompt shown when looking at a box.
 - **Custom type editor:** a later version where players name their own types and choose the allowed items.
 
 ## Quick move: "Deposit Similar"
@@ -99,7 +101,7 @@ Most items could be sorted by tags or groups they already have in `items.xml`, w
 
 ## Open questions
 
-- Should this work on every vanilla storage box, or only on new typed boxes? Changing all boxes is easier for players but more likely to clash with other mods.
+- Should this work on every player-placed vanilla storage box, or only on new typed boxes? Changing all boxes is easier for players but more likely to clash with other mods. (Loot containers are out either way.)
 - Can an item belong to more than one type (for example, water is both an ingredient and a drink)?
 - Should modded items with no matching tags count as "unknown" and never be flagged, or always be flagged?
 - How strong should the warning be: highlight only, a message too, or an option to choose?
