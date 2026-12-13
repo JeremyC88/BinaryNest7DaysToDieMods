@@ -6,8 +6,8 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 
 | Mod | Status | Docs |
 | --- | --- | --- |
-| Adapting Farming | v0.2.1 released, still being tested. v0.2.2 implementing | [idea](adapting-farming/idea.md), [roadmap](adapting-farming/roadmap.md), v0.1 [spec](adapting-farming/v0.1/spec.md) and [testing](adapting-farming/v0.1/testing.md), v0.2 [spec](adapting-farming/v0.2/spec.md) and [testing](adapting-farming/v0.2/testing.md), v0.2.1 [spec](adapting-farming/v0.2.1/spec.md) and [testing](adapting-farming/v0.2.1/testing.md), v0.2.2 [spec](adapting-farming/v0.2.2/spec.md) and [testing](adapting-farming/v0.2.2/testing.md) |
-| Expanded Cooking (requires Adapting Farming) | v0.2.1 released, still being tested. v0.2.2 implementing | [idea](expanded-cooking/idea.md), [roadmap](expanded-cooking/roadmap.md), v0.2 [spec](expanded-cooking/v0.2/spec.md) and [testing](expanded-cooking/v0.2/testing.md), v0.2.1 [spec](expanded-cooking/v0.2.1/spec.md) and [testing](expanded-cooking/v0.2.1/testing.md), v0.2.2 [spec](expanded-cooking/v0.2.2/spec.md) and [testing](expanded-cooking/v0.2.2/testing.md) |
+| Adapting Farming | v0.2.2 released, still being tested | [idea](adapting-farming/idea.md), [roadmap](adapting-farming/roadmap.md), v0.1 [spec](adapting-farming/v0.1/spec.md) and [testing](adapting-farming/v0.1/testing.md), v0.2 [spec](adapting-farming/v0.2/spec.md) and [testing](adapting-farming/v0.2/testing.md), v0.2.1 [spec](adapting-farming/v0.2.1/spec.md) and [testing](adapting-farming/v0.2.1/testing.md), v0.2.2 [spec](adapting-farming/v0.2.2/spec.md) and [testing](adapting-farming/v0.2.2/testing.md) |
+| Expanded Cooking (requires Adapting Farming) | v0.2.2 released, still being tested | [idea](expanded-cooking/idea.md), [roadmap](expanded-cooking/roadmap.md), v0.2 [spec](expanded-cooking/v0.2/spec.md) and [testing](expanded-cooking/v0.2/testing.md), v0.2.1 [spec](expanded-cooking/v0.2.1/spec.md) and [testing](expanded-cooking/v0.2.1/testing.md), v0.2.2 [spec](expanded-cooking/v0.2.2/spec.md) and [testing](expanded-cooking/v0.2.2/testing.md) |
 | High Tech Weapons | v0.1 test release | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), v0.1 [spec](high-tech-weapons/v0.1/spec.md) and [testing](high-tech-weapons/v0.1/testing.md) |
 | Wasteland Relics (requires High Tech Weapons) | Designing | [idea](wasteland-relics/idea.md) |
 | Return of the Throwing Spears | v0.1 implementing | [idea](throwing-spears/idea.md), [roadmap](throwing-spears/roadmap.md), v0.1 [spec](throwing-spears/v0.1/spec.md) and [testing](throwing-spears/v0.1/testing.md) |
@@ -20,6 +20,7 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 | Minimap (Ekalb's idea) | Idea | [idea](minimap/idea.md) |
 | Animal Companions | Idea | [idea](animal-companions/idea.md) |
 | Visible Coop Chickens | Idea | [idea](coop-chickens/idea.md) |
+| Armour and Weapon Stands | Idea | [idea](display-stands/idea.md) |
 | Overhaul Mod | Idea | [idea](overhaul/idea.md) |
 
 **Mod statuses:** Idea → Designing → In progress → Testing → Released

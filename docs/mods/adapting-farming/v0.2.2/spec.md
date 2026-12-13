@@ -2,7 +2,7 @@
 
 Exact requirements for v0.2.2 of [Adapting Farming](../idea.md), a small compatibility patch on [v0.2.1](../v0.2.1/spec.md). The [roadmap](../roadmap.md) has the version's status and task checklist, and the [testing doc](testing.md) has the tests.
 
-**Status:** built, not yet tested in game.
+**Status:** testing. It's released, but the test checklist isn't finished.
 
 **Goal:** sort the mod's forest forage into the right type for [Typed Storage Boxes](../../typed-storage/idea.md). Anything not listed here stays as it is in v0.2.1.
 

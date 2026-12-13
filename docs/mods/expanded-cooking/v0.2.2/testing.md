@@ -1,6 +1,6 @@
 # Expanded Cooking v0.2.2: Testing
 
-How to test v0.2.2 of [Expanded Cooking](../idea.md). The [spec](spec.md) has the details. The XML has been checked to parse, the only change to `items.xml` is the ten new lines, and the generator writes exactly that file. Nothing below has been done in game yet.
+How to test v0.2.2 of [Expanded Cooking](../idea.md). The [spec](spec.md) has the details. The XML has been checked to parse, the only change to `items.xml` is the ten new lines, and the generator writes exactly that file. v0.2.2 is released, but the checks below haven't been done yet.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 # Adapting Farming: Idea
 
-**Status:** v0.2.1 released. See the [roadmap](roadmap.md) for what each version adds.
+**Status:** v0.2.2 released. See the [roadmap](roadmap.md) for what each version adds.
 
 This page describes what the mod is for and what it adds. It changes as the mod grows. Exact values are in each version's spec, such as the [v0.2 spec](v0.2/spec.md).
 

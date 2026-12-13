@@ -1,6 +1,6 @@
 # Adapting Farming v0.2.2: Testing
 
-How to test v0.2.2 of [Adapting Farming](../idea.md). The [spec](spec.md) has the details. The XML has been checked to parse. Nothing below has been done in game yet.
+How to test v0.2.2 of [Adapting Farming](../idea.md). The [spec](spec.md) has the details. The XML has been checked to parse. v0.2.2 is released, but the checks below haven't been done yet.
 
 ## Setup
 

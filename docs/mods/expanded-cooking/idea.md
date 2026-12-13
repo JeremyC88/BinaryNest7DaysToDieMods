@@ -1,6 +1,6 @@
 # Expanded Cooking: Idea
 
-**Status:** v0.2.1 released. See the [roadmap](roadmap.md) for what each version adds.
+**Status:** v0.2.2 released. See the [roadmap](roadmap.md) for what each version adds.
 
 **Requires:** [Adapting Farming](../adapting-farming/idea.md)
 
