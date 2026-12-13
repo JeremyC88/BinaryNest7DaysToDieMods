@@ -1,8 +1,8 @@
 # Typed Storage Boxes (BinaryNest_TypedStorage)
 
-**Give the storage boxes you place a type, such as Food or Ammo. For testing only.** This is v0.1 on the [roadmap](../../docs/mods/typed-storage/roadmap.md), from the [Typed Storage Boxes idea](../../docs/mods/typed-storage/idea.md). The [v0.1 spec](../../docs/mods/typed-storage/v0.1/spec.md) has the details and the [v0.1 testing doc](../../docs/mods/typed-storage/v0.1/testing.md) has the tests.
+**Give the storage boxes you place a type, such as Food or Ammo.** This is v0.1 on the [roadmap](../../docs/mods/typed-storage/roadmap.md), from the [Typed Storage Boxes idea](../../docs/mods/typed-storage/idea.md). The [v0.1 spec](../../docs/mods/typed-storage/v0.1/spec.md) has the details and the [v0.1 testing doc](../../docs/mods/typed-storage/v0.1/testing.md) has the tests.
 
-**Version:** 0.1.0 (not yet tested in game)
+**Version:** 0.1.0 ([release](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/typedstorage-v0.1.0)). Playtested in part, with most of the test checklist still to do
 **Requires:** nothing
 **Built against:** V3.4.0 (b10)
 **Code:** has a DLL (`BinaryNest.TypedStorage.dll`), so **EAC must be turned off**. With EAC on, the game skips the whole mod

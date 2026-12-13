@@ -2,7 +2,7 @@
 
 How to test [Typed Storage Boxes](../idea.md) v0.1, and the results so far. The [spec](spec.md) has the details, and the [roadmap](../roadmap.md) has the task checklist. The mod is in [`Mods/BinaryNest_TypedStorage`](../../../../Mods/BinaryNest_TypedStorage/README.md). What we know from the game code is in the spec's [technical findings](spec.md#technical-findings).
 
-**Results so far (13 December 2026):** not yet tested in game. Checked outside the game:
+**Results so far (13 December 2026):** released as v0.1.0 after a playtest of the picker, window titles, interact prompt and type sorting, which all worked. The test checklist below is still to do. Checked outside the game:
 
 - The DLL builds against V3.4.0 (b10) with no errors or warnings.
 - The `blocks.xml` XPath, run against vanilla `blocks.xml`, adds the type feature to 449 blocks, and leaves out the land claim block.

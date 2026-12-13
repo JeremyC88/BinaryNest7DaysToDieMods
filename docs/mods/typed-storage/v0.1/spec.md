@@ -4,7 +4,7 @@ Exact requirements for v0.1 of [Typed Storage Boxes](../idea.md): which boxes ge
 
 **Goal:** any storage box a player has placed can be given a type. Items that don't match the type are highlighted, with a short warning when one goes in. A Deposit button moves every matching item from the backpack, and the type shows in the window title and when looking at the box.
 
-**Status:** built, not yet tested in game. The mod is in [`Mods/BinaryNest_TypedStorage`](../../../../Mods/BinaryNest_TypedStorage/README.md), and the [testing doc](testing.md) has the tests. See [Implementation notes](#implementation-notes) for the details settled while building it. The [technical findings](#technical-findings) come from decompiling the game, not from testing in game. The [type rules](#the-12-built-in-types) are starting values, to tune with the [item audit](#console-command).
+**Status:** released as [v0.1.0](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/typedstorage-v0.1.0), playtested in part. The mod is in [`Mods/BinaryNest_TypedStorage`](../../../../Mods/BinaryNest_TypedStorage/README.md), and the [testing doc](testing.md) has the tests. See [Implementation notes](#implementation-notes) for the details settled while building it. The [technical findings](#technical-findings) come from decompiling the game, not from testing in game. The [type rules](#the-18-built-in-types) are starting values, to tune with the [item audit](#console-command).
 
 ## Scope
 

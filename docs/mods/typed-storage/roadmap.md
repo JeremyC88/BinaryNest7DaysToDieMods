@@ -15,14 +15,14 @@ What each version of [Typed Storage Boxes](idea.md) adds, at a high level. Each 
 
 | Version | Theme | Status |
 | --- | --- | --- |
-| [v0.1](#v01-built-in-types-and-the-typed-container-window) | Built-in types and the typed container window | Implementing |
+| [v0.1](#v01-built-in-types-and-the-typed-container-window) | Built-in types and the typed container window | Testing (released v0.1.0) |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
 
 ## v0.1: Built-in types and the typed container window
 
-**Status:** Implementing. **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md). **Mod:** [BinaryNest_TypedStorage](../../../Mods/BinaryNest_TypedStorage/README.md). **Mockups:** [Typed Storage Boxes mockups](https://claude.ai/artifact/JT3M2R2XxMVRzRirK6VEL7)
+**Status:** Testing (released v0.1.0). **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md). **Mod:** [BinaryNest_TypedStorage](../../../Mods/BinaryNest_TypedStorage/README.md). **Mockups:** [Typed Storage Boxes mockups](https://claude.ai/artifact/JT3M2R2XxMVRzRirK6VEL7)
 
 **What it adds:** a type on every storage box the player places, with warnings for items in the wrong box. It's the whole mod apart from custom types.
 
@@ -50,7 +50,7 @@ What each version of [Typed Storage Boxes](idea.md) adds, at a high level. Each 
 - [x] Add the `StorageType` property to this repo's mods where their items land in the wrong type: in [Adapting Farming v0.2.2](../adapting-farming/v0.2.2/spec.md) and [Expanded Cooking v0.2.2](../expanded-cooking/v0.2.2/spec.md). High Tech Weapons needs none
 - [ ] Decide on the open questions in the [spec](v0.1/spec.md#open-questions), after testing
 - [ ] Pass the acceptance checklist
-- [ ] Release v0.1.0
+- [x] Release v0.1.0 (released before the test checklist was finished, after a playtest)
 
 ---
 

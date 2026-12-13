@@ -2,7 +2,7 @@
 
 A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), built by BinaryNest.
 
-> **Status:** Early days. Adapting Farming and Expanded Cooking are released, and High Tech Weapons has a test release. Downloads are on the [releases page](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases). Planned work is tracked in [docs/mods](docs/mods/README.md).
+> **Status:** Early days. Adapting Farming, Expanded Cooking and Typed Storage Boxes are released, and High Tech Weapons has a test release. Downloads are on the [releases page](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases). Planned work is tracked in [docs/mods](docs/mods/README.md).
 
 ## Planned mods
 

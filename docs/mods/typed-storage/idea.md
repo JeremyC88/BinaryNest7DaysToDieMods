@@ -1,6 +1,6 @@
 # Typed Storage Boxes
 
-**Status:** v0.1 implementing, not yet tested in game. See the [roadmap](roadmap.md) for what each version adds.
+**Status:** v0.1.0 released, still being tested. See the [roadmap](roadmap.md) for what each version adds.
 
 ## Summary
 
@@ -65,7 +65,7 @@ A fixed list, chosen to cover most items in the game:
 | **Mods** | Weapon and tool mods |
 | **Junk / Scrap** | Items mostly kept to scrap or sell |
 
-Most items are sorted by their names, which follow clear patterns in vanilla (`food…`, `ammo…`, `gun…`), and by the tags and groups they already have in `items.xml`, with a small list of hand-picked exceptions. Items that fit no type are never flagged. The [v0.1 spec](v0.1/spec.md#the-12-built-in-types) has the rules.
+Most items are sorted by their names, which follow clear patterns in vanilla (`food…`, `ammo…`, `gun…`), and by the tags and groups they already have in `items.xml`, with a small list of hand-picked exceptions. Items that fit no type are never flagged. The [v0.1 spec](v0.1/spec.md#the-18-built-in-types) has the rules.
 
 **Other mods** build on this mod's types rather than this mod listing their items: each type has a fixed id, and a mod gives its own items a type with a `StorageType` property in its own `items.xml`. It needs no dependency on this mod and doesn't rely on load order. See [For other mods](v0.1/spec.md#for-other-mods).
 
