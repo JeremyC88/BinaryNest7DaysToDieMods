@@ -39,7 +39,9 @@ namespace BinaryNest.TypedStorage.Patches
             {
                 lastInput = __result;
                 lastType = type;
-                lastOutput = __result + "\n" + type.LocalizedName;
+                // bnTsPromptType wraps the name in an NGUI colour code, such as [F2CC85]Food[-]. The
+                // prompt label supports them, and the colour can be changed in Localization.csv.
+                lastOutput = __result + "\n" + string.Format(Localization.Get("bnTsPromptType"), type.LocalizedName);
             }
             __result = lastOutput;
         }

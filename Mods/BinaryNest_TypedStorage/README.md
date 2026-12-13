@@ -12,9 +12,9 @@
 
 - **Type picker:** every storage box you place gets a **Type** picker in the header of its window. Pick No type (the default) or one of 12 types: Books, Ammo, Clothing & Armour, Mods, Weapons, Tools, Medical, Ingredients, Food, Junk / Scrap, Construction and Resources.
 - **Highlights:** items in the box that belong to a different type get an amber outline and a warning icon. When you add some, a message says so, such as "Forged Iron doesn't belong in Food". Nothing is blocked.
-- **Title:** a box with no label shows its type as its title. A box with a label keeps the label. Boxes you can't write on show "Gun Safe · Weapons".
+- **Title:** a box with no label shows its type as its title. A box with a label keeps the label. Boxes you can't write on show "Gun Safe · Weapons", with the type in gold.
 - **Deposit:** an amber button next to the picker moves everything of the box's type from your backpack into the box. It skips the toolbelt and locked slots.
-- **In the world:** looking at a typed box shows its type under the usual prompt.
+- **In the world:** looking at a typed box shows its type in gold under the usual prompt.
 - **Only boxes you place.** Loot containers in POIs, and the land claim block, never get a type.
 
 Items that fit no type, such as quest items, are never flagged.

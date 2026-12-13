@@ -51,7 +51,7 @@ Exact requirements for v0.1 of [Typed Storage Boxes](../idea.md): which boxes ge
 | --- | --- |
 | Writable box with a label | The label, unchanged |
 | Writable box with no label, typed | The type, such as **Food** |
-| Box with no writable text, typed | Block name · type, such as **Gun Safe · Weapons** |
+| Box with no writable text, typed | Block name · type, such as **Gun Safe · Weapons**, with the type in gold (`F2CC85`) as in the mockup. The format is the `bnTsTitleWithType` localization key |
 | Any box with no type | Vanilla |
 
 ### Mismatched items
@@ -75,7 +75,7 @@ An item is **mismatched** when the box has a type, the item belongs to at least 
 
 ### In the world
 
-- The interact prompt when looking at a typed box shows the type on a second line, under the vanilla text, such as "[E] Open Kitchen shelf 2" then "Food".
+- The interact prompt when looking at a typed box shows the type on a second line, under the vanilla text, such as "[E] Open Kitchen shelf 2" then "Food". The type is in gold (`F2CC85`), as in the mockup, using an NGUI colour code. The format is the `bnTsPromptType` localization key, so the colour can be changed there.
 - It shows the **type only**. Mismatched items only show once the box is opened.
 - Boxes with no type, and boxes in POIs, show the vanilla prompt.
 

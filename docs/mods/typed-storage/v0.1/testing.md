@@ -64,7 +64,7 @@ For each test, note **pass, fail or unsure**, and what happened. Please include 
 4. Close and reopen the box. **Expected:** the picker shows the type you picked.
 5. Write a label on the box (the sign text), then reopen it. **Expected:** the title is the label, not the type.
 6. Clear the label. **Expected:** the title is the type again.
-7. Place a Gun Safe (`cntGunSafe_Player`), give it the Weapons type and reopen it. **Expected:** the title is "Gun Safe · Weapons" (or the safe's name · Weapons).
+7. Place a Gun Safe (`cntGunSafe_Player`), give it the Weapons type and reopen it. **Expected:** the title is "Gun Safe · Weapons" (or the safe's name · Weapons), with Weapons in gold. If it shows `[F2CC85]` as text instead, the title doesn't support colour codes.
 8. Place a cooler or another narrow box (6 columns). **Expected:** the picker still fits, and the title is shorter but readable. Take a screenshot.
 9. Open a POI loot container. **Expected:** no picker, and the vanilla window.
 10. Note whether the picker or button overlaps anything, and whether the title is cut off too early. Take a screenshot of the header.
@@ -131,7 +131,7 @@ For each test, note **pass, fail or unsure**, and what happened. Please include 
 
 ## F. Interact prompt (phase 6)
 
-1. Look at a typed box. **Expected:** the vanilla prompt, such as "[E] Open Wood Writable Storage Box", with the type on a second line.
+1. Look at a typed box. **Expected:** the vanilla prompt, such as "[E] Open Wood Writable Storage Box", with the type on a second line, in gold. (Playtested before the colour was added: the prompt and type line worked, in white.)
 2. Put mismatched items in it and look at it again. **Expected:** still only the type, nothing about mismatched items.
 3. Look at a box with No type, and a POI container. **Expected:** the vanilla prompt.
 4. Look at a big box made of several blocks, if there is one, from each part. **Expected:** the type shows from every part.
