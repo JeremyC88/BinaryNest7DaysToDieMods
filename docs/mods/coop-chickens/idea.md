@@ -118,6 +118,7 @@ Checked against the V3 game files and code.
 
 ## Open questions
 
+- Six chickens fit, but look cramped in the plan view. That's fine for a first version; revisit later. Ways to ease it: show the chickens a bit smaller (the vanilla chicken prefab scales its model up by 1.4, so at 1.0 it would be about 0.46 m long, closer to a real hen), or put some chickens elsewhere, such as in the coop doorway or on the lean-to roof.
 - Does the wide run look right in game next to the Nesting Box and the lean-to? The previews say it fits, but it needs a check from the player's height.
 - How lively should the chickens be? Pecking and small shuffles, or short walks between spots?
 - How many feed pile sizes, and how much feed counts as "low"?
