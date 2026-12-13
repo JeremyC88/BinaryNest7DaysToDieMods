@@ -48,7 +48,7 @@ Checked against the V3 game files and code.
 
 ## Out of scope
 
-- Display cases for other items, such as trophies, books or food.
+- Display cases for other items, such as books or food. Trophies have their own mod, [Survivor Trophies](../trophies/idea.md).
 - Repairing or modding items on a stand.
 - Changing the vanilla decoration mannequins and gun racks that appear in POIs.
 

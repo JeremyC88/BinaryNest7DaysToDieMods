@@ -21,6 +21,7 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 | Animal Companions | Idea | [idea](animal-companions/idea.md) |
 | Visible Coop Chickens | v0.1 built, not yet tested in game | [idea](coop-chickens/idea.md), [roadmap](coop-chickens/roadmap.md), v0.1 [spec](coop-chickens/v0.1/spec.md) and [testing](coop-chickens/v0.1/testing.md) |
 | Armour and Weapon Stands | Idea | [idea](display-stands/idea.md) |
+| Survivor Trophies | Idea | [idea](trophies/idea.md) |
 | Overhaul Mod | Idea | [idea](overhaul/idea.md) |
 
 **Mod statuses:** Idea → Designing → In progress → Testing → Released

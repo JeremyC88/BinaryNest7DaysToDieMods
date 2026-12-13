@@ -23,6 +23,7 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | Animal Companions | Buy an animal from a trader with Old Cash, starting with a dog that follows you, helps fight zombies you've already woken, and comes back at your bedroll if it falls. Needs C# | [idea](docs/mods/animal-companions/idea.md) |
 | Visible Coop Chickens | Animated chickens outside the vanilla chicken coop, one for each in its slots, inside a wider Chicken Run that still fits the coop's footprint. A feed pile shows the feed left, and hungry chickens squawk. Needs EAC off | [idea](docs/mods/coop-chickens/idea.md), [roadmap](docs/mods/coop-chickens/roadmap.md), [v0.1 spec](docs/mods/coop-chickens/v0.1/spec.md), [v0.1 testing](docs/mods/coop-chickens/v0.1/testing.md), [mod](Mods/BinaryNest_CoopChickens/README.md) |
 | Armour and Weapon Stands | Weapon racks, free-standing or on a wall, and mannequin armour stands that show the real items placed on them, with a quick swap between armour sets. Needs C# | [idea](docs/mods/display-stands/idea.md) |
+| Survivor Trophies | Small collectable trophies with a matching gold base and a design for what each one marks, starting with one for each row in the Challenges window. A glass trophy cabinet and a wall shelf show them off. Needs C# | [idea](docs/mods/trophies/idea.md) |
 | Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [idea](docs/mods/overhaul/idea.md) |
 
 ## Repository layout
