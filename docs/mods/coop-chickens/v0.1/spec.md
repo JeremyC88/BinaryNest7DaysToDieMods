@@ -49,7 +49,7 @@ The x axis is mirrored compared with the Blender previews: the previews' left is
 
 ### Animation
 
-The chickens stand still in the vanilla chicken's idle animation, each starting it at a different point. They don't walk, turn or flap: the first in-game test showed that walking on the spot and the vanilla attack animation (a flapping lunge) looked wrong.
+The chickens stand still in the vanilla chicken's idle animation, which has head movements of its own. Each chicken starts it at a random point (`Animator.Play` on the `Move` state) and plays it at 0.85–1.15 times normal speed, so a coop's chickens, which all appear in the same frame, never move in step. They don't walk, turn or flap: the first in-game test showed that walking on the spot and the vanilla attack animation (a flapping lunge) looked wrong.
 
 - **Facing:** each chicken faces its spot's yaw, give or take up to 10°, picked when it appears.
 - **Pecking:** the chickens at spots 2, 3 and 5 peck 1 to 3 times every 2.5–10 s. The vanilla chicken has no peck animation, so the code tips the spine (`Spine2`) down by up to 35° and the neck (`Neck1`) by up to 45° on top of the idle: 0.15 s down, a 0.08 s hold, and 0.2 s back up.

@@ -12,6 +12,8 @@ namespace BinaryNest.CoopChickens
     {
         static readonly int IsAliveId = Animator.StringToHash("IsAlive");
         static readonly int IsOnGroundId = Animator.StringToHash("IsOnGround");
+        // The vanilla controller's locomotion state, which plays the idle while standing.
+        static readonly int MoveState = Animator.StringToHash("Move");
 
         // The sitting chicken's belly is this far above its feet, at the coop chickens' size.
         public const float SitDrop = 0.108f;
@@ -52,8 +54,11 @@ namespace BinaryNest.CoopChickens
             {
                 animator.SetBool(IsAliveId, true);
                 animator.SetBool(IsOnGroundId, true);
-                // Start the idle at a different point for each chicken, so they don't move in step.
-                animator.Update(Rand.Range(0f, 4.5f));
+                // The idle animation has its own head movements, and a coop's chickens all appear in the
+                // same frame, so start each at its own point in it and play it at its own speed, so they
+                // never fall into step. Play applies on the Animator's first frame; Update didn't.
+                animator.Play(MoveState, -1, Rand.Range(0f, 1f));
+                animator.speed = Rand.Range(0.85f, 1.15f);
             }
             spine = FindDeep(transform, "Spine2");
             neck = FindDeep(transform, "Neck1");

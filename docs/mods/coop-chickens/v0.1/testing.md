@@ -6,7 +6,8 @@ How to test [Visible Coop Chickens](../idea.md) v0.1, and the results so far. Th
 
 - **First run in game:** the wide run showed, but no chickens. The distance check compared the player's game position with the coop's Unity position, which the game shifts by `Origin.position`, so the chickens counted as more than 60 m away. Fixed (squawks had the same bug).
 - **Second run:** the chickens showed, but walking on the spot and flapping (the vanilla attack animation, used as a peck) looked weird. Changed to standing in the idle animation and pecking now and then, with the peck made in code.
-- **Third run:** the pecking worked, but every chicken pecked at the same moment, and pecking on the ramp made little sense. The timings now use the mod's own random numbers, each chicken pecks at its own speed and depth, and the ramp chicken just stands. Not yet rerun.
+- **Third run:** the pecking worked, but every chicken pecked at the same moment, and pecking on the ramp made little sense. The timings now use the mod's own random numbers, each chicken pecks at its own speed and depth, and the ramp chicken just stands.
+- **Fourth run:** the chickens were even more in step. The idle animation has head movements of its own, and starting each chicken at a different point with `Animator.Update` before its first frame did nothing. Each now starts the idle with `Animator.Play` at a random point, at its own speed. Not yet rerun.
 
 Checked outside the game:
 
