@@ -1,0 +1,19 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english
+bnTsNoType,UI,XUI,,,No type
+bnTsTypeBooks,UI,XUI,,,Books
+bnTsTypeAmmo,UI,XUI,,,Ammo
+bnTsTypeClothing,UI,XUI,,,Clothing & Armour
+bnTsTypeMods,UI,XUI,,,Mods
+bnTsTypeWeapons,UI,XUI,,,Weapons
+bnTsTypeTools,UI,XUI,,,Tools
+bnTsTypeMedical,UI,XUI,,,Medical
+bnTsTypeIngredients,UI,XUI,,,Ingredients
+bnTsTypeFood,UI,XUI,,,Food
+bnTsTypeJunk,UI,XUI,,,Junk / Scrap
+bnTsTypeConstruction,UI,XUI,,,Construction
+bnTsTypeResources,UI,XUI,,,Resources
+bnTsTypeTooltip,UI,XUI,,,"Storage type. Items of other types are highlighted."
+bnTsDepositTooltip,UI,XUI,,,"Deposit {0} items"
+bnTsWarnOne,UI,XUI,,,"{0} doesn't belong in {1}"
+bnTsWarnMany,UI,XUI,,,"{0} items don't belong in {1}"
+bnTsTitleWithType,UI,XUI,,,"{0} · {1}"

@@ -1,6 +1,6 @@
 # Typed Storage Boxes
 
-**Status:** Designing. See the [roadmap](roadmap.md) for what each version adds.
+**Status:** v0.1 implementing, not yet tested in game. See the [roadmap](roadmap.md) for what each version adds.
 
 ## Summary
 

@@ -1,0 +1,12 @@
+<configs>
+	<!--
+		Item slots get an amber outline and a warning icon when the item doesn't belong in the open box's
+		type. bn_mismatch comes from the DLL, and is only ever true for slots in the container window.
+	-->
+	<append xpath="/templates/item_stack/rect">
+		<sprite depth="9" name="bnMismatchOutline" sprite="menu_empty3px" color="255,180,40,255" type="sliced" fillcenter="false" foregroundlayer="true"
+			width="${-2+cell_size}" height="${-2+cell_size}" visible="{bn_mismatch}" />
+		<sprite depth="9" name="bnMismatchIcon" sprite="ui_game_symbol_info_notice" color="255,180,40,255" foregroundlayer="true"
+			width="20" height="20" pos="${-23+cell_size},-3" visible="{bn_mismatch}" />
+	</append>
+</configs>

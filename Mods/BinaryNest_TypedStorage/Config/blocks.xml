@@ -1,0 +1,12 @@
+<configs>
+	<!--
+		Adds the storage type feature (TEFeatureBNStorageType, in the DLL) to every block with the vanilla
+		storage feature, including other mods' storage blocks that use it. Leaves out the land claim block.
+
+		Only boxes a player placed show the Type picker, so POI loot containers stay vanilla even though
+		they get the feature too. The feature is saved under a hash of its class name, so never rename it.
+	-->
+	<append xpath="/blocks/block/property[@class='CompositeFeatures'][property[@class='TEFeatureStorage']][not(property[@class='TEFeatureLandClaim'])][not(property[@class='TEFeatureBNStorageType'])]">
+		<property class="TEFeatureBNStorageType" />
+	</append>
+</configs>

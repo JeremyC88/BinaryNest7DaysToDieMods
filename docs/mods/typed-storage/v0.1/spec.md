@@ -4,7 +4,7 @@ Exact requirements for v0.1 of [Typed Storage Boxes](../idea.md): which boxes ge
 
 **Goal:** any storage box a player has placed can be given a type. Items that don't match the type are highlighted, with a short warning when one goes in. A Deposit button moves every matching item from the backpack, and the type shows in the window title and when looking at the box.
 
-**Status:** spec written, for review. Nothing is built yet. The [technical findings](#technical-findings) come from decompiling the game, not from testing in game. The [type rules](#the-12-built-in-types) are starting values, to tune with the [item audit](#console-command).
+**Status:** built, not yet tested in game. The mod is in [`Mods/BinaryNest_TypedStorage`](../../../../Mods/BinaryNest_TypedStorage/README.md), and the [testing doc](testing.md) has the tests. See [Implementation notes](#implementation-notes) for the details settled while building it. The [technical findings](#technical-findings) come from decompiling the game, not from testing in game. The [type rules](#the-12-built-in-types) are starting values, to tune with the [item audit](#console-command).
 
 ## Scope
 
@@ -113,13 +113,13 @@ The **id** is what boxes save and what other mods use, so it never changes. Chec
 | 3 | **Clothing & Armour** | `clothing` | Names starting `armor`, `apparel`, `clothing`, `modArmor`, `modCloth` |
 | 4 | **Mods** | `mods` | Names starting `mod` (gun, melee, vehicle and robotic mods; armour mods are caught by the rule above) |
 | 5 | **Weapons** | `weapons` | Names starting `gun`, `meleeWpn`, `meleeHand` |
-| 6 | **Tools** | `tools` | Names starting `meleeTool`, `tool`. Plus `resourceRepairKit`, `resourceLockPick` |
+| 6 | **Tools** | `tools` | Names starting `meleeTool`, `tool`. Plus `resourceRepairKit`, `resourceLockPick`, `resourceLockPickBundle`, `bucketEmpty` |
 | 7 | **Medical** | `medical` | Names starting `medical`, `drug`. Tag `medical` |
 | 8 | **Ingredients** | `ingredients` | Names starting `foodRaw`, `foodCrop`, `resourceCrop`. Plus `foodEgg`, `foodCornMeal`, `foodHoney`, `resourceAnimalFat`, and the three waters (`drinkJarRiverWater`, `drinkJarBoiledWater`, `drinkJarPureMineralWater`). Seeds (blocks starting `planted`) |
 | 9 | **Food** | `food` | Names starting `food`, `drink` |
-| 10 | **Junk / Scrap** | `junk` | `resourceDoorKnob`, `resourceCandleStick`, `resourceRadiator`, `resourceFishingWeight`, `resourceTrophy1`, `resourceTrophy2`, `candle`, and other items kept only to scrap or sell |
-| 11 | **Construction** | `construction` | All blocks. Plus `resourceWood`, `resourceCobblestones`, `resourceConcreteMix`, `resourceCement`, `resourceNail` |
-| 12 | **Resources** | `resources` | Names starting `resource`, `unit_` |
+| 10 | **Junk / Scrap** | `junk` | `resourceDoorKnob`, `resourceCandleStick`, `resourceRadiator`, `resourceFishingWeight`, `resourceTrophy1`, `resourceTrophy2`, `candle`, and the items kept only to sell: `resourceSilverNugget`, `resourceGoldNugget`, `resourceRawDiamond` |
+| 11 | **Construction** | `construction` | All blocks. Plus `resourceWood`, `resourceWoodBundle`, `resourceCobblestones`, `resourceConcreteMix`, `resourceCement`, `resourceNail` |
+| 12 | **Resources** | `resources` | Names starting `resource`, `unit_`. Plus `smallEngine`, `carBattery`, `solarCell` |
 
 Mods from this repo mostly follow the same naming, so their items sort themselves: Adapting Farming's crops start `foodCrop` (Ingredients), Expanded Cooking's meals start `food` (Food), and the High Tech weapons start `gun` and `meleeWpn` (Weapons). Items that would land in the wrong type, such as High Tech Weapons' materials falling into Resources, should get the property.
 
@@ -240,7 +240,7 @@ All Postfixes. None skip the original method.
 | File | Change |
 | --- | --- |
 | `XUi_InGame/windows.xml` | In `windowLooting`'s header: add the picker rect (controller `BinaryNest.TypedStorage.BNStorageTypePicker, BinaryNest.TypedStorage`) with the combobox and Deposit button, and make room for it by moving the title label's right anchor |
-| `XUi_InGame/templates.xml` | In the `item_stack` template: add the amber outline sprite and warning icon, both `visible="{# defined('bn_mismatch') and bn_mismatch }"` so other grids are unaffected |
+| `XUi_InGame/templates.xml` | In the `item_stack` template: add the amber outline sprite and warning icon, both `visible="{bn_mismatch}"`. The patch answers `bn_mismatch` for every slot, and it's only true in the container window, so other grids are unaffected |
 
 Exact positions, the amber colour and the warning icon sprite are chosen in game in Phase 2. Vanilla has no warning symbol in its XML, so the icon may be an existing UI sprite or a small new one.
 
@@ -250,6 +250,8 @@ Exact positions, the amber colour and the warning icon sprite are chosen in game
 
 - `ts dump`: writes every item and block with its types to `typedstorage_items.csv` in the save folder, with a count per type and a list of unsorted items. Each row says where its types came from (the property, the rule that matched, or unsorted). Invalid ids in properties are listed at the end. Used to check and tune the type rules, and to find other mods' items that need the property.
 - `ts info`: prints the type, owner and typeable state of the box you're looking at.
+- `ts set <id>`: sets the type of the box you're looking at (`none` for No type). Used in Phase 1, before the picker.
+- `ts item <name>`: prints one item's types and where they came from.
 - `ts reload`: reloads `typedstorage.xml` without restarting.
 
 ### Performance
@@ -280,6 +282,18 @@ Exact positions, the amber colour and the warning icon sprite are chosen in game
 5. **Phase 5: Deposit.** The button and `DepositSimilar`.
 6. **Phase 6: interact prompt.**
 7. **Phase 7: multiplayer and saves.** A dedicated server with a client connected, adding the mod to an existing save, removing it, and other UI mods.
+
+## Implementation notes
+
+Details settled while building v0.1, on 2026-12-13. All of these are starting values to check in game.
+
+- **Feature class:** `TEFeatureBNStorageType` is in the global namespace, like the vanilla features, so `blocks.xml` names it without a namespace. The XPath matches 449 vanilla blocks.
+- **Header layout:** the title label's right anchor moves from -170 to -214. The picker rect takes the last 210 px: the combobox is 164 px wide, and the Deposit button sits after it. Both are hidden by bindings when they don't apply.
+- **Colours and icons:** amber is `255,180,40`. The highlight is a `menu_empty3px` outline and the `ui_game_symbol_info_notice` icon in the slot's top right. Deposit uses `ui_game_symbol_store_similar_down`, the backpack's own "store similar" icon.
+- **Warning count:** the mismatch count is kept per item, by total count in the box. Changes are batched and checked once a frame, so Move All gives one message. "3 items" means three different items. Adding to a stack of mismatched items that's already in the box shows the message again.
+- **Deposit:** stops at the first item that doesn't fit, like the spec says. It works on the backpack window's grid, so it uses the same slots and locks the player sees.
+- **Rebuilding the item types:** the per-item types are worked out again at each game start, and when the game's item list changes, such as joining a server.
+- **Type rules:** a few vanilla items were added to the rules after checking the names in `items.xml`. See [the rules](#the-rules).
 
 ## Technical findings
 

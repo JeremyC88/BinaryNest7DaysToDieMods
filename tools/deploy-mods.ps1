@@ -27,6 +27,7 @@ $mods = @(
     'BinaryNest_Farming_Cooking'
     'BinaryNest_Weapons'
     'BinaryNest_ThrowingSpears'
+    'BinaryNest_TypedStorage'
 )
 
 $repo = Split-Path $PSScriptRoot -Parent

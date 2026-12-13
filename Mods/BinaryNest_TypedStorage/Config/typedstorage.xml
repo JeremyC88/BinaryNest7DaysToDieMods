@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+	The storage types and which items belong to each. Loaded by the DLL, not the game.
+
+	<type>     id is saved on every box and used by other mods, so it must never change.
+	           name_key is its localization key. Types are checked in file order: the first match wins.
+	<match>    item (exact name), prefix, suffix, tag (item tag), group (the item's Group),
+	           blocks="true" (every block) or block_prefix. Every attribute on one match must hold.
+	           also="id,id" puts the matched items in more types too.
+	<exclude>  the same attributes, to skip items a match in this type would catch.
+
+	An item's own StorageType property (in items.xml or blocks.xml) wins over everything here.
+	Other mods can patch this file from a Config/typedstorage.xml in their own folder.
+	Use "ts dump" in the console to see where every item ends up.
+-->
+<typedstorage>
+	<type id="books" name_key="bnTsTypeBooks">
+		<match prefix="book" />
+		<match prefix="note" />
+		<match suffix="Schematic" />
+		<match suffix="SkillMagazine" />
+		<match tag="books" />
+	</type>
+
+	<type id="ammo" name_key="bnTsTypeAmmo">
+		<match prefix="ammo" />
+		<!-- Grenades, pipe bombs, dynamite and molotovs -->
+		<match prefix="thrown" />
+	</type>
+
+	<!-- Before Mods, so armour and clothing mods land here rather than with gun mods -->
+	<type id="clothing" name_key="bnTsTypeClothing">
+		<match prefix="armor" />
+		<match prefix="apparel" />
+		<match prefix="clothing" />
+		<match prefix="modArmor" />
+		<match prefix="modCloth" />
+	</type>
+
+	<type id="mods" name_key="bnTsTypeMods">
+		<match prefix="mod" />
+	</type>
+
+	<type id="weapons" name_key="bnTsTypeWeapons">
+		<match prefix="gun" />
+		<match prefix="meleeWpn" />
+		<match prefix="meleeHand" />
+	</type>
+
+	<type id="tools" name_key="bnTsTypeTools">
+		<match prefix="meleeTool" />
+		<match prefix="tool" />
+		<match item="resourceRepairKit" />
+		<match item="resourceLockPick" />
+		<match item="resourceLockPickBundle" />
+		<match item="bucketEmpty" />
+	</type>
+
+	<type id="medical" name_key="bnTsTypeMedical">
+		<match prefix="medical" />
+		<match prefix="drug" />
+		<match tag="medical" />
+	</type>
+
+	<type id="ingredients" name_key="bnTsTypeIngredients">
+		<match prefix="foodRaw" />
+		<match prefix="foodCrop" />
+		<match prefix="resourceCrop" />
+		<match item="foodEgg" />
+		<match item="foodCornMeal" />
+		<match item="foodHoney" />
+		<match item="resourceAnimalFat" />
+		<!-- Water is cooked with and drunk, so it's never flagged in either -->
+		<match item="drinkJarRiverWater" also="food" />
+		<match item="drinkJarBoiledWater" also="food" />
+		<match item="drinkJarPureMineralWater" also="food" />
+		<!-- Seeds -->
+		<match block_prefix="planted" />
+	</type>
+
+	<type id="food" name_key="bnTsTypeFood">
+		<match prefix="food" />
+		<match prefix="drink" />
+	</type>
+
+	<!-- Hand-picked: the junk tag also covers crafting parts such as springs and duct tape -->
+	<type id="junk" name_key="bnTsTypeJunk">
+		<match item="resourceDoorKnob" />
+		<match item="resourceCandleStick" />
+		<match item="resourceRadiator" />
+		<match item="resourceFishingWeight" />
+		<match item="resourceTrophy1" />
+		<match item="resourceTrophy2" />
+		<match item="resourceSilverNugget" />
+		<match item="resourceGoldNugget" />
+		<match item="resourceRawDiamond" />
+		<match item="candle" />
+	</type>
+
+	<type id="construction" name_key="bnTsTypeConstruction">
+		<match blocks="true" />
+		<match item="resourceWood" />
+		<match item="resourceWoodBundle" />
+		<match item="resourceCobblestones" />
+		<match item="resourceConcreteMix" />
+		<match item="resourceCement" />
+		<match item="resourceNail" />
+	</type>
+
+	<type id="resources" name_key="bnTsTypeResources">
+		<match prefix="resource" />
+		<match prefix="unit_" />
+		<match item="smallEngine" />
+		<match item="carBattery" />
+		<match item="solarCell" />
+	</type>
+</typedstorage>

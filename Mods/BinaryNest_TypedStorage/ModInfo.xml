@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="BinaryNest_TypedStorage" />
+	<DisplayName value="Typed Storage Boxes" />
+	<Description value="FOR TESTING: give the storage boxes you place a type, such as Food or Ammo. Items that don't belong are highlighted, and a Deposit button moves matching items in from your backpack. Needs EAC turned off." />
+	<Author value="BinaryNest" />
+	<Version value="0.1.0" />
+	<Website value="" />
+	<SkipWithAntiCheat value="true" />
+</xml>

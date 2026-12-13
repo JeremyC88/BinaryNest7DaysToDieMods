@@ -15,14 +15,14 @@ What each version of [Typed Storage Boxes](idea.md) adds, at a high level. Each 
 
 | Version | Theme | Status |
 | --- | --- | --- |
-| [v0.1](#v01-built-in-types-and-the-typed-container-window) | Built-in types and the typed container window | Writing spec |
+| [v0.1](#v01-built-in-types-and-the-typed-container-window) | Built-in types and the typed container window | Implementing |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
 
 ## v0.1: Built-in types and the typed container window
 
-**Status:** Writing spec (written, for review). **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** not started. **Mockups:** [Typed Storage Boxes mockups](https://claude.ai/artifact/JT3M2R2XxMVRzRirK6VEL7)
+**Status:** Implementing. **Spec:** [v0.1 spec](v0.1/spec.md). **Tests:** [v0.1 testing](v0.1/testing.md). **Mod:** [BinaryNest_TypedStorage](../../../Mods/BinaryNest_TypedStorage/README.md). **Mockups:** [Typed Storage Boxes mockups](https://claude.ai/artifact/JT3M2R2XxMVRzRirK6VEL7)
 
 **What it adds:** a type on every storage box the player places, with warnings for items in the wrong box. It's the whole mod apart from custom types.
 
@@ -36,16 +36,21 @@ What each version of [Typed Storage Boxes](idea.md) adds, at a high level. Each 
 - **Multiplayer:** the type is saved on the box and synced, so everyone sees the same type and highlights
 - **A DLL** with a new storage-box feature that holds the type, two UI controllers, four Harmony patches and a `typedstorage` console command
 
-**Rough plan** (becomes the task checklist once the spec is ready):
+**Tasks:** everything is built, following the spec's build plan. Each phase is checked off once it passes its section of the [testing doc](v0.1/testing.md).
 
-1. ~~Research how the container window, storage tile entities and interact prompts work, and how vanilla saves extra data on a box.~~ Done: see the spec's [technical findings](v0.1/spec.md#technical-findings).
-2. Save a type on a box, and check it saves, syncs and stays off POI containers.
-3. Add the Type picker and the window title.
-4. Add the types file and the item sorting, and tune the rules with the item audit.
-5. Highlight mismatched items and show the warning when one is added.
-6. Add the Deposit button.
-7. Show the type in the interact prompt.
-8. Test multiplayer, adding and removing the mod from a save, and compatibility with other storage and UI mods.
+- [x] Research how the container window, storage tile entities and interact prompts work, and how vanilla saves extra data on a box. See the spec's [technical findings](v0.1/spec.md#technical-findings)
+- [x] Build the whole mod: the feature, types file, picker, highlights, Deposit, interact prompt, console command and XML
+- [ ] Phase 1: save a type on a box, and check it saves, survives upgrades and stays off POI containers (tests A)
+- [ ] Phase 2: the Type picker and the window title. Adjust positions and sizes in game (tests B)
+- [ ] Phase 3: tune the item sorting with `ts dump`, and test the `StorageType` property and other mods' patches (tests C)
+- [ ] Phase 4: mismatch highlights and the warning. Choose the final colour and icon (tests D)
+- [ ] Phase 5: the Deposit button (tests E)
+- [ ] Phase 6: the type in the interact prompt (tests F)
+- [ ] Phase 7: multiplayer, adding and removing the mod from a save, and other UI mods (tests G)
+- [ ] Add the `StorageType` property to this repo's mods where their items land in the wrong type
+- [ ] Decide on the open questions in the [spec](v0.1/spec.md#open-questions), after testing
+- [ ] Pass the acceptance checklist
+- [ ] Release v0.1.0
 
 ---
 
