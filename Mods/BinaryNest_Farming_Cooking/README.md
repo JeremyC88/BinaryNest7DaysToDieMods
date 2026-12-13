@@ -9,7 +9,6 @@ Add-on to [Adapting Farming](../BinaryNest_Farming/README.md) that turns its cro
 ## What's new in v0.2.2
 
 - Flour, dough, pastry, pasta, tomato sauce, vinegar, mayonnaise, coconut oil, milk and cheese are **Ingredients** in [Typed Storage Boxes](../BinaryNest_TypedStorage/README.md), instead of Food. Typed Storage Boxes isn't needed: without it, nothing changes.
-- `Config/items.xml` has hand edits that `tools/gen-cooking-items.ps1` doesn't know about, so don't regenerate it until the script is updated. See the [v0.2.2 spec](../../docs/mods/expanded-cooking/v0.2.2/spec.md#note-the-generator-is-out-of-date).
 
 ## What's in it
 

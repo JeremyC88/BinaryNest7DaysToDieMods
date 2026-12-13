@@ -40,11 +40,11 @@ Every other item already sorts correctly by name: meals, juices and smoothies go
 | --- | --- |
 | `ModInfo.xml` | Version `0.2.2` |
 | `Config/items.xml` | The property on the ten items |
-| `tools/gen-cooking-items.ps1` | Writes the property: on every ingredient, and on foods with a `StorageType` in the table (Milk and Cheese) |
+| `tools/gen-cooking-items.ps1` | Writes the property (on every ingredient, and on foods with a `StorageType` in the table: Milk and Cheese), and catches up with earlier hand edits. See [The item generator](#the-item-generator) |
 | `README.md` in the mod folder | Version and what's new |
 
 No new models, icons or C#.
 
-## Note: the generator is out of date
+## The item generator
 
-`Config/items.xml` was hand-edited after it was last generated: Trail Mix's health and water effects, and the Fruit Press's and Fermenting Crock's `EconomicValue` (trader prices), differ from what `gen-cooking-items.ps1` writes. So for this version the ten lines were added to `items.xml` by hand, and the generator was changed to match. **Don't run the generator** until it has been brought up to date with those edits, or it will undo them.
+`Config/items.xml` had been hand-edited after it was last generated: Trail Mix's health and thirst effects, and the Fruit Press's and Fermenting Crock's `EconomicValue` (trader prices) with their comments. The generator now writes those too: Trail Mix has `Health=5` and a new optional `Thirst=5` (water taken away straight away, shown on the item as -5 water), and tools can have a `Note`, written as a comment above the price. Running it gives exactly the committed `items.xml`.

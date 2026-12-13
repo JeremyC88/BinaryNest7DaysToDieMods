@@ -14,6 +14,7 @@ $out = Join-Path $PSScriptRoot '..\Mods\BinaryNest_Farming_Cooking\Config\items.
 #   Food   $foodAmountAdd     Health  foodHealthAmount
 #   Water  $waterAmountAdd    Stam    .foodStaminaBonusAdd
 #   Unlock "craftingExpandedCooking" for skill unlocks, a book name, or "" for always known
+#   Thirst optional: water taken away straight away (a salty snack), shown on the item as negative water
 #   StorageType  optional: the Typed Storage Boxes type, for edible items that belong with ingredients.
 #                Without it, Typed Storage sorts every food... item into Food
 # ---------------------------------------------------------------------------
@@ -26,7 +27,7 @@ $foods = @(
   # Baked Beans: a tin, looted or bought only. Slightly better than vanilla Can of Peas (10 food, 5 health, 5 water).
   @{ Name='foodCanBakedBeans';    Base='foodCanPeas';            Food=12; Health=5;  Water=5;  Stam=0; Unlock='' }
   # --- snacks ---
-  @{ Name='foodTrailMix';         Base='foodCornOnTheCob';       Food=12; Health=0;  Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
+  @{ Name='foodTrailMix';         Base='foodCornOnTheCob';       Food=12; Health=5;  Water=0;  Stam=5; Unlock='craftingExpandedCooking'; Thirst=5 }
   @{ Name='foodBeansOnToast';     Base='foodTunaFishGravyToast'; Food=20; Health=5;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
   # --- burgers and sandwiches ---
   @{ Name='foodMeatBurger';       Base='foodChiliDog';           Food=40; Health=15; Water=0;  Stam=5; Unlock='craftingExpandedCooking' }
@@ -84,8 +85,8 @@ $resources = @(
 $tools = @(
   @{ Name='toolMortarAndPestle'; Value=60 }
   @{ Name='toolPastaMaker'; Value=300 }
-  @{ Name='toolFruitPress'; Value=300 }
-  @{ Name='toolFermentingCrock'; Value=80 }
+  @{ Name='toolFruitPress'; Value='333.34'; Note='Traders sell it for 1000 (x3 markup). The sell price keeps the Cooking Pot''s 0.5 sell scale.' }
+  @{ Name='toolFermentingCrock'; Value=1000; Note='Traders sell it for 3000 (x3 markup). The sell price keeps the Cooking Pot''s 0.5 sell scale.' }
   @{ Name='toolBakingTray'; Value=80 }
   @{ Name='toolPizzaStone'; Value=120 }
 )
@@ -114,8 +115,10 @@ foreach ($f in $foods) {
     if ($f.Food)   { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`"`$foodAmountAdd`" operation=`"add`" value=`"$($f.Food)`"/>`n") }
     if ($f.Water)  { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`"`$waterAmountAdd`" operation=`"add`" value=`"$($f.Water)`"/>`n") }
     if ($f.Health) { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`"foodHealthAmount`" operation=`"add`" value=`"$($f.Health)`"/>`n") }
+    if ($f.Thirst) { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyStats`" stat=`"water`" operation=`"add`" value=`"-$($f.Thirst)`"/>`n") }
     if ($f.Stam)   { [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"ModifyCVar`" cvar=`".foodStaminaBonusAdd`" operation=`"add`" value=`"$($f.Stam)`"/>`n") }
     [void]$sb.Append("`t`t`t`t<triggered_effect trigger=`"onSelfPrimaryActionEnd`" action=`"AddBuff`" buff=`"buffProcessConsumables`"/>`n")
+    if ($f.Thirst) { [void]$sb.Append("`t`t`t`t<display_value name=`"`$waterAmountAdd`" value=`"-$($f.Thirst)`"/>`n") }
     [void]$sb.Append("`t`t`t</effect_group>`n")
   [void]$sb.Append("`t`t</item>`n`n")
 }
@@ -143,6 +146,7 @@ foreach ($t in $tools) {
   [void]$sb.Append("`t`t`t<property name=`"Tags`" value=`"$($t.Name)`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"DisplayType`" value=`"`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"ShowQuality`" value=`"false`"/>`n")
+  if ($t.Note) { [void]$sb.Append("`t`t`t<!-- $($t.Note) -->`n") }
   [void]$sb.Append("`t`t`t<property name=`"EconomicValue`" value=`"$($t.Value)`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"craftingWorkstations`"/>`n")
   [void]$sb.Append("`t`t</item>`n`n")

@@ -81,7 +81,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 
 - [x] Add the `StorageType` property to the ten items, and to the item generator
 - [x] Update the mod version and README
-- [ ] Bring `tools/gen-cooking-items.ps1` up to date with the hand edits in `items.xml` (see the [spec](v0.2.2/spec.md#note-the-generator-is-out-of-date))
+- [x] Bring `tools/gen-cooking-items.ps1` up to date with the hand edits in `items.xml` (see the [spec](v0.2.2/spec.md#the-item-generator)). It now writes exactly the committed file
 - [ ] Pass the acceptance checklist, with Typed Storage Boxes
 - [ ] Release v0.2.2, with or after Typed Storage Boxes v0.1
 
