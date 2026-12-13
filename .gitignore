@@ -10,6 +10,9 @@ Desktop.ini
 # Python bytecode cache
 __pycache__/
 
+# Vanilla game models extracted for previews (game content, not ours to share)
+art/drafts/coop-chickens/vanilla/
+
 # Release zips
 dist/
 

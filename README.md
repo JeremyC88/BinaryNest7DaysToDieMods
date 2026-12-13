@@ -21,7 +21,7 @@ A collection of mods (modlets) for [7 Days to Die](https://7daystodie.com/), bui
 | Better Traps | Scrap-built traps that hold, slow, cut, push or lure zombies: hunter's traps, hidden floor and wall saws, spring rams and tripwire guns | [idea](docs/mods/better-traps/idea.md) |
 | Minimap | A small HUD minimap with the large map's detail and a keybind to turn it off. No zombies shown. Needs C# | [idea](docs/mods/minimap/idea.md) |
 | Animal Companions | Buy an animal from a trader with Old Cash, starting with a dog that follows you, helps fight zombies you've already woken, and comes back at your bedroll if it falls. Needs C# | [idea](docs/mods/animal-companions/idea.md) |
-| Visible Coop Chickens | Shows a chicken outside the vanilla chicken coop for each one in its slots, inside the Chicken Run when it's installed. The run needs reworking to fit them. Needs C# | [idea](docs/mods/coop-chickens/idea.md) |
+| Visible Coop Chickens | Animated chickens outside the vanilla chicken coop, one for each in its slots, inside a wider Chicken Run that still fits the coop's footprint. A feed pile shows the feed left, and hungry chickens squawk. Needs C# | [idea](docs/mods/coop-chickens/idea.md) |
 | Armour and Weapon Stands | Weapon racks, free-standing or on a wall, and mannequin armour stands that show the real items placed on them, with a quick swap between armour sets. Needs C# | [idea](docs/mods/display-stands/idea.md) |
 | Overhaul Mod (working title: Nest Pack) | Combines all the mods to test compatibility; may become a release later | [idea](docs/mods/overhaul/idea.md) |
 

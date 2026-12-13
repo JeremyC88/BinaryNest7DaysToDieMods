@@ -19,7 +19,7 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 | Better Traps | Idea | [idea](better-traps/idea.md) |
 | Minimap (Ekalb's idea) | Idea | [idea](minimap/idea.md) |
 | Animal Companions | Idea | [idea](animal-companions/idea.md) |
-| Visible Coop Chickens | Idea | [idea](coop-chickens/idea.md) |
+| Visible Coop Chickens | Designing | [idea](coop-chickens/idea.md) |
 | Armour and Weapon Stands | Idea | [idea](display-stands/idea.md) |
 | Overhaul Mod | Idea | [idea](overhaul/idea.md) |
 
