@@ -5,7 +5,8 @@ How to test [Visible Coop Chickens](../idea.md) v0.1, and the results so far. Th
 **Results so far (13 December 2026):**
 
 - **First run in game:** the wide run showed, but no chickens. The distance check compared the player's game position with the coop's Unity position, which the game shifts by `Origin.position`, so the chickens counted as more than 60 m away. Fixed (squawks had the same bug).
-- **Second run:** the chickens showed, but walking on the spot and flapping (the vanilla attack animation, used as a peck) looked weird. Changed to standing in the idle animation and pecking now and then, with the peck made in code. Not yet rerun.
+- **Second run:** the chickens showed, but walking on the spot and flapping (the vanilla attack animation, used as a peck) looked weird. Changed to standing in the idle animation and pecking now and then, with the peck made in code.
+- **Third run:** the pecking worked, but every chicken pecked at the same moment, and pecking on the ramp made little sense. The timings now use the mod's own random numbers, each chicken pecks at its own speed and depth, and the ramp chicken just stands. Not yet rerun.
 
 Checked outside the game:
 
@@ -46,7 +47,8 @@ Things most likely to need fixing in game, because they can only be checked ther
 
 ## B. Animation (phase 2)
 
-- [ ] Ground chickens stand still and peck now and then, at different times from each other. They don't walk or flap.
+- [ ] The chickens at the feed pile, front right and front left stand still and peck now and then, each at different times and speeds. They don't walk or flap.
+- [ ] The chicken on the ramp just stands, and never pecks.
 - [ ] A peck looks like a peck: the body and head dip down and come back up, and the feet stay put.
 - [ ] Roof chickens sit, with no legs showing, and turn now and then.
 - [ ] No "AnimationEvent has no receiver" messages in the log.

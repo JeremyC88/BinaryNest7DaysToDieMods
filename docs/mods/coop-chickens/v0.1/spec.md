@@ -36,13 +36,13 @@ Every block whose `CollectorType` is `ChickenCoop`: the vanilla `cntChickenCoop`
 
 Positions are in the coop prefab's own space, in metres: x increases to the left as you face the front of the coop, y is up (the ground is −0.5), and z increases towards the front. Yaw is in degrees, clockwise seen from above, with 0 facing the front.
 
-| Spot | Where | x | y | z | Yaw | Pose |
+| Spot | Where | x | y | z | Yaw | Doing |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | On the ramp | 0.19 | −0.411 | 0.92 | −10 | Ground |
-| 2 | Front of the feeder, at the feed pile | −0.52 | −0.5 | 1.24 | 132 | Ground |
-| 3 | Front right | −1.12 | −0.5 | 0.92 | 95 | Ground |
+| 1 | On the ramp | 0.19 | −0.411 | 0.92 | −10 | Standing |
+| 2 | Front of the feeder, at the feed pile | −0.52 | −0.5 | 1.24 | 132 | Pecking |
+| 3 | Front right | −1.12 | −0.5 | 0.92 | 95 | Pecking |
 | 4 | Ridge of the playhouse roof | −0.30 | 0.961 | −0.05 | −90 | Sitting |
-| 5 | Front left | 1.04 | −0.5 | 0.95 | 70 | Ground |
+| 5 | Front left | 1.04 | −0.5 | 0.95 | 70 | Pecking |
 | 6 | Nesting Box roof | −1.02 | 0.473 | 0.06 | −20 | Sitting |
 
 The x axis is mirrored compared with the Blender previews: the previews' left is the prefab's +x. Spot 6 is on the Nesting Box, which is always installed when there are more than 3 chickens.
@@ -52,7 +52,9 @@ The x axis is mirrored compared with the Blender previews: the previews' left is
 The chickens stand still in the vanilla chicken's idle animation, each starting it at a different point. They don't walk, turn or flap: the first in-game test showed that walking on the spot and the vanilla attack animation (a flapping lunge) looked wrong.
 
 - **Facing:** each chicken faces its spot's yaw, give or take up to 10°, picked when it appears.
-- **Pecking:** every 3–9 s, a ground chicken pecks 1 to 3 times. The vanilla chicken has no peck animation, so the code tips the spine (`Spine2`) down by up to 35° and the neck (`Neck1`) by up to 45° on top of the idle: 0.15 s down, a 0.08 s hold, and 0.2 s back up.
+- **Pecking:** the chickens at spots 2, 3 and 5 peck 1 to 3 times every 2.5–10 s. The vanilla chicken has no peck animation, so the code tips the spine (`Spine2`) down by up to 35° and the neck (`Neck1`) by up to 45° on top of the idle: 0.15 s down, a 0.08 s hold, and 0.2 s back up.
+- **Variety:** each chicken pecks at its own speed, from 0.8 to 1.25 times as fast as the timings above, and each peck goes 70–110% as deep. The timings use the mod's own random numbers: with Unity's shared ones, which the game reseeds, every chicken pecked at the same moment.
+- **Standing:** the chicken on the ramp (spot 1) never pecks, as there's nothing to peck at there.
 - **Hungry chickens** don't peck, as there's nothing to eat. They just stand, and squawk (see below).
 - **Sitting:** the idle animation with the leg bones shrunk into the body every frame, and the chicken lowered by 0.108 m so its belly rests on the roof. Sitting chickens don't peck.
 - Animation events are off, so no animation plays a sound.
@@ -110,6 +112,7 @@ Nothing is saved. Adding the mod shows chickens at existing coops straight away,
 | `CoopChicken` | One per chicken. Picks and plays actions, and handles the sitting pose |
 | `RunBuilder` | Builds the wide run and the feed pile meshes |
 | `MeshKit` | Adds boxes and quads with UVs to a mesh |
+| `Rand` | The mod's own random numbers, so the chickens don't share the game's reseeded ones |
 
 ### Harmony patches
 

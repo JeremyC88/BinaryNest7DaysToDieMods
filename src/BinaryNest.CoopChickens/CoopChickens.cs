@@ -3,17 +3,28 @@ using UnityEngine;
 
 namespace BinaryNest.CoopChickens
 {
+    /// <summary>What a chicken at a spot does.</summary>
+    public enum CoopPose
+    {
+        /// <summary>Stands and pecks at the ground now and then.</summary>
+        Peck,
+        /// <summary>Just stands.</summary>
+        Stand,
+        /// <summary>Sits, with its legs tucked in.</summary>
+        Sit,
+    }
+
     /// <summary>Where a chicken goes, in the coop prefab's space (see the v0.1 spec's spots table).</summary>
     public struct CoopSpot
     {
         public Vector3 Position;
         public float Yaw;
-        public bool Sitting;
-        public CoopSpot(float x, float y, float z, float yaw, bool sitting)
+        public CoopPose Pose;
+        public CoopSpot(float x, float y, float z, float yaw, CoopPose pose)
         {
             Position = new Vector3(x, y, z);
             Yaw = yaw;
-            Sitting = sitting;
+            Pose = pose;
         }
     }
 
@@ -26,12 +37,12 @@ namespace BinaryNest.CoopChickens
     {
         static readonly CoopSpot[] Spots =
         {
-            new CoopSpot(0.19f, -0.411f, 0.92f, -10f, false), // 1: on the ramp
-            new CoopSpot(-0.52f, -0.5f, 1.24f, 132f, false),  // 2: at the feed pile
-            new CoopSpot(-1.12f, -0.5f, 0.92f, 95f, false),   // 3: front right
-            new CoopSpot(-0.30f, 0.961f, -0.05f, -90f, true), // 4: playhouse roof ridge
-            new CoopSpot(1.04f, -0.5f, 0.95f, 70f, false),    // 5: front left
-            new CoopSpot(-1.02f, 0.473f, 0.06f, -20f, true),  // 6: Nesting Box roof
+            new CoopSpot(0.19f, -0.411f, 0.92f, -10f, CoopPose.Stand), // 1: on the ramp
+            new CoopSpot(-0.52f, -0.5f, 1.24f, 132f, CoopPose.Peck),  // 2: at the feed pile
+            new CoopSpot(-1.12f, -0.5f, 0.92f, 95f, CoopPose.Peck),   // 3: front right
+            new CoopSpot(-0.30f, 0.961f, -0.05f, -90f, CoopPose.Sit), // 4: playhouse roof ridge
+            new CoopSpot(1.04f, -0.5f, 0.95f, 70f, CoopPose.Peck),    // 5: front left
+            new CoopSpot(-1.02f, 0.473f, 0.06f, -20f, CoopPose.Sit),  // 6: Nesting Box roof
         };
 
         const string ChickenPrefab = "@:Entities/Animals/Bird/animalBirdChickenPrefab.prefab";
@@ -82,7 +93,7 @@ namespace BinaryNest.CoopChickens
                 Log.Warning("[BinaryNest.CoopChickens] Couldn't find the chicken coop's materials, so the wide run or feed pile is missing. The vanilla run is used instead.");
             }
             AddToLods(run, pile);
-            nextCheck = Time.time + Random.Range(0f, CheckEvery);
+            nextCheck = Time.time + Rand.Range(0f, CheckEvery);
         }
 
         void Update()
@@ -142,13 +153,13 @@ namespace BinaryNest.CoopChickens
                 chickens[i].Stressed = stressed;
 
             if (stressed && !wasStressed)
-                nextSquawk = Time.time + Random.Range(5f, 25f);
+                nextSquawk = Time.time + Rand.Range(5f, 25f);
             wasStressed = stressed;
             if (stressed && Time.time >= nextSquawk && distSq < SquawkDistance * SquawkDistance)
             {
-                var from = chickens[Random.Range(0, chickens.Count)].transform.position + Origin.position;
+                var from = chickens[Rand.Range(0, chickens.Count)].transform.position + Origin.position;
                 Audio.Manager.Play(from, SquawkSound);
-                nextSquawk = Time.time + Random.Range(25f, 60f);
+                nextSquawk = Time.time + Rand.Range(25f, 60f);
             }
         }
 
