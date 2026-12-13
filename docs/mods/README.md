@@ -11,7 +11,7 @@ Design and planning docs for each mod, organised by mod. Guides that apply to ev
 | High Tech Weapons | v0.1 test release | [idea](high-tech-weapons/idea.md), [roadmap](high-tech-weapons/roadmap.md), v0.1 [spec](high-tech-weapons/v0.1/spec.md) and [testing](high-tech-weapons/v0.1/testing.md) |
 | Wasteland Relics (requires High Tech Weapons) | Designing | [idea](wasteland-relics/idea.md) |
 | Return of the Throwing Spears | v0.1 implementing | [idea](throwing-spears/idea.md), [roadmap](throwing-spears/roadmap.md), v0.1 [spec](throwing-spears/v0.1/spec.md) and [testing](throwing-spears/v0.1/testing.md) |
-| Typed Storage Boxes | Idea | [idea](typed-storage/idea.md) |
+| Typed Storage Boxes | Designing | [idea](typed-storage/idea.md), [roadmap](typed-storage/roadmap.md), v0.1 [spec](typed-storage/v0.1/spec.md) |
 | New Zombie Types | Designing | [idea](new-zombies/idea.md) |
 | New Boss POIs | Idea | [idea](boss-pois/idea.md) |
 | Vehicle Weapons | Idea | [idea](vehicle-weapons/idea.md) |

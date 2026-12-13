@@ -1,6 +1,6 @@
 # Typed Storage Boxes
 
-**Status:** Idea
+**Status:** Designing. See the [roadmap](roadmap.md) for what each version adds.
 
 ## Summary
 
@@ -17,12 +17,14 @@ Storage boxes that the player can set to a type of item, such as Ingredients, Fo
 
 - **Setting a type:** open the box and pick a type from a list in the container window. A box with no type set works like a normal box.
 - **No type by default:** "No type" is the first option in the list, and every box starts with it: new boxes, and boxes that were already placed before the mod was added. Installing the mod changes nothing until a player picks a type.
-- **Player-placed storage only:** only storage the player has placed gets a type. Loot containers in POIs keep the vanilla window with no type picker.
+- **Player-placed storage only:** the feature goes on the existing vanilla storage boxes the player can place, starting with the wood / iron / steel storage crate. There are no separate "typed" versions to craft. Loot containers in POIs keep the vanilla window with no type picker.
 - **Putting items in:** any item can still be placed in any box.
 - **Mismatched items:**
   - Highlight the slot (for example a red or amber border or tint) for any item that doesn't match the box's type.
   - Show a short warning when a mismatched item is added, such as a tooltip or a small message ("Steel doesn't belong in Food").
-- **Seeing the type:** show the box's type in the container window title. Later, maybe show it on the box itself when you look at it, or use it as the box's label.
+- **Seeing the type:**
+  - In the container window title. A box's label stays the title; a box with no label shows its type instead; boxes with no writable text show their block name followed by the type.
+  - In the world: the interact prompt when looking at a box shows its type under the box's name. It doesn't show mismatched items: the player opens the box to see those.
 - **Multiplayer:** the type is saved with the box, so everyone sees the same type and the same highlights.
 
 ## Mockups
@@ -42,7 +44,9 @@ Vanilla's quick-move buttons in the container window (such as moving everything 
 
 Either way, the player's locked slots (if any) and the toolbelt should be left alone, the same as vanilla quick move.
 
-## Version 1: built-in types
+**Chosen for v0.1:** a separate Deposit button next to the type picker. The vanilla buttons are unchanged. See the [v0.1 spec](v0.1/spec.md#deposit).
+
+## Built-in types
 
 A fixed list, chosen to cover most items in the game:
 
@@ -61,9 +65,11 @@ A fixed list, chosen to cover most items in the game:
 | **Mods** | Weapon and tool mods |
 | **Junk / Scrap** | Items mostly kept to scrap or sell |
 
-Most items could be sorted by tags or groups they already have in `items.xml`, with a small list of hand-picked exceptions for anything that ends up in the wrong place.
+Most items are sorted by their names, which follow clear patterns in vanilla (`food…`, `ammo…`, `gun…`), and by the tags and groups they already have in `items.xml`, with a small list of hand-picked exceptions. Items that fit no type are never flagged. The [v0.1 spec](v0.1/spec.md#the-12-built-in-types) has the rules.
 
-## Later versions: custom types
+**Other mods** build on this mod's types rather than this mod listing their items: each type has a fixed id, and a mod gives its own items a type with a `StorageType` property in its own `items.xml`. It needs no dependency on this mod and doesn't rely on load order. See [For other mods](v0.1/spec.md#for-other-mods).
+
+## Custom types
 
 - Players create their own types and give them a name ("Bullets for the AK", "Farm stuff").
 - Choose which items are allowed, by picking them from a searchable list, or by adding whatever is in the box right now.
@@ -76,37 +82,13 @@ Most items could be sorted by tags or groups they already have in `items.xml`, w
 - Vanilla's writable storage labels, which already let players name boxes.
 - Other 7 Days to Die storage and sorting mods.
 
-## Game systems involved
+## Mod structure
 
-- **Code (C#, Harmony):** this mod needs code, not just XML. It needs to:
-  - save the chosen type on each storage box (on the tile entity), and sync it in multiplayer.
-  - check each item against the type when it goes into the box or the window opens.
-  - add the type picker and the slot highlights to the container UI.
-  - change the quick move, or add the "Deposit Similar" action, so it moves only matching items.
-- `XUi/windows.xml` / `XUi/controls.xml` (XUi): the type dropdown in the container window, the highlight style for mismatched slots, and the "Deposit Similar" button if it's added.
-- `items.xml`: read existing item tags and groups to sort items into types. Possibly add new tags for items that don't fit cleanly.
-- `blocks.xml`: either make typed versions of the storage boxes, or add the feature to the existing boxes (see open questions).
-- **Config file (new):** a data file (XML) that defines the built-in types and which tags, groups or items belong in each. This keeps the types easy to tweak and lets other mods add their own items.
-- `Localization.txt`: type names, warning messages and tooltips.
-
-## Plan
-
-1. **Phase 1:** research how the container window and storage tile entities work, and how vanilla saves extra data on a box (such as the writable label).
-2. **Phase 2:** save a type on one box and show it in the window title. No highlights yet.
-3. **Phase 3:** add the type picker with the built-in types, and sort items into types using tags and groups.
-4. **Phase 4:** highlight mismatched items and show the warning when one is added.
-5. **Phase 5:** "Deposit Similar": either change the quick move for typed boxes or add the new button.
-6. **Phase 6:** test multiplayer (type saving and syncing) and compatibility with other storage and UI mods.
-7. **Phase 7:** custom types: create, name and edit types, and choose allowed items.
+- **`BinaryNest_TypedStorage`:** one mod with a DLL, so it needs EAC turned off. The type is saved by a new storage-box feature in C#, and the container window changes are XUi patches with small Harmony patches. The [v0.1 spec](v0.1/spec.md#code) has the code design.
 
 ## Open questions
 
-- Should this work on every player-placed vanilla storage box, or only on new typed boxes? Changing all boxes is easier for players but more likely to clash with other mods. (Loot containers are out either way.)
-- Can an item belong to more than one type (for example, water is both an ingredient and a drink)?
-- Should modded items with no matching tags count as "unknown" and never be flagged, or always be flagged?
-- How strong should the warning be: highlight only, a message too, or an option to choose?
-- Should there be an optional strict mode that actually blocks mismatched items?
-- For "Deposit Similar": change the vanilla quick move on typed boxes, or add a separate button? Changing it is fewer buttons, but could surprise players who expect vanilla behaviour.
-- Should "Deposit Similar" also top up stacks of mismatched items that are already in the box, like vanilla does?
+The questions about multiple types per item, unsorted modded items, warning strength, strict mode and the Deposit button are answered for v0.1 in the spec's [decisions](v0.1/spec.md#decisions).
+
 - Could this grow into a "deposit to all nearby boxes" button later, sending each item to the right typed box in range?
-- Does it clash with popular UI mods that replace the container window?
+- Does it clash with popular UI mods that replace the container window, or other mods that change the vanilla storage boxes? Changing the existing boxes makes this more likely than adding new ones would.
