@@ -3,179 +3,110 @@ using UnityEngine;
 namespace BinaryNest.CoopChickens
 {
     /// <summary>
-    /// One chicken at a coop: a stripped copy of the vanilla chicken that pecks, shuffles, turns
-    /// and flaps around its spot, or sits on a roof. Purely visual, and local to each player.
+    /// One chicken at a coop: a stripped copy of the vanilla chicken that stands in its idle animation
+    /// and now and then pecks at the ground, or sits on a roof. Purely visual, and local to each player.
+    /// The vanilla chicken has no peck animation (its attack is a flapping lunge), so the peck is made
+    /// here by tipping the spine and neck down on top of the idle animation.
     /// </summary>
     public class CoopChicken : MonoBehaviour
     {
-        static readonly int ForwardId = Animator.StringToHash("Forward");
-        static readonly int IsMovingId = Animator.StringToHash("IsMoving");
         static readonly int IsAliveId = Animator.StringToHash("IsAlive");
         static readonly int IsOnGroundId = Animator.StringToHash("IsOnGround");
-        static readonly int AttackId = Animator.StringToHash("AttackTrigger");
-        static readonly int PainId = Animator.StringToHash("PainTrigger");
 
-        const float ShuffleRadius = 0.12f;
-        const float WalkSpeed = 0.25f;
-        const float TurnTime = 0.6f;
-        const float WalkForward = 0.35f;
         // The sitting chicken's belly is this far above its feet, at the coop chickens' size.
         public const float SitDrop = 0.108f;
 
-        enum Act { Idle, Walk, Turn }
+        // How far a peck tips the spine and the neck, as in the Blender preview's peck pose.
+        const float SpinePeck = 35f;
+        const float NeckPeck = 45f;
+        // One peck: down, a short hold, then back up.
+        const float PeckDown = 0.15f, PeckHold = 0.08f, PeckUp = 0.2f;
+        const float PeckTime = PeckDown + PeckHold + PeckUp;
 
+        /// <summary>Set by the coop. A hungry chicken has nothing to peck at, so it just stands.</summary>
         public bool Stressed;
 
-        Animator animator;
-        Transform legLeft, legRight;
+        Transform spine, neck, legLeft, legRight;
         bool sitting;
-        Vector3 home;
-        float homeYaw;
 
-        Act act;
-        float nextAction;
-        Vector3 walkTo;
-        float turnFrom, turnTo, turnStart;
+        float nextBurst;
+        float peckStart = -1f;
+        int pecksLeft;
 
         public void Init(CoopSpot spot)
         {
             sitting = spot.Sitting;
-            home = spot.Position;
-            homeYaw = spot.Yaw;
-            transform.localPosition = home - (sitting ? new Vector3(0, SitDrop, 0) : Vector3.zero);
-            transform.localRotation = Quaternion.Euler(0, homeYaw, 0);
+            transform.localPosition = spot.Position - (sitting ? new Vector3(0, SitDrop, 0) : Vector3.zero);
+            // A little variety, so a coop's chickens don't all face exactly the planned way.
+            transform.localRotation = Quaternion.Euler(0, spot.Yaw + Random.Range(-10f, 10f), 0);
 
-            animator = GetComponentInChildren<Animator>(true);
+            var animator = GetComponentInChildren<Animator>(true);
             if (animator)
             {
                 animator.SetBool(IsAliveId, true);
                 animator.SetBool(IsOnGroundId, true);
+                // Start the idle at a different point for each chicken, so they don't move in step.
+                animator.Update(Random.Range(0f, 4.5f));
             }
+            spine = FindDeep(transform, "Spine2");
+            neck = FindDeep(transform, "Neck1");
             legLeft = FindDeep(transform, "LeftLeg1");
             legRight = FindDeep(transform, "RightLeg1");
-            // Start at different moments, so a coop's chickens don't move in step.
-            nextAction = Time.time + Random.Range(0.5f, 4f);
+            nextBurst = Time.time + Random.Range(1f, 6f);
         }
 
         void Update()
         {
-            switch (act)
+            if (sitting || Stressed)
             {
-                case Act.Walk:
-                    StepWalk();
-                    break;
-                case Act.Turn:
-                    StepTurn();
-                    break;
-                default:
-                    if (Time.time >= nextAction)
-                        PickAction();
-                    break;
+                pecksLeft = 0;
+                return;
+            }
+
+            if (peckStart >= 0f && Time.time - peckStart >= PeckTime)
+            {
+                // That peck's done: start the next in this burst, or wait for the next burst.
+                peckStart = --pecksLeft > 0 ? Time.time + Random.Range(0.05f, 0.25f) : -1f;
+                if (pecksLeft <= 0)
+                    nextBurst = Time.time + Random.Range(3f, 9f);
+            }
+            else if (peckStart < 0f && Time.time >= nextBurst)
+            {
+                pecksLeft = Random.Range(1, 4);
+                peckStart = Time.time;
             }
         }
 
         void LateUpdate()
         {
-            // Sitting: hide the legs inside the body after the animation has posed them.
+            // These run after the animation has posed the bones, so they add to it.
             if (sitting)
             {
+                // Hide the legs inside the body.
                 if (legLeft) legLeft.localScale = Vector3.one * 0.05f;
                 if (legRight) legRight.localScale = Vector3.one * 0.05f;
-            }
-        }
-
-        void PickAction()
-        {
-            float roll = Random.value;
-            if (sitting)
-            {
-                if (Stressed && roll < 0.4f) Flap();
-                else StartTurn(25f);
-                nextAction = Time.time + (Stressed ? Random.Range(3f, 6f) : Random.Range(5f, 12f));
                 return;
             }
 
-            if (Stressed)
-            {
-                if (roll < 0.4f) StartWalk();
-                else if (roll < 0.8f) StartTurn(45f);
-                else Flap();
-                nextAction = Time.time + Random.Range(1f, 3f);
-            }
-            else
-            {
-                if (roll < 0.5f) Peck();
-                else if (roll < 0.75f) StartWalk();
-                else StartTurn(45f);
-                nextAction = Time.time + Random.Range(2f, 6f);
-            }
-        }
-
-        void Peck()
-        {
-            if (animator) animator.SetTrigger(AttackId);
-        }
-
-        void Flap()
-        {
-            if (animator) animator.SetTrigger(PainId);
-        }
-
-        void StartWalk()
-        {
-            Vector2 offset = Random.insideUnitCircle * ShuffleRadius;
-            walkTo = home + new Vector3(offset.x, 0, offset.y);
-            if ((walkTo - transform.localPosition).sqrMagnitude < 0.0009f)
+            float w = PeckWeight();
+            if (w <= 0f)
                 return;
-            act = Act.Walk;
-            SetWalking(true);
+            // Tip forward about the chicken's own right-hand axis: the spine first, then the neck on top.
+            Vector3 right = transform.right;
+            if (spine) spine.rotation = Quaternion.AngleAxis(SpinePeck * w, right) * spine.rotation;
+            if (neck) neck.rotation = Quaternion.AngleAxis(NeckPeck * w, right) * neck.rotation;
         }
 
-        void StepWalk()
+        float PeckWeight()
         {
-            Vector3 pos = transform.localPosition;
-            Vector3 to = walkTo - pos;
-            to.y = 0;
-            float step = WalkSpeed * Time.deltaTime;
-            if (to.magnitude <= step)
-            {
-                transform.localPosition = new Vector3(walkTo.x, pos.y, walkTo.z);
-                SetWalking(false);
-                // Settle back towards the spot's own direction.
-                StartTurn(45f);
-                return;
-            }
-            transform.localPosition = pos + to.normalized * step;
-            var face = Quaternion.LookRotation(to, Vector3.up);
-            transform.localRotation = Quaternion.RotateTowards(transform.localRotation, face, 360f * Time.deltaTime);
-        }
-
-        void StartTurn(float range)
-        {
-            act = Act.Turn;
-            turnFrom = transform.localEulerAngles.y;
-            turnTo = homeYaw + Random.Range(-range, range);
-            turnStart = Time.time;
-            if (animator && !sitting) animator.SetFloat(ForwardId, 0.1f);
-        }
-
-        void StepTurn()
-        {
-            float t = Mathf.Clamp01((Time.time - turnStart) / TurnTime);
-            float yaw = Mathf.LerpAngle(turnFrom, turnTo, Mathf.SmoothStep(0, 1, t));
-            transform.localRotation = Quaternion.Euler(0, yaw, 0);
-            if (t >= 1f)
-            {
-                act = Act.Idle;
-                if (animator && !sitting) animator.SetFloat(ForwardId, 0f);
-            }
-        }
-
-        void SetWalking(bool on)
-        {
-            if (!animator) return;
-            animator.SetBool(IsMovingId, on);
-            animator.SetFloat(ForwardId, on ? WalkForward : 0f);
+            if (peckStart < 0f)
+                return 0f;
+            float t = Time.time - peckStart;
+            if (t < 0f) return 0f;
+            if (t < PeckDown) return Mathf.SmoothStep(0f, 1f, t / PeckDown);
+            if (t < PeckDown + PeckHold) return 1f;
+            if (t < PeckTime) return Mathf.SmoothStep(1f, 0f, (t - PeckDown - PeckHold) / PeckUp);
+            return 0f;
         }
 
         static Transform FindDeep(Transform t, string name)

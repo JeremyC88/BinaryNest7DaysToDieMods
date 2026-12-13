@@ -4,7 +4,8 @@ How to test [Visible Coop Chickens](../idea.md) v0.1, and the results so far. Th
 
 **Results so far (13 December 2026):**
 
-- **First run in game:** the wide run showed, but no chickens. The distance check compared the player's game position with the coop's Unity position, which the game shifts by `Origin.position`, so the chickens counted as more than 60 m away. Fixed (squawks had the same bug), not yet rerun.
+- **First run in game:** the wide run showed, but no chickens. The distance check compared the player's game position with the coop's Unity position, which the game shifts by `Origin.position`, so the chickens counted as more than 60 m away. Fixed (squawks had the same bug).
+- **Second run:** the chickens showed, but walking on the spot and flapping (the vanilla attack animation, used as a peck) looked weird. Changed to standing in the idle animation and pecking now and then, with the peck made in code. Not yet rerun.
 
 Checked outside the game:
 
@@ -45,9 +46,8 @@ Things most likely to need fixing in game, because they can only be checked ther
 
 ## B. Animation (phase 2)
 
-- [ ] Ground chickens peck, shuffle a little and turn, at different times from each other.
-- [ ] The attack animation looks like a peck. If not, note what it looks like.
-- [ ] A shuffling chicken stays near its spot and doesn't walk through the wire or into the coop.
+- [ ] Ground chickens stand still and peck now and then, at different times from each other. They don't walk or flap.
+- [ ] A peck looks like a peck: the body and head dip down and come back up, and the feet stay put.
 - [ ] Roof chickens sit, with no legs showing, and turn now and then.
 - [ ] No "AnimationEvent has no receiver" messages in the log.
 - [ ] You can't hit, pick up or harvest the chickens, and they don't block you.
@@ -67,7 +67,7 @@ Things most likely to need fixing in game, because they can only be checked ther
 
 ## D. Stress and squawks (phase 4)
 
-- [ ] With chickens and no feed, the chickens fidget more, flap now and then and stop pecking.
+- [ ] With chickens and no feed, the chickens stop pecking and just stand.
 - [ ] Standing within 16 m, you hear a squawk every 25 to 60 seconds. Further away, none.
 - [ ] Nearby sleeping zombies don't wake from the squawks.
 - [ ] Add feed. The chickens calm down and the squawks stop.

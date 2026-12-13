@@ -49,21 +49,13 @@ The x axis is mirrored compared with the Blender previews: the previews' left is
 
 ### Animation
 
-The chickens use the vanilla chicken's Animator. Each chicken picks its next action on a random timer:
+The chickens stand still in the vanilla chicken's idle animation, each starting it at a different point. They don't walk, turn or flap: the first in-game test showed that walking on the spot and the vanilla attack animation (a flapping lunge) looked wrong.
 
-| | Ground chicken | Sitting chicken |
-| --- | --- | --- |
-| **Calm, every** | 2–6 s | 5–12 s |
-| **Calm actions** | Peck 50%, shuffle 25%, turn 25% | Turn 100% |
-| **Stressed, every** | 1–3 s | 3–6 s |
-| **Stressed actions** | Shuffle 40%, turn 40%, flap 20% | Turn 60%, flap 40% |
-
-- **Peck:** the Animator's attack trigger (`AttackTrigger`).
-- **Shuffle:** walk to a random point up to 0.12 m from the spot, using the walk blend (`Forward` 0.35, `IsMoving` on). The chicken turns to face where it's going, then back towards the spot's yaw.
-- **Turn:** turn to a random yaw up to 45° (ground) or 25° (sitting) either side of the spot's yaw, over 0.6 s.
-- **Flap:** the Animator's pain trigger (`PainTrigger`).
-- **Sitting:** the idle animation with the leg bones shrunk into the body every frame, and the chicken lowered by 0.108 m so its belly rests on the roof.
-- Animation events are off, so the attack clip's `PlaySound` events don't fire.
+- **Facing:** each chicken faces its spot's yaw, give or take up to 10°, picked when it appears.
+- **Pecking:** every 3–9 s, a ground chicken pecks 1 to 3 times. The vanilla chicken has no peck animation, so the code tips the spine (`Spine2`) down by up to 35° and the neck (`Neck1`) by up to 45° on top of the idle: 0.15 s down, a 0.08 s hold, and 0.2 s back up.
+- **Hungry chickens** don't peck, as there's nothing to eat. They just stand, and squawk (see below).
+- **Sitting:** the idle animation with the leg bones shrunk into the body every frame, and the chicken lowered by 0.108 m so its belly rests on the roof. Sitting chickens don't peck.
+- Animation events are off, so no animation plays a sound.
 
 ### The wide run
 
@@ -148,7 +140,7 @@ From the V3.4 game files and code.
 - **When the model appears:** `BlockCollector.OnBlockEntityTransformBeforeActivated` runs when a coop's model is created, and calls `UpdateVisible`.
 - **Placement:** `MultiBlockDim="3,2,2"` and `ModelOffset="0,.5,-0.45"` put the footprint at x −1.5 to 1.5 and z −0.55 to 1.45 in the prefab's space, with the ground at y −0.5.
 - **The chicken prefab** is `@:Entities/Animals/Bird/animalBirdChickenPrefab.prefab`, loaded with `DataLoader.LoadAsset<GameObject>`. Its `Model` child holds the Animator (`animalBirdChickenController`) and is scaled by 1.4. The bones carry rigidbodies, colliders and character joints for the ragdoll, which the mod removes along with the entity scripts.
-- **Animator:** states `Move`, `Attack`, `Pain`, `Death` and others. Parameters include `Forward`, `TurnRate`, `IsMoving`, `IsAlive`, `AttackTrigger` and `PainTrigger`. The attack clip (1 s) fires two `PlaySound` events.
+- **Animator:** states `Move`, `Attack`, `Pain`, `Death` and others. Parameters include `Forward`, `TurnRate`, `IsMoving`, `IsAlive`, `AttackTrigger` and `PainTrigger`. The clips are idle, walk, run, the walk and run turns, jump, attack, pain and death: there's no peck. The attack clip (1 s) is a flapping lunge, and fires two `PlaySound` events.
 - **Bones** used for sitting: `LeftLeg1` and `RightLeg1`, under `Hips`.
 - **Textures:** the wire material tiles at 8 repeats per metre. In `ChickenCoopMods`, the weathered plank is at u 0.00–0.56, v 0.22–0.27, and the rusty corrugated sheet at u 0.00–0.65, v 0.12–0.21. In `ChickenCoop`, the straw patch is at u 0.27–0.53, v 0.27–0.40.
 - **Sound:** vanilla `chickenstress` has a `Noise` entry, which `Audio.Manager` passes to the AI director. Our copy leaves it out.
@@ -161,7 +153,7 @@ From the V3.4 game files and code.
 
 ## Open questions
 
-- Is the attack clip a good peck?
+- Does the peck made in code look right?
 - Do the sitting chickens look right with the legs shrunk, or do they need a real sitting pose?
 - Are 20 feed and 1 feed the right steps for the pile?
 - Is one squawk every 25–60 s too much?

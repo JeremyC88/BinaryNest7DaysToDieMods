@@ -4,7 +4,7 @@
 
 ## Summary
 
-A small mod that shows the chickens in your chicken coop. Each chicken in the coop's chicken slots appears outside the coop. The chickens are animated: they shuffle about a little and peck at the ground. Most stand in front of the coop, inside the Chicken Run when it's installed, which is rebuilt wider so they have room. With the Nesting Box, two of them sit up on the roofs. A pile of spilled feed by the coop's feeder shows roughly how much feed is left. When the feed runs out, the chickens get stressed and squawk now and then.
+A small mod that shows the chickens in your chicken coop. Each chicken in the coop's chicken slots appears outside the coop. The chickens are animated: they stand about and peck at the ground now and then. Most stand in front of the coop, inside the Chicken Run when it's installed, which is rebuilt wider so they have room. With the Nesting Box, two of them sit up on the roofs. A pile of spilled feed by the coop's feeder shows roughly how much feed is left. When the feed runs out, the chickens get stressed and squawk now and then.
 
 ## Goals
 
@@ -22,7 +22,7 @@ A small mod that shows the chickens in your chicken coop. Each chicken in the co
 - **Up to 6:** the coop has 3 chicken slots, or 6 with the Nesting Box, so it can show up to 6 chickens.
 - **Always shown:** chickens show with or without the Chicken Run, and with or without feed.
 - **Where they stand:** each chicken has its own spot inside the coop's footprint. See the [layout](#layout). Up to four are on the ground at the front of the coop, and with the Nesting Box two more sit on the roofs: one on the playhouse roof and one on the Nesting Box. The spots are the same with or without the run; the run just fences in the ground ones.
-- **Animated:** the chickens on the ground move a little around their spot, turn, and peck at the ground. They don't wander off. The roof chickens just sit, turning their heads now and then.
+- **Animated:** the chickens on the ground stand in their idle animation and peck at the ground now and then. They don't walk about: in the first in-game test, walking on the spot and flapping looked wrong. The roof chickens just sit.
 - **A bit smaller than vanilla chickens:** the vanilla chicken prefab scales its model up by 1.4, so a chicken is about 0.65 m long. The coop's chickens are shown smaller, closer to a real hen, so the run and the roofs feel less crowded. Not previewed yet: the previews still use the vanilla size.
 - **Part of the coop, not real animals:** they can't be killed, picked up or harvested, and zombies ignore them.
 - **Multiplayer:** everyone sees the same number of chickens.
@@ -30,7 +30,7 @@ A small mod that shows the chickens in your chicken coop. Each chicken in the co
 ### Feed
 
 - **Feed marker:** a pile of spilled feed at the foot of the coop's feeder barrel, sized by how much feed is in the coop: a full pile, a thin scattering when it's running low, and nothing when it's empty. The player can see it without opening the coop.
-- **Stressed chickens:** when the coop is out of feed, the chickens look agitated, with more fidgeting and flapping and less pecking. Now and then one squawks, using the vanilla chicken stress sounds.
+- **Stressed chickens:** when the coop is out of feed, the chickens stop pecking, as there's nothing to eat. Now and then one squawks, using the vanilla chicken stress sounds.
 - **Squawks stay quiet in gameplay terms:** they're only heard nearby, with a long random gap between them, and never attract zombies or count as noise for stealth.
 
 ## Layout
@@ -106,14 +106,14 @@ Checked against the V3 game files and code.
 - **The coop is a collector block** (`cntChickenCoop`, `Class="Collector"`). Chickens go in its catalyst slots: one row of 3, plus a second row with the Nesting Box (the Expand mod). Feed goes in its fuel slots, and the coop already tracks when each output is out of feed.
 - **The coop model is split into named parts.** The base is always shown. Part `0` is the hanging sign, which the Nesting Box hides. Part `1` is the Nesting Box, part `2` is the lamp, and part `3` is the Chicken Run. The coop's `ModTransformEnableNames` and `ModTransformDisableNames` turn these parts on and off as mods are installed.
 - **Placement:** the model sits in a 3 × 2 × 2 multi-block, offset by `ModelOffset="0,.5,-0.45"`, which puts the playhouse towards the back and leaves the front strip for the ramp, the feeder and the run.
-- **The vanilla chicken is animated.** Its prefab (`animalBirdChickenPrefab`) has an Animator with idle, walk, turn and attack clips. For a chicken the attack is most likely a peck, but nobody has watched the clips yet. The coop's chickens could reuse it for the ground chickens. There's no sitting clip, so the roof chickens need a sitting pose or a short animation of our own. In the previews, the sitting pose just tucks the legs up into the body.
+- **The vanilla chicken is animated.** Its prefab (`animalBirdChickenPrefab`) has an Animator with idle, walk, turn and attack clips. The attack turned out to be a flapping lunge, not a peck, so the coop's chickens peck by tipping the spine and neck down in code. There's no sitting clip, so the roof chickens need a sitting pose or a short animation of our own. In the previews, the sitting pose just tucks the legs up into the body.
 - **Vanilla has chicken stress sounds** (`chickenstress`, `chickenstressmax`) from carrying wild chickens, which the stressed chickens can reuse.
 - **The chicken count and feed are saved with the coop** and sent to other players, so multiplayer should only need the visuals updating when the slots change.
 
 ## Mod structure
 
 - **Code (C#, Harmony),** so EAC must be off, like our other code mods:
-  - When a coop's model is set up or its slots change, add or remove chickens to match the chicken slots, at the spots above. Each one is a copy of the vanilla chicken prefab, with its physics and entity parts stripped off, playing idle, walk and peck animations, or sitting on the roof spots.
+  - When a coop's model is set up or its slots change, add or remove chickens to match the chicken slots, at the spots above. Each one is a copy of the vanilla chicken prefab, with its physics and entity parts stripped off, standing in the idle animation and pecking now and then, or sitting on the roof spots.
   - Show the wide run instead of vanilla part `3` when the Chicken Run is installed.
   - Size the feed pile by the feed in the coop, switch the chickens to stressed when it's empty, and play the occasional squawk.
   - Only animate chickens near the player, so a base with many coops stays cheap.
@@ -125,8 +125,8 @@ Checked against the V3 game files and code.
 - How much smaller should the chickens be? A starting point is the model's own size (scale 1.0), about 0.46 m long. The coop doorway is a free spot if one is still needed.
 - Is a still sitting pose enough for the roof chickens, or do they need a small animation of their own?
 - Does the wide run look right in game next to the Nesting Box and the lean-to? The previews say it fits, but it needs a check from the player's height.
-- How lively should the chickens be? Pecking and small shuffles, or short walks between spots?
+- ~~How lively should the chickens be?~~ Just standing and pecking now and then.
 - How many feed pile sizes, and how much feed counts as "low"?
 - How often should a stressed chicken squawk, and how far away can it be heard?
 - Can the vanilla chicken prefab be loaded and animated without its entity scripts? This is the first thing to prove in code.
-- Is the attack clip a good peck, or does pecking need its own animation?
+- ~~Is the attack clip a good peck?~~ No, it's a flapping lunge. Pecking is made in code.

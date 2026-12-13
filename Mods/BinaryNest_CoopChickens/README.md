@@ -10,10 +10,10 @@
 
 ## What it does
 
-- **Chickens:** each chicken in a coop's chicken slots appears at the coop, up to 6. Four peck and shuffle about in front of it, and with the Nesting Box two more sit on its roofs. They're the vanilla chicken, a bit smaller.
+- **Chickens:** each chicken in a coop's chicken slots appears at the coop, up to 6. Four stand in front of it and peck at the ground now and then, and with the Nesting Box two more sit on its roofs. They're the vanilla chicken, a bit smaller.
 - **A wider Chicken Run:** the Chicken Run now fences in the whole front of the coop, so the chickens have room. It's built from the coop's own textures, and the coop's size doesn't change.
 - **Feed pile:** a pile of feed by the feeder shows roughly how much feed is left, and disappears when there's none.
-- **Hungry chickens:** with no feed, the chickens fidget and flap, and one squawks now and then. Zombies can't hear the squawks.
+- **Hungry chickens:** with no feed, the chickens stop pecking, and one squawks now and then. Zombies can't hear the squawks.
 
 The chickens are only for show: they can't be hit, picked up or harvested, and the coop works exactly as in vanilla.
 
