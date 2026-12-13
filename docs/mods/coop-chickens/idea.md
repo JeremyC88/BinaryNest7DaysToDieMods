@@ -23,6 +23,7 @@ A small mod that shows the chickens in your chicken coop. Each chicken in the co
 - **Always shown:** chickens show with or without the Chicken Run, and with or without feed.
 - **Where they stand:** each chicken has its own spot inside the coop's footprint. See the [layout](#layout). Up to four are on the ground at the front of the coop, and with the Nesting Box two more sit on the roofs: one on the playhouse roof and one on the Nesting Box. The spots are the same with or without the run; the run just fences in the ground ones.
 - **Animated:** the chickens on the ground move a little around their spot, turn, and peck at the ground. They don't wander off. The roof chickens just sit, turning their heads now and then.
+- **A bit smaller than vanilla chickens:** the vanilla chicken prefab scales its model up by 1.4, so a chicken is about 0.65 m long. The coop's chickens are shown smaller, closer to a real hen, so the run and the roofs feel less crowded. Not previewed yet: the previews still use the vanilla size.
 - **Part of the coop, not real animals:** they can't be killed, picked up or harvested, and zombies ignore them.
 - **Multiplayer:** everyone sees the same number of chickens.
 
@@ -121,7 +122,7 @@ Checked against the V3 game files and code.
 
 ## Open questions
 
-- Is the run still too busy with four chickens? If so, the chickens could be shown a bit smaller: the vanilla chicken prefab scales its model up by 1.4, so at 1.0 a chicken would be about 0.46 m long, closer to a real hen. The coop doorway is another free spot.
+- How much smaller should the chickens be? A starting point is the model's own size (scale 1.0), about 0.46 m long. The coop doorway is a free spot if one is still needed.
 - Is a still sitting pose enough for the roof chickens, or do they need a small animation of their own?
 - Does the wide run look right in game next to the Nesting Box and the lean-to? The previews say it fits, but it needs a check from the player's height.
 - How lively should the chickens be? Pecking and small shuffles, or short walks between spots?
