@@ -1,6 +1,6 @@
 # Visible Coop Chickens
 
-**Status:** Designing
+**Status:** Built, being tested (v0.1). See the [roadmap](roadmap.md)
 
 ## Summary
 

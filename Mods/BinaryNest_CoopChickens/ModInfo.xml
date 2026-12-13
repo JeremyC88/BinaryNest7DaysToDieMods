@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="BinaryNest_CoopChickens" />
+	<DisplayName value="Visible Coop Chickens" />
+	<Description value="FOR TESTING: shows the chickens in your chicken coop, pecking about in front of it and sitting on its roofs, inside a wider Chicken Run. A feed pile shows the feed left, and hungry chickens squawk. Needs EAC turned off." />
+	<Author value="BinaryNest" />
+	<Version value="0.1.0" />
+	<Website value="" />
+	<SkipWithAntiCheat value="true" />
+</xml>

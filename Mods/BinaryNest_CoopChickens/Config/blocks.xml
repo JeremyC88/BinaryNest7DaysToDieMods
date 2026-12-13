@@ -1,0 +1,5 @@
+<configs>
+	<!-- The Chicken Run (the Cost mod slot) no longer shows the vanilla run part "3":
+	     BinaryNest.CoopChickens builds a wider run in code and shows it instead. -->
+	<set xpath="/blocks/block[@name='cntChickenCoop']/property[@name='ModTransformEnableNames']/@value">2,,1</set>
+</configs>

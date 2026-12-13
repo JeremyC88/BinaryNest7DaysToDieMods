@@ -1,0 +1,20 @@
+<configs>
+	<!-- A stressed coop chicken's squawk: the vanilla chicken stress clips, without the Noise entry,
+	     so zombies never hear it and it doesn't count as noise for stealth. -->
+	<append xpath="/Sounds">
+		<SoundDataNode name="bnCoopChickenSquawk"> <AudioSource name="@:Sounds/Prefabs/AudioSource_Creatures.prefab"/>
+			<AudioClip ClipName="@:Sounds/Animals/Chicken/chickenstress1.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Chicken/chickenstress2.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Chicken/chickenstress3.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Chicken/chickenstress4.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Chicken/chickenstress5.wav"/>
+			<AudioClip ClipName="@:Sounds/Animals/Chicken/chickenstress6.wav"/>
+			<Channel name="Mouth"/>
+			<Priority name="2"/>
+			<maxVoicesPerEntity value="1"/>
+			<LowestPitch name="0.9"/>
+			<HighestPitch name="1.0"/>
+			<LocalCrouchVolumeScale value="1.0"/> <MaxVoices value="10"/> <MaxRepeatRate value="0.001"/>
+		</SoundDataNode>
+	</append>
+</configs>
