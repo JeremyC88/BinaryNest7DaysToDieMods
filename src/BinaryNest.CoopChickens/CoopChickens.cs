@@ -119,7 +119,8 @@ namespace BinaryNest.CoopChickens
             SetPile(feed >= FullPileFeed ? 2 : feed > 0 ? 1 : 0);
 
             var player = world.GetPrimaryPlayer();
-            float distSq = player ? (player.position - root.position).sqrMagnitude : float.MaxValue;
+            // Entity positions are in game space; Unity transforms are shifted by Origin.position.
+            float distSq = player ? (player.position - (root.position + Origin.position)).sqrMagnitude : float.MaxValue;
             bool near = distSq < ShowDistance * ShowDistance;
 
             int wanted = near ? Mathf.Min(te.getCatalystCount(), Spots.Length) : 0;
@@ -145,7 +146,7 @@ namespace BinaryNest.CoopChickens
             wasStressed = stressed;
             if (stressed && Time.time >= nextSquawk && distSq < SquawkDistance * SquawkDistance)
             {
-                var from = chickens[Random.Range(0, chickens.Count)].transform.position;
+                var from = chickens[Random.Range(0, chickens.Count)].transform.position + Origin.position;
                 Audio.Manager.Play(from, SquawkSound);
                 nextSquawk = Time.time + Random.Range(25f, 60f);
             }
@@ -209,6 +210,7 @@ namespace BinaryNest.CoopChickens
                 animator.applyRootMotion = false;
                 animator.cullingMode = AnimatorCullingMode.CullCompletely;
             }
+            Log.Out("[BinaryNest.CoopChickens] Loaded the chicken model");
             // The template sits under an inactive holder, so it can stay active itself and copies wake up when placed.
             template.SetActive(true);
             return template;
