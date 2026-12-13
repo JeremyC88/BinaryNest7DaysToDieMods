@@ -18,14 +18,16 @@ FOOT = dict(x0=-1.5, x1=1.5, y0=-1.45, y1=0.55, h=2.0)
 
 # Chicken spots: (x, y, yaw degrees, pose). Yaw 0 faces the front (-Y).
 # 1-3 are used with the 3 basic slots, 4-6 are added by the Nesting Box.
+# Roof spots sit on whatever is under them; ground spots ignore anything higher than the ramp.
 SPOTS = [
     (-0.19, -0.92, 10, "stand"),   # 1: on the ramp, coming down
     (0.38, -1.20, -90, "peck"),    # 2: in front of the feeder, pecking spilled feed
-    (1.12, -1.02, -95, "peck"),    # 3: front right
-    (-1.06, -0.76, 95, "stand"),   # 4: front left, back
-    (-0.98, -1.16, -70, "peck"),   # 5: front left, front
-    (1.10, -0.66, 80, "stand"),    # 6: front right, back
+    (1.12, -0.92, -95, "peck"),    # 3: front right
+    (0.30, 0.05, 90, "sit"),       # 4: sitting on the ridge of the playhouse roof
+    (-1.04, -0.95, -70, "peck"),   # 5: front left
+    (1.02, -0.06, 20, "sit"),      # 6: sitting on the Nesting Box roof
 ]
+ROOF_POSES = {"sit"}
 # Six chickens squeezed into the vanilla run, to show why it's too small.
 CRAMMED = [
     (-0.19, -0.92, 10, "stand"), (0.34, -1.12, 185, "peck"), (-0.55, -0.72, 90, "stand"),
@@ -210,12 +212,12 @@ for dx in (-1.20, -0.86):
 box("doorTop", widerun, (0.38, 0.05, 0.04), (-1.03, r["front"] - 0.03, 0.70), wood)
 
 # Chickens
-CHICK = {p: os.path.join(VAN, "chicken", f"chicken_{p}.obj") for p in ("stand", "peck")}
+CHICK = {p: os.path.join(VAN, "chicken", f"chicken_{p}.obj") for p in ("stand", "peck", "sit")}
 chick_coll = collection("Chickens")
 depsgraph_ready = False
 
 
-def surface_z(x, y):
+def surface_z(x, y, roof=False):
     """Height of the coop (ramp, ground) under a point, so a chicken on the ramp stands on it."""
     hidden = [o for o in sc.objects if o.name.startswith(("wire", "rail", "post", "door", "guide", "grid", "chick", "label"))]
     for o in hidden:
@@ -224,14 +226,16 @@ def surface_z(x, y):
     hit, loc, *_ = sc.ray_cast(dg, mathutils.Vector((x, y, 3.0)), mathutils.Vector((0, 0, -1)))
     for o in hidden:
         o.hide_set(False)
-    return loc.z if hit and loc.z < 0.6 else 0.0
+    if not hit:
+        return 0.0
+    return loc.z if roof or loc.z < 0.6 else 0.0
 
 
 def place_chickens(spots, labels=False):
     for o in list(chick_coll.objects):
         bpy.data.objects.remove(o)
     for i, (x, y, yaw, pose) in enumerate(spots):
-        z = surface_z(x, y)
+        z = surface_z(x, y, roof=pose in ROOF_POSES)
         objs = import_obj(CHICK[pose])
         for o in objs:
             o.name = f"chick{i + 1}"
@@ -239,7 +243,7 @@ def place_chickens(spots, labels=False):
             o.rotation_euler.z = math.radians(yaw)
         move_to(objs, chick_coll)
         if labels:
-            bpy.ops.object.text_add(location=(x - 0.05, y - 0.05, 1.2))
+            bpy.ops.object.text_add(location=(x - 0.05, y - 0.05, max(1.2, z + 0.75)))
             t = bpy.context.object
             t.name = f"label{i + 1}"
             t.data.body = str(i + 1)

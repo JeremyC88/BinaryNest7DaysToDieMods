@@ -1,5 +1,5 @@
 # Extract the vanilla chicken, skinned into a standing or pecking pose (wings folded by hand; the mesh is stored with wings spread).
-# Usage: uv run --with UnityPy --with numpy python -I extract_chicken.py <game>/Data/Addressables/Standalone/automatic_assets_entities/animals.bundle vanilla/chicken stand|peck
+# Usage: uv run --with UnityPy --with numpy python -I extract_chicken.py <game>/Data/Addressables/Standalone/automatic_assets_entities/animals.bundle vanilla/chicken stand|peck|sit
 # Output is vanilla game content: it stays out of git (see .gitignore).
 import sys, os, UnityPy, numpy as np
 from UnityPy.helpers.MeshHelper import MeshHandler
@@ -18,13 +18,15 @@ def rot(axis, deg):
     a=np.radians(deg); c,s_=np.cos(a),np.sin(a); x,y,z=axis
     R=np.eye(4); R[:3,:3]=np.array([[c+x*x*(1-c),x*y*(1-c)-z*s_,x*z*(1-c)+y*s_],[y*x*(1-c)+z*s_,c+y*y*(1-c),y*z*(1-c)-x*s_],[z*x*(1-c)-y*s_,z*y*(1-c)+x*s_,c+z*z*(1-c)]]); return R
 POSES={"stand":{"LeftWing1":[((0,1,0),-88),((0,0,1),-12)],"RightWing1":[((0,1,0),88),((0,0,1),12)],"LeftWing3":[((0,1,0),-15)],"RightWing3":[((0,1,0),15)]},
-       "peck":{"LeftWing1":[((0,1,0),-88),((0,0,1),-12)],"RightWing1":[((0,1,0),88),((0,0,1),12)],"Spine2":[((1,0,0),35)],"Neck1":[((1,0,0),45)]}}
+       "peck":{"LeftWing1":[((0,1,0),-88),((0,0,1),-12)],"RightWing1":[((0,1,0),88),((0,0,1),12)],"Spine2":[((1,0,0),35)],"Neck1":[((1,0,0),45)]},
+       "sit":{"LeftWing1":[((0,1,0),-88),((0,0,1),-12)],"RightWing1":[((0,1,0),88),((0,0,1),12)],"LeftWing3":[((0,1,0),-15)],"RightWing3":[((0,1,0),15)],"LeftLeg1":[("scale",0.05)],"RightLeg1":[("scale",0.05)],"Spine2":[((1,0,0),-8)]}}
 def walk(tr, parentM):
     M=parentM@trs(tr)
     nm=tr.m_GameObject.read().m_Name
     for axis,deg in POSES[pose].get(nm,[]):
         p=M[:3,3].copy(); T=np.eye(4); T[:3,3]=p; Ti=np.eye(4); Ti[:3,3]=-p
-        M=T@rot(axis,deg)@Ti@M
+        R = np.diag([deg,deg,deg,1.0]) if axis=="scale" else rot(axis,deg)  # ("scale", f) shrinks a limb into its joint
+        M=T@R@Ti@M
     world[tr.object_reader.path_id]=M
     global smr
     go=tr.m_GameObject.read()
