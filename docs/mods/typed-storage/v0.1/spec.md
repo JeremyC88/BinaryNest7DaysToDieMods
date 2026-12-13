@@ -121,7 +121,7 @@ The **id** is what boxes save and what other mods use, so it never changes. Chec
 | 11 | **Construction** | `construction` | All blocks. Plus `resourceWood`, `resourceWoodBundle`, `resourceCobblestones`, `resourceConcreteMix`, `resourceCement`, `resourceNail` |
 | 12 | **Resources** | `resources` | Names starting `resource`, `unit_`. Plus `smallEngine`, `carBattery`, `solarCell` |
 
-Mods from this repo mostly follow the same naming, so their items sort themselves: Adapting Farming's crops start `foodCrop` (Ingredients), Expanded Cooking's meals start `food` (Food), and the High Tech weapons start `gun` and `meleeWpn` (Weapons). Items that would land in the wrong type, such as High Tech Weapons' materials falling into Resources, should get the property.
+Mods from this repo mostly follow the same naming, so their items sort themselves: Adapting Farming's crops start `foodCrop` (Ingredients), Expanded Cooking's meals start `food` (Food), and every High Tech Weapons item sorts correctly (weapons, ammo, Trinitite materials in Resources, bench tools in Tools). The items that would land in the wrong type get the property, in [Adapting Farming v0.2.2](../../adapting-farming/v0.2.2/spec.md) (four forest forage items, from Resources to Ingredients) and [Expanded Cooking v0.2.2](../../expanded-cooking/v0.2.2/spec.md) (ten cooking ingredients, including milk and cheese, from Food to Ingredients).
 
 ### Items in two types
 

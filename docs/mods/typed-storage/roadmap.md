@@ -47,7 +47,7 @@ What each version of [Typed Storage Boxes](idea.md) adds, at a high level. Each 
 - [ ] Phase 5: the Deposit button (tests E)
 - [ ] Phase 6: the type in the interact prompt (tests F)
 - [ ] Phase 7: multiplayer, adding and removing the mod from a save, and other UI mods (tests G)
-- [ ] Add the `StorageType` property to this repo's mods where their items land in the wrong type
+- [x] Add the `StorageType` property to this repo's mods where their items land in the wrong type: in [Adapting Farming v0.2.2](../adapting-farming/v0.2.2/spec.md) and [Expanded Cooking v0.2.2](../expanded-cooking/v0.2.2/spec.md). High Tech Weapons needs none
 - [ ] Decide on the open questions in the [spec](v0.1/spec.md#open-questions), after testing
 - [ ] Pass the acceptance checklist
 - [ ] Release v0.1.0

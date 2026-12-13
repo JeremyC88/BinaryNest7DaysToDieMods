@@ -66,18 +66,21 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="DescriptionKey" value="resourceSunflowerSeedsDesc"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="resourceFlaxSeeds">
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="DescriptionKey" value="resourceFlaxSeedsDesc"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="resourceSesameSeeds">
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="DescriptionKey" value="resourceSesameSeedsDesc"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<!-- Cocoa Beans: a crafting resource from the cocoa tree. -->
@@ -85,6 +88,7 @@
 			<property name="Extends" value="resourceCropCottonPlant" param1="CustomIcon"/>
 			<property name="DescriptionKey" value="resourceCocoaBeansDesc"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 	</append>

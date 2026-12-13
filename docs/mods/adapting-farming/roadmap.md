@@ -7,6 +7,7 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 | [v0.1](#v01-carrots-and-wheat) | Carrots and Wheat | Completed (released as v0.1.0) |
 | [v0.2](#v02-tomatoes-fruit-trees-and-forest-forage) | Tomatoes, fruit trees and forest forage | Completed (released as v0.2.0) |
 | [v0.2.1](#v021-sapling-balance) | Sapling balance | Testing (released as v0.2.1) |
+| [v0.2.2](#v022-typed-storage-types) | Typed Storage types | Implementing |
 | [v0.3](#v03-more-farm-plot-crops) | More farm plot crops | Proposed |
 | [v0.4](#v04-balance-and-polish) | Balance and polish | Proposed |
 | [v1.0](#v10-first-public-release) | First public release | Proposed |
@@ -76,6 +77,23 @@ What each version of [Adapting Farming](idea.md) adds, at a high level. Each ver
 - [x] Update the mod version and README
 - [ ] Pass the acceptance checklist
 - [x] Release v0.2.1
+
+---
+
+## v0.2.2: Typed Storage types
+
+**Status:** Implementing. **Spec:** [v0.2.2 spec](v0.2.2/spec.md). **Tests:** [v0.2.2 testing](v0.2.2/testing.md)
+
+**What it changes:** a compatibility patch for [Typed Storage Boxes](../typed-storage/idea.md).
+
+- **Forest forage in Ingredients:** Sunflower, Flax and Sesame Seeds and Cocoa Beans get the `StorageType` property, so they sort with the vanilla crops instead of Resources. Adapting Farming still works without Typed Storage Boxes
+
+**Tasks:**
+
+- [x] Add the `StorageType` property to the four items
+- [x] Update the mod version and README
+- [ ] Pass the acceptance checklist, with Typed Storage Boxes
+- [ ] Release v0.2.2, with or after Typed Storage Boxes v0.1
 
 ---
 

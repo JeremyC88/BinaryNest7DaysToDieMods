@@ -8,6 +8,7 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 | --- | --- | --- |
 | [v0.2](#v02-stations-and-recipes) | Stations and recipes | Testing |
 | [v0.2.1](#v021-unlocks-and-descriptions) | Unlocks and descriptions | Testing (released as v0.2.1) |
+| [v0.2.2](#v022-typed-storage-types) | Typed Storage types | Implementing |
 | [Later versions](#later-versions) | Backlog | Not scheduled |
 
 ---
@@ -65,6 +66,24 @@ The first version is v0.2, to match [Adapting Farming v0.2](../adapting-farming/
 - [x] Update the mod version and README
 - [ ] Pass the acceptance checklist
 - [x] Release v0.2.1
+
+---
+
+## v0.2.2: Typed Storage types
+
+**Status:** Implementing. **Spec:** [v0.2.2 spec](v0.2.2/spec.md). **Tests:** [v0.2.2 testing](v0.2.2/testing.md)
+
+**What it changes:** a compatibility patch for [Typed Storage Boxes](../typed-storage/idea.md).
+
+- **Cooking ingredients in Ingredients:** flour, dough, pastry, pasta, tomato sauce, vinegar, mayonnaise, coconut oil, milk and cheese get the `StorageType` property, instead of sorting into Food by name. Expanded Cooking still works without Typed Storage Boxes
+
+**Tasks:**
+
+- [x] Add the `StorageType` property to the ten items, and to the item generator
+- [x] Update the mod version and README
+- [ ] Bring `tools/gen-cooking-items.ps1` up to date with the hand edits in `items.xml` (see the [spec](v0.2.2/spec.md#note-the-generator-is-out-of-date))
+- [ ] Pass the acceptance checklist, with Typed Storage Boxes
+- [ ] Release v0.2.2, with or after Typed Storage Boxes v0.1
 
 ---
 

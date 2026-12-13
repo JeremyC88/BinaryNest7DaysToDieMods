@@ -17,6 +17,7 @@
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodCheeseDesc"/>
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
+			<property name="StorageType" value="ingredients"/>
 			<effect_group tiered="false" name="Food Tier 1">
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="8"/>
 				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
@@ -40,6 +41,7 @@
 			<property name="CreativeMode" value="Player"/>
 			<property name="DescriptionKey" value="foodMilkDesc"/>
 			<property name="UnlockedBy" value="cookPlantBasedDairyBook"/>
+			<property name="StorageType" value="ingredients"/>
 			<property class="Action0">
 				<property name="Create_item" value=""/>
 				<property name="Use_jar_refund" value="false"/>
@@ -429,6 +431,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodDough">
@@ -438,6 +441,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodPastry">
@@ -447,6 +451,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodPasta">
@@ -456,6 +461,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodTomatoSauce">
@@ -465,6 +471,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodVinegar">
@@ -474,6 +481,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodMayonnaise">
@@ -483,6 +491,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="foodCoconutOil">
@@ -492,6 +501,7 @@
 			<property name="UnlockedBy" value="craftingExpandedCooking"/>
 			<property name="Group" value="Resources,Food/Cooking"/>
 			<property name="Stacknumber" value="100"/>
+			<property name="StorageType" value="ingredients"/>
 		</item>
 
 		<item name="toolMortarAndPestle">

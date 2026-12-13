@@ -100,7 +100,7 @@ For each test, note **pass, fail or unsure**, and what happened. Please include 
 
 ### Other mods
 
-5. With Adapting Farming and Expanded Cooking installed, check a crop (`ts item` with one of the `foodCrop…` items) and a meal. **Expected:** Ingredients and Food.
+5. With Adapting Farming v0.2.2, Expanded Cooking v0.2.2 and High Tech Weapons installed, run `ts dump` and check none of their items are unsorted or in the wrong type. Their own v0.2.2 testing docs ([Adapting Farming](../../adapting-farming/v0.2.2/testing.md), [Expanded Cooking](../../expanded-cooking/v0.2.2/testing.md)) list the items with the property.
 6. **The property:** add `<property name="StorageType" value="weapons" />` to a vanilla food item with an XPath in a test mod (or temporarily in this mod's `Config`), restart, and run `ts item` on it. **Expected:** weapons, from the property.
 7. Change the value to `bananas`. **Expected:** a warning in the log naming the item and `bananas`, the item falls back to food, and `ts dump` lists it under invalid ids.
 8. Change the value to `none`. **Expected:** unsorted (`MarkedNone`).

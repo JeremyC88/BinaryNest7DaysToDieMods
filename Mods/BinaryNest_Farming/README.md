@@ -2,8 +2,14 @@
 
 Adds new crops to 7 Days to Die. See the [roadmap](../../docs/mods/adapting-farming/roadmap.md) and the [idea](../../docs/mods/adapting-farming/idea.md).
 
-**Version:** 0.2.1 ([released](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.1)). 0.2.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.0) and 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.1.0).
+**Version:** 0.2.2 (not yet released or tested in game). 0.2.1 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.1), 0.2.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.2.0) and 0.1.0 is [here](https://github.com/JeremyC88/BinaryNest7DaysToDieMods/releases/tag/farming-v0.1.0).
 **Built against:** the vanilla config in the current Steam build of 7 Days to Die (checked 2026-11-29)
+
+## What's new in v0.2.2
+
+- Sunflower, Flax and Sesame Seeds and Cocoa Beans are **Ingredients** in [Typed Storage Boxes](../BinaryNest_TypedStorage/README.md), with the vanilla crops, instead of Resources. Typed Storage Boxes isn't needed: without it, nothing changes.
+
+See the [v0.2.2 spec](../../docs/mods/adapting-farming/v0.2.2/spec.md).
 
 ## What's new in v0.2.1
 
@@ -76,4 +82,4 @@ Because the mod ships an asset bundle, multiplayer clients need the mod installe
 
 ## Testing
 
-Setup, tests and the acceptance checklist are in the testing docs: [v0.1](../../docs/mods/adapting-farming/v0.1/testing.md), [v0.2](../../docs/mods/adapting-farming/v0.2/testing.md), including the quick fruit tree test, and [v0.2.1](../../docs/mods/adapting-farming/v0.2.1/testing.md).
+Setup, tests and the acceptance checklist are in the testing docs: [v0.1](../../docs/mods/adapting-farming/v0.1/testing.md), [v0.2](../../docs/mods/adapting-farming/v0.2/testing.md), including the quick fruit tree test, [v0.2.1](../../docs/mods/adapting-farming/v0.2.1/testing.md) and [v0.2.2](../../docs/mods/adapting-farming/v0.2.2/testing.md).

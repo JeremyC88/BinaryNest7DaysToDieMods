@@ -14,13 +14,15 @@ $out = Join-Path $PSScriptRoot '..\Mods\BinaryNest_Farming_Cooking\Config\items.
 #   Food   $foodAmountAdd     Health  foodHealthAmount
 #   Water  $waterAmountAdd    Stam    .foodStaminaBonusAdd
 #   Unlock "craftingExpandedCooking" for skill unlocks, a book name, or "" for always known
+#   StorageType  optional: the Typed Storage Boxes type, for edible items that belong with ingredients.
+#                Without it, Typed Storage sorts every food... item into Food
 # ---------------------------------------------------------------------------
 $foods = @(
   # --- edible ingredients ---
   @{ Name='foodBread';            Base='foodCornBread';          Food=10; Health=0;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
-  @{ Name='foodCheese';           Base='foodCornBread';          Food=8;  Health=0;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
+  @{ Name='foodCheese';           Base='foodCornBread';          Food=8;  Health=0;  Water=0;  Stam=0; Unlock='craftingExpandedCooking'; StorageType='ingredients' }
   @{ Name='foodChickenMeat';      Base='foodGrilledMeat';        Food=15; Health=5;  Water=0;  Stam=0; Unlock='craftingExpandedCooking' }
-  @{ Name='foodMilk';             Base='drinkJarPureMineralWater'; Food=5; Health=0; Water=15; Stam=0; Unlock='cookPlantBasedDairyBook'; NoJar=$true }
+  @{ Name='foodMilk';             Base='drinkJarPureMineralWater'; Food=5; Health=0; Water=15; Stam=0; Unlock='cookPlantBasedDairyBook'; NoJar=$true; StorageType='ingredients' }
   # Baked Beans: a tin, looted or bought only. Slightly better than vanilla Can of Peas (10 food, 5 health, 5 water).
   @{ Name='foodCanBakedBeans';    Base='foodCanPeas';            Food=12; Health=5;  Water=5;  Stam=0; Unlock='' }
   # --- snacks ---
@@ -62,6 +64,7 @@ $foods = @(
 
 # ---------------------------------------------------------------------------
 # Ingredients that can't be eaten. They Extends the vanilla cotton resource, like Wheat.
+# They're Ingredients for Typed Storage Boxes, which would otherwise put them in Food by name.
 # ---------------------------------------------------------------------------
 $resources = @(
   'foodWheatFlour'
@@ -102,6 +105,7 @@ foreach ($f in $foods) {
   [void]$sb.Append("`t`t`t<property name=`"DescriptionKey`" value=`"$($f.Name)Desc`"/>`n")
   if ($f.Unlock) { [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"$($f.Unlock)`"/>`n") }
   else { [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"`"/>`n") }
+  if ($f.StorageType) { [void]$sb.Append("`t`t`t<property name=`"StorageType`" value=`"$($f.StorageType)`"/>`n") }
   if ($f.NoJar) {
     # Drunk straight from the shell or carton: no empty jar back.
     [void]$sb.Append("`t`t`t<property class=`"Action0`">`n`t`t`t`t<property name=`"Create_item`" value=`"`"/>`n`t`t`t`t<property name=`"Use_jar_refund`" value=`"false`"/>`n`t`t`t</property>`n")
@@ -124,6 +128,7 @@ foreach ($resourceName in $resources) {
   [void]$sb.Append("`t`t`t<property name=`"UnlockedBy`" value=`"craftingExpandedCooking`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"Group`" value=`"Resources,Food/Cooking`"/>`n")
   [void]$sb.Append("`t`t`t<property name=`"Stacknumber`" value=`"100`"/>`n")
+  [void]$sb.Append("`t`t`t<property name=`"StorageType`" value=`"ingredients`"/>`n")
   [void]$sb.Append("`t`t</item>`n`n")
 }
 
