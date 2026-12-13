@@ -18,3 +18,9 @@ bnTsWarnOne,UI,XUI,,,"{0} doesn't belong in {1}"
 bnTsWarnMany,UI,XUI,,,"{0} items don't belong in {1}"
 bnTsTitleWithType,UI,XUI,,,"{0} · [F2CC85]{1}[-]"
 bnTsPromptType,UI,XUI,,,"[F2CC85]{0}[-]"
+bnTsTypeValuables,UI,XUI,,,Valuables
+bnTsTypeSmelting,UI,XUI,,,Smelting
+bnTsTypeElectrical,UI,XUI,,,Electrical
+bnTsTypeFurnishings,UI,XUI,,,Furnishings
+bnTsTypeVehicles,UI,XUI,,,Vehicles
+bnTsTypeGearParts,UI,XUI,,,Gear Parts

@@ -478,8 +478,11 @@ namespace BinaryNest.TypedStorage
             }
         }
 
-        // One <match> or <exclude>. Name, prefix, suffix, tag and group apply to items; blocks and
-        // block_prefix apply to blocks (block items). item applies to both.
+        // One <match> or <exclude>. Name, prefix, suffix, tag and group apply to items. blocks,
+        // block_prefix, block_filter (the creative menu's FilterTags) and powered (needs or makes
+        // power) apply to blocks (block items). item and contains apply to both.
+        //
+        // Every attribute on one rule must hold.
         private class Rule
         {
             private string item;
@@ -490,6 +493,9 @@ namespace BinaryNest.TypedStorage
             private string group;
             private bool allBlocks;
             private string blockPrefix;
+            private string[] blockFilters;
+            private bool powered;
+            private string contains;
             private string[] alsoIds;
 
             public string Text { get; private set; }
@@ -510,6 +516,9 @@ namespace BinaryNest.TypedStorage
                         case "group": rule.group = value; break;
                         case "blocks": rule.allBlocks = StringParsers.ParseBool(value); break;
                         case "block_prefix": rule.blockPrefix = value; break;
+                        case "block_filter": rule.blockFilters = SplitList(value); break;
+                        case "powered": rule.powered = StringParsers.ParseBool(value); break;
+                        case "contains": rule.contains = value; break;
                         case "also": rule.alsoIds = value.Split(','); break;
                         default:
                             Log.Warning("[BinaryNest.TypedStorage] Type '" + _typeId + "': unknown attribute '" + attribute.Name.LocalName + "'");
@@ -517,7 +526,8 @@ namespace BinaryNest.TypedStorage
                     }
                 }
                 if (rule.item == null && rule.prefix == null && rule.suffix == null && !rule.hasTag
-                    && rule.group == null && !rule.allBlocks && rule.blockPrefix == null)
+                    && rule.group == null && !rule.allBlocks && rule.blockPrefix == null
+                    && rule.blockFilters == null && !rule.powered && rule.contains == null)
                 {
                     Log.Warning("[BinaryNest.TypedStorage] Type '" + _typeId + "': a rule with nothing to match, skipping it");
                     return null;
@@ -579,7 +589,63 @@ namespace BinaryNest.TypedStorage
                 {
                     return false;
                 }
+                if (contains != null && _name.IndexOf(contains, StringComparison.Ordinal) < 0)
+                {
+                    return false;
+                }
+                if (powered && (!_isBlock || !IsPowered(_itemClass.GetBlock())))
+                {
+                    return false;
+                }
+                if (blockFilters != null && (!_isBlock || !HasAnyFilterTag(_itemClass.GetBlock(), blockFilters)))
+                {
+                    return false;
+                }
                 return true;
+            }
+
+            // Needs power or makes it: everything the game wires up, such as generators, switches,
+            // sensors, electric traps, turrets, powered lights and powered doors.
+            private static bool IsPowered(Block _block)
+            {
+                return _block is BlockPowered || _block is BlockPowerSource;
+            }
+
+            // The creative menu's categories, such as SC_decor. The game parses them into
+            // Block.FilterTags after Extends has copied the parent's properties.
+            private static bool HasAnyFilterTag(Block _block, string[] _wanted)
+            {
+                string[] tags = _block?.FilterTags;
+                if (tags == null)
+                {
+                    return false;
+                }
+                foreach (string raw in tags)
+                {
+                    string tag = raw.Trim();
+                    for (int i = 0; i < _wanted.Length; i++)
+                    {
+                        if (string.Equals(tag, _wanted[i], StringComparison.OrdinalIgnoreCase))
+                        {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+
+            private static string[] SplitList(string _value)
+            {
+                var parts = new List<string>();
+                foreach (string raw in _value.Split(','))
+                {
+                    string part = raw.Trim();
+                    if (part.Length > 0)
+                    {
+                        parts.Add(part);
+                    }
+                }
+                return parts.ToArray();
             }
 
             private static bool HasGroup(string[] _groups, string _group)

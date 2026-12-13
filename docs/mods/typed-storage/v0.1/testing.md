@@ -7,7 +7,7 @@ How to test [Typed Storage Boxes](../idea.md) v0.1, and the results so far. The 
 - The DLL builds against V3.4.0 (b10) with no errors or warnings.
 - The `blocks.xml` XPath, run against vanilla `blocks.xml`, adds the type feature to 449 blocks, and leaves out the land claim block.
 - The `windows.xml` and `templates.xml` XPaths each find their target in vanilla.
-- The name rules, run against the names in vanilla `items.xml`, sort the items as the spec expects. What's left unsorted is mostly quest items, admin and test items, the starter quest reward bundles and vehicle parts. Item mods are in `item_modifiers.xml`, so only the game can check those (`ts dump`).
+- The name rules, run against the names in vanilla `items.xml`, sort the items as the spec expects. A simulation of the rules over vanilla and this repo's mods also sorted the blocks: every power-using block lands in Electrical, furniture, storage and workstations in Furnishings, and the rest in Construction. The only player-visible items left unsorted are hidden quest items, river water in a bucket and the domesticated chicken. Item mods are in `item_modifiers.xml`, so only the game can check those (`ts dump`).
 
 Things most likely to need fixing in game, because they can only be checked there:
 
@@ -26,7 +26,7 @@ Things most likely to need fixing in game, because they can only be checked ther
 2. Start the game with **EAC turned off**, and make a **new** test world.
 3. Open the console (`F1`). Check for these lines:
    - `[BinaryNest.TypedStorage] Loading`
-   - `[BinaryNest.TypedStorage] Loaded 12 storage types` (when you first open a box or use `ts`)
+   - `[BinaryNest.TypedStorage] Loaded 18 storage types` (when you first open a box or use `ts`)
    - `[BinaryNest.TypedStorage] Sorted ... items and blocks into storage types`
 
    Also check for red errors that mention `BinaryNest_TypedStorage`, `TypedStorage`, `TEFeatureBNStorageType`, `typedstorage.xml`, `XUi` or `Harmony`. Stop here if there are any, and copy the first one.
@@ -42,7 +42,7 @@ The mod's console command is `ts` (or `typedstorage`):
 | `ts dump` | Writes every item and block with its types to `typedstorage_items.csv` in the save folder |
 | `ts reload` | Reloads `typedstorage.xml` |
 
-The type ids are `books`, `ammo`, `clothing`, `mods`, `weapons`, `tools`, `medical`, `ingredients`, `food`, `junk`, `construction` and `resources`.
+The type ids are `books`, `ammo`, `clothing`, `mods`, `weapons`, `gearparts`, `tools`, `medical`, `ingredients`, `food`, `valuables`, `junk`, `smelting`, `electrical`, `vehicles`, `furnishings`, `construction` and `resources`.
 
 For each test, note **pass, fail or unsure**, and what happened. Please include any console errors, and a screenshot of anything that looks wrong in the window.
 
@@ -59,7 +59,7 @@ For each test, note **pass, fail or unsure**, and what happened. Please include 
 ## B. The Type picker and title (phase 2)
 
 1. Open a new Wood Writable Storage Box. **Expected:** a **Type** picker on the right of the header, showing **No type**. No Deposit button. The title is vanilla.
-2. Click the arrows to step through the types. **Expected:** No type and the 12 types, in the spec's order, wrapping round at the ends. The title changes to the type straight away, such as **Food**.
+2. Click the arrows to step through the types. **Expected:** No type and the 18 types, in the spec's order, wrapping round at the ends. The title changes to the type straight away, such as **Food**.
 3. Try the scroll wheel over the picker, and a gamepad if you have one. **Expected:** both change the type.
 4. Close and reopen the box. **Expected:** the picker shows the type you picked.
 5. Write a label on the box (the sign text), then reopen it. **Expected:** the title is the label, not the type.
@@ -83,6 +83,11 @@ For each test, note **pass, fail or unsure**, and what happened. Please include 
    | `ammo9mmBulletBall` | ammo |
    | `thrownGrenade` | ammo |
    | `gunHandgunT1Pistol` | weapons |
+   | `gunHandgunT1PistolParts` | gearparts |
+   | `meleeWpnBladeT3MacheteParts` | gearparts |
+   | `meleeToolAllSteelParts` | gearparts |
+   | `armorParts` | gearparts |
+   | `resourceLegendaryParts` | gearparts |
    | `meleeToolAxeT1IronFireaxe` | tools |
    | `modGunScopeSmall` | mods |
    | `modArmorHelmetLight` | clothing |
@@ -92,8 +97,26 @@ For each test, note **pass, fail or unsure**, and what happened. Please include 
    | `resourceForgedIron` | resources |
    | `resourceWood` | construction |
    | `resourceDoorKnob` | junk |
+   | `resourceGoldNugget` | valuables |
+   | `qt_sarah` | valuables (a treasure map) |
+   | `resourceScrapIron` | smelting |
+   | `resourceOilShale` | smelting |
+   | `generatorbank` | electrical (a block) |
+   | `ceilingLight01_player` | electrical (a powered light) |
+   | `ironGarageDoor_PoweredRed` | electrical (a powered door) |
+   | `toolCookingPot` | furnishings |
+   | `workbench` | furnishings (a block) |
+   | `lanternDecorLightWhite_player` | furnishings (an unpowered light) |
+   | `cntFridgeStainlessSteel` | furnishings (needs no power) |
+   | `trapSpikesWoodMaster` | construction (a trap that needs no power) |
+   | `vehicleMinibikeChassis` | vehicles |
+   | `vehicleBicyclePlaceable` | vehicles |
+   | `carBattery` | vehicles |
+   | `questRewardT1HandgunBundle` | valuables (a quest reward bundle) |
+   | `cntFileCabinetTallClosedGrey_Player` | furnishings |
    | `plantedCorn1` | ingredients (a seed) |
-   | `cntWoodWritableCrate` | construction (a block) |
+   | `cntWoodWritableCrate` | furnishings (a block) |
+   | `woodShapes` | construction (a block) |
    | `questItem` | unsorted |
 
 4. Check the game didn't log an error about the unknown `typedstorage.xml` file in the mod's `Config` folder.

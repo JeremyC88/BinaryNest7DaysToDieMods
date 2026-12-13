@@ -11,7 +11,7 @@ Exact requirements for v0.1 of [Typed Storage Boxes](../idea.md): which boxes ge
 ### What's in v0.1
 
 - A type on every player-placed storage box, with **No type** as the default
-- **12 built-in types**, defined in a types file, with fixed ids that other mods can use to give their own items a type (see [For other mods](#for-other-mods))
+- **18 built-in types**, defined in a types file, with fixed ids that other mods can use to give their own items a type (see [For other mods](#for-other-mods))
 - A **Type** picker in the container window header
 - The type in the **window title**
 - **Highlights** on mismatched items, and a **warning message** when one is added
@@ -90,7 +90,7 @@ An item is **mismatched** when the box has a type, the item belongs to at least 
 - **Adding to an existing save:** every box starts with no type. The game logs one warning per box type that "will use default values", which is expected.
 - **Removing from a save:** boxes keep their items. The game skips the saved type and logs a warning ("no longer defines feature hash ... Skipping payload"). Nothing breaks. This needs testing in game before release.
 
-## The 12 built-in types
+## The 18 built-in types
 
 ### How an item gets its types
 
@@ -110,18 +110,24 @@ The **id** is what boxes save and what other mods use, so it never changes. Chec
 | --- | --- | --- | --- |
 | 1 | **Books** | `books` | Names starting `book`, `note`. Names ending `Schematic` or `SkillMagazine`. Tag `books` |
 | 2 | **Ammo** | `ammo` | Names starting `ammo`, `thrown` (grenades, pipe bombs, dynamite, molotovs) |
-| 3 | **Clothing & Armour** | `clothing` | Names starting `armor`, `apparel`, `clothing`, `modArmor`, `modCloth` |
+| 3 | **Clothing & Armour** | `clothing` | Names starting `armor`, `apparel`, `clothing`, `modArmor`, `modCloth`, except armour parts |
 | 4 | **Mods** | `mods` | Names starting `mod` (gun, melee, vehicle and robotic mods; armour mods are caught by the rule above) |
-| 5 | **Weapons** | `weapons` | Names starting `gun`, `meleeWpn`, `meleeHand` |
-| 6 | **Tools** | `tools` | Names starting `meleeTool`, `tool`. Plus `resourceRepairKit`, `resourceLockPick`, `resourceLockPickBundle`, `bucketEmpty` |
-| 7 | **Medical** | `medical` | Names starting `medical`, `drug`. Tag `medical` |
-| 8 | **Ingredients** | `ingredients` | Names starting `foodRaw`, `foodCrop`, `resourceCrop`. Plus `foodEgg`, `foodCornMeal`, `foodHoney`, `resourceAnimalFat`, and the three waters (`drinkJarRiverWater`, `drinkJarBoiledWater`, `drinkJarPureMineralWater`). Seeds (blocks starting `planted`) |
-| 9 | **Food** | `food` | Names starting `food`, `drink` |
-| 10 | **Junk / Scrap** | `junk` | `resourceDoorKnob`, `resourceCandleStick`, `resourceRadiator`, `resourceFishingWeight`, `resourceTrophy1`, `resourceTrophy2`, `candle`, and the items kept only to sell: `resourceSilverNugget`, `resourceGoldNugget`, `resourceRawDiamond` |
-| 11 | **Construction** | `construction` | All blocks. Plus `resourceWood`, `resourceWoodBundle`, `resourceCobblestones`, `resourceConcreteMix`, `resourceCement`, `resourceNail` |
-| 12 | **Resources** | `resources` | Names starting `resource`, `unit_`. Plus `smallEngine`, `carBattery`, `solarCell` |
+| 5 | **Weapons** | `weapons` | Names starting `gun`, `meleeWpn`, `meleeHand`, except weapon parts |
+| 6 | **Gear Parts** | `gearparts` | Crafting parts: names starting `gun`, `meleeWpn` or `meleeTool` and ending `Parts` (such as `gunHandgunT1PistolParts` and `meleeToolAllSteelParts`), plus `armorParts` and `resourceLegendaryParts`. Weapons, Tools and Clothing exclude names ending `Parts`, so they're only here |
+| 7 | **Tools** | `tools` | Names starting `meleeTool`, except tool parts. Plus `resourceRepairKit`, `resourceLockPick`, `resourceLockPickBundle`, `bucketEmpty` |
+| 8 | **Medical** | `medical` | Names starting `medical`, `drug`. Tag `medical` |
+| 9 | **Ingredients** | `ingredients` | Names starting `foodRaw`, `foodCrop`, `resourceCrop`. Plus `foodEgg`, `foodCornMeal`, `foodHoney`, `resourceAnimalFat`, and the three waters (`drinkJarRiverWater`, `drinkJarBoiledWater`, `drinkJarPureMineralWater`). Seeds (blocks starting `planted`) |
+| 10 | **Food** | `food` | Names starting `food`, `drink` |
+| 11 | **Valuables** | `valuables` | `resourceSilverNugget`, `resourceGoldNugget`, `resourceRawDiamond`, `oldCash`, `casinoCoin` (Dukes), treasure maps (tag `treasureMap`), and quest reward bundles (names starting `questReward`) |
+| 12 | **Junk / Scrap** | `junk` | `resourceDoorKnob`, `resourceCandleStick`, `resourceRadiator`, `resourceFishingWeight`, `resourceTrophy1`, `resourceTrophy2`, `candle` |
+| 13 | **Smelting** | `smelting` | Raw materials from mining: scrap iron, lead and brass, small stones, clay, sand, broken glass, coal, potassium nitrate, oil shale, and their bundles. What the forge makes (forged iron and steel) stays in Resources |
+| 14 | **Electrical** | `electrical` | Blocks that need or make power (`powered="true"`): generator, solar and battery banks, relays, switches, timers, sensors, pressure plates, trip wires, speakers, electric traps, turrets, powered lights and powered doors. Blocks that work without power aren't here |
+| 15 | **Vehicles** | `vehicles` | Names starting `vehicle`: the placeable vehicles and their chassis, handlebars, wheels and accessories. Plus `smallEngine` and `carBattery`, even though batteries have other uses. Vehicle mods stay in Mods, and the vehicles skill magazine in Books |
+| 16 | **Furnishings** | `furnishings` | Every item starting `tool` (the workstation add-ons, such as the cooking pot and anvil). Blocks in the creative menu's decor, residential, commercial, industrial, plumbing, loot, signs, lighting, electrical and helper categories (`block_filter`): furniture, decoration, unpowered lights, appliances, storage boxes and workstations. Plus the player file cabinets. Not doors, garage doors, rocks or ore boulders |
+| 17 | **Construction** | `construction` | All other blocks: building shapes, doors, windows, terrain, unpowered traps and mines. Plus `resourceWood`, `resourceWoodBundle`, `resourceCobblestones`, `resourceConcreteMix`, `resourceCement`, `resourceNail` |
+| 18 | **Resources** | `resources` | Names starting `resource`, `unit_`. Plus `solarCell` |
 
-Mods from this repo mostly follow the same naming, so their items sort themselves: Adapting Farming's crops start `foodCrop` (Ingredients), Expanded Cooking's meals start `food` (Food), and every High Tech Weapons item sorts correctly (weapons, ammo, Trinitite materials in Resources, bench tools in Tools). The items that would land in the wrong type get the property, in [Adapting Farming v0.2.2](../../adapting-farming/v0.2.2/spec.md) (four forest forage items, from Resources to Ingredients) and [Expanded Cooking v0.2.2](../../expanded-cooking/v0.2.2/spec.md) (ten cooking ingredients, including milk and cheese, from Food to Ingredients).
+Mods from this repo mostly follow the same naming, so their items sort themselves: Adapting Farming's crops start `foodCrop` (Ingredients), Expanded Cooking's meals start `food` (Food), and every High Tech Weapons item sorts correctly (weapons, ammo, Trinitite materials in Resources, the Prototype Bench and its tools in Furnishings). Expanded Cooking's stations and their tools sort into Furnishings too. The items that would land in the wrong type get the property, in [Adapting Farming v0.2.2](../../adapting-farming/v0.2.2/spec.md) (four forest forage items, from Resources to Ingredients) and [Expanded Cooking v0.2.2](../../expanded-cooking/v0.2.2/spec.md) (ten cooking ingredients, including milk and cheese, from Food to Ingredients).
 
 ### Items in two types
 
@@ -131,7 +137,7 @@ An item can belong to more than one type. It counts as matching each of them, so
 
 ### Unsorted items
 
-Items with no property that match no rule are **unsorted**, and are never flagged in any box. That covers quest items, admin and test items, vehicle placeables, and items from other mods that don't follow vanilla naming and don't set the property. It avoids false warnings when a player uses other mods. An item can also be marked unsorted on purpose with `StorageType` `none`.
+Items with no property that match no rule are **unsorted**, and are never flagged in any box. That covers quest items, admin and test items, and items from other mods that don't follow vanilla naming and don't set the property. It avoids false warnings when a player uses other mods. An item can also be marked unsorted on purpose with `StorageType` `none`.
 
 ## The types file
 
@@ -157,7 +163,7 @@ The types live in the mod's `Config/typedstorage.xml`, not in code, so they're e
 ```
 
 - `<type>`: `id` is saved on the box, so it must never change. `name_key` is its localization key. Types are checked in file order.
-- `<match>`: one of `item` (exact name), `prefix`, `suffix`, `tag` (item tag), `group` (the item's `Group` property), `blocks="true"` (every block) or `block_prefix`. `also` adds a second type for the items it matches.
+- `<match>`: one of `item` (exact name), `contains` (part of the name), `prefix`, `suffix`, `tag` (item tag), `group` (the item's `Group` property), `blocks="true"` (every block), `block_prefix`, `block_filter` (any of a comma list of the block's creative menu `FilterTags`, such as `SC_decor`) or `powered="true"` (blocks whose class needs or makes power: `BlockPowered` or `BlockPowerSource`). Every attribute on one match must hold. `also` adds a second type for the items it matches.
 - `<exclude>`: the same attributes, to skip items a `match` would catch.
 - **Other mods** can also patch it with the normal XPath commands, from a `Config/typedstorage.xml` in their own mod folder. The DLL applies them in mod load order, the same way the game patches its own files. This is a second option for bulk rules, such as "every item starting `hightech` is Weapons". For single items the property is better, because it doesn't depend on this file's format.
 - The file only changes which items match which type. It **can't add new types** in v0.1. A type id the box saved that's no longer in the file shows as No type, and the saved id is kept in case it comes back.
@@ -166,7 +172,7 @@ The types live in the mod's `Config/typedstorage.xml`, not in code, so they're e
 
 Other mods build on this mod's types. This mod doesn't keep a list of other mods' items.
 
-**The contract:** the 12 type ids in [the rules](#the-rules), plus `none`. They never change, because boxes save them.
+**The contract:** the 18 type ids in [the rules](#the-rules), plus `none`. They never change, because boxes save them.
 
 **The hook:** a mod adds one property to its own item, in its own `items.xml`:
 
@@ -188,7 +194,7 @@ Other mods build on this mod's types. This mod doesn't keep a list of other mods
 - **It's inherited.** `Extends` copies properties, so a variant of a typed item gets the same type, unless it sets its own.
 - **It wins.** The property overrides the naming rules, so a mod can fix an item that would land in the wrong type.
 
-**Mistakes:** an id that isn't one of the 12 (or `none`) is ignored, and logged once as a warning naming the item and the id. If no id in the property is valid, the item falls back to the rules.
+**Mistakes:** an id that isn't one of the 18 (or `none`) is ignored, and logged once as a warning naming the item and the id. If no id in the property is valid, the item falls back to the rules.
 
 **Custom types later** keep this contract: custom types will start from the built-in ids, so the ids stay the stable base.
 
@@ -266,7 +272,7 @@ Exact positions, the amber colour and the warning icon sprite are chosen in game
 | --- | --- |
 | `Mods/BinaryNest_TypedStorage/ModInfo.xml` | Mod info, `SkipWithAntiCheat` |
 | `Config/blocks.xml` | Adds the type feature to storage blocks |
-| `Config/typedstorage.xml` | The 12 types and their rules (new) |
+| `Config/typedstorage.xml` | The 18 types and their rules (new) |
 | `Config/XUi_InGame/windows.xml` | The picker and Deposit button in the container window |
 | `Config/XUi_InGame/templates.xml` | The mismatch highlight in the item slot |
 | `Config/Localization.csv` | Type names, the picker label, the Deposit tooltip and the warning messages |
@@ -341,6 +347,9 @@ Checked against V3.4.0 (b10) by decompiling `Assembly-CSharp.dll`, on 2026-12-13
 - Items and blocks keep every property in their XML in `DynamicProperties`, including ones the game doesn't know, and `Extends` copies them. So a `StorageType` property costs nothing when this mod isn't installed, and can be read from `ItemClass.Properties` or `Block.Properties` when it is.
 - `ModManager` loads mods in alphabetical order of their folder names (`Array.Sort` on the folders), with no way to declare a dependency.
 - The `junk` tag is too broad for the Junk / Scrap type: it includes crafting parts such as mechanical parts, springs and duct tape. Junk / Scrap uses a hand-picked list instead.
+- Blocks have no names or groups that say "furniture": most are in the `Building` group. The creative menu's `FilterTags` (`MC_building`, `SC_decor`, `SC_doors` and so on) are the best signal. The game parses them into `Block.FilterTags` after `Extends` has copied the parent's properties. A few player blocks have none, such as the player file cabinets.
+- Every block that takes power is a `BlockPowered` (relays, switches, sensors, traps, turrets, powered lights and doors) or a `BlockPowerSource` (generator, solar and battery banks). The creative menu's `SC_electrical` category is broader: it also has fridges, ovens and the TV, which don't need power.
+- The seven treasure maps (`qt_...`) all have the `treasureMap` tag. Old Cash is `oldCash` and Dukes are `casinoCoin`.
 - The game only loads its own list of config files, so `typedstorage.xml` has to be loaded by the DLL. Check in Phase 3 that the game ignores the unknown file in the mod's `Config` folder without an error. `XmlPatcher.PatchXml` is public, so other mods' patches can be applied the same way the game does.
 
 ## Decisions

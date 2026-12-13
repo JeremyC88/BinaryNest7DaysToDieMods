@@ -26,7 +26,7 @@ What each version of [Typed Storage Boxes](idea.md) adds, at a high level. Each 
 
 **What it adds:** a type on every storage box the player places, with warnings for items in the wrong box. It's the whole mod apart from custom types.
 
-- **12 built-in types** plus **No type**, which every box starts with, so installing the mod changes nothing until a player picks a type
+- **18 built-in types** plus **No type**, which every box starts with, so installing the mod changes nothing until a player picks a type
 - **A Type picker** in the container window header, on every storage box a player has placed, including the wood / iron / steel storage crate and every other storage shape. Loot containers in POIs keep the vanilla window
 - **Item sorting:** a types file (XML) that puts items into types by their names, tags and groups, with a short list of hand-picked exceptions. Other mods can patch it
 - **Mismatch warnings:** slots holding items that don't match the type are highlighted, and a short message shows when one is added
