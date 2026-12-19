@@ -1,0 +1,8 @@
+<configs>
+    <append xpath="/buffs">
+        <buff name="buffBNGlassbackFracture" name_key="buffBNGlassbackFractureName" icon="ui_game_symbol_brokenbone" hidden="true">
+            <stack_type value="replace"/>
+            <duration value="6"/>
+        </buff>
+    </append>
+</configs>

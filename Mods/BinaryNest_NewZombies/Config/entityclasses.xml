@@ -1,0 +1,16 @@
+<configs>
+    <append xpath="/entity_classes">
+        <!-- Janitor uses ZMechanic. Keep the stock avatar, root motion, AI, hands and damage. -->
+        <entity_class name="zombieBNGlassback" extends="zombieJanitor">
+            <property name="Class" value="BinaryNest.NewZombies.EntityGlassback, BinaryNest.NewZombies" />
+            <property name="UserSpawnType" value="Menu" />
+            <property name="AltMats" value="" />
+            <!-- The first blunt hit already bypasses the shell. Let vanilla
+                 apply TargetArmor (AP ammunition, perks) to everything else. -->
+            <effect_group name="Trinitite shell">
+                <requirement name="!HasBuff" buff="buffBNGlassbackFracture,buffBNCrack,buffBNCrackRocket"/>
+                <passive_effect name="PhysicalDamageResist" operation="base_set" value="60" tags="blunt" invert_tag_check="true"/>
+            </effect_group>
+        </entity_class>
+    </append>
+</configs>

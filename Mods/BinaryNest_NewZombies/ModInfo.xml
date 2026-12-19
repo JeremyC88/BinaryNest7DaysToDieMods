@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+    <Name value="BinaryNest_NewZombies" />
+    <DisplayName value="New Zombies – Glassback playtest" />
+    <Description value="Spawn Glassback from the debug menu and crack his armoured shell with blunt weapons. Requires EAC off." />
+    <Author value="BinaryNest" />
+    <Version value="0.2.0" />
+    <SkipWithAntiCheat value="true" />
+</xml>

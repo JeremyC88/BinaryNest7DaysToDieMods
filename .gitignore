@@ -12,6 +12,7 @@ __pycache__/
 
 # Vanilla game models extracted for previews (game content, not ours to share)
 art/drafts/coop-chickens/vanilla/
+art/drafts/new-zombies/local/
 
 # Release zips
 dist/
